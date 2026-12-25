@@ -2,70 +2,39 @@
   "studio": "Earl Studio",
   "active_style": "r6_v4 (LOCKED — matte + bold curved Roblox R6)",
   "design_system": {
-    "beveled_r6": { "status": "superseded", "version": "v1" },
-    "chunky_toy": { "status": "rejected_by_user", "version": "v1" },
-    "beveled_r6_anime": { "status": "superseded", "version": "v2" },
-    "classic_r6_curved": { "status": "superseded", "version": "v3" },
-    "r6_v4": { "status": "locked", "version": "v4", "locked_date": "2026-12-25" }
-  },
-  "archetypes": {
-    "human": {
-      "status": "locked",
-      "version": "v4",
-      "builder": "engine/web/archetypes/r6_v4.js",
-      "locked_date": "2026-12-25"
-    },
-    "baby": {
-      "status": "locked",
-      "version": "v4",
-      "builder": "engine/web/archetypes/r6_v4.js",
-      "locked_date": "2026-12-25"
+    "r6_v4": { "status": "locked", "version": "v4", "locked_date": "2026-12-25" },
+    "guides": {
+      "NEW_ASSET_GUIDE": { "status": "locked", "path": "design-system/guides/NEW_ASSET_GUIDE.md" },
+      "CHARACTER_ARCHETYPE_GUIDE": { "status": "locked", "path": "design-system/guides/CHARACTER_ARCHETYPE_GUIDE.md" },
+      "BOSS_AND_MONSTER_GUIDE": { "status": "locked", "path": "design-system/guides/BOSS_AND_MONSTER_GUIDE.md" },
+      "PACING_GUIDE": { "status": "locked", "path": "design-system/guides/PACING_GUIDE.md" }
     }
   },
+  "archetypes": {
+    "human": { "status": "locked", "version": "v4", "builder": "engine/web/archetypes/r6_v4.js" },
+    "baby": { "status": "locked", "version": "v4", "builder": "engine/web/archetypes/r6_v4.js" }
+  },
   "faces": {
-    "bold_matte_2d_animated_v4": {
-      "status": "locked",
-      "version": "v4",
-      "builder": "engine/web/core/faces_v4.js",
-      "locked_date": "2026-12-25",
-      "live_params": ["blink", "talk", "eyeX", "eyeY", "tremble", "t"]
+    "bold_matte_2d_animated_v4": { "status": "locked", "version": "v4", "builder": "engine/web/core/faces_v4.js" }
+  },
+  "subtitles": {
+    "earl_bold_gold_pop": { "status": "locked", "path": "assets/subtitles/styles.json", "reference": "HEADS SHORTER." }
+  },
+  "bosses": {
+    "chronoweft_boss_kit": {
+      "status": "in_review",
+      "version": "v1",
+      "builder": "engine/web/props/chronoweft_boss.js",
+      "presets": ["solar_king", "crimson_fiend", "storm_titan"],
+      "preview": "assets/props/v6_chronoweft_monster_lineup.png"
     }
   },
   "environments": {
-    "modular_scene_kit": { "status": "in_review", "version": "v1", "builder": "engine/web/environments/modular_scene_kit.js" },
-    "detailed_city_kit": {
-      "status": "in_review",
-      "version": "v1",
-      "builder": "engine/web/environments/detailed_city_kit.js",
-      "previews": [
-        "assets/environments/exteriors/v5_fantasy_horror_street.png",
-        "assets/environments/exteriors/v5_city_giant_scale.png"
-      ]
-    }
+    "detailed_city_kit": { "status": "in_review", "version": "v1", "builder": "engine/web/environments/detailed_city_kit.js" },
+    "modular_scene_kit": { "status": "in_review", "version": "v1", "builder": "engine/web/environments/modular_scene_kit.js" }
   },
   "props": {
-    "fire_sword": {
-      "status": "in_review",
-      "version": "v1",
-      "builder": "engine/web/props/fantasy_horror_kit.js",
-      "preview": "assets/props/v5_fire_sword_hero.png"
-    },
-    "horror_monster": {
-      "status": "in_review",
-      "version": "v1",
-      "builder": "engine/web/props/fantasy_horror_kit.js",
-      "preview": "assets/props/v5_fantasy_horror_street.png"
-    },
-    "city_giant": {
-      "status": "in_review",
-      "version": "v1",
-      "builder": "engine/web/props/fantasy_horror_kit.js",
-      "preview": "assets/props/v5_city_giant_scale.png"
-    }
+    "fantasy_horror_kit": { "status": "in_review", "version": "v1", "builder": "engine/web/props/fantasy_horror_kit.js" }
   },
-  "vehicles": {
-    "blocky_sedan_proto": { "status": "in_review", "version": "v1", "builder": "modular_scene_kit.js" }
-  },
-  "subtitles": { "status": "draft", "version": "v0" },
-  "voice": { "status": "draft", "version": "v0" }
+  "voice": { "status": "next", "recommended": ["elevenlabs (Colab Secret)", "own Android voice recording"] }
 }

@@ -1,7 +1,7 @@
 # Earl Studio — Live Agent Handover State
 
 > **Purpose:** Single-page briefing so any compacted session or new AI model understands the exact current state of **Earl Studio** without re-reading chat history or hallucinating.
-> **Last Updated:** `2026-12-25 06:41 UTC`
+> **Last Updated:** `2026-12-25 07:37 UTC`
 > **Active Branch(es):** `main` (stable) · `production` (target branch read by static Google Colab runner)
 > **Local Path:** `/home/antigravity/earl-studio`
 > **Remote Push Status:** Pending remote creation — `gh repo create` returned `Resource not accessible by integration (createRepository)`. Local `main` and `production` branches are committed and ready to push to `https://github.com/deszo333/earl-studio.git` once created manually or attached to a project.
@@ -9,24 +9,22 @@
 ---
 
 ## 1. Studio Vision (What We Are Building)
-- **Genre-agnostic, modular 3D short-video studio** (drama POV, *"In This Town..."*, **fantasy + horror**, **comedy**, city-scale titans — anything!).
-- **LOCKED Visual System:** **`r6_v4`** — Soft **matte** (`roughness: 0.90–0.94`, `metalness: 0.0`) classic Roblox **rounded-cylinder head (`LatheGeometry`)** + **BIG, bold, high-contrast live-animated 2D faces** (`1.88 rad` curved arc) + **wrapped clothing textures**.
-- **Phone-steered supervision:** Fast lightweight PNG sheets (`turntable`, `expressions`, `street_scene`, `v5_showcase`).
+- **Genre-agnostic, modular 3D short-video studio** (drama POV, *"In This Town..."*, **fantasy + horror**, **comedy**, `@Chronoweft` gods/bosses, city-scale titans — anything!).
+- **LOCKED Visual System:** **`r6_v4`** (matte curved Roblox R6 + bold animated 2D faces) + **`@Chronoweft` Boss/Monster Guide** + **`earl_bold_gold_pop` Subtitles** + **2026 Retention Pacing Guide**.
+- **Phone-steered supervision:** Fast lightweight PNG sheets (`turntable`, `expressions`, `street_scene`, `v5_showcase`, `v6_boss_lineup`).
 - **Zero-edit Google Colab execution:** One static notebook ([`colab/runner.ipynb`](./colab/runner.ipynb)) pulls `production`, reads [`production/manifest.json`](./production/manifest.json), executes the queued job, and saves outputs directly to Google Drive.
 
 ## 2. Current Asset & System State (Matches `assets/registry.json`)
 
 | Component | Status | Version | Key Files | Waiting On |
 | :--- | :--- | :---: | :--- | :--- |
-| **`r6_v4` (Matte + Bold `@PetersGang` R6)** | **`locked`** | `v4` | `engine/web/archetypes/r6_v4.js` | Approved `2026-12-25` |
-| **Archetype: `human` & `baby`** | **`locked`** | `v4` | `engine/web/archetypes/r6_v4.js` | Approved `2026-12-25` |
-| **Bold Matte Animated 2D Faces (1024px)** | **`locked`** | `v4` | `engine/web/core/faces_v4.js` | Approved `2026-12-25` |
-| **`detailed_city_kit` (Street + Skyline)** | `in_review` | `v1` | `engine/web/environments/detailed_city_kit.js` | Human review |
-| **`fantasy_horror_kit` (Fire Sword, Monster, Giant)** | `in_review` | `v1` | `engine/web/props/fantasy_horror_kit.js` | Human review |
-| **Static Colab Runner + Manifest** | `draft` (ready) | `v1` | `colab/runner.ipynb`, `production/manifest.json` | Needs `deszo333/earl-studio` created on GitHub |
-| **Static Colab Runner + Manifest** | `draft` (ready) | `v1` | `colab/runner.ipynb`, `production/manifest.json` | Needs `deszo333/earl-studio` created on GitHub |
-| **Environments / Props / Vehicles** | `draft` | `v0` | `assets/environments/`, `assets/props/`, `assets/vehicles/` | Start after style + archetypes are locked |
-| **Voice (Non-Monotone) & Subtitles** | `draft` | `v0` | `voice/providers/`, `assets/subtitles/` | Test ElevenLabs vs own Android voice recording |
+| **`r6_v4` + `human` + `baby` + `faces_v4`** | **`locked`** | `v4` | `engine/web/archetypes/r6_v4.js`, `faces_v4.js` | Approved `2026-12-25` |
+| **Permanent Agent Guides (4 MDs)** | **`locked`** | `v1` | `design-system/guides/*.md` | Read before adding any new asset |
+| **Subtitles (`earl_bold_gold_pop`)** | **`locked`** | `v1` | `assets/subtitles/styles.json` | Matched `"HEADS SHORTER."` ref |
+| **Boss Kit (`solar_king`, `crimson_fiend`, `storm_titan`)** | `in_review` | `v1` | `engine/web/props/chronoweft_boss.js` | Preview `v6_chronoweft_monster_lineup.png` |
+| **`detailed_city_kit` & `fantasy_horror_kit`** | `in_review` | `v1` | `detailed_city_kit.js`, `fantasy_horror_kit.js` | Human review |
+| **Non-Monotone Voice Provider** | `next` | `v0` | `voice/providers/` | Test ElevenLabs vs own phone recording |
+| **Static Colab Runner + Manifest** | `ready` | `v1` | `colab/runner.ipynb`, `production/manifest.json` | Needs `deszo333/earl-studio` created on GitHub |
 
 ## 3. Verified Commands
 ```bash

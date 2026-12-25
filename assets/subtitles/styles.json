@@ -1,0 +1,24 @@
+{
+  "locked_style": "earl_bold_gold_pop",
+  "styles": {
+    "earl_bold_gold_pop": {
+      "status": "locked",
+      "reference": "user screenshot ('HEADS SHORTER.')",
+      "font_family": "\"Montserrat Black\", \"Arial Black\", \"DejaVu Sans\", sans-serif",
+      "font_weight": 900,
+      "text_transform": "uppercase",
+      "max_words_on_screen": 3,
+      "lines_max": 1,
+      "safe_zone_top_percent": 73,
+      "font_size_px_1080x1920": 78,
+      "base_color": "#ffffff",
+      "active_word_color": "#ffd83d",
+      "danger_keyword_color": "#ff4d3d",
+      "stroke_color": "#0b0b0f",
+      "stroke_width_px": 14,
+      "shadow": "0 8px 0 rgba(0, 0, 0, 0.55)",
+      "active_scale": 1.06,
+      "gap_px": 22
+    }
+  }
+}

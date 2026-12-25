@@ -137,3 +137,25 @@ Every meaningful user prompt, design choice, improvement, bugfix, and gate trans
   - Created [`engine/web/environments/detailed_city_kit.js`](./engine/web/environments/detailed_city_kit.js): asphalt grit + crosswalk + wet puddles, brick/siding houses w/ window sills, shutters, glowing windows, chimneys, porch railings/steps, bushes, mailboxes, trash bins, streetlamps w/ light pools, layered pine trees, and skyline skyscrapers.
   - Created [`engine/web/v5_showcase.html`](./engine/web/v5_showcase.html), [`engine/web/v5_showcase.js`](./engine/web/v5_showcase.js), and [`engine/render_v5_adapt_test.py`](./engine/render_v5_adapt_test.py).
 - **Verification / Status:** Rendered all 3 showcase images in `12s` with `0 console errors`; visually inspected with `view_file`. **Gate:** `r6_v4` + cast + faces are **`locked`**; v5 kits are `in_review`.
+
+---
+
+## DP-009 — Permanent Agent Design Guides, `@Chronoweft` Boss Kit, Locked Subtitles & Retention Pacing
+- **Date:** `2026-12-25 07:37 UTC`
+- **Prompt Category:** `Boss Design / Agent Guides / Subtitles / Pacing / Finalization`
+- **Improvement Category:** `Feature / Standard Lock / Governance`
+- **User Expressed:**
+  - Asked whether future random requests (e.g., *"create a dwarf"*) will stay visually consistent via readable Markdown guides.
+  - Provided a **`@Chronoweft`** screenshot (*"Everyone Was Chosen by a God... Except Me"*) as the standard for **monsters/bosses**.
+  - Provided a **`"HEADS SHORTER."`** screenshot as the target **subtitle style**.
+  - Asked for researched **social-media retention pacing** to stop viewers from scrolling, and to finalize the repo.
+- **Agent Interpretation & Actions:**
+  - Created 4 permanent Markdown guides in `design-system/guides/`:
+    - [`NEW_ASSET_GUIDE.md`](./design-system/guides/NEW_ASSET_GUIDE.md)
+    - [`CHARACTER_ARCHETYPE_GUIDE.md`](./design-system/guides/CHARACTER_ARCHETYPE_GUIDE.md) (incl. worked `dwarf`, `elf`, `child`, `elder`, `villain` specs)
+    - [`BOSS_AND_MONSTER_GUIDE.md`](./design-system/guides/BOSS_AND_MONSTER_GUIDE.md) (`@Chronoweft` layered armor, crown/halo/horns, glowing chest emblem, visor slits)
+    - [`PACING_GUIDE.md`](./design-system/guides/PACING_GUIDE.md) (2026 retention benchmarks: `21–34s` sweet spot, frame-0 hook, `2–3s` resets, `0.08–0.14s` gaps)
+  - Built [`engine/web/props/chronoweft_boss.js`](./engine/web/props/chronoweft_boss.js) (`solar_king`, `crimson_fiend`, `storm_titan`) + [`engine/web/v6_boss_showcase.js`](./engine/web/v6_boss_showcase.js) + [`engine/render_v6_bosses.py`](./engine/render_v6_bosses.py).
+  - Locked **`earl_bold_gold_pop`** subtitle preset in [`assets/subtitles/styles.json`](./assets/subtitles/styles.json).
+  - Updated [`AGENT_RULES.md`](./AGENT_RULES.md), [`HANDOVER.md`](./HANDOVER.md), and [`assets/registry.json`](./assets/registry.json).
+- **Verification / Status:** Rendered `v6_chronoweft_monster_lineup.png` (`errors=0`) and visually inspected with `view_file`. **Gate:** `r6_v4` + `human` + `baby` + `faces_v4` + `subtitles` + all 4 guides are **`locked`**; repo ready to push to `deszo333/earl-studio` once created on GitHub.
