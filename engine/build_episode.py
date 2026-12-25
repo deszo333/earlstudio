@@ -159,18 +159,18 @@ def _compute_optimal_plan(
 
     # Each headless Chromium + Three.js PBR + FFmpeg worker budget:
     # Reserve ~2.5 GB CPU RAM for OS/Python/audio; ~2.0 GB per worker on CPU-heavy or ~1.7 GB with GPU offload.
-    ram_per_worker = 1.75 if gpu_mode != "swiftshader" else 2.2
+    ram_per_worker = 0.8 if gpu_mode != "swiftshader" else 1.5
     ram_cap = max(1, int(max(0.0, mem_avail - 2.5) // ram_per_worker))
 
     if gpu_mode != "swiftshader":
         # With hardware GPU rendering, allow modest CPU oversubscription (1.5x) for Playwright IPC/JPEG overlap
-        cpu_cap = max(1, int(round(cpu_cnt * 1.5)))
+        cpu_cap = max(1, int(round(cpu_cnt * 2.0)))
         vram_cap = max(1, int(max(0.0, vram_free - 1.5) // 1.15))
     else:
         cpu_cap = max(1, cpu_cnt)
         vram_cap = 999
 
-    auto_workers = max(1, min(cpu_cap, ram_cap, vram_cap, 24))
+    auto_workers = max(1, min(cpu_cap, ram_cap, vram_cap, 32))
     if req_workers == "auto" or req_workers == "0":
         workers = auto_workers
     else:
@@ -458,7 +458,7 @@ def main() -> None:
     res = _detect_resources()
     plan = _compute_optimal_plan(res, str(args.workers), args.gpu, args.encoder, args.scale, total_frames)
     if plan["encoder"] == "h264_nvenc":
-        plan["workers"] = min(plan["workers"], 8)
+        plan["workers"] = min(plan["workers"], 16)
     workers = plan["workers"]
     args.scale = plan["scale"]
     print(f"[HW] {res} -> plan={plan}", flush=True)
