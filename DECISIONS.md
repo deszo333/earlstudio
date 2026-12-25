@@ -186,3 +186,22 @@ Every meaningful user prompt, design choice, improvement, bugfix, and gate trans
   - Upgraded [`colab/runner.ipynb`](./colab/runner.ipynb) & [`production/manifest.json`](./production/manifest.json) to save outputs to **Google Drive** *and* push QA files (`contact_sheet.jpg`, `timings.json`, `run_report.json`) to branch `colab-outputs` + attach the `.mp4` as a **GitHub Release asset** (`run-ep01-pt1-v1`) when `GITHUB_TOKEN` is stored in Colab Secrets.
   - Applied QA fixes from contact sheet inspection (`S04` camera angle, `S06` framing, `62px` caption margin for long Tagalog words).
 - **Verification / Status:** Audio + 8-shot contact sheet QA passed (`0 console errors`); pushed to `deszo333/earlstudio` (`main` + `production`). Ready for 1-tap Colab MP4 run!
+
+---
+
+## DP-012 — Fix Colab Runner Live Logging & `build_episode.py` Multiprocessing Stability
+- **Date:** `2026-12-25 08:18 UTC`
+- **Prompt Category:** `Bugfix / Colab Runtime Stability`
+- **Improvement Category:** `Fix / Observability / Reliability`
+- **User Expressed:** Hit `CalledProcessError: ... build_episode.py ... returned non-zero exit status 1` on Google Colab Cell 3 (Python 3.13, Ubuntu 24.04 Noble) with no visible stderr. Cell 2 completed with `Dependencies ready!`.
+- **Agent Interpretation & Actions:**
+  - Updated [`colab/runner.ipynb`](./colab/runner.ipynb):
+    - Cell 2 now runs `!playwright install-deps chromium` and `!playwright install chromium` without silencing errors (`> /dev/null 2>&1`).
+    - Cell 3 now uses `run_stream()` (`subprocess.Popen` with `stdout=PIPE, stderr=STDOUT`, `python3 -u`) so every `[TTS]`, `[MIX]`, `[QA]`, `[W0]` line and traceback prints live inside Colab.
+  - Updated [`engine/build_episode.py`](./engine/build_episode.py):
+    - Switched local asset server from single-threaded `socketserver.TCPServer` to `http.server.ThreadingHTTPServer` (`daemon_threads = True`) for safe concurrent Chromium requests.
+    - Switched `ProcessPoolExecutor` to `multiprocessing.get_context("spawn")` to avoid Linux `fork()` crashes after Playwright/threads.
+    - Auto-capped `workers` to `min(args.workers, total_frames, os.cpu_count())` to prevent OOM on free 2-vCPU Colab runtimes.
+  - Updated [`.gitignore`](./.gitignore) to ignore `**/out/`.
+- **Verification / Status:** Local `--stills-only --skip-audio` passed (`errors=0`), `py_compile` & `runner.ipynb` JSON validation passed. Pushed to `main` & `production`.
+

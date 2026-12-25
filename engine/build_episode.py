@@ -9,9 +9,9 @@ import concurrent.futures
 import functools
 import http.server
 import json
+import multiprocessing
 import os
 import shutil
-import socketserver
 import subprocess
 import sys
 import threading
@@ -34,10 +34,10 @@ class _QuietHandler(http.server.SimpleHTTPRequestHandler):
         pass
 
 
-def _start_server() -> tuple[socketserver.TCPServer, int]:
+def _start_server() -> tuple[http.server.ThreadingHTTPServer, int]:
     handler = functools.partial(_QuietHandler, directory=str(ROOT_DIR))
-    socketserver.TCPServer.allow_reuse_address = True
-    httpd = socketserver.TCPServer(("127.0.0.1", 0), handler)
+    httpd = http.server.ThreadingHTTPServer(("127.0.0.1", 0), handler)
+    httpd.daemon_threads = True
     threading.Thread(target=httpd.serve_forever, daemon=True).start()
     return httpd, httpd.server_address[1]
 
@@ -198,14 +198,16 @@ def main() -> None:
     # Parallel chunk render
     t0 = time.time()
     total_frames = int(round(float(timings["duration"]) * args.fps))
-    workers = max(1, min(args.workers, total_frames))
+    cpu_cnt = os.cpu_count() or 2
+    workers = max(1, min(args.workers, total_frames, cpu_cnt))
     chunk_dir = ep_dir / "out" / "chunks"
     chunk_dir.mkdir(parents=True, exist_ok=True)
     bounds = [(i * total_frames) // workers for i in range(workers + 1)]
     chunk_files = [chunk_dir / f"chunk_{i:02d}.mp4" for i in range(workers)]
 
-    print(f"[RENDER] {total_frames} frames @ {args.fps}fps across {workers} workers...", flush=True)
-    with concurrent.futures.ProcessPoolExecutor(max_workers=workers) as ex:
+    print(f"[RENDER] {total_frames} frames @ {args.fps}fps across {workers} workers (cpus={cpu_cnt})...", flush=True)
+    mp_ctx = multiprocessing.get_context("spawn")
+    with concurrent.futures.ProcessPoolExecutor(max_workers=workers, mp_context=mp_ctx) as ex:
         futs = [
             ex.submit(
                 _render_chunk, i, bounds[i], bounds[i + 1], args.fps, port,
