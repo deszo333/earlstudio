@@ -1,0 +1,15 @@
+{
+  "job_id": "2026-12-25-hitl-style-and-archetypes-v1",
+  "branch": "production",
+  "mode": "hitl_compare",
+  "targets": ["human", "baby"],
+  "styles": ["beveled_r6", "chunky_toy"],
+  "quality": {
+    "width": 1080,
+    "height": 1080,
+    "fps": 30,
+    "workers": 4
+  },
+  "output_drive_dir": "EarlStudio/reviews/hitl-v1",
+  "notes": "Initial HITL comparison: Style A (Beveled R6) vs Style B (Chunky Toy-3D) on Human & Baby archetypes + 2D expression grid."
+}

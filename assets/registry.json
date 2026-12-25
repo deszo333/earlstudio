@@ -1,0 +1,40 @@
+{
+  "studio": "Earl Studio",
+  "active_style": "pending_hitl_selection",
+  "design_system": {
+    "beveled_r6": { "status": "in_review", "version": "v1" },
+    "chunky_toy": { "status": "in_review", "version": "v1" }
+  },
+  "archetypes": {
+    "human": {
+      "status": "in_review",
+      "version": "v1",
+      "previews": [
+        "assets/archetypes/human/previews/style_compare_4way.png",
+        "assets/archetypes/human/previews/turntable_beveled_r6.png",
+        "assets/archetypes/human/previews/turntable_chunky_toy.png"
+      ]
+    },
+    "baby": {
+      "status": "in_review",
+      "version": "v1",
+      "previews": [
+        "assets/archetypes/baby/previews/style_compare_4way.png",
+        "assets/archetypes/baby/previews/turntable_beveled_r6.png",
+        "assets/archetypes/baby/previews/turntable_chunky_toy.png"
+      ]
+    }
+  },
+  "faces": {
+    "universal_2d_decals": {
+      "status": "in_review",
+      "version": "v1",
+      "preview": "assets/faces/previews/expressions_grid.png"
+    }
+  },
+  "environments": {},
+  "props": {},
+  "vehicles": {},
+  "subtitles": { "status": "draft", "version": "v0" },
+  "voice": { "status": "draft", "version": "v0" }
+}
