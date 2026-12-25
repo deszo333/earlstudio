@@ -1,15 +1,19 @@
 {
-  "job_id": "2026-12-25-hitl-style-and-archetypes-v1",
+  "job_id": "ep01-pov-ng-anak-pt1-v1",
   "branch": "production",
-  "mode": "hitl_compare",
-  "targets": ["human", "baby"],
-  "styles": ["beveled_r6", "chunky_toy"],
+  "mode": "episode",
+  "target": "stories/ep01-pov-ng-anak/pt1",
   "quality": {
     "width": 1080,
-    "height": 1080,
-    "fps": 30,
-    "workers": 4
+    "height": 1920,
+    "fps": 24,
+    "workers": 4,
+    "scale": 0.6667
   },
-  "output_drive_dir": "EarlStudio/reviews/hitl-v1",
-  "notes": "Initial HITL comparison: Style A (Beveled R6) vs Style B (Chunky Toy-3D) on Human & Baby archetypes + 2D expression grid."
+  "voice_provider": "edge_tts_draft",
+  "subtitle_style": "earl_bold_gold_pop",
+  "output_drive_dir": "EarlStudio/outputs/ep01-pov-ng-anak-pt1-v1",
+  "push_back_to_github": true,
+  "release_tag": "run-ep01-pt1-v1",
+  "notes": "EP01 Part 1 draft render (laptop pawn C, Edge-TTS draft timing, locked r6_v4 + faces_v4 + earl_bold_gold_pop subtitles)."
 }

@@ -1,7 +1,7 @@
 # Earl Studio — Live Agent Handover State
 
 > **Purpose:** Single-page briefing so any compacted session or new AI model understands the exact current state of **Earl Studio** without re-reading chat history or hallucinating.
-> **Last Updated:** `2026-12-25 07:42 UTC`
+> **Last Updated:** `2026-12-25 08:09 UTC`
 > **Active Branch(es):** `main` (stable) · `production` (target branch read by static Google Colab runner)
 > **Local Path:** `/home/antigravity/earl-studio`
 > **GitHub Remote:** `https://github.com/deszo333/earlstudio` (`main` + `production` pushed)
@@ -11,8 +11,7 @@
 ## 1. Studio Vision (What We Are Building)
 - **Genre-agnostic, modular 3D short-video studio** (drama POV, *"In This Town..."*, **fantasy + horror**, **comedy**, `@Chronoweft` gods/bosses, city-scale titans — anything!).
 - **LOCKED Visual System:** **`r6_v4`** (matte curved Roblox R6 + bold animated 2D faces) + **`@Chronoweft` Boss/Monster Guide** + **`earl_bold_gold_pop` Subtitles** + **2026 Retention Pacing Guide**.
-- **Phone-steered supervision:** Fast lightweight PNG sheets (`turntable`, `expressions`, `street_scene`, `v5_showcase`, `v6_boss_lineup`).
-- **Zero-edit Google Colab execution:** One static notebook ([`colab/runner.ipynb`](./colab/runner.ipynb)) pulls `production`, reads [`production/manifest.json`](./production/manifest.json), executes the queued job, and saves outputs directly to Google Drive.
+- **Zero-edit Google Colab execution + Push-Back:** Static notebook ([`colab/runner.ipynb`](./colab/runner.ipynb)) pulls `production`, reads [`production/manifest.json`](./production/manifest.json), saves outputs to Google Drive, and (if `GITHUB_TOKEN` is in Colab Secrets) pushes QA files to branch `colab-outputs` + attaches the `.mp4` as a GitHub Release (`run-<job_id>`).
 
 ## 2. Current Asset & System State (Matches `assets/registry.json`)
 
@@ -21,10 +20,10 @@
 | **`r6_v4` + `human` + `baby` + `faces_v4`** | **`locked`** | `v4` | `engine/web/archetypes/r6_v4.js`, `faces_v4.js` | Approved `2026-12-25` |
 | **Permanent Agent Guides (4 MDs)** | **`locked`** | `v1` | `design-system/guides/*.md` | Read before adding any new asset |
 | **Subtitles (`earl_bold_gold_pop`)** | **`locked`** | `v1` | `assets/subtitles/styles.json` | Matched `"HEADS SHORTER."` ref |
+| **EP01 *POV ng Anak* Part 1** | **`queued_for_colab`** | `v1` | `stories/ep01-pov-ng-anak/pt1/episode.json` | Run `colab/runner.ipynb` (30.08s draft, Edge-TTS) |
 | **Boss Kit (`solar_king`, `crimson_fiend`, `storm_titan`)** | `in_review` | `v1` | `engine/web/props/chronoweft_boss.js` | Preview `v6_chronoweft_monster_lineup.png` |
 | **`detailed_city_kit` & `fantasy_horror_kit`** | `in_review` | `v1` | `detailed_city_kit.js`, `fantasy_horror_kit.js` | Human review |
-| **Non-Monotone Voice Provider** | `next` | `v0` | `voice/providers/` | Test ElevenLabs vs own phone recording |
-| **Static Colab Runner + Manifest** | `ready` | `v1` | `colab/runner.ipynb`, `production/manifest.json` | Needs `deszo333/earl-studio` created on GitHub |
+| **Static Colab Runner + Return Loop** | **`ready`** | `v2` | `colab/runner.ipynb`, `production/manifest.json` | Add `GITHUB_TOKEN` in Colab Secrets for auto-return |
 
 ## 3. Verified Commands
 ```bash

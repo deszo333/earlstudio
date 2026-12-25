@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Earl Studio — EP01 Part 1</title>
+  <link rel="icon" href="data:," />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0c0f18;
+      font-family: "DejaVu Sans", "Arial Black", system-ui, sans-serif;
+    }
+    #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+    canvas#gl { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    #vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 50% 45%, rgba(0,0,0,0) 52%, rgba(0,0,0,0.48) 100%);
+    }
+    #blackout { position: absolute; inset: 0; background: #05070d; pointer-events: none; opacity: 0; }
+    /* Locked earl_bold_gold_pop subtitle style (assets/subtitles/styles.json) */
+    #caption-wrap {
+      position: absolute;
+      left: 56px; right: 56px;
+      top: 73%;
+      transform: translateY(-50%);
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      gap: 18px;
+      pointer-events: none;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .cap-word {
+      display: inline-block;
+      font-size: 62px;
+      font-weight: 900;
+      letter-spacing: 0px;
+      line-height: 1.05;
+      color: #ffffff;
+      text-transform: uppercase;
+      -webkit-text-stroke: 12px #0b0b0f;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.55));
+      transform-origin: center center;
+    }
+    .cap-word.active { color: #ffd83d; transform: scale(1.06); }
+    .cap-word.danger.active { color: #ff4d3d; }
+    #part-badge {
+      position: absolute;
+      top: 118px; left: 50%; transform: translateX(-50%);
+      padding: 12px 30px; border-radius: 999px;
+      background: rgba(12, 15, 24, 0.80);
+      border: 3px solid rgba(255, 216, 61, 0.9);
+      color: #ffd83d; font-size: 30px; font-weight: 900;
+      letter-spacing: 2px; text-transform: uppercase;
+      pointer-events: none; white-space: nowrap; opacity: 0;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl" width="1080" height="1920"></canvas>
+    <div id="vignette"></div>
+    <div id="part-badge">POV NG ANAK · PART 1</div>
+    <div id="caption-wrap"></div>
+    <div id="blackout"></div>
+  </div>
+  <script type="module" src="./episodes/ep01_pt1_scene.js"></script>
+</body>
+</html>

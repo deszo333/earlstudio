@@ -1,0 +1,191 @@
+{
+  "id": "ep01-pov-ng-anak-pt1",
+  "title": "POV ng Anak — Part 1: Wala Kang Utang na Loob",
+  "stage_html": "engine/web/ep01_pt1.html",
+  "tail_hold": 0.85,
+  "keywords": ["KABIT", "LAPTOP", "TUITION", "SAHOD", "TINAPON", "UTANG", "LOOB", "HULING"],
+  "lines": [
+    {
+      "id": "hook",
+      "speaker": "anak",
+      "tts_text": "Nung bata ako, nahuli ko si Tatay na may kabit.",
+      "display_text": "Nung bata ako, nahuli ko si Tatay na may kabit.",
+      "gap_after": 0.12
+    },
+    {
+      "id": "grow_up",
+      "speaker": "anak",
+      "tts_text": "Akala ko hindi lang siya tapos sa pagkabinata. Pero hanggang paglaki ko, ganun pa rin.",
+      "display_text": "Akala ko di lang tapos sa pagkabinata. Pero hanggang paglaki ko, ganun pa rin.",
+      "gap_after": 0.12
+    },
+    {
+      "id": "sacrifice",
+      "speaker": "anak",
+      "tts_text": "Nung nagkatrabaho ako, ako na ang nagpapa-aral sa mga kapatid ko.",
+      "display_text": "Nung nagkatrabaho ako, ako na nagpapa-aral sa mga kapatid ko.",
+      "gap_after": 0.10
+    },
+    {
+      "id": "laptop",
+      "speaker": "anak",
+      "tts_text": "Umabot pa sa point na isinangla ko yung laptop na pinag-ipunan ko, para may pang-tuition sila.",
+      "display_text": "Isinangla ko pa yung laptop na pinag-ipunan ko para may pang-tuition sila.",
+      "gap_after": 0.12
+    },
+    {
+      "id": "sahod",
+      "speaker": "anak",
+      "tts_text": "Isang gabi ng sahod ko, hindi muna ako umuwi. Bumili ako ng gusto ko. Hindi ko siya binigyan.",
+      "display_text": "Isang gabi ng sahod ko, bumili ako ng gusto ko. Hindi ko siya binigyan.",
+      "gap_after": 0.12
+    },
+    {
+      "id": "galit",
+      "speaker": "anak",
+      "tts_text": "Pag-uwi ko, nagalit siya ng sobra. Tinapon niya lahat ng damit ko sa labas!",
+      "display_text": "Pag-uwi ko, tinapon niya lahat ng damit ko sa labas!",
+      "gap_after": 0.10
+    },
+    {
+      "id": "tatay_line",
+      "speaker": "tatay",
+      "tts_text": "Wala kang utang na loob na anak!",
+      "display_text": "Wala kang utang na loob na anak!",
+      "gap_after": 0.22
+    },
+    {
+      "id": "cliff",
+      "speaker": "anak",
+      "tts_text": "Hindi ko alam, yun na pala ang huling gabing tahimik ang bahay.",
+      "display_text": "Yun na pala ang huling gabing tahimik ang bahay.",
+      "gap_after": 0.06
+    }
+  ],
+  "sfx_cues": [
+    { "line_id": "hook", "at": "start", "type": "boom", "gain": 0.55 },
+    { "line_id": "grow_up", "at": "start", "type": "whoosh", "gain": 0.42 },
+    { "line_id": "laptop", "at": "start", "offset": 0.2, "type": "chime", "gain": 0.36 },
+    { "line_id": "sahod", "at": "start", "type": "whoosh", "gain": 0.35 },
+    { "line_id": "galit", "at": "start", "type": "slam", "gain": 0.65 },
+    { "line_id": "tatay_line", "at": "start", "type": "boom", "gain": 0.62 },
+    { "line_id": "cliff", "at": "start", "type": "heartbeat", "gain": 0.52 },
+    { "line_id": "cliff", "at": "end", "offset": -0.35, "type": "powerdown", "gain": 0.55 }
+  ],
+  "shots": [
+    {
+      "id": "door_peek_hook",
+      "start_line": "hook",
+      "end_line": "hook",
+      "set": "door_peek",
+      "mood": "night",
+      "fov": 48,
+      "show_phone": true,
+      "cam_from": { "pos": [-0.35, 1.45, 2.55], "look": [0.15, 1.65, -2.2] },
+      "cam_to": { "pos": [-0.15, 1.48, 1.95], "look": [0.25, 1.75, -2.2] },
+      "actors": {
+        "tatay": { "pos": [0.35, 0, -2.2], "rot_y": 0.15, "face": "guilty", "eyeX": 0.65 },
+        "babae": { "pos": [1.75, 0, -3.1], "rot_y": -0.35, "face": "neutral" }
+      }
+    },
+    {
+      "id": "grow_up_street",
+      "start_line": "grow_up",
+      "end_line": "grow_up",
+      "set": "street",
+      "mood": "night",
+      "fov": 50,
+      "cam_from": { "pos": [0.2, 2.4, 3.8], "look": [0.0, 2.0, -4.5] },
+      "cam_to": { "pos": [-0.2, 2.35, 2.6], "look": [0.0, 2.0, -4.5] },
+      "actors": {
+        "anak_young": { "pos": [-1.25, 0, -2.4], "rot_y": 0.4, "face": "sad" },
+        "tatay": { "pos": [0.85, 0, -3.4], "to": [1.4, 0, -5.8], "rot_y": 2.9, "face": "neutral" }
+      }
+    },
+    {
+      "id": "work_sacrifice",
+      "start_line": "sacrifice",
+      "end_line": "sacrifice",
+      "set": "street",
+      "mood": "warm",
+      "fov": 46,
+      "cam_from": { "pos": [0.2, 2.55, 2.2], "look": [0.0, 2.15, -2.5] },
+      "cam_to": { "pos": [-0.15, 2.50, 1.7], "look": [0.0, 2.18, -2.5] },
+      "actors": {
+        "anak_adult": { "pos": [0.0, 0, -2.5], "rot_y": 0.08, "face": "sad", "speak": true }
+      }
+    },
+    {
+      "id": "pawn_laptop",
+      "start_line": "laptop",
+      "end_line": "laptop",
+      "set": "pawn",
+      "mood": "warm",
+      "fov": 56,
+      "cam_from": { "pos": [2.25, 2.95, 0.95], "look": [-0.35, 2.05, -1.55] },
+      "cam_to": { "pos": [1.85, 2.85, 0.55], "look": [-0.35, 2.05, -1.55] },
+      "actors": {
+        "anak_adult": { "pos": [-1.05, 0, -0.75], "rot_y": 0.95, "face": "crying", "tremble": 0.6 },
+        "babae": { "pos": [0.2, 0, -2.9], "rot_y": 0.0, "face": "neutral" }
+      }
+    },
+    {
+      "id": "sahod_treat",
+      "start_line": "sahod",
+      "end_line": "sahod",
+      "set": "store",
+      "mood": "warm",
+      "fov": 46,
+      "show_bag": true,
+      "cam_from": { "pos": [-0.2, 2.45, 2.4], "look": [0.0, 2.05, -2.2] },
+      "cam_to": { "pos": [0.15, 2.42, 1.95], "look": [0.0, 2.08, -2.2] },
+      "actors": {
+        "anak_adult": { "pos": [0.0, 0, -2.2], "rot_y": 0.12, "face": "happy", "speak": true }
+      }
+    },
+    {
+      "id": "clothes_thrown",
+      "start_line": "galit",
+      "end_line": "galit",
+      "set": "street",
+      "mood": "night",
+      "fov": 54,
+      "show_clothes": true,
+      "cam_from": { "pos": [0.1, 2.85, 3.6], "look": [-0.15, 1.65, -3.5] },
+      "cam_to": { "pos": [0.0, 2.65, 2.8], "look": [-0.15, 1.75, -3.5] },
+      "actors": {
+        "tatay": { "pos": [0.55, 0, -4.6], "rot_y": -0.15, "face": "angry" },
+        "anak_adult": { "pos": [-1.0, 0, -2.4], "rot_y": 0.45, "face": "shocked" }
+      }
+    },
+    {
+      "id": "tatay_yell_cu",
+      "start_line": "tatay_line",
+      "end_line": "tatay_line",
+      "set": "street",
+      "mood": "night",
+      "fov": 42,
+      "show_clothes": true,
+      "cam_from": { "pos": [0.15, 2.65, -1.6], "look": [0.15, 2.65, -4.6] },
+      "cam_to": { "pos": [0.15, 2.62, -2.1], "look": [0.15, 2.62, -4.6] },
+      "actors": {
+        "tatay": { "pos": [0.15, 0, -4.6], "rot_y": 0.0, "face": "angry", "speak": true, "tremble": 0.7 }
+      }
+    },
+    {
+      "id": "cliff_end",
+      "start_line": "cliff",
+      "end_line": "cliff",
+      "set": "street",
+      "mood": "night",
+      "fov": 44,
+      "show_clothes": true,
+      "blackout": true,
+      "cam_from": { "pos": [-0.25, 2.48, 1.2], "look": [-0.3, 2.38, -2.2] },
+      "cam_to": { "pos": [-0.25, 2.42, 0.5], "look": [-0.3, 2.38, -2.2] },
+      "actors": {
+        "anak_adult": { "pos": [-0.3, 0, -2.2], "rot_y": 0.08, "face": "crying", "tremble": 0.9, "speak": true }
+      }
+    }
+  ]
+}

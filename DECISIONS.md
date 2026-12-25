@@ -172,3 +172,17 @@ Every meaningful user prompt, design choice, improvement, bugfix, and gate trans
   - Updated [`HANDOVER.md`](./HANDOVER.md) remote status.
   - Added `origin` remote and pushed both `main` and `production` branches to `deszo333/earlstudio`.
 - **Verification / Status:** Both branches live on GitHub and ready for 1-tap Colab execution.
+
+---
+
+## DP-011 — Build EP01 *POV ng Anak* Part 1 + Upgrade Colab Push-Back Loop
+- **Date:** `2026-12-25 08:09 UTC`
+- **Prompt Category:** `Story Production / Colab Return Loop`
+- **Improvement Category:** `Feature / Pipeline / QA Bugfix`
+- **User Expressed:** Picked **C (`laptop` pawned item)**, **Part 1 first**, and **`edge-tts` draft timing** to test end-to-end on Google Colab; requested the Colab notebook be able to store outputs back where the agent can inspect them.
+- **Agent Interpretation & Actions:**
+  - Created [`stories/ep01-pov-ng-anak/PLAN.md`](./stories/ep01-pov-ng-anak/PLAN.md) & [`stories/ep01-pov-ng-anak/pt1/episode.json`](./stories/ep01-pov-ng-anak/pt1/episode.json) (`30.08s`, `103` words, `3.52 wps`, `-14 LUFS`).
+  - Built [`engine/tts_edge_draft.py`](./engine/tts_edge_draft.py), [`engine/sfx_and_mix.py`](./engine/sfx_and_mix.py), parallel 4-worker [`engine/build_episode.py`](./engine/build_episode.py), [`engine/web/ep01_pt1.html`](./engine/web/ep01_pt1.html) (locked `earl_bold_gold_pop`), and [`engine/web/episodes/ep01_pt1_scene.js`](./engine/web/episodes/ep01_pt1_scene.js).
+  - Upgraded [`colab/runner.ipynb`](./colab/runner.ipynb) & [`production/manifest.json`](./production/manifest.json) to save outputs to **Google Drive** *and* push QA files (`contact_sheet.jpg`, `timings.json`, `run_report.json`) to branch `colab-outputs` + attach the `.mp4` as a **GitHub Release asset** (`run-ep01-pt1-v1`) when `GITHUB_TOKEN` is stored in Colab Secrets.
+  - Applied QA fixes from contact sheet inspection (`S04` camera angle, `S06` framing, `62px` caption margin for long Tagalog words).
+- **Verification / Status:** Audio + 8-shot contact sheet QA passed (`0 console errors`); pushed to `deszo333/earlstudio` (`main` + `production`). Ready for 1-tap Colab MP4 run!
