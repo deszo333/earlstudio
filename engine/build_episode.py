@@ -331,9 +331,18 @@ def main() -> None:
 
     timings_p = ep_dir / "out" / "audio" / "timings.json"
     mix_p = ep_dir / "out" / "audio" / "mix_final.wav"
+    user_vo = ep_dir / "voice" / "voiceover.wav"
+    user_tm = ep_dir / "voice" / "timings.json"
     if args.skip_audio and timings_p.exists() and mix_p.exists():
         timings = json.loads(timings_p.read_text(encoding="utf-8"))
         print("[SKIP] Reusing audio & timings", flush=True)
+    elif user_vo.exists() and user_tm.exists():
+        (ep_dir / "out" / "audio").mkdir(parents=True, exist_ok=True)
+        shutil.copy2(user_vo, ep_dir / "out" / "audio" / "voiceover.wav")
+        shutil.copy2(user_tm, timings_p)
+        timings = json.loads(timings_p.read_text(encoding="utf-8"))
+        print(f"[VOICE] Using committed user voiceover ({timings.get('voice_provider','user')}, {timings['duration']}s)", flush=True)
+        mix_p = mix_audio(ep_dir, episode, timings)
     else:
         timings = build_voiceover(ep_dir, episode)
         mix_p = mix_audio(ep_dir, episode, timings)

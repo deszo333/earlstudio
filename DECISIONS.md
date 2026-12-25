@@ -290,3 +290,12 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
 - **M8 (blind fresh agent, zero coaching):** Built `stories/ep01-pov-ng-anak/pt2` (*"Hindi Ko Kapatid"*) using only repo docs, blueprint, and assets: 16 shots, `23.64s`, `86` words (`3.64` wps), `0` console errors, Env QA `PASS` (`16/16`, `0` err, `0` warn), Audio QA `PASS` (`20/20` = **100% CC0**, `0.846 cues/sec`, `-14.0 LUFS`, `-1.2 dBTP`, `LRA 1.4 LU`, `license_verified: true`).
 - **M9 (independent read-only validator vs Pt1 golden base):** **`PASS WITH MINOR POLISH`** (Grade **`B+`**; Technical/Audio **`A`**, Visual Staging/Twist Payoff **`B-`**). Protected files untouched.
 - **Polish before Colab render of Pt2:** widen `S04_boss_scold` spacing, improve `S12`–`S15` hazard/twist face readability (`other_kid` cap angle & brighter amber glow), pull back `S01` camera to show the open door clearly, then drop in user Fish Audio `01.mp3–03.mp3`.
+
+## DP-021 — EP01 Part 2 rebuilt with user Fish Audio (58.49s) + M9 polish + Colab auto-reuse
+- Stitched user's 3 Fish Audio clips (`01.mp3`–`03.mp3`, natural pauses intact) → `stories/ep01-pov-ng-anak/pt2/voice/voiceover.wav` (**58.49s**, 44.1 kHz).
+- Aligned **141 words** via `faster-whisper` (`small`, Tagalog) → `voice/timings.json` (**2.41 wps** — calm, un-rushed emotional pacing) with clean Tagalog captions.
+- Reordered `S02`–`S05` to match spoken Fish Audio flow exactly.
+- Applied M9 visual polish: `S01` open-door framing, `S04` boss spacing, brighter `S12` amber hazard glow, subtle `other_kid` breathing shiver, `S15` unobstructed twist framing.
+- Updated `engine/build_episode.py` to auto-detect and reuse `ep_dir/voice/voiceover.wav` + `timings.json` so Colab never overwrites user Fish Audio with Edge-TTS.
+- Verification: Audio QA **`PASS`** (`-14.0 LUFS`, `-1.2 dBTP`, `LRA 4.6 LU`, `20/20` CC0 cues, `0.342 cues/sec`, `license_verified: true`), Stills **`errors=0`**, Env QA **`PASS` (`16/16`, `0` err, `0` warn)**.
+- Queued `production/manifest.json` for `ep01-pov-ng-anak-pt2-fish-audio`.

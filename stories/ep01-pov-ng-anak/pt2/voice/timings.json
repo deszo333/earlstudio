@@ -1,0 +1,1283 @@
+{
+  "duration": 58.492,
+  "sample_rate": 44100,
+  "word_count": 141,
+  "wps": 2.41,
+  "voice_provider": "fish_audio_user",
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "anak",
+      "start": 0.0,
+      "end": 2.34,
+      "duration": 2.34,
+      "gap_after": 0.56,
+      "text": "Iniwan ko lang saglit yung bunso kong kapatid kay Tatay."
+    },
+    {
+      "id": "L02",
+      "speaker": "anak",
+      "start": 2.9,
+      "end": 4.74,
+      "duration": 1.84,
+      "gap_after": 0.42,
+      "text": "Dati kasi isinasama ko siya sa trabaho,"
+    },
+    {
+      "id": "L03",
+      "speaker": "anak",
+      "start": 5.16,
+      "end": 8.84,
+      "duration": 3.68,
+      "gap_after": 0.56,
+      "text": "pero pinagsabihan ako ng amo ko. \"Hindi 'to daycare, isa pa, tanggal ka!\""
+    },
+    {
+      "id": "L04",
+      "speaker": "anak",
+      "start": 9.4,
+      "end": 10.64,
+      "duration": 1.24,
+      "gap_after": 0.84,
+      "text": "Kaya wala akong choice."
+    },
+    {
+      "id": "L05",
+      "speaker": "anak",
+      "start": 11.48,
+      "end": 13.42,
+      "duration": 1.94,
+      "gap_after": 0.58,
+      "text": "Pero pag-uwi ko, bukas ang pinto."
+    },
+    {
+      "id": "L06",
+      "speaker": "anak",
+      "start": 14.0,
+      "end": 16.12,
+      "duration": 2.12,
+      "gap_after": 0.3,
+      "text": "Pagdating ko sa kanto, nakita ko si Tatay,"
+    },
+    {
+      "id": "L07",
+      "speaker": "anak",
+      "start": 16.42,
+      "end": 19.66,
+      "duration": 3.24,
+      "gap_after": 0.62,
+      "text": "halos hindi na makatayo sa kalasingan. \"Tay! Nasaan si Bunso?\""
+    },
+    {
+      "id": "L08",
+      "speaker": "anak",
+      "start": 20.28,
+      "end": 22.62,
+      "duration": 2.34,
+      "gap_after": 0.28,
+      "text": "Walang sagot. Tumakbo ako papasok ng bahay,"
+    },
+    {
+      "id": "L09",
+      "speaker": "anak",
+      "start": 22.9,
+      "end": 24.68,
+      "duration": 1.78,
+      "gap_after": 0.52,
+      "text": "walang laman ang sala, walang laman ang kwarto."
+    },
+    {
+      "id": "L10",
+      "speaker": "anak",
+      "start": 25.2,
+      "end": 30.62,
+      "duration": 5.42,
+      "gap_after": 0.48,
+      "text": "\"Ate! Kuya! May nakita po ba kayong batang babae? Naka-pink?\" Lahat sila, umiiling lang."
+    },
+    {
+      "id": "L11",
+      "speaker": "anak",
+      "start": 31.1,
+      "end": 32.44,
+      "duration": 1.34,
+      "gap_after": 0.68,
+      "text": "Hanggang sa kabilang kanto..."
+    },
+    {
+      "id": "L12",
+      "speaker": "anak",
+      "start": 33.12,
+      "end": 36.32,
+      "duration": 3.2,
+      "gap_after": 0.68,
+      "text": "may mga ilaw na pula, may kotseng nakahinto."
+    },
+    {
+      "id": "L13",
+      "speaker": "anak",
+      "start": 37.0,
+      "end": 39.5,
+      "duration": 2.5,
+      "gap_after": 1.14,
+      "text": "May bata... babaeng nasagasaan."
+    },
+    {
+      "id": "L14",
+      "speaker": "anak",
+      "start": 40.64,
+      "end": 50.42,
+      "duration": 9.78,
+      "gap_after": 0.92,
+      "text": "Nanginginig ako, hindi ko maramdaman yung tuhod ko. \"Huwag naman, huwag siya.\" Dahan-dahan kong hinawi yung buhok niya para makita yung mukha."
+    },
+    {
+      "id": "L15",
+      "speaker": "anak",
+      "start": 51.34,
+      "end": 52.42,
+      "duration": 1.08,
+      "gap_after": 0.6,
+      "text": "Hindi siya!"
+    },
+    {
+      "id": "L16",
+      "speaker": "anak",
+      "start": 53.02,
+      "end": 57.98,
+      "duration": 4.96,
+      "gap_after": 0.512,
+      "text": "Tumayo ako agad. Hindi pa tapos 'to. \"Bunso!\" At tumakbo ulit ako sa dilim."
+    }
+  ],
+  "words": [
+    {
+      "word": "Iniwan",
+      "clean": "INIWAN",
+      "start": 0.0,
+      "end": 0.38,
+      "line_id": "L01",
+      "speaker": "anak"
+    },
+    {
+      "word": "ko",
+      "clean": "KO",
+      "start": 0.38,
+      "end": 0.5,
+      "line_id": "L01",
+      "speaker": "anak"
+    },
+    {
+      "word": "lang",
+      "clean": "LANG",
+      "start": 0.5,
+      "end": 0.6,
+      "line_id": "L01",
+      "speaker": "anak"
+    },
+    {
+      "word": "saglit",
+      "clean": "SAGLIT",
+      "start": 0.6,
+      "end": 0.88,
+      "line_id": "L01",
+      "speaker": "anak"
+    },
+    {
+      "word": "yung",
+      "clean": "YUNG",
+      "start": 0.88,
+      "end": 1.0,
+      "line_id": "L01",
+      "speaker": "anak"
+    },
+    {
+      "word": "bunso",
+      "clean": "BUNSO",
+      "start": 1.0,
+      "end": 1.32,
+      "line_id": "L01",
+      "speaker": "anak"
+    },
+    {
+      "word": "kong",
+      "clean": "KONG",
+      "start": 1.32,
+      "end": 1.48,
+      "line_id": "L01",
+      "speaker": "anak"
+    },
+    {
+      "word": "kapatid",
+      "clean": "KAPATID",
+      "start": 1.48,
+      "end": 1.8,
+      "line_id": "L01",
+      "speaker": "anak"
+    },
+    {
+      "word": "kay",
+      "clean": "KAY",
+      "start": 1.8,
+      "end": 1.94,
+      "line_id": "L01",
+      "speaker": "anak"
+    },
+    {
+      "word": "Tatay.",
+      "clean": "TATAY",
+      "start": 1.94,
+      "end": 2.34,
+      "line_id": "L01",
+      "speaker": "anak"
+    },
+    {
+      "word": "Dati",
+      "clean": "DATI",
+      "start": 2.9,
+      "end": 3.16,
+      "line_id": "L02",
+      "speaker": "anak"
+    },
+    {
+      "word": "kasi",
+      "clean": "KASI",
+      "start": 3.16,
+      "end": 3.42,
+      "line_id": "L02",
+      "speaker": "anak"
+    },
+    {
+      "word": "isinasama",
+      "clean": "ISINASAMA",
+      "start": 3.42,
+      "end": 4.0,
+      "line_id": "L02",
+      "speaker": "anak"
+    },
+    {
+      "word": "ko",
+      "clean": "KO",
+      "start": 4.0,
+      "end": 4.12,
+      "line_id": "L02",
+      "speaker": "anak"
+    },
+    {
+      "word": "siya",
+      "clean": "SIYA",
+      "start": 4.12,
+      "end": 4.24,
+      "line_id": "L02",
+      "speaker": "anak"
+    },
+    {
+      "word": "sa",
+      "clean": "SA",
+      "start": 4.24,
+      "end": 4.32,
+      "line_id": "L02",
+      "speaker": "anak"
+    },
+    {
+      "word": "trabaho,",
+      "clean": "TRABAHO",
+      "start": 4.32,
+      "end": 4.74,
+      "line_id": "L02",
+      "speaker": "anak"
+    },
+    {
+      "word": "pero",
+      "clean": "PERO",
+      "start": 5.16,
+      "end": 5.32,
+      "line_id": "L03",
+      "speaker": "anak"
+    },
+    {
+      "word": "pinagsabihan",
+      "clean": "PINAGSABIHAN",
+      "start": 5.32,
+      "end": 5.86,
+      "line_id": "L03",
+      "speaker": "anak"
+    },
+    {
+      "word": "ako",
+      "clean": "AKO",
+      "start": 5.86,
+      "end": 6.0,
+      "line_id": "L03",
+      "speaker": "anak"
+    },
+    {
+      "word": "ng",
+      "clean": "NG",
+      "start": 6.0,
+      "end": 6.1,
+      "line_id": "L03",
+      "speaker": "anak"
+    },
+    {
+      "word": "amo",
+      "clean": "AMO",
+      "start": 6.1,
+      "end": 6.38,
+      "line_id": "L03",
+      "speaker": "anak"
+    },
+    {
+      "word": "ko.",
+      "clean": "KO",
+      "start": 6.38,
+      "end": 6.52,
+      "line_id": "L03",
+      "speaker": "anak"
+    },
+    {
+      "word": "\"Hindi",
+      "clean": "HINDI",
+      "start": 6.9,
+      "end": 7.12,
+      "line_id": "L03",
+      "speaker": "anak"
+    },
+    {
+      "word": "'to",
+      "clean": "TO",
+      "start": 7.12,
+      "end": 7.3,
+      "line_id": "L03",
+      "speaker": "anak"
+    },
+    {
+      "word": "daycare,",
+      "clean": "DAYCARE",
+      "start": 7.3,
+      "end": 7.7,
+      "line_id": "L03",
+      "speaker": "anak"
+    },
+    {
+      "word": "isa",
+      "clean": "ISA",
+      "start": 7.9,
+      "end": 8.08,
+      "line_id": "L03",
+      "speaker": "anak"
+    },
+    {
+      "word": "pa,",
+      "clean": "PA",
+      "start": 8.08,
+      "end": 8.2,
+      "line_id": "L03",
+      "speaker": "anak"
+    },
+    {
+      "word": "tanggal",
+      "clean": "TANGGAL",
+      "start": 8.48,
+      "end": 8.68,
+      "line_id": "L03",
+      "speaker": "anak"
+    },
+    {
+      "word": "ka!\"",
+      "clean": "KA",
+      "start": 8.68,
+      "end": 8.84,
+      "line_id": "L03",
+      "speaker": "anak"
+    },
+    {
+      "word": "Kaya",
+      "clean": "KAYA",
+      "start": 9.4,
+      "end": 9.91,
+      "line_id": "L04",
+      "speaker": "anak"
+    },
+    {
+      "word": "wala",
+      "clean": "WALA",
+      "start": 9.91,
+      "end": 10.14,
+      "line_id": "L04",
+      "speaker": "anak"
+    },
+    {
+      "word": "akong",
+      "clean": "AKONG",
+      "start": 10.14,
+      "end": 10.355,
+      "line_id": "L04",
+      "speaker": "anak"
+    },
+    {
+      "word": "choice.",
+      "clean": "CHOICE",
+      "start": 10.355,
+      "end": 10.64,
+      "line_id": "L04",
+      "speaker": "anak"
+    },
+    {
+      "word": "Pero",
+      "clean": "PERO",
+      "start": 11.48,
+      "end": 11.72,
+      "line_id": "L05",
+      "speaker": "anak"
+    },
+    {
+      "word": "pag-uwi",
+      "clean": "PAGUWI",
+      "start": 11.72,
+      "end": 11.84,
+      "line_id": "L05",
+      "speaker": "anak"
+    },
+    {
+      "word": "ko,",
+      "clean": "KO",
+      "start": 11.84,
+      "end": 12.16,
+      "line_id": "L05",
+      "speaker": "anak"
+    },
+    {
+      "word": "bukas",
+      "clean": "BUKAS",
+      "start": 12.76,
+      "end": 12.98,
+      "line_id": "L05",
+      "speaker": "anak"
+    },
+    {
+      "word": "ang",
+      "clean": "ANG",
+      "start": 12.98,
+      "end": 13.12,
+      "line_id": "L05",
+      "speaker": "anak"
+    },
+    {
+      "word": "pinto.",
+      "clean": "PINTO",
+      "start": 13.12,
+      "end": 13.42,
+      "line_id": "L05",
+      "speaker": "anak"
+    },
+    {
+      "word": "Pagdating",
+      "clean": "PAGDATING",
+      "start": 14.0,
+      "end": 14.34,
+      "line_id": "L06",
+      "speaker": "anak"
+    },
+    {
+      "word": "ko",
+      "clean": "KO",
+      "start": 14.34,
+      "end": 14.5,
+      "line_id": "L06",
+      "speaker": "anak"
+    },
+    {
+      "word": "sa",
+      "clean": "SA",
+      "start": 14.5,
+      "end": 14.6,
+      "line_id": "L06",
+      "speaker": "anak"
+    },
+    {
+      "word": "kanto,",
+      "clean": "KANTO",
+      "start": 14.6,
+      "end": 14.92,
+      "line_id": "L06",
+      "speaker": "anak"
+    },
+    {
+      "word": "nakita",
+      "clean": "NAKITA",
+      "start": 15.24,
+      "end": 15.48,
+      "line_id": "L06",
+      "speaker": "anak"
+    },
+    {
+      "word": "ko",
+      "clean": "KO",
+      "start": 15.48,
+      "end": 15.6,
+      "line_id": "L06",
+      "speaker": "anak"
+    },
+    {
+      "word": "si",
+      "clean": "SI",
+      "start": 15.6,
+      "end": 15.7,
+      "line_id": "L06",
+      "speaker": "anak"
+    },
+    {
+      "word": "Tatay,",
+      "clean": "TATAY",
+      "start": 15.7,
+      "end": 16.12,
+      "line_id": "L06",
+      "speaker": "anak"
+    },
+    {
+      "word": "halos",
+      "clean": "HALOS",
+      "start": 16.42,
+      "end": 16.718,
+      "line_id": "L07",
+      "speaker": "anak"
+    },
+    {
+      "word": "hindi",
+      "clean": "HINDI",
+      "start": 16.718,
+      "end": 16.904,
+      "line_id": "L07",
+      "speaker": "anak"
+    },
+    {
+      "word": "na",
+      "clean": "NA",
+      "start": 16.904,
+      "end": 17.102,
+      "line_id": "L07",
+      "speaker": "anak"
+    },
+    {
+      "word": "makatayo",
+      "clean": "MAKATAYO",
+      "start": 17.102,
+      "end": 17.396,
+      "line_id": "L07",
+      "speaker": "anak"
+    },
+    {
+      "word": "sa",
+      "clean": "SA",
+      "start": 17.396,
+      "end": 17.73,
+      "line_id": "L07",
+      "speaker": "anak"
+    },
+    {
+      "word": "kalasingan.",
+      "clean": "KALASINGAN",
+      "start": 17.73,
+      "end": 18.584,
+      "line_id": "L07",
+      "speaker": "anak"
+    },
+    {
+      "word": "\"Tay!",
+      "clean": "TAY",
+      "start": 18.584,
+      "end": 19.106,
+      "line_id": "L07",
+      "speaker": "anak"
+    },
+    {
+      "word": "Nasaan",
+      "clean": "NASAAN",
+      "start": 19.106,
+      "end": 19.24,
+      "line_id": "L07",
+      "speaker": "anak"
+    },
+    {
+      "word": "si",
+      "clean": "SI",
+      "start": 19.24,
+      "end": 19.332,
+      "line_id": "L07",
+      "speaker": "anak"
+    },
+    {
+      "word": "Bunso?\"",
+      "clean": "BUNSO",
+      "start": 19.332,
+      "end": 19.66,
+      "line_id": "L07",
+      "speaker": "anak"
+    },
+    {
+      "word": "Walang",
+      "clean": "WALANG",
+      "start": 20.28,
+      "end": 20.6057,
+      "line_id": "L08",
+      "speaker": "anak"
+    },
+    {
+      "word": "sagot.",
+      "clean": "SAGOT",
+      "start": 20.6057,
+      "end": 20.8886,
+      "line_id": "L08",
+      "speaker": "anak"
+    },
+    {
+      "word": "Tumakbo",
+      "clean": "TUMAKBO",
+      "start": 20.8886,
+      "end": 21.5457,
+      "line_id": "L08",
+      "speaker": "anak"
+    },
+    {
+      "word": "ako",
+      "clean": "AKO",
+      "start": 21.5457,
+      "end": 21.9057,
+      "line_id": "L08",
+      "speaker": "anak"
+    },
+    {
+      "word": "papasok",
+      "clean": "PAPASOK",
+      "start": 21.9057,
+      "end": 22.2029,
+      "line_id": "L08",
+      "speaker": "anak"
+    },
+    {
+      "word": "ng",
+      "clean": "NG",
+      "start": 22.2029,
+      "end": 22.3114,
+      "line_id": "L08",
+      "speaker": "anak"
+    },
+    {
+      "word": "bahay,",
+      "clean": "BAHAY",
+      "start": 22.3114,
+      "end": 22.62,
+      "line_id": "L08",
+      "speaker": "anak"
+    },
+    {
+      "word": "walang",
+      "clean": "WALANG",
+      "start": 22.9,
+      "end": 23.0,
+      "line_id": "L09",
+      "speaker": "anak"
+    },
+    {
+      "word": "laman",
+      "clean": "LAMAN",
+      "start": 23.0,
+      "end": 23.2,
+      "line_id": "L09",
+      "speaker": "anak"
+    },
+    {
+      "word": "ang",
+      "clean": "ANG",
+      "start": 23.2,
+      "end": 23.36,
+      "line_id": "L09",
+      "speaker": "anak"
+    },
+    {
+      "word": "sala,",
+      "clean": "SALA",
+      "start": 23.36,
+      "end": 23.6,
+      "line_id": "L09",
+      "speaker": "anak"
+    },
+    {
+      "word": "walang",
+      "clean": "WALANG",
+      "start": 23.92,
+      "end": 24.04,
+      "line_id": "L09",
+      "speaker": "anak"
+    },
+    {
+      "word": "laman",
+      "clean": "LAMAN",
+      "start": 24.04,
+      "end": 24.18,
+      "line_id": "L09",
+      "speaker": "anak"
+    },
+    {
+      "word": "ang",
+      "clean": "ANG",
+      "start": 24.18,
+      "end": 24.36,
+      "line_id": "L09",
+      "speaker": "anak"
+    },
+    {
+      "word": "kwarto.",
+      "clean": "KWARTO",
+      "start": 24.36,
+      "end": 24.68,
+      "line_id": "L09",
+      "speaker": "anak"
+    },
+    {
+      "word": "\"Ate!",
+      "clean": "ATE",
+      "start": 25.2,
+      "end": 25.54,
+      "line_id": "L10",
+      "speaker": "anak"
+    },
+    {
+      "word": "Kuya!",
+      "clean": "KUYA",
+      "start": 25.82,
+      "end": 26.12,
+      "line_id": "L10",
+      "speaker": "anak"
+    },
+    {
+      "word": "May",
+      "clean": "MAY",
+      "start": 26.5,
+      "end": 26.58,
+      "line_id": "L10",
+      "speaker": "anak"
+    },
+    {
+      "word": "nakita",
+      "clean": "NAKITA",
+      "start": 26.58,
+      "end": 26.82,
+      "line_id": "L10",
+      "speaker": "anak"
+    },
+    {
+      "word": "po",
+      "clean": "PO",
+      "start": 26.82,
+      "end": 26.98,
+      "line_id": "L10",
+      "speaker": "anak"
+    },
+    {
+      "word": "ba",
+      "clean": "BA",
+      "start": 26.98,
+      "end": 27.08,
+      "line_id": "L10",
+      "speaker": "anak"
+    },
+    {
+      "word": "kayong",
+      "clean": "KAYONG",
+      "start": 27.08,
+      "end": 27.24,
+      "line_id": "L10",
+      "speaker": "anak"
+    },
+    {
+      "word": "batang",
+      "clean": "BATANG",
+      "start": 27.24,
+      "end": 27.5,
+      "line_id": "L10",
+      "speaker": "anak"
+    },
+    {
+      "word": "babae?",
+      "clean": "BABAE",
+      "start": 27.5,
+      "end": 27.9,
+      "line_id": "L10",
+      "speaker": "anak"
+    },
+    {
+      "word": "Naka-pink?\"",
+      "clean": "NAKAPINK",
+      "start": 28.12,
+      "end": 28.5,
+      "line_id": "L10",
+      "speaker": "anak"
+    },
+    {
+      "word": "Lahat",
+      "clean": "LAHAT",
+      "start": 28.5,
+      "end": 29.38,
+      "line_id": "L10",
+      "speaker": "anak"
+    },
+    {
+      "word": "sila,",
+      "clean": "SILA",
+      "start": 29.38,
+      "end": 29.64,
+      "line_id": "L10",
+      "speaker": "anak"
+    },
+    {
+      "word": "umiiling",
+      "clean": "UMIILING",
+      "start": 29.94,
+      "end": 30.42,
+      "line_id": "L10",
+      "speaker": "anak"
+    },
+    {
+      "word": "lang.",
+      "clean": "LANG",
+      "start": 30.42,
+      "end": 30.62,
+      "line_id": "L10",
+      "speaker": "anak"
+    },
+    {
+      "word": "Hanggang",
+      "clean": "HANGGANG",
+      "start": 31.1,
+      "end": 31.56,
+      "line_id": "L11",
+      "speaker": "anak"
+    },
+    {
+      "word": "sa",
+      "clean": "SA",
+      "start": 31.56,
+      "end": 31.72,
+      "line_id": "L11",
+      "speaker": "anak"
+    },
+    {
+      "word": "kabilang",
+      "clean": "KABILANG",
+      "start": 31.72,
+      "end": 32.06,
+      "line_id": "L11",
+      "speaker": "anak"
+    },
+    {
+      "word": "kanto...",
+      "clean": "KANTO",
+      "start": 32.06,
+      "end": 32.44,
+      "line_id": "L11",
+      "speaker": "anak"
+    },
+    {
+      "word": "may",
+      "clean": "MAY",
+      "start": 33.12,
+      "end": 33.585,
+      "line_id": "L12",
+      "speaker": "anak"
+    },
+    {
+      "word": "mga",
+      "clean": "MGA",
+      "start": 33.585,
+      "end": 33.855,
+      "line_id": "L12",
+      "speaker": "anak"
+    },
+    {
+      "word": "ilaw",
+      "clean": "ILAW",
+      "start": 33.855,
+      "end": 34.185,
+      "line_id": "L12",
+      "speaker": "anak"
+    },
+    {
+      "word": "na",
+      "clean": "NA",
+      "start": 34.185,
+      "end": 34.41,
+      "line_id": "L12",
+      "speaker": "anak"
+    },
+    {
+      "word": "pula,",
+      "clean": "PULA",
+      "start": 34.41,
+      "end": 35.305,
+      "line_id": "L12",
+      "speaker": "anak"
+    },
+    {
+      "word": "may",
+      "clean": "MAY",
+      "start": 35.305,
+      "end": 35.74,
+      "line_id": "L12",
+      "speaker": "anak"
+    },
+    {
+      "word": "kotseng",
+      "clean": "KOTSENG",
+      "start": 35.74,
+      "end": 35.9625,
+      "line_id": "L12",
+      "speaker": "anak"
+    },
+    {
+      "word": "nakahinto.",
+      "clean": "NAKAHINTO",
+      "start": 35.9625,
+      "end": 36.32,
+      "line_id": "L12",
+      "speaker": "anak"
+    },
+    {
+      "word": "May",
+      "clean": "MAY",
+      "start": 37.0,
+      "end": 37.515,
+      "line_id": "L13",
+      "speaker": "anak"
+    },
+    {
+      "word": "bata...",
+      "clean": "BATA",
+      "start": 37.515,
+      "end": 38.47,
+      "line_id": "L13",
+      "speaker": "anak"
+    },
+    {
+      "word": "babaeng",
+      "clean": "BABAENG",
+      "start": 38.47,
+      "end": 38.845,
+      "line_id": "L13",
+      "speaker": "anak"
+    },
+    {
+      "word": "nasagasaan.",
+      "clean": "NASAGASAAN",
+      "start": 38.845,
+      "end": 39.5,
+      "line_id": "L13",
+      "speaker": "anak"
+    },
+    {
+      "word": "Nanginginig",
+      "clean": "NANGINGINIG",
+      "start": 40.64,
+      "end": 41.4,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "ako,",
+      "clean": "AKO",
+      "start": 41.4,
+      "end": 41.62,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "hindi",
+      "clean": "HINDI",
+      "start": 42.24,
+      "end": 42.42,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "ko",
+      "clean": "KO",
+      "start": 42.42,
+      "end": 42.56,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "maramdaman",
+      "clean": "MARAMDAMAN",
+      "start": 42.56,
+      "end": 43.02,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "yung",
+      "clean": "YUNG",
+      "start": 43.02,
+      "end": 43.18,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "tuhod",
+      "clean": "TUHOD",
+      "start": 43.18,
+      "end": 43.58,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "ko.",
+      "clean": "KO",
+      "start": 43.58,
+      "end": 43.78,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "\"Huwag",
+      "clean": "HUWAG",
+      "start": 44.5,
+      "end": 44.66,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "naman,",
+      "clean": "NAMAN",
+      "start": 44.66,
+      "end": 44.88,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "huwag",
+      "clean": "HUWAG",
+      "start": 45.48,
+      "end": 45.66,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "siya.\"",
+      "clean": "SIYA",
+      "start": 45.66,
+      "end": 45.94,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "Dahan-dahan",
+      "clean": "DAHANDAHAN",
+      "start": 46.78,
+      "end": 47.28,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "kong",
+      "clean": "KONG",
+      "start": 47.28,
+      "end": 47.5,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "hinawi",
+      "clean": "HINAWI",
+      "start": 47.5,
+      "end": 47.94,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "yung",
+      "clean": "YUNG",
+      "start": 47.94,
+      "end": 48.14,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "buhok",
+      "clean": "BUHOK",
+      "start": 48.14,
+      "end": 48.44,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "niya",
+      "clean": "NIYA",
+      "start": 48.44,
+      "end": 48.72,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "para",
+      "clean": "PARA",
+      "start": 48.72,
+      "end": 49.4,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "makita",
+      "clean": "MAKITA",
+      "start": 49.4,
+      "end": 49.82,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "yung",
+      "clean": "YUNG",
+      "start": 49.82,
+      "end": 50.04,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "mukha.",
+      "clean": "MUKHA",
+      "start": 50.04,
+      "end": 50.42,
+      "line_id": "L14",
+      "speaker": "anak"
+    },
+    {
+      "word": "Hindi",
+      "clean": "HINDI",
+      "start": 51.34,
+      "end": 52.08,
+      "line_id": "L15",
+      "speaker": "anak"
+    },
+    {
+      "word": "siya!",
+      "clean": "SIYA",
+      "start": 52.08,
+      "end": 52.42,
+      "line_id": "L15",
+      "speaker": "anak"
+    },
+    {
+      "word": "Tumayo",
+      "clean": "TUMAYO",
+      "start": 53.02,
+      "end": 53.2943,
+      "line_id": "L16",
+      "speaker": "anak"
+    },
+    {
+      "word": "ako",
+      "clean": "AKO",
+      "start": 53.2943,
+      "end": 53.4829,
+      "line_id": "L16",
+      "speaker": "anak"
+    },
+    {
+      "word": "agad.",
+      "clean": "AGAD",
+      "start": 53.4829,
+      "end": 53.7229,
+      "line_id": "L16",
+      "speaker": "anak"
+    },
+    {
+      "word": "Hindi",
+      "clean": "HINDI",
+      "start": 53.7229,
+      "end": 54.4314,
+      "line_id": "L16",
+      "speaker": "anak"
+    },
+    {
+      "word": "pa",
+      "clean": "PA",
+      "start": 54.4314,
+      "end": 54.6371,
+      "line_id": "L16",
+      "speaker": "anak"
+    },
+    {
+      "word": "tapos",
+      "clean": "TAPOS",
+      "start": 54.6371,
+      "end": 55.0029,
+      "line_id": "L16",
+      "speaker": "anak"
+    },
+    {
+      "word": "'to.",
+      "clean": "TO",
+      "start": 55.0029,
+      "end": 55.14,
+      "line_id": "L16",
+      "speaker": "anak"
+    },
+    {
+      "word": "\"Bunso!\"",
+      "clean": "BUNSO",
+      "start": 55.56,
+      "end": 55.9543,
+      "line_id": "L16",
+      "speaker": "anak"
+    },
+    {
+      "word": "At",
+      "clean": "AT",
+      "start": 55.9543,
+      "end": 56.74,
+      "line_id": "L16",
+      "speaker": "anak"
+    },
+    {
+      "word": "tumakbo",
+      "clean": "TUMAKBO",
+      "start": 56.74,
+      "end": 57.1114,
+      "line_id": "L16",
+      "speaker": "anak"
+    },
+    {
+      "word": "ulit",
+      "clean": "ULIT",
+      "start": 57.1114,
+      "end": 57.4114,
+      "line_id": "L16",
+      "speaker": "anak"
+    },
+    {
+      "word": "ako",
+      "clean": "AKO",
+      "start": 57.4114,
+      "end": 57.52,
+      "line_id": "L16",
+      "speaker": "anak"
+    },
+    {
+      "word": "sa",
+      "clean": "SA",
+      "start": 57.52,
+      "end": 57.6714,
+      "line_id": "L16",
+      "speaker": "anak"
+    },
+    {
+      "word": "dilim.",
+      "clean": "DILIM",
+      "start": 57.6714,
+      "end": 57.98,
+      "line_id": "L16",
+      "speaker": "anak"
+    }
+  ]
+}

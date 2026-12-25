@@ -2,7 +2,7 @@
   "id": "ep01-pov-ng-anak-pt2",
   "title": "POV ng Anak — Part 2: Hindi Ko Kapatid",
   "stage_html": "engine/web/ep01_pt2.html",
-  "tail_hold": 0.45,
+  "tail_hold": 0.6,
   "keywords": [
     "BUKAS",
     "TATAY",
@@ -18,123 +18,107 @@
     {
       "id": "L01",
       "speaker": "anak",
-      "tts_text": "Iniwan ko lang saglit yung bunso ko kay Tatay.",
-      "display_text": "Iniwan ko lang saglit yung bunso ko kay Tatay.",
-      "gap_after": 0.08
+      "text": "Iniwan ko lang saglit yung bunso kong kapatid kay Tatay.",
+      "display_text": "Iniwan ko lang saglit yung bunso kong kapatid kay Tatay."
     },
     {
       "id": "L02",
       "speaker": "anak",
-      "tts_text": "Pag-uwi ko, bukas ang pinto.",
-      "display_text": "Pag-uwi ko, bukas ang pinto.",
-      "gap_after": 0.12
+      "text": "Dati kasi isinasama ko siya sa trabaho,",
+      "display_text": "Dati kasi isinasama ko siya sa trabaho,"
     },
     {
       "id": "L03",
       "speaker": "anak",
-      "tts_text": "Dati, isinasama ko siya sa trabaho.",
-      "display_text": "Dati, isinasama ko siya sa trabaho.",
-      "gap_after": 0.06
+      "text": "pero pinagsabihan ako ng amo ko. \"Hindi 'to daycare, isa pa, tanggal ka!\"",
+      "display_text": "pero pinagsabihan ako ng amo ko. \"Hindi 'to daycare, isa pa, tanggal ka!\""
     },
     {
       "id": "L04",
       "speaker": "anak",
-      "tts_text": "Pero pinagsabihan ako ng amo ko.",
-      "display_text": "Pero pinagsabihan ako ng amo ko.",
-      "gap_after": 0.08
+      "text": "Kaya wala akong choice.",
+      "display_text": "Kaya wala akong choice."
     },
     {
       "id": "L05",
       "speaker": "anak",
-      "tts_text": "Wala akong choice.",
-      "display_text": "Wala akong choice.",
-      "gap_after": 0.12
+      "text": "Pero pag-uwi ko, bukas ang pinto.",
+      "display_text": "Pero pag-uwi ko, bukas ang pinto."
     },
     {
       "id": "L06",
       "speaker": "anak",
-      "tts_text": "Pagdating ko sa kanto, nakita ko si Tatay.",
-      "display_text": "Pagdating ko sa kanto, nakita ko si Tatay.",
-      "gap_after": 0.06
+      "text": "Pagdating ko sa kanto, nakita ko si Tatay,",
+      "display_text": "Pagdating ko sa kanto, nakita ko si Tatay,"
     },
     {
       "id": "L07",
       "speaker": "anak",
-      "tts_text": "Halos di na makatayo sa kalasingan.",
-      "display_text": "Halos di na makatayo sa kalasingan.",
-      "gap_after": 0.10
+      "text": "halos hindi na makatayo sa kalasingan. \"Tay! Nasaan si Bunso?\"",
+      "display_text": "halos hindi na makatayo sa kalasingan. \"Tay! Nasaan si Bunso?\""
     },
     {
       "id": "L08",
       "speaker": "anak",
-      "tts_text": "Tumakbo ako papasok. Walang laman ang bahay!",
-      "display_text": "Tumakbo ako papasok. Walang laman ang bahay!",
-      "gap_after": 0.08
+      "text": "Walang sagot. Tumakbo ako papasok ng bahay,",
+      "display_text": "Walang sagot. Tumakbo ako papasok ng bahay,"
     },
     {
       "id": "L09",
       "speaker": "anak",
-      "tts_text": "Wala siya kahit saan!",
-      "display_text": "Wala siya kahit saan!",
-      "gap_after": 0.08
+      "text": "walang laman ang sala, walang laman ang kwarto.",
+      "display_text": "walang laman ang sala, walang laman ang kwarto."
     },
     {
       "id": "L10",
       "speaker": "anak",
-      "tts_text": "May nakita po ba kayong batang babae?",
-      "display_text": "May nakita po ba kayong batang babae?",
-      "gap_after": 0.10
+      "text": "\"Ate! Kuya! May nakita po ba kayong batang babae? Naka-pink?\" Lahat sila, umiiling lang.",
+      "display_text": "\"Ate! Kuya! May nakita po ba kayong batang babae? Naka-pink?\" Lahat sila, umiiling lang."
     },
     {
       "id": "L11",
       "speaker": "anak",
-      "tts_text": "Tumakbo ako hanggang sa kabilang kanto.",
-      "display_text": "Tumakbo ako hanggang sa kabilang kanto.",
-      "gap_after": 0.12
+      "text": "Hanggang sa kabilang kanto...",
+      "display_text": "Hanggang sa kabilang kanto..."
     },
     {
       "id": "L12",
       "speaker": "anak",
-      "tts_text": "May bata.",
-      "display_text": "May bata.",
-      "gap_after": 0.14
+      "text": "may mga ilaw na pula, may kotseng nakahinto.",
+      "display_text": "may mga ilaw na pula, may kotseng nakahinto."
     },
     {
       "id": "L13",
       "speaker": "anak",
-      "tts_text": "Babaeng nasagasaan.",
-      "display_text": "Babaeng nasagasaan.",
-      "gap_after": 0.16
+      "text": "May bata... babaeng nasagasaan.",
+      "display_text": "May bata... babaeng nasagasaan."
     },
     {
       "id": "L14",
       "speaker": "anak",
-      "tts_text": "Nanginginig ako. Hinawi ko siya para makita.",
-      "display_text": "Nanginginig ako. Hinawi ko siya para makita.",
-      "gap_after": 0.18
+      "text": "Nanginginig ako, hindi ko maramdaman yung tuhod ko. \"Huwag naman, huwag siya.\" Dahan-dahan kong hinawi yung buhok niya para makita yung mukha.",
+      "display_text": "Nanginginig ako, hindi ko maramdaman yung tuhod ko. \"Huwag naman, huwag siya.\" Dahan-dahan kong hinawi yung buhok niya para makita yung mukha."
     },
     {
       "id": "L15",
       "speaker": "anak",
-      "tts_text": "Hindi siya!",
-      "display_text": "Hindi siya!",
-      "gap_after": 0.12
+      "text": "Hindi siya!",
+      "display_text": "Hindi siya!"
     },
     {
       "id": "L16",
       "speaker": "anak",
-      "tts_text": "Tumayo ako agad at naghanap ulit.",
-      "display_text": "Tumayo ako agad at naghanap ulit.",
-      "gap_after": 0.06
+      "text": "Tumayo ako agad. Hindi pa tapos 'to. \"Bunso!\" At tumakbo ulit ako sa dilim.",
+      "display_text": "Tumayo ako agad. Hindi pa tapos 'to. \"Bunso!\" At tumakbo ulit ako sa dilim."
     }
   ],
   "audio": {
     "music_track": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
-    "music_gap_gain": 0.30,
+    "music_gap_gain": 0.3,
     "music_vo_gain": 0.14,
     "ambience_gap_gain": 0.25,
     "ambience_vo_gain": 0.13,
-    "sfx_bus_gain": 0.40
+    "sfx_bus_gain": 0.4
   },
   "sfx_cues": [],
   "shots": [
@@ -149,17 +133,41 @@
       "fov": 60,
       "impact": 0,
       "cam_from": {
-        "pos": [-1.25, 2.35, -0.45],
-        "look": [0.18, 1.85, -8.45]
+        "pos": [
+          2.15,
+          2.55,
+          6.95
+        ],
+        "look": [
+          0.15,
+          1.55,
+          -0.35
+        ]
       },
       "cam_to": {
-        "pos": [-0.85, 2.22, -1.35],
-        "look": [0.22, 1.88, -8.85]
+        "pos": [
+          1.75,
+          2.35,
+          5.75
+        ],
+        "look": [
+          0.1,
+          1.5,
+          -0.55
+        ]
       },
       "actors": {
         "anak_casual": {
-          "pos": [-0.35, 0.04, -3.45],
-          "to": [-0.15, 0.04, -4.55],
+          "pos": [
+            -0.35,
+            0.04,
+            -3.45
+          ],
+          "to": [
+            -0.15,
+            0.04,
+            -4.55
+          ],
           "rot_y": 3.04,
           "face": "scared",
           "action": "walk",
@@ -167,48 +175,26 @@
         }
       },
       "sfx_cues": [
-        { "type": "footstep_pavement", "at": "start", "offset": 0.15, "gain": 0.22, "pan": -0.1 },
-        { "type": "footstep_pavement", "at": "start", "offset": 0.58, "gain": 0.20, "pan": -0.05 }
-      ]
-    },
-    {
-      "id": "S02_door_ajar_reveal",
-      "start_line": "L02",
-      "end_line": "L02",
-      "set": "house_porch",
-      "mood": "night",
-      "ambience": "house_porch",
-      "music_mood": "omen",
-      "fov": 64,
-      "impact": 0,
-      "cam_from": {
-        "pos": [0.45, 2.35, -1.05],
-        "look": [0.15, 1.85, -8.85]
-      },
-      "cam_to": {
-        "pos": [0.35, 2.28, -1.55],
-        "look": [0.18, 1.88, -8.95]
-      },
-      "actors": {
-        "anak_casual": {
-          "pos": [-0.32, 0.14, -5.65],
-          "rot_y": 0.42,
-          "face": "scared",
-          "action": "caught_freeze",
-          "speak": true,
-          "faceFlips": [
-            { "word": "bukas", "face": "shocked", "offset": -0.04 }
-          ]
+        {
+          "type": "footstep_pavement",
+          "at": "start",
+          "offset": 0.15,
+          "gain": 0.22,
+          "pan": -0.1
+        },
+        {
+          "type": "footstep_pavement",
+          "at": "start",
+          "offset": 0.58,
+          "gain": 0.2,
+          "pan": -0.05
         }
-      },
-      "sfx_cues": [
-        { "type": "door_creak", "word": "bukas", "offset": -0.05, "gain": 0.26, "pan": 0.18 }
       ]
     },
     {
       "id": "S03_flashback_office",
-      "start_line": "L03",
-      "end_line": "L03",
+      "start_line": "L02",
+      "end_line": "L02",
       "set": "office_workplace",
       "mood": "office_cool",
       "ambience": "office_workplace",
@@ -216,23 +202,47 @@
       "fov": 64,
       "impact": 0,
       "cam_from": {
-        "pos": [1.65, 2.85, 2.65],
-        "look": [-0.15, 1.85, -1.65]
+        "pos": [
+          1.65,
+          2.85,
+          2.65
+        ],
+        "look": [
+          -0.15,
+          1.85,
+          -1.65
+        ]
       },
       "cam_to": {
-        "pos": [1.25, 2.75, 2.05],
-        "look": [-0.18, 1.82, -1.55]
+        "pos": [
+          1.25,
+          2.75,
+          2.05
+        ],
+        "look": [
+          -0.18,
+          1.82,
+          -1.55
+        ]
       },
       "actors": {
         "anak_office": {
-          "pos": [0.0, 0, -1.08],
+          "pos": [
+            0.0,
+            0,
+            -1.08
+          ],
           "rot_y": 3.1416,
           "face": "exhausted",
           "action": "work_type",
           "headYaw": -0.22
         },
         "bunso": {
-          "pos": [-1.25, 0, -1.35],
+          "pos": [
+            -1.25,
+            0,
+            -1.35
+          ],
           "rot_y": 0.45,
           "face": "happy",
           "action": "idle_talk",
@@ -243,8 +253,8 @@
     },
     {
       "id": "S04_boss_scold",
-      "start_line": "L04",
-      "end_line": "L04",
+      "start_line": "L03",
+      "end_line": "L03",
       "set": "office_workplace",
       "mood": "office_cool",
       "ambience": "office_workplace",
@@ -252,28 +262,56 @@
       "fov": 68,
       "impact": 0,
       "cam_from": {
-        "pos": [-0.85, 2.58, 4.35],
-        "look": [0.05, 1.45, -1.05]
+        "pos": [
+          0.35,
+          2.05,
+          4.15
+        ],
+        "look": [
+          0.35,
+          1.65,
+          -0.95
+        ]
       },
       "cam_to": {
-        "pos": [-0.65, 2.52, 3.85],
-        "look": [0.05, 1.48, -1.05]
+        "pos": [
+          0.35,
+          1.98,
+          3.65
+        ],
+        "look": [
+          0.38,
+          1.68,
+          -0.95
+        ]
       },
       "actors": {
         "boss": {
-          "pos": [1.02, 0, -0.85],
-          "rot_y": -1.10,
+          "pos": [
+            1.28,
+            0.0,
+            -0.82
+          ],
+          "rot_y": -1.1,
           "face": "angry",
           "action": "rage_point"
         },
         "anak_office": {
-          "pos": [-0.05, 0, -1.05],
+          "pos": [
+            -0.55,
+            0.0,
+            -1.05
+          ],
           "rot_y": 0.78,
           "face": "guilty",
           "action": "think_worry"
         },
         "bunso": {
-          "pos": [-0.95, 0, -1.15],
+          "pos": [
+            -0.95,
+            0,
+            -1.15
+          ],
           "rot_y": 0.85,
           "face": "sad",
           "action": "idle_talk",
@@ -284,8 +322,8 @@
     },
     {
       "id": "S05_no_choice_cu",
-      "start_line": "L05",
-      "end_line": "L05",
+      "start_line": "L04",
+      "end_line": "L04",
       "set": "office_workplace",
       "mood": "office_cool",
       "ambience": "office_workplace",
@@ -293,23 +331,47 @@
       "fov": 64,
       "impact": 0,
       "cam_from": {
-        "pos": [-0.35, 2.42, 3.35],
-        "look": [-0.32, 1.42, -1.05]
+        "pos": [
+          -0.35,
+          2.42,
+          3.35
+        ],
+        "look": [
+          -0.32,
+          1.42,
+          -1.05
+        ]
       },
       "cam_to": {
-        "pos": [-0.28, 2.38, 2.95],
-        "look": [-0.32, 1.44, -1.05]
+        "pos": [
+          -0.28,
+          2.38,
+          2.95
+        ],
+        "look": [
+          -0.32,
+          1.44,
+          -1.05
+        ]
       },
       "actors": {
         "anak_office": {
-          "pos": [0.12, 0, -1.02],
+          "pos": [
+            0.12,
+            0,
+            -1.02
+          ],
           "rot_y": -0.18,
           "face": "sad",
           "action": "think_worry",
           "speak": true
         },
         "bunso": {
-          "pos": [-0.82, 0, -1.02],
+          "pos": [
+            -0.82,
+            0,
+            -1.02
+          ],
           "rot_y": 0.35,
           "face": "sad",
           "action": "idle_talk",
@@ -317,7 +379,77 @@
         }
       },
       "sfx_cues": [
-        { "type": "sigh", "word": "choice", "offset": 0.0, "gain": 0.22, "pan": 0.0 }
+        {
+          "type": "sigh",
+          "word": "choice",
+          "offset": 0.0,
+          "gain": 0.22,
+          "pan": 0.0
+        }
+      ]
+    },
+    {
+      "id": "S02_door_ajar_reveal",
+      "start_line": "L05",
+      "end_line": "L05",
+      "set": "house_porch",
+      "mood": "night",
+      "ambience": "house_porch",
+      "music_mood": "omen",
+      "fov": 64,
+      "impact": 0,
+      "cam_from": {
+        "pos": [
+          0.45,
+          2.35,
+          -1.05
+        ],
+        "look": [
+          0.15,
+          1.85,
+          -8.85
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          0.35,
+          2.28,
+          -1.55
+        ],
+        "look": [
+          0.18,
+          1.88,
+          -8.95
+        ]
+      },
+      "actors": {
+        "anak_casual": {
+          "pos": [
+            -0.32,
+            0.14,
+            -5.65
+          ],
+          "rot_y": 0.42,
+          "face": "scared",
+          "action": "caught_freeze",
+          "speak": true,
+          "faceFlips": [
+            {
+              "word": "bukas",
+              "face": "shocked",
+              "offset": -0.04
+            }
+          ]
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "door_creak",
+          "word": "bukas",
+          "offset": -0.05,
+          "gain": 0.26,
+          "pan": 0.18
+        }
       ]
     },
     {
@@ -331,24 +463,52 @@
       "fov": 60,
       "impact": 0,
       "cam_from": {
-        "pos": [-0.95, 2.55, 3.65],
-        "look": [0.65, 1.92, -4.45]
+        "pos": [
+          -0.95,
+          2.55,
+          3.65
+        ],
+        "look": [
+          0.65,
+          1.92,
+          -4.45
+        ]
       },
       "cam_to": {
-        "pos": [-0.65, 2.42, 2.85],
-        "look": [0.75, 1.92, -4.65]
+        "pos": [
+          -0.65,
+          2.42,
+          2.85
+        ],
+        "look": [
+          0.75,
+          1.92,
+          -4.65
+        ]
       },
       "actors": {
         "anak_casual": {
-          "pos": [-1.15, 0.04, -1.15],
-          "to": [-0.82, 0.04, -1.85],
+          "pos": [
+            -1.15,
+            0.04,
+            -1.15
+          ],
+          "to": [
+            -0.82,
+            0.04,
+            -1.85
+          ],
           "rot_y": 2.65,
           "face": "shocked",
           "action": "walk",
           "speed": 0.9
         },
         "tatay": {
-          "pos": [1.85, 0.04, -4.65],
+          "pos": [
+            1.85,
+            0.04,
+            -4.65
+          ],
           "rot_y": -0.65,
           "face": "exhausted",
           "action": "idle_talk",
@@ -356,7 +516,13 @@
         }
       },
       "sfx_cues": [
-        { "type": "footstep_pavement", "at": "start", "offset": 0.25, "gain": 0.20, "pan": -0.25 }
+        {
+          "type": "footstep_pavement",
+          "at": "start",
+          "offset": 0.25,
+          "gain": 0.2,
+          "pan": -0.25
+        }
       ]
     },
     {
@@ -370,27 +536,58 @@
       "fov": 62,
       "impact": 0,
       "cam_from": {
-        "pos": [0.85, 2.48, 0.35],
-        "look": [1.85, 1.82, -4.65]
+        "pos": [
+          0.85,
+          2.48,
+          0.35
+        ],
+        "look": [
+          1.85,
+          1.82,
+          -4.65
+        ]
       },
       "cam_to": {
-        "pos": [1.05, 2.42, -0.25],
-        "look": [1.85, 1.85, -4.65]
+        "pos": [
+          1.05,
+          2.42,
+          -0.25
+        ],
+        "look": [
+          1.85,
+          1.85,
+          -4.65
+        ]
       },
       "actors": {
         "tatay": {
-          "pos": [1.85, 0.04, -4.65],
+          "pos": [
+            1.85,
+            0.04,
+            -4.65
+          ],
           "rot_y": -0.28,
           "face": "exhausted",
           "action": "think_worry",
           "prop": "bottle",
           "faceFlips": [
-            { "word": "kalasingan", "face": "smug", "eyeX": 0.45, "offset": -0.04 }
+            {
+              "word": "kalasingan",
+              "face": "smug",
+              "eyeX": 0.45,
+              "offset": -0.04
+            }
           ]
         }
       },
       "sfx_cues": [
-        { "type": "sigh", "at": "start", "offset": 0.18, "gain": 0.18, "pan": 0.25 }
+        {
+          "type": "sigh",
+          "at": "start",
+          "offset": 0.18,
+          "gain": 0.18,
+          "pan": 0.25
+        }
       ]
     },
     {
@@ -404,30 +601,76 @@
       "fov": 62,
       "impact": 0,
       "cam_from": {
-        "pos": [-1.45, 2.45, 3.15],
-        "look": [0.25, 1.85, -3.55]
+        "pos": [
+          -1.45,
+          2.45,
+          3.15
+        ],
+        "look": [
+          0.25,
+          1.85,
+          -3.55
+        ]
       },
       "cam_to": {
-        "pos": [-0.85, 2.35, 2.15],
-        "look": [0.18, 1.88, -3.85]
+        "pos": [
+          -0.85,
+          2.35,
+          2.15
+        ],
+        "look": [
+          0.18,
+          1.88,
+          -3.85
+        ]
       },
       "actors": {
         "anak_casual": {
-          "pos": [0.25, 0, -0.45],
-          "to": [0.15, 0, -2.55],
+          "pos": [
+            0.25,
+            0,
+            -0.45
+          ],
+          "to": [
+            0.15,
+            0,
+            -2.55
+          ],
           "rot_y": 2.95,
           "face": "scared",
           "action": "run",
           "speed": 1.25,
           "faceFlips": [
-            { "word": "Walang", "face": "shocked", "offset": -0.04 }
+            {
+              "word": "Walang",
+              "face": "shocked",
+              "offset": -0.04
+            }
           ]
         }
       },
       "sfx_cues": [
-        { "type": "door_open", "at": "start", "offset": 0.04, "gain": 0.24, "pan": 0.15 },
-        { "type": "footstep_wood", "at": "start", "offset": 0.35, "gain": 0.22, "pan": -0.1 },
-        { "type": "footstep_wood", "at": "start", "offset": 0.72, "gain": 0.20, "pan": 0.05 }
+        {
+          "type": "door_open",
+          "at": "start",
+          "offset": 0.04,
+          "gain": 0.24,
+          "pan": 0.15
+        },
+        {
+          "type": "footstep_wood",
+          "at": "start",
+          "offset": 0.35,
+          "gain": 0.22,
+          "pan": -0.1
+        },
+        {
+          "type": "footstep_wood",
+          "at": "start",
+          "offset": 0.72,
+          "gain": 0.2,
+          "pan": 0.05
+        }
       ]
     },
     {
@@ -441,22 +684,46 @@
       "fov": 58,
       "impact": 0,
       "cam_from": {
-        "pos": [1.35, 2.42, 0.95],
-        "look": [-0.25, 1.92, -3.55]
+        "pos": [
+          1.35,
+          2.42,
+          0.95
+        ],
+        "look": [
+          -0.25,
+          1.92,
+          -3.55
+        ]
       },
       "cam_to": {
-        "pos": [0.85, 2.38, 0.55],
-        "look": [-0.35, 1.92, -3.55]
+        "pos": [
+          0.85,
+          2.38,
+          0.55
+        ],
+        "look": [
+          -0.35,
+          1.92,
+          -3.55
+        ]
       },
       "actors": {
         "anak_casual": {
-          "pos": [-0.15, 0, -3.15],
+          "pos": [
+            -0.15,
+            0,
+            -3.15
+          ],
           "rot_y": 0.35,
           "face": "scared",
           "action": "shock_recoil",
           "speak": true,
           "faceFlips": [
-            { "word": "kahit", "face": "crying", "offset": -0.04 }
+            {
+              "word": "kahit",
+              "face": "crying",
+              "offset": -0.04
+            }
           ]
         }
       },
@@ -473,30 +740,58 @@
       "fov": 66,
       "impact": 0,
       "cam_from": {
-        "pos": [0.35, 2.55, 2.45],
-        "look": [0.35, 1.78, -4.25]
+        "pos": [
+          0.35,
+          2.55,
+          2.45
+        ],
+        "look": [
+          0.35,
+          1.78,
+          -4.25
+        ]
       },
       "cam_to": {
-        "pos": [0.32, 2.48, 1.95],
-        "look": [0.35, 1.80, -4.25]
+        "pos": [
+          0.32,
+          2.48,
+          1.95
+        ],
+        "look": [
+          0.35,
+          1.8,
+          -4.25
+        ]
       },
       "actors": {
         "anak_casual": {
-          "pos": [-0.62, 0.04, -3.75],
+          "pos": [
+            -0.62,
+            0.04,
+            -3.75
+          ],
           "rot_y": 0.65,
           "face": "scared",
           "action": "idle_talk",
           "speak": true
         },
         "neighbor1": {
-          "pos": [0.55, 0.04, -4.15],
+          "pos": [
+            0.55,
+            0.04,
+            -4.15
+          ],
           "rot_y": -0.75,
           "face": "sad",
           "action": "idle_talk",
           "headYaw": 0.25
         },
         "neighbor2": {
-          "pos": [1.42, 0.04, -4.55],
+          "pos": [
+            1.42,
+            0.04,
+            -4.55
+          ],
           "rot_y": -0.88,
           "face": "neutral",
           "action": "idle_talk",
@@ -504,7 +799,13 @@
         }
       },
       "sfx_cues": [
-        { "type": "footstep_pavement", "at": "start", "offset": 0.15, "gain": 0.18, "pan": -0.15 }
+        {
+          "type": "footstep_pavement",
+          "at": "start",
+          "offset": 0.15,
+          "gain": 0.18,
+          "pan": -0.15
+        }
       ]
     },
     {
@@ -518,17 +819,41 @@
       "fov": 62,
       "impact": 0,
       "cam_from": {
-        "pos": [-0.95, 2.15, 2.45],
-        "look": [0.0, 1.85, -7.85]
+        "pos": [
+          -0.95,
+          2.15,
+          2.45
+        ],
+        "look": [
+          0.0,
+          1.85,
+          -7.85
+        ]
       },
       "cam_to": {
-        "pos": [-0.45, 2.08, -0.55],
-        "look": [0.25, 1.72, -10.5]
+        "pos": [
+          -0.45,
+          2.08,
+          -0.55
+        ],
+        "look": [
+          0.25,
+          1.72,
+          -10.5
+        ]
       },
       "actors": {
         "anak_casual": {
-          "pos": [-0.35, 0.04, -1.85],
-          "to": [-0.25, 0.04, -5.65],
+          "pos": [
+            -0.35,
+            0.04,
+            -1.85
+          ],
+          "to": [
+            -0.25,
+            0.04,
+            -5.65
+          ],
           "rot_y": 3.08,
           "face": "scared",
           "action": "run",
@@ -536,9 +861,27 @@
         }
       },
       "sfx_cues": [
-        { "type": "footstep_pavement", "at": "start", "offset": 0.18, "gain": 0.22, "pan": 0.0 },
-        { "type": "footstep_pavement", "at": "start", "offset": 0.56, "gain": 0.22, "pan": 0.04 },
-        { "type": "footstep_pavement", "at": "start", "offset": 0.94, "gain": 0.20, "pan": -0.04 }
+        {
+          "type": "footstep_pavement",
+          "at": "start",
+          "offset": 0.18,
+          "gain": 0.22,
+          "pan": 0.0
+        },
+        {
+          "type": "footstep_pavement",
+          "at": "start",
+          "offset": 0.56,
+          "gain": 0.22,
+          "pan": 0.04
+        },
+        {
+          "type": "footstep_pavement",
+          "at": "start",
+          "offset": 0.94,
+          "gain": 0.2,
+          "pan": -0.04
+        }
       ]
     },
     {
@@ -553,16 +896,36 @@
       "impact": 0,
       "show_hazard_scene": true,
       "cam_from": {
-        "pos": [-1.45, 2.35, -1.85],
-        "look": [0.15, 0.28, -9.25]
+        "pos": [
+          -2.95,
+          2.55,
+          6.2
+        ],
+        "look": [
+          0.35,
+          0.95,
+          -0.65
+        ]
       },
       "cam_to": {
-        "pos": [-1.15, 2.22, -2.65],
-        "look": [0.18, 0.22, -9.45]
+        "pos": [
+          -2.1,
+          2.1,
+          4.65
+        ],
+        "look": [
+          0.45,
+          0.85,
+          -0.85
+        ]
       },
       "actors": {
         "other_kid": {
-          "pos": [-0.35, 0.34, -8.35],
+          "pos": [
+            -0.35,
+            0.34,
+            -8.35
+          ],
           "rot_y": 1.25,
           "rot_x": 0.0,
           "rot_z": 1.52,
@@ -572,7 +935,13 @@
         }
       },
       "sfx_cues": [
-        { "type": "heartbeat", "word": "bata", "offset": -0.05, "gain": 0.26, "pan": 0.0 }
+        {
+          "type": "heartbeat",
+          "word": "bata",
+          "offset": -0.05,
+          "gain": 0.26,
+          "pan": 0.0
+        }
       ]
     },
     {
@@ -589,16 +958,36 @@
       "impact_dur": 0.24,
       "show_hazard_scene": true,
       "cam_from": {
-        "pos": [0.22, 2.45, -1.55],
-        "look": [-0.35, 1.82, -6.55]
+        "pos": [
+          0.22,
+          2.45,
+          -1.55
+        ],
+        "look": [
+          -0.35,
+          1.82,
+          -6.55
+        ]
       },
       "cam_to": {
-        "pos": [0.12, 2.38, -2.15],
-        "look": [-0.35, 1.84, -6.55]
+        "pos": [
+          0.12,
+          2.38,
+          -2.15
+        ],
+        "look": [
+          -0.35,
+          1.84,
+          -6.55
+        ]
       },
       "actors": {
         "anak_casual": {
-          "pos": [-0.35, 0.04, -6.55],
+          "pos": [
+            -0.35,
+            0.04,
+            -6.55
+          ],
           "rot_y": 0.18,
           "face": "shocked",
           "action": "shock_recoil",
@@ -607,7 +996,13 @@
         }
       },
       "sfx_cues": [
-        { "type": "shock_stinger", "word": "nasagasaan", "offset": -0.02, "gain": 0.28, "pan": 0.0 }
+        {
+          "type": "shock_stinger",
+          "word": "nasagasaan",
+          "offset": -0.02,
+          "gain": 0.28,
+          "pan": 0.0
+        }
       ]
     },
     {
@@ -622,16 +1017,36 @@
       "impact": 0,
       "show_hazard_scene": true,
       "cam_from": {
-        "pos": [-2.35, 2.45, -2.45],
-        "look": [-0.25, 0.55, -8.35]
+        "pos": [
+          -2.35,
+          2.45,
+          -2.45
+        ],
+        "look": [
+          -0.25,
+          0.55,
+          -8.35
+        ]
       },
       "cam_to": {
-        "pos": [-1.95, 2.30, -3.05],
-        "look": [-0.28, 0.52, -8.35]
+        "pos": [
+          -1.95,
+          2.3,
+          -3.05
+        ],
+        "look": [
+          -0.28,
+          0.52,
+          -8.35
+        ]
       },
       "actors": {
         "anak_casual": {
-          "pos": [-1.05, 0.04, -7.85],
+          "pos": [
+            -1.05,
+            0.04,
+            -7.85
+          ],
           "rot_y": 1.12,
           "face": "crying",
           "action": "crouch_cry",
@@ -639,7 +1054,11 @@
           "tremble": 1.0
         },
         "other_kid": {
-          "pos": [0.05, 0.34, -8.45],
+          "pos": [
+            0.05,
+            0.34,
+            -8.45
+          ],
           "rot_y": 1.25,
           "rot_z": 1.52,
           "face": "exhausted",
@@ -648,8 +1067,20 @@
         }
       },
       "sfx_cues": [
-        { "type": "heartbeat", "word": "Nanginginig", "offset": 0.0, "gain": 0.26, "pan": 0.0 },
-        { "type": "cloth_rustle", "word": "Hinawi", "offset": 0.0, "gain": 0.24, "pan": 0.1 }
+        {
+          "type": "heartbeat",
+          "word": "Nanginginig",
+          "offset": 0.0,
+          "gain": 0.26,
+          "pan": 0.0
+        },
+        {
+          "type": "cloth_rustle",
+          "word": "Hinawi",
+          "offset": 0.0,
+          "gain": 0.24,
+          "pan": 0.1
+        }
       ]
     },
     {
@@ -660,30 +1091,54 @@
       "mood": "night",
       "ambience": "street_night",
       "music_mood": "tragic_cliff",
-      "fov": 68,
+      "fov": 62,
       "impact": 0.032,
       "impact_kind": "slam",
       "impact_dur": 0.28,
       "show_hazard_scene": true,
       "cam_from": {
-        "pos": [-1.65, 2.48, -1.65],
-        "look": [-0.35, 0.65, -8.25]
+        "pos": [
+          0.0,
+          2.05,
+          5.85
+        ],
+        "look": [
+          -0.25,
+          1.05,
+          0.0
+        ]
       },
       "cam_to": {
-        "pos": [-1.35, 2.38, -2.25],
-        "look": [-0.35, 0.62, -8.35]
+        "pos": [
+          -0.08,
+          1.85,
+          5.05
+        ],
+        "look": [
+          -0.2,
+          0.98,
+          0.0
+        ]
       },
       "actors": {
         "anak_casual": {
-          "pos": [-1.15, 0.04, -7.65],
-          "rot_y": 0.65,
+          "pos": [
+            -1.15,
+            0.0,
+            0.35
+          ],
+          "rot_y": 0.85,
           "face": "shocked",
           "action": "shock_recoil",
           "speak": true
         },
         "other_kid": {
-          "pos": [0.15, 0.34, -8.45],
-          "rot_y": 0.20,
+          "pos": [
+            0.65,
+            0.28,
+            -0.35
+          ],
+          "rot_y": 0.2,
           "rot_z": 1.32,
           "face": "sad",
           "action": "caught_freeze",
@@ -691,7 +1146,13 @@
         }
       },
       "sfx_cues": [
-        { "type": "shock_stinger", "word": "Hindi", "offset": -0.02, "gain": 0.30, "pan": 0.0 }
+        {
+          "type": "shock_stinger",
+          "word": "Hindi",
+          "offset": -0.02,
+          "gain": 0.3,
+          "pan": 0.0
+        }
       ]
     },
     {
@@ -707,29 +1168,69 @@
       "show_hazard_scene": true,
       "blackout": true,
       "cam_from": {
-        "pos": [-1.25, 2.42, -2.65],
-        "look": [-0.15, 1.85, -11.5]
+        "pos": [
+          -1.25,
+          2.42,
+          -2.65
+        ],
+        "look": [
+          -0.15,
+          1.85,
+          -11.5
+        ]
       },
       "cam_to": {
-        "pos": [-1.05, 2.55, -2.05],
-        "look": [-0.15, 1.95, -13.5]
+        "pos": [
+          -1.05,
+          2.55,
+          -2.05
+        ],
+        "look": [
+          -0.15,
+          1.95,
+          -13.5
+        ]
       },
       "actors": {
         "anak_casual": {
-          "pos": [-0.75, 0.04, -6.55],
-          "to": [-0.55, 0.04, -13.5],
-          "rot_y": 3.10,
+          "pos": [
+            -0.75,
+            0.04,
+            -6.55
+          ],
+          "to": [
+            -0.55,
+            0.04,
+            -13.5
+          ],
+          "rot_y": 3.1,
           "face": "determined",
           "action": "run",
           "speed": 1.45,
           "faceFlips": [
-            { "word": "ulit", "face": "scared", "offset": -0.04 }
+            {
+              "word": "ulit",
+              "face": "scared",
+              "offset": -0.04
+            }
           ]
         }
       },
       "sfx_cues": [
-        { "type": "footstep_pavement", "at": "start", "offset": 0.16, "gain": 0.22, "pan": 0.0 },
-        { "type": "footstep_pavement", "at": "start", "offset": 0.52, "gain": 0.20, "pan": 0.04 }
+        {
+          "type": "footstep_pavement",
+          "at": "start",
+          "offset": 0.16,
+          "gain": 0.22,
+          "pan": 0.0
+        },
+        {
+          "type": "footstep_pavement",
+          "at": "start",
+          "offset": 0.52,
+          "gain": 0.2,
+          "pan": 0.04
+        }
       ]
     }
   ]

@@ -672,10 +672,10 @@ window.setFrame = function (t) {
   hazardSedan.car.visible = showHazard;
   if (showHazard) {
     const pulse = Math.sin(t * 7.2) > -0.15 ? 1.0 : 0.12;
-    hazardSedan.hazMat.emissiveIntensity = 0.35 + pulse * 2.5;
-    hazardSedan.hazardGlow.intensity = 0.55 + pulse * 3.1;
-    hazardSedan.headLightL.intensity = 3.2;
-    hazardSedan.headLightR.intensity = 3.2;
+    hazardSedan.hazMat.emissiveIntensity = 1.2 + pulse * 4.0;
+    hazardSedan.hazardGlow.intensity = 2.4 + pulse * 6.5;
+    hazardSedan.headLightL.intensity = 5.2;
+    hazardSedan.headLightR.intensity = 5.2;
   } else {
     hazardSedan.hazardGlow.intensity = 0;
   }
@@ -780,7 +780,7 @@ window.setFrame = function (t) {
     const isActorSpeaking = Boolean(spec.speak && voEnv.speaking);
     const actorTalk = isActorSpeaking ? voEnv.talk : 0;
 
-    if (!spec.lying) {
+    if (spec.lying) { mesh.rotation.z = (spec.rot_z ?? 1.52) + Math.sin(t * 2.6) * 0.012; } else {
       applyActionPose(mesh, spec.action ?? 'idle_talk', t, {
         rawU,
         progress: rawU,

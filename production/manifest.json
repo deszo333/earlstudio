@@ -1,8 +1,8 @@
 {
-  "job_id": "ep01-pov-ng-anak-pt1-v4-masterpiece",
+  "job_id": "ep01-pov-ng-anak-pt2-fish-audio",
   "branch": "production",
   "mode": "episode",
-  "target": "stories/ep01-pov-ng-anak/pt1",
+  "target": "stories/ep01-pov-ng-anak/pt2",
   "quality": {
     "width": 1080,
     "height": 1920,
@@ -10,10 +10,10 @@
     "workers": "auto",
     "scale": 0.6667
   },
-  "voice_provider": "edge_tts_draft_fast",
+  "voice_provider": "fish_audio_user",
   "subtitle_style": "earl_bold_gold_pop",
-  "output_drive_dir": "EarlStudio/outputs/ep01-pov-ng-anak-pt1-v4-masterpiece",
+  "output_drive_dir": "EarlStudio/outputs/ep01-pov-ng-anak-pt2-fish-audio",
   "push_back_to_github": true,
-  "release_tag": "run-ep01-pt1-v4",
-  "notes": "EP01 Part 1 v4 MASTERPIECE: full procedural Canvas2D PBR textures across all 7 living sets + hero props (0 solid colors!), ceilings & grounded details everywhere, articulated matte r6_v4 rigs (hair fixed, roughness >= 0.88) + 12 clean v4.2 zero-tongue expressions + word-timed faceFlips, JT-style fluid acting + synced flying clothes pile + dust/rain/moths FX, 4-bus stereo audio (57 SFX generators, 7 ambience beds, 10 music moods, 92 cues, -14 LUFS), 2048px shadows + PMREM bounce + film grain/halation, strict qa_audio_audit & qa_env_audit PASS."
+  "release_tag": "run-ep01-pt2-fish",
+  "notes": "EP01 Part 2 ('Hindi Ko Kapatid') with user Fish Audio (58.49s, 141 words, 2.41 wps, zero pause crushing) + relaxed CC0 audio (20/20 CC0 cues, 0.34/s, -14.0 LUFS, -1.2 dBTP, unbroken piano) + M9 visual polish (S01 open door, S04 boss spacing, S12-S15 hazard glow & twist framing) + 16/16 Env QA PASS."
 }
