@@ -1,10 +1,10 @@
 # Earl Studio — Live Agent Handover State
 
 > **Purpose:** Single-page briefing so any compacted session or new AI model understands the exact current state of **Earl Studio** without re-reading chat history or hallucinating.
-> **Last Updated:** `2026-12-25 07:37 UTC`
+> **Last Updated:** `2026-12-25 07:42 UTC`
 > **Active Branch(es):** `main` (stable) · `production` (target branch read by static Google Colab runner)
 > **Local Path:** `/home/antigravity/earl-studio`
-> **Remote Push Status:** Pending remote creation — `gh repo create` returned `Resource not accessible by integration (createRepository)`. Local `main` and `production` branches are committed and ready to push to `https://github.com/deszo333/earl-studio.git` once created manually or attached to a project.
+> **GitHub Remote:** `https://github.com/deszo333/earlstudio` (`main` + `production` pushed)
 
 ---
 

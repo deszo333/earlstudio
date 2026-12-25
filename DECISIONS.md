@@ -159,3 +159,16 @@ Every meaningful user prompt, design choice, improvement, bugfix, and gate trans
   - Locked **`earl_bold_gold_pop`** subtitle preset in [`assets/subtitles/styles.json`](./assets/subtitles/styles.json).
   - Updated [`AGENT_RULES.md`](./AGENT_RULES.md), [`HANDOVER.md`](./HANDOVER.md), and [`assets/registry.json`](./assets/registry.json).
 - **Verification / Status:** Rendered `v6_chronoweft_monster_lineup.png` (`errors=0`) and visually inspected with `view_file`. **Gate:** `r6_v4` + `human` + `baby` + `faces_v4` + `subtitles` + all 4 guides are **`locked`**; repo ready to push to `deszo333/earl-studio` once created on GitHub.
+
+---
+
+## DP-010 — Push Earl Studio to `deszo333/earlstudio` on GitHub
+- **Date:** `2026-12-25 07:42 UTC`
+- **Prompt Category:** `Repository / Deployment / Architecture Question`
+- **Improvement Category:** `Release / Remote Sync`
+- **User Expressed:** Created the GitHub repo **`deszo333/earlstudio`** and asked to push everything there; also asked whether elements are reproducible like a library of designs/shapes vs just Markdown docs.
+- **Agent Interpretation & Actions:**
+  - Updated `REPO_URL` in [`colab/runner.ipynb`](./colab/runner.ipynb) to `https://github.com/deszo333/earlstudio.git`.
+  - Updated [`HANDOVER.md`](./HANDOVER.md) remote status.
+  - Added `origin` remote and pushed both `main` and `production` branches to `deszo333/earlstudio`.
+- **Verification / Status:** Both branches live on GitHub and ready for 1-tap Colab execution.
