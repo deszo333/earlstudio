@@ -1,15 +1,16 @@
-"""Strict Audio QA Auditor for Earl Studio.
+"""Audio QA Auditor for Earl Studio (Relaxed & Fitting Audio Standard).
 
 Checks:
-  1. Integrated Loudness (target -14.0 ± 1.5 LUFS), True Peak (<= -1.0 dBTP), LRA (<= 12.0 LU) via FFmpeg ebur128
+  1. Integrated Loudness (target -14.0 ± 1.5 LUFS), True Peak (<= -1.2 dBTP), LRA (<= 12.0 LU) via FFmpeg ebur128
   2. Sample integrity (finite, non-NaN/Inf), clipping count (|x| >= 0.999), sample rate, stereo 2ch
   3. Stereo width (L != R RMS difference, side channel RMS, correlation)
-  4. Non-silent ambience presence in speech gaps (between lines/words from timings.json)
-  5. Cue density & per-shot coverage (fails if < 25 total SFX/foley cues OR any shot has 0 cues AND no ambience)
-  6. Caption/TTS alignment check (`display_text` tokens vs `timings.json` words per line)
+  4. Non-silent ambience/music presence in speech gaps (between lines/words from timings.json)
+  5. Restrained cue density (min_cues <= total_cues AND cues_per_sec <= max_cues_per_sec, 0 unresolved, no shots lacking both SFX & ambience)
+  6. CC0/user license verification for library files (from mix_cue_report.json)
+  7. Caption/TTS alignment check (`display_text` tokens vs `timings.json` words per line)
 
 CLI:
-  python3 engine/qa_audio_audit.py --audio <mix_final.wav> --timings <timings.json> --episode <episode.json> [--cue-report <mix_cue_report.json>] [--out-json <report.json>]
+  python3 engine/qa_audio_audit.py --audio <mix_final.wav> --timings <timings.json> --episode <episode.json> [--cue-report <mix_cue_report.json>] [--min-cues 10] [--max-cues-per-sec 1.5] [--out-json <report.json>]
 """
 
 from __future__ import annotations
@@ -159,24 +160,37 @@ def _check_cue_density(
     episode: dict[str, Any],
     timings: dict[str, Any],
     cue_report: dict[str, Any] | None,
-    min_total_cues: int = 25,
+    duration_s: float,
+    min_total_cues: int = 10,
+    max_cues_per_sec: float = 1.5,
 ) -> dict[str, Any]:
+    dur = max(0.1, float(duration_s))
     if cue_report is not None:
         total_cues = int(cue_report.get("total_cues", 0))
+        cues_per_sec = round(total_cues / dur, 3)
         unresolved = cue_report.get("unresolved_cues", [])
         shots = cue_report.get("shots", [])
         empty_shots = [s["id"] for s in shots if int(s.get("cue_count", 0)) == 0 and not s.get("ambience")]
-        dry_shots = [s["id"] for s in shots if int(s.get("cue_count", 0)) == 0]
+        quiet_shots = [s["id"] for s in shots if int(s.get("cue_count", 0)) == 0]
         return {
             "source": "cue_report",
             "total_cues": total_cues,
+            "cues_per_sec": cues_per_sec,
             "min_required": min_total_cues,
+            "max_cues_per_sec": max_cues_per_sec,
+            "cc0_cue_count": int(cue_report.get("cc0_cue_count", 0)),
+            "procedural_cue_count": int(cue_report.get("procedural_cue_count", 0)),
             "unresolved_count": len(unresolved),
             "unresolved_cues": unresolved,
             "shots_checked": len(shots),
-            "dry_shots_no_sfx": dry_shots,
+            "quiet_shots_no_spot_sfx": quiet_shots,
             "empty_shots_no_sfx_or_amb": empty_shots,
-            "pass": (total_cues >= min_total_cues and len(empty_shots) == 0 and len(unresolved) == 0),
+            "pass": (
+                total_cues >= min_total_cues
+                and cues_per_sec <= max_cues_per_sec
+                and len(empty_shots) == 0
+                and len(unresolved) == 0
+            ),
         }
 
     # Fallback: count directly from episode.json
@@ -184,9 +198,8 @@ def _check_cue_density(
     shots_ep = episode.get("shots", [])
     top_cues = episode.get("sfx_cues", [])
     total = len(top_cues)
-    shot_counts: dict[str, int] = {}
     empty_shots = []
-    dry_shots = []
+    quiet_shots = []
     for sh in shots_ep:
         sid = sh.get("id", "?")
         cnt = len(sh.get("sfx_cues", []))
@@ -195,21 +208,44 @@ def _check_cue_density(
         if sl and el:
             s_lines = {ln["id"] for ln in timings.get("lines", []) if float(ln["start"]) >= float(sl["start"]) - 0.01 and float(ln["end"]) <= float(el["end"]) + 0.01}
             cnt += sum(1 for c in top_cues if c.get("line_id") in s_lines)
-        shot_counts[sid] = cnt
         if cnt == 0:
-            dry_shots.append(sid)
+            quiet_shots.append(sid)
             if not sh.get("ambience") and not sh.get("set"):
                 empty_shots.append(sid)
 
+    cues_per_sec = round(total / dur, 3)
     return {
         "source": "episode_json",
         "total_cues": total,
+        "cues_per_sec": cues_per_sec,
         "min_required": min_total_cues,
+        "max_cues_per_sec": max_cues_per_sec,
         "unresolved_count": 0,
         "shots_checked": len(shots_ep),
-        "dry_shots_no_sfx": dry_shots,
+        "quiet_shots_no_spot_sfx": quiet_shots,
         "empty_shots_no_sfx_or_amb": empty_shots,
-        "pass": (total >= min_total_cues and len(empty_shots) == 0),
+        "pass": (
+            total >= min_total_cues
+            and cues_per_sec <= max_cues_per_sec
+            and len(empty_shots) == 0
+        ),
+    }
+
+
+def _check_license(cue_report: dict[str, Any] | None) -> dict[str, Any]:
+    if cue_report is None:
+        return {"source": "none", "license_verified": True, "library_files_count": 0, "issues": [], "pass": True}
+    issues = cue_report.get("license_issues", [])
+    lib_files = cue_report.get("library_files_used", [])
+    verified = bool(cue_report.get("license_verified", len(issues) == 0)) and len(issues) == 0
+    return {
+        "source": "mix_cue_report",
+        "license_verified": verified,
+        "library_files_count": len(lib_files),
+        "music_tracks_used": cue_report.get("music_tracks_used", []),
+        "ambience_files_used": cue_report.get("ambience_files_used", []),
+        "issues": issues,
+        "pass": verified,
     }
 
 
@@ -218,7 +254,8 @@ def audit_audio(
     timings_path: Path,
     episode_path: Path,
     cue_report_path: Path | None = None,
-    min_cues: int = 25,
+    min_cues: int = 10,
+    max_cues_per_sec: float = 1.5,
 ) -> dict[str, Any]:
     data, sr = sf.read(audio_path, dtype="float32")
     timings = json.loads(timings_path.read_text(encoding="utf-8"))
@@ -231,6 +268,7 @@ def audit_audio(
     elif (audio_path.parent / "mix_cue_report.json").exists():
         cue_report = json.loads((audio_path.parent / "mix_cue_report.json").read_text(encoding="utf-8"))
 
+    dur_s = data.shape[0] / sr
     is_stereo = (data.ndim == 2 and data.shape[1] == 2)
     finite_ok = bool(np.all(np.isfinite(data)))
     clip_count = int(np.sum(np.abs(data) >= 0.999))
@@ -260,11 +298,15 @@ def audit_audio(
 
     ebur = _measure_ebur128(audio_path, data, sr)
     lufs_ok = bool(-15.5 <= ebur["integrated_lufs"] <= -12.5)
-    tp_ok = bool(ebur["true_peak_dbtp"] <= -1.0)
+    tp_ok = bool(ebur["true_peak_dbtp"] <= -1.2)
     lra_ok = bool(ebur["lra_lu"] <= 12.0)
 
     gap_info = _check_gap_ambience(data, sr, timings)
-    cue_info = _check_cue_density(episode, timings, cue_report, min_total_cues=min_cues)
+    cue_info = _check_cue_density(
+        episode, timings, cue_report, duration_s=dur_s,
+        min_total_cues=min_cues, max_cues_per_sec=max_cues_per_sec,
+    )
+    license_info = _check_license(cue_report)
     align_info = _check_alignment(episode, timings)
 
     failures: list[str] = []
@@ -277,7 +319,7 @@ def audit_audio(
     if not lufs_ok:
         failures.append(f"lufs_out_of_range({ebur['integrated_lufs']} vs -14±1.5)")
     if not tp_ok:
-        failures.append(f"true_peak_exceeded({ebur['true_peak_dbtp']} dBTP > -1.0)")
+        failures.append(f"true_peak_exceeded({ebur['true_peak_dbtp']} dBTP > -1.2)")
     if not lra_ok:
         failures.append(f"lra_too_high({ebur['lra_lu']} LU > 12.0)")
     if not gap_info["non_silent"]:
@@ -285,10 +327,14 @@ def audit_audio(
     if not cue_info["pass"]:
         if cue_info["total_cues"] < min_cues:
             failures.append(f"low_cue_density({cue_info['total_cues']} < {min_cues})")
+        if cue_info["cues_per_sec"] > max_cues_per_sec:
+            failures.append(f"sfx_clutter_too_dense({cue_info['cues_per_sec']}/s > {max_cues_per_sec}/s)")
         if cue_info["empty_shots_no_sfx_or_amb"]:
             failures.append(f"empty_shots({cue_info['empty_shots_no_sfx_or_amb']})")
         if cue_info.get("unresolved_count", 0) > 0:
             failures.append(f"unresolved_cues({cue_info['unresolved_count']})")
+    if not license_info["pass"]:
+        failures.append(f"license_issues({len(license_info['issues'])})")
     if not align_info["pass"]:
         bad = [m["line_id"] for m in align_info["mismatches"]]
         failures.append(f"tts_display_mismatch({bad})")
@@ -297,7 +343,7 @@ def audit_audio(
     return {
         "verdict": verdict,
         "audio_file": str(audio_path),
-        "duration_s": round(data.shape[0] / sr, 3),
+        "duration_s": round(dur_s, 3),
         "sample_rate": sr,
         "finite_ok": finite_ok,
         "sample_peak_dbfs": sample_peak_db,
@@ -307,18 +353,20 @@ def audit_audio(
         "stereo": stereo_info,
         "gap_ambience": gap_info,
         "cue_density": cue_info,
+        "license_check": license_info,
         "tts_alignment": align_info,
         "failures": failures,
     }
 
 
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Earl Studio strict audio QA auditor")
+    ap = argparse.ArgumentParser(description="Earl Studio audio QA auditor (Relaxed & Fitting Standard)")
     ap.add_argument("--audio", required=True, help="Path to mix_final.wav")
     ap.add_argument("--timings", required=True, help="Path to timings.json")
     ap.add_argument("--episode", required=True, help="Path to episode.json")
     ap.add_argument("--cue-report", default=None, help="Optional path to mix_cue_report.json")
-    ap.add_argument("--min-cues", type=int, default=25, help="Minimum required SFX/foley cues")
+    ap.add_argument("--min-cues", type=int, default=10, help="Minimum required SFX/foley cues")
+    ap.add_argument("--max-cues-per-sec", type=float, default=1.5, help="Maximum allowed SFX cues per second (anti-clutter cap)")
     ap.add_argument("--out-json", default=None, help="Optional path to write audit JSON report")
     args = ap.parse_args()
 
@@ -328,6 +376,7 @@ def main() -> None:
         episode_path=Path(args.episode).resolve(),
         cue_report_path=Path(args.cue_report).resolve() if args.cue_report else None,
         min_cues=args.min_cues,
+        max_cues_per_sec=args.max_cues_per_sec,
     )
     if args.out_json:
         Path(args.out_json).resolve().write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")

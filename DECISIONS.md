@@ -279,3 +279,9 @@ Every meaningful user prompt, design choice, improvement, bugfix, and gate trans
 
 ## DP-018 — Freesound CC0 people & action SFX expansion
 Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction packs + 13 `sfx/*` packs for throws, slaps, glass, dishes, phone, coins, stingers, risers, heartbeat, clock). Total library: 55 packs / 537 files (~59 MB). Every folder has a `README.md` with source, license, and where-to-use guide; `_freesound_sources.json` logs every clip. Mixer hook-up (library first, generated fallback) is next.
+
+## DP-019 — Relaxed & Fitting CC0 Audio Hook-Up + M7 One-Shot Replicability Lock
+- Wired `assets/audio/` CC0 library into `engine/sfx_and_mix.py` via `assets/audio/cue_map.json` with license verification (`_sources.json` + `_freesound_sources.json`), safe resampling/trimming/fading, unbroken music track merging, and softened fallback ambience.
+- Decluttered EP01 Part 1 from **92 → 24 cues** (`3.67 → 0.96 cues/sec`, `-74%`), using unbroken `sad_emotional_piano/piano_20loop.ogg` + `crickets_1.mp3` + 19 verified CC0 files (`-14.0 LUFS`, `-1.2 dBTP`, `0` clips, QA `PASS`).
+- Updated `engine/qa_audio_audit.py` to enforce `max_cues_per_sec=1.5` anti-clutter cap and CC0 license verification.
+- Created `design-system/ONE_SHOT_EPISODE_BLUEPRINT.md` and updated `AGENT_RULES.md`, `HANDOVER.md`, `STYLE_BIBLE.md`, `USER_ITERATION_HISTORY.md`, `AUDIO_SFX_AND_MIX_GUIDE.md`, `QA_ARCHITECTURE_CHECKER_PROTOCOL.md`, and `templates/qa_report_template.md` for one-shot cross-genre replicability.

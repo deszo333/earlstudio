@@ -434,132 +434,87 @@ def synth_ambience(env_name: str, duration: float, sr: int = SAMPLE_RATE, seed: 
     buf = np.zeros((n, 2), dtype=np.float32)
 
     if env_name == "house_interior":
-        # Warm interior room tone + distant muffled murmur + 1 Hz wall clock tick-tock
-        room_l = _lp(_brown_noise(n, rng), 270.0, sr) * 0.14
-        room_r = _lp(_brown_noise(n, rng), 255.0, sr) * 0.14
-        air_l = _bp(_pink_noise(n, rng), 180.0, 620.0, sr) * 0.032
-        air_r = _bp(_pink_noise(n, rng), 195.0, 650.0, sr) * 0.032
+        # Warm quiet interior room tone (no distracting loud clock tick)
+        room_l = _lp(_brown_noise(n, rng), 230.0, sr) * 0.14
+        room_r = _lp(_brown_noise(n, rng), 220.0, sr) * 0.14
+        air_l = _bp(_pink_noise(n, rng), 160.0, 520.0, sr) * 0.024
+        air_r = _bp(_pink_noise(n, rng), 175.0, 540.0, sr) * 0.024
         buf[:, 0] += room_l + air_l
         buf[:, 1] += room_r + air_r
-        # Distant muffled TV/murmur (slowly modulated warm bandpass noise)
-        m_mod = 0.5 + 0.5 * np.sin(2.0 * math.pi * 0.55 * t) * np.sin(2.0 * math.pi * 2.1 * t)
-        murmur = _bp(_pink_noise(n, rng), 260.0, 740.0, sr) * m_mod * 0.022
-        buf += _to_stereo(murmur, pan=0.45)
-        _add_clock_ticks(buf, sr, period_s=1.0, pan=-0.38, gain=0.11, heavy=False)
 
     elif env_name == "street_night":
-        # Sweeping night breeze + stereo crickets + electric wire hum + distant city wash
-        sway = 0.65 + 0.35 * np.sin(2.0 * math.pi * 0.18 * t + 0.5)
-        sway_r = 0.65 + 0.35 * np.sin(2.0 * math.pi * 0.21 * t + 1.4)
-        buf[:, 0] += _bp(_pink_noise(n, rng), 190.0, 720.0, sr) * sway * 0.10
-        buf[:, 1] += _bp(_pink_noise(n, rng), 210.0, 760.0, sr) * sway_r * 0.10
-        # Distant city wash
-        wash = _lp(_brown_noise(n, rng), 360.0, sr) * 0.09
-        buf += _to_stereo(wash, pan=-0.12, width_ms=6.0, sr=sr)
-        # Subtle overhead electric hum
-        hum = (np.sin(2.0 * math.pi * 60.0 * t) * 0.55 + np.sin(2.0 * math.pi * 120.0 * t) * 0.28).astype(np.float32)
-        buf += _to_stereo(hum * 0.018, pan=0.35)
-        _add_cricket_chirps(buf, sr, rng, density=1.1, gain=0.072)
+        # Gentle night air wash + very soft distant crickets
+        sway = 0.70 + 0.30 * np.sin(2.0 * math.pi * 0.16 * t + 0.5)
+        sway_r = 0.70 + 0.30 * np.sin(2.0 * math.pi * 0.19 * t + 1.4)
+        buf[:, 0] += _bp(_pink_noise(n, rng), 180.0, 620.0, sr) * sway * 0.09
+        buf[:, 1] += _bp(_pink_noise(n, rng), 195.0, 650.0, sr) * sway_r * 0.09
+        wash = _lp(_brown_noise(n, rng), 300.0, sr) * 0.08
+        buf += _to_stereo(wash, pan=-0.10, width_ms=6.0, sr=sr)
+        _add_cricket_chirps(buf, sr, rng, density=0.65, gain=0.028)
 
     elif env_name == "office_workplace":
-        # Fluorescent 120 Hz buzz + HVAC AC hiss + muted stereo background keyboards
-        buzz = (
-            np.sin(2.0 * math.pi * 120.0 * t) * 0.55
-            + np.sin(2.0 * math.pi * 240.0 * t) * 0.26
-            + np.sin(2.0 * math.pi * 360.0 * t) * 0.12
-        ).astype(np.float32)
-        buf += _to_stereo(buzz * 0.032, pan=0.0, width_ms=2.5, sr=sr)
-        ac_l = _bp(_pink_noise(n, rng), 220.0, 1250.0, sr) * 0.085
-        ac_r = _bp(_pink_noise(n, rng), 240.0, 1320.0, sr) * 0.085
+        # Calm soft HVAC room air (no harsh 120Hz fluorescent buzz or busy keyboard spam)
+        ac_l = _bp(_pink_noise(n, rng), 190.0, 880.0, sr) * 0.075
+        ac_r = _bp(_pink_noise(n, rng), 205.0, 920.0, sr) * 0.075
         buf[:, 0] += ac_l
         buf[:, 1] += ac_r
-        # Sub rumble of building air ducts
-        buf += _to_stereo(_lp(_brown_noise(n, rng), 130.0, sr) * 0.08, 0.0)
-        _add_bg_keyboards(buf, sr, rng, gain=0.055)
+        buf += _to_stereo(_lp(_brown_noise(n, rng), 130.0, sr) * 0.09, 0.0)
 
     elif env_name == "study_dining":
-        # Warm home tone + rhythmic electric stand fan blade-pass whir + soft evening crickets outside
-        room_l = _lp(_brown_noise(n, rng), 250.0, sr) * 0.11
-        room_r = _lp(_brown_noise(n, rng), 265.0, sr) * 0.11
+        # Warm quiet home tone + gentle stand fan air hum
+        room_l = _lp(_brown_noise(n, rng), 230.0, sr) * 0.12
+        room_r = _lp(_brown_noise(n, rng), 240.0, sr) * 0.12
         buf[:, 0] += room_l
         buf[:, 1] += room_r
-        # Stand fan blade-pass whir (~28 Hz AM noise + gentle pan oscillation!)
-        blade_am = 0.72 + 0.28 * np.sin(2.0 * math.pi * 28.0 * t)
-        osc_pan = np.sin(2.0 * math.pi * 0.22 * t)
-        fan_raw = _bp(_pink_noise(n, rng), 140.0, 720.0, sr) * blade_am * 0.095
-        fan_motor = np.sin(2.0 * math.pi * 60.0 * t) * 0.015 + np.sin(2.0 * math.pi * 120.0 * t) * 0.008
-        fan = (fan_raw + fan_motor).astype(np.float32)
-        buf[:, 0] += fan * (0.75 - 0.25 * osc_pan)
-        buf[:, 1] += fan * (0.75 + 0.25 * osc_pan)
-        _add_cricket_chirps(buf, sr, rng, density=0.6, gain=0.028)
+        fan_raw = _bp(_pink_noise(n, rng), 140.0, 560.0, sr) * 0.055
+        buf += _to_stereo(fan_raw, 0.0, width_ms=4.0, sr=sr)
 
     elif env_name == "pawnshop":
-        # Enclosed small shop tone + faint AC hum + heavier slow clock tick + muffled street bleed
-        box_l = _lp(_brown_noise(n, rng), 240.0, sr) * 0.13
-        box_r = _lp(_brown_noise(n, rng), 225.0, sr) * 0.13
+        # Quiet enclosed small shop room tone + faint muffled exterior air
+        box_l = _lp(_brown_noise(n, rng), 220.0, sr) * 0.13
+        box_r = _lp(_brown_noise(n, rng), 210.0, sr) * 0.13
         buf[:, 0] += box_l
         buf[:, 1] += box_r
-        ac = _bp(_pink_noise(n, rng), 180.0, 680.0, sr) * 0.055
-        hum = (np.sin(2.0 * math.pi * 60.0 * t) * 0.5 + np.sin(2.0 * math.pi * 180.0 * t) * 0.18).astype(np.float32) * 0.02
-        buf += _to_stereo(ac + hum, pan=0.25, width_ms=3.0, sr=sr)
-        # Muffled exterior street bleed behind glass
-        bleed = _lp(_pink_noise(n, rng), 260.0, sr) * (0.55 + 0.45 * np.sin(2.0 * math.pi * 0.15 * t)) * 0.045
-        buf += _to_stereo(bleed, pan=-0.55)
-        _add_clock_ticks(buf, sr, period_s=1.22, pan=0.42, gain=0.125, heavy=True)
+        ac = _bp(_pink_noise(n, rng), 170.0, 560.0, sr) * 0.038
+        buf += _to_stereo(ac, pan=0.18, width_ms=3.0, sr=sr)
 
     elif env_name == "mall_store":
-        # Bright airy retail wash + formant-filtered soft crowd murmur + gentle upbeat muzak chime pulse
-        air_l = _bp(_pink_noise(n, rng), 420.0, 3200.0, sr) * 0.052
-        air_r = _bp(_pink_noise(n, rng), 450.0, 3400.0, sr) * 0.052
+        # Soft airy retail room wash + faint warm crowd murmur (no cheesy FM muzak)
+        air_l = _bp(_pink_noise(n, rng), 280.0, 1800.0, sr) * 0.042
+        air_r = _bp(_pink_noise(n, rng), 300.0, 1900.0, sr) * 0.042
         buf[:, 0] += air_l
         buf[:, 1] += air_r
-        # Soft crowd murmur (vowel formants ~550Hz and ~1150Hz)
-        c_mod_l = 0.55 + 0.45 * np.sin(2.0 * math.pi * 0.9 * t) * np.cos(2.0 * math.pi * 0.37 * t)
-        c_mod_r = 0.55 + 0.45 * np.sin(2.0 * math.pi * 0.78 * t + 1.1) * np.cos(2.0 * math.pi * 0.41 * t)
-        mur_l = (_bp(_pink_noise(n, rng), 380, 820, sr) * 0.6 + _bp(_pink_noise(n, rng), 900, 1750, sr) * 0.3) * c_mod_l * 0.068
-        mur_r = (_bp(_pink_noise(n, rng), 400, 860, sr) * 0.6 + _bp(_pink_noise(n, rng), 950, 1820, sr) * 0.3) * c_mod_r * 0.068
+        c_mod_l = 0.65 + 0.35 * np.sin(2.0 * math.pi * 0.65 * t)
+        c_mod_r = 0.65 + 0.35 * np.sin(2.0 * math.pi * 0.58 * t + 1.1)
+        mur_l = _bp(_pink_noise(n, rng), 320, 720, sr) * c_mod_l * 0.040
+        mur_r = _bp(_pink_noise(n, rng), 340, 760, sr) * c_mod_r * 0.040
         buf[:, 0] += mur_l
         buf[:, 1] += mur_r
-        _add_mall_muzak(buf, sr, gain=0.068)
 
     elif env_name == "house_porch":
-        # Cool sweeping night breeze + crickets + porch lantern hum + subtle night drizzle
-        breeze_l = 0.58 + 0.42 * np.sin(2.0 * math.pi * 0.24 * t)
-        breeze_r = 0.58 + 0.42 * np.sin(2.0 * math.pi * 0.27 * t + 1.3)
-        buf[:, 0] += _bp(_pink_noise(n, rng), 210.0, 880.0, sr) * breeze_l * 0.105
-        buf[:, 1] += _bp(_pink_noise(n, rng), 230.0, 920.0, sr) * breeze_r * 0.105
-        # Subtle lantern ballast hum
-        lantern = (np.sin(2.0 * math.pi * 120.0 * t) * 0.4 + np.sin(2.0 * math.pi * 240.0 * t) * 0.16).astype(np.float32) * 0.018
-        buf += _to_stereo(lantern, pan=0.4)
-        # Subtle night drizzle wash + occasional tiny water drops
-        drizzle = _bp(_pink_noise(n, rng), 1800.0, 6800.0, sr) * 0.024
-        buf += _to_stereo(drizzle, 0.0, width_ms=8.0, sr=sr)
-        n_drops = max(2, int(duration * 3.5))
-        for _ in range(n_drops):
-            dt_pos = float(rng.uniform(0.02, max(0.03, duration - 0.05)))
-            dn = int(0.018 * sr)
-            lt = np.linspace(0.0, 0.018, dn, endpoint=False, dtype=np.float32)
-            f_drop = float(rng.uniform(1600, 3200))
-            drop = np.sin(2.0 * math.pi * (f_drop * (1.0 + 0.35 * lt / 0.018)) * lt) * _env_ad(dn, 0.05, 18.0)
-            _add_at(buf, _to_stereo(drop, float(rng.uniform(-0.8, 0.8))), dt_pos, sr, 0.035)
-        _add_cricket_chirps(buf, sr, rng, density=0.95, gain=0.068)
+        # Cool gentle night breeze + soft distant crickets
+        breeze_l = 0.65 + 0.35 * np.sin(2.0 * math.pi * 0.20 * t)
+        breeze_r = 0.65 + 0.35 * np.sin(2.0 * math.pi * 0.23 * t + 1.3)
+        buf[:, 0] += _bp(_pink_noise(n, rng), 190.0, 720.0, sr) * breeze_l * 0.095
+        buf[:, 1] += _bp(_pink_noise(n, rng), 205.0, 760.0, sr) * breeze_r * 0.095
+        _add_cricket_chirps(buf, sr, rng, density=0.60, gain=0.028)
 
     else:
         return synth_ambience("house_interior", duration, sr=sr, seed=seed)
 
     target_rms = {
-        "house_interior": 0.072,
-        "street_night": 0.074,
-        "office_workplace": 0.078,
-        "study_dining": 0.074,
-        "pawnshop": 0.068,
-        "mall_store": 0.078,
-        "house_porch": 0.066,
-    }.get(env_name, 0.072)
+        "house_interior": 0.048,
+        "street_night": 0.052,
+        "office_workplace": 0.050,
+        "study_dining": 0.048,
+        "pawnshop": 0.046,
+        "mall_store": 0.050,
+        "house_porch": 0.048,
+    }.get(env_name, 0.048)
     cur_rms = float(np.sqrt(np.mean(buf ** 2)))
     if cur_rms > 1e-6:
-        buf = buf * _clamp(target_rms / cur_rms, 0.25, 4.0)
-    return _sanitize_audio(_fade_edges(buf, sr, 0.02, 0.02), max_peak=0.85)
+        buf = buf * _clamp(target_rms / cur_rms, 0.20, 3.5)
+    return _sanitize_audio(_fade_edges(buf, sr, 0.04, 0.04), max_peak=0.75)
 
 
 # ---------------------------------------------------------------------------
@@ -1894,6 +1849,205 @@ def _master_loudnorm(raw_wav: Path, final_wav: Path, sr: int, target_i: float = 
 
 
 # ---------------------------------------------------------------------------
+# CC0 Audio Library Loader, License Guard & Cue Map Support
+# ---------------------------------------------------------------------------
+
+def _find_repo_root(start: Path | None = None) -> Path:
+    candidates = []
+    if start is not None:
+        candidates.append(start.resolve())
+    candidates.append(Path(__file__).resolve().parent.parent)
+    candidates.append(Path.cwd().resolve())
+    for base in candidates:
+        for p in (base, *base.parents):
+            if (p / "assets" / "audio").is_dir():
+                return p
+    return Path(__file__).resolve().parent.parent
+
+
+def _load_cc0_manifest(repo_root: Path) -> tuple[set[str], set[str]]:
+    """Return (verified_oga_pack_relpaths, verified_freesound_file_relpaths)."""
+    audio_root = repo_root / "assets" / "audio"
+    oga_packs: set[str] = set()
+    fs_files: set[str] = set()
+
+    src_p = audio_root / "_sources.json"
+    if src_p.exists():
+        try:
+            for item in json.loads(src_p.read_text(encoding="utf-8")):
+                lic = str(item.get("license", "")).upper()
+                if "CC0" in lic or "PUBLIC DOMAIN" in lic:
+                    kind = str(item.get("kind", "")).strip()
+                    folder = str(item.get("folder", "")).strip()
+                    if kind and folder:
+                        oga_packs.add(f"{kind}/{folder}")
+        except Exception as exc:
+            print(f"[LICENSE WARN] Failed parsing _sources.json: {exc}", flush=True)
+
+    fs_p = audio_root / "_freesound_sources.json"
+    if fs_p.exists():
+        try:
+            for item in json.loads(fs_p.read_text(encoding="utf-8")):
+                kind = str(item.get("kind", "")).strip()
+                folder = str(item.get("folder", "")).strip()
+                for fobj in item.get("files", []):
+                    fname = str(fobj.get("file", "")).strip()
+                    if kind and folder and fname:
+                        fs_files.add(f"{kind}/{folder}/{fname}")
+        except Exception as exc:
+            print(f"[LICENSE WARN] Failed parsing _freesound_sources.json: {exc}", flush=True)
+
+    return oga_packs, fs_files
+
+
+def _verify_audio_license(path: Path, repo_root: Path, oga_packs: set[str], fs_files: set[str]) -> tuple[bool, str]:
+    """Check whether `path` is a verified CC0 library asset or explicit user asset."""
+    audio_root = (repo_root / "assets" / "audio").resolve()
+    p_res = path.resolve()
+    try:
+        rel = p_res.relative_to(audio_root)
+    except ValueError:
+        return False, "outside_assets_audio"
+
+    parts = rel.parts
+    if not parts:
+        return False, "invalid_path"
+    if parts[0] == "user":
+        return True, "user"
+    if len(parts) >= 3:
+        pack_key = f"{parts[0]}/{parts[1]}"
+        file_key = f"{parts[0]}/{parts[1]}/{parts[2]}"
+        if file_key in fs_files:
+            return True, "cc0_freesound"
+        if pack_key in oga_packs:
+            return True, "cc0_opengameart"
+    return False, "unlisted_in_cc0_manifest"
+
+
+def _load_cue_map(repo_root: Path) -> dict[str, Any]:
+    cm_p = repo_root / "assets" / "audio" / "cue_map.json"
+    if not cm_p.exists():
+        return {}
+    try:
+        return json.loads(cm_p.read_text(encoding="utf-8"))
+    except Exception as exc:
+        print(f"[CUE_MAP WARN] Could not read {cm_p}: {exc}", flush=True)
+        return {}
+
+
+def _trim_silence_stereo(sig: np.ndarray, thresh_db: float = -42.0, pad_samples: int = 220) -> np.ndarray:
+    if sig.shape[0] < 32:
+        return sig
+    thr = 10.0 ** (thresh_db / 20.0)
+    env = np.max(np.abs(sig), axis=1) if sig.ndim == 2 else np.abs(sig)
+    idx = np.where(env > thr)[0]
+    if idx.size == 0:
+        return sig
+    s = max(0, int(idx[0]) - pad_samples)
+    e = min(sig.shape[0], int(idx[-1]) + pad_samples + 1)
+    return sig[s:e]
+
+
+def _decode_audio_ffmpeg(path: Path, sr: int = SAMPLE_RATE) -> np.ndarray:
+    """Decode any audio file (OGG/MP3/WAV/etc.) to stereo float32 PCM via ffmpeg."""
+    proc = subprocess.run(
+        [
+            "ffmpeg", "-v", "error", "-i", str(path),
+            "-ar", str(sr), "-ac", "2",
+            "-f", "f32le", "-acodec", "pcm_f32le",
+            "pipe:1",
+        ],
+        capture_output=True,
+        check=True,
+    )
+    arr = np.frombuffer(proc.stdout, dtype=np.float32)
+    if arr.size == 0:
+        return np.zeros((64, 2), dtype=np.float32)
+    n_frames = arr.size // 2
+    return arr[: n_frames * 2].reshape(n_frames, 2).copy()
+
+
+def _load_audio_clip(
+    path: Path,
+    sr: int = SAMPLE_RATE,
+    target_dur: float | None = None,
+    loop: bool = False,
+    trim_silence: bool = False,
+    max_dur: float | None = None,
+    fade_in_s: float = 0.008,
+    fade_out_s: float = 0.03,
+    lp_hz: float | None = None,
+    target_rms: float | None = None,
+    target_peak: float = 0.85,
+) -> np.ndarray:
+    """Load, resample to 44.1kHz stereo, optionally trim/loop/LPF, fade edges, and safely normalize."""
+    try:
+        data, sr_in = sf.read(str(path), dtype="float32", always_2d=True)
+        if data.shape[1] == 1:
+            data = np.repeat(data, 2, axis=1)
+        elif data.shape[1] > 2:
+            data = data[:, :2]
+        if sr_in != sr and data.shape[0] > 4:
+            g = math.gcd(int(sr_in), int(sr))
+            data = signal.resample_poly(data, sr // g, int(sr_in) // g, axis=0).astype(np.float32)
+    except Exception:
+        data = _decode_audio_ffmpeg(path, sr=sr)
+
+    data = np.nan_to_num(data, nan=0.0, posinf=0.0, neginf=0.0).astype(np.float32)
+    if trim_silence:
+        data = _trim_silence_stereo(data)
+
+    if max_dur is not None and max_dur > 0:
+        max_n = max(64, int(round(max_dur * sr)))
+        if data.shape[0] > max_n:
+            data = data[:max_n]
+
+    if target_dur is not None and target_dur > 0:
+        want_n = max(64, int(round(target_dur * sr)))
+        if loop and data.shape[0] > 16:
+            xf = min(int(0.4 * sr), data.shape[0] // 4, want_n // 4)
+            out = data.copy()
+            while out.shape[0] < want_n + xf:
+                if xf > 8:
+                    ramp_out = (0.5 + 0.5 * np.cos(np.linspace(0.0, math.pi, xf, dtype=np.float32)))[:, None]
+                    ramp_in = (0.5 - 0.5 * np.cos(np.linspace(0.0, math.pi, xf, dtype=np.float32)))[:, None]
+                    overlap = out[-xf:] * ramp_out + data[:xf] * ramp_in
+                    out = np.concatenate([out[:-xf], overlap, data[xf:]], axis=0)
+                else:
+                    out = np.concatenate([out, data], axis=0)
+            data = out[:want_n]
+        elif data.shape[0] < want_n:
+            pad = np.zeros((want_n - data.shape[0], 2), dtype=np.float32)
+            data = np.concatenate([data, pad], axis=0)
+        else:
+            data = data[:want_n]
+
+    if lp_hz is not None and float(lp_hz) > 80.0 and data.shape[0] > 32:
+        data = _lp(data, float(lp_hz), sr, order=2)
+
+    if target_rms is not None and target_rms > 0:
+        cur_rms = float(np.sqrt(np.mean(data ** 2)))
+        if cur_rms > 1e-6:
+            data = data * _clamp(target_rms / cur_rms, 0.08, 4.0)
+    else:
+        pk = float(np.max(np.abs(data))) if data.size else 0.0
+        if pk > 1e-6:
+            data = data * (target_peak / pk)
+
+    return _sanitize_audio(_fade_edges(data, sr, fade_in_s, fade_out_s), max_peak=0.90)
+
+
+def _resolve_spec_path(spec_file: str, repo_root: Path, episode_dir: Path) -> Path:
+    p = Path(spec_file)
+    if p.is_absolute():
+        return p
+    cand_repo = repo_root / p
+    if cand_repo.exists():
+        return cand_repo
+    return episode_dir / p
+
+
+# ---------------------------------------------------------------------------
 # Main 4-Bus Mix Engine
 # ---------------------------------------------------------------------------
 
@@ -1905,6 +2059,11 @@ def mix_audio(
     out_path: Path | None = None,
     cue_report_path: Path | None = None,
 ) -> Path:
+    repo_root = _find_repo_root(episode_dir)
+    oga_packs, fs_files = _load_cc0_manifest(repo_root)
+    cue_map = _load_cue_map(repo_root)
+    audio_cfg = episode.get("audio", {}) if isinstance(episode.get("audio"), dict) else {}
+
     out_dir = episode_dir / "out" / "audio"
     vo_file = Path(vo_path) if vo_path else (out_dir / "voiceover.wav")
     final_p = Path(out_path) if out_path else (out_dir / "mix_final.wav")
@@ -1923,13 +2082,12 @@ def mix_audio(
     n = vo_bus.shape[0]
     dur = n / sr
 
-    # Smooth VO activity envelope for intelligent ducking
+    # Smooth VO activity envelope for gentle ducking
     vo_mono_abs = np.abs(vo_bus[:, 0])
     win_duck = max(1, int(0.06 * sr))
     vo_env = np.convolve(vo_mono_abs, np.ones(win_duck, dtype=np.float32) / win_duck, mode="same")
     is_vo = (vo_env > 0.015).astype(np.float32)
-    # Smooth attack/release curve
-    rel_win = max(1, int(0.18 * sr))
+    rel_win = max(1, int(0.24 * sr))
     vo_act = np.convolve(is_vo, np.ones(rel_win, dtype=np.float32) / rel_win, mode="same")
     vo_act = np.clip(vo_act * 1.15, 0.0, 1.0)
 
@@ -1938,15 +2096,106 @@ def mix_audio(
     line_map = {lt["id"]: lt for lt in timings.get("lines", [])}
     words = timings.get("words", [])
 
-    # Bus 2: Dynamic Music Score (cross-faded 0.45s between music_mood states)
-    music_segs = [(sh["start"], sh["end"], sh["music_mood"]) for sh in shots]
-    music_bus = _build_crossfaded_bed(music_segs, n, sr, fade_s=0.45, synth_fn=synth_music_mood)
+    license_issues: list[dict[str, Any]] = []
+    library_files_used: set[str] = set()
+    music_tracks_used: list[dict[str, Any]] = []
+    ambience_files_used: list[dict[str, Any]] = []
+    clip_cache: dict[str, np.ndarray] = {}
 
-    # Bus 3: Layered Scene Ambience Beds (cross-faded 180ms seamlessly)
+    def _rel_display(p: Path) -> str:
+        try:
+            return str(p.resolve().relative_to(repo_root.resolve()))
+        except ValueError:
+            return str(p)
+
+    # Bus 2: Music Score (prefer curated CC0 tracks, merge identical consecutive tracks into one smooth performance)
+    music_map = cue_map.get("music", {}) if isinstance(cue_map.get("music"), dict) else {}
+    ep_music_override = episode.get("music_track") or audio_cfg.get("music_track")
+    music_mood_segs = [(sh["start"], sh["end"], sh["music_mood"]) for sh in shots]
+
+    def _resolve_music_entry(mood: str) -> dict[str, Any] | None:
+        if ep_music_override:
+            if isinstance(ep_music_override, dict):
+                return ep_music_override
+            return {"file": str(ep_music_override), "gain": float(audio_cfg.get("music_track_gain", 0.95)), "lp_hz": 4800}
+        entry = music_map.get(mood) or music_map.get("default")
+        return entry if isinstance(entry, dict) else None
+
+    # Resolve each shot to its track key (file path if CC0 verified, else procedural mood)
+    resolved_music_segs: list[tuple[float, float, str]] = []
+    resolved_music_specs: dict[str, dict[str, Any]] = {}
+    for s, e, mood in music_mood_segs:
+        entry = _resolve_music_entry(mood)
+        used_key = f"proc:{mood}"
+        if entry and entry.get("file"):
+            cand = _resolve_spec_path(str(entry["file"]), repo_root, episode_dir)
+            if cand.exists():
+                ok, src_tag = _verify_audio_license(cand, repo_root, oga_packs, fs_files)
+                if ok:
+                    used_key = f"file:{cand.resolve()}"
+                    resolved_music_specs[used_key] = {"path": cand, "entry": entry, "source": src_tag}
+                    library_files_used.add(_rel_display(cand))
+                else:
+                    msg = f"rejected unverified music file: {cand} ({src_tag})"
+                    print(f"[LICENSE WARN] {msg}", flush=True)
+                    license_issues.append({"bus": "music", "file": _rel_display(cand), "reason": src_tag})
+        resolved_music_segs.append((s, e, used_key))
+
+    def _render_music_key(key: str, seg_dur: float, seg_sr: int, seg_seed: int) -> np.ndarray:
+        if key in resolved_music_specs:
+            info = resolved_music_specs[key]
+            p: Path = info["path"]
+            ent = info["entry"]
+            g = float(ent.get("gain", 0.95))
+            lp_hz = ent.get("lp_hz", 4800)
+            clip = _load_audio_clip(
+                p, sr=seg_sr, target_dur=seg_dur, loop=True,
+                trim_silence=False, fade_in_s=0.55, fade_out_s=0.95,
+                lp_hz=lp_hz, target_rms=0.115 * g,
+            )
+            rel_p = _rel_display(p)
+            if not any(m["file"] == rel_p for m in music_tracks_used):
+                music_tracks_used.append({"file": rel_p, "source": info["source"], "dur_s": round(seg_dur, 2)})
+            return clip
+        mood_name = key.replace("proc:", "", 1)
+        return synth_music_mood(mood_name, seg_dur, sr=seg_sr, seed=seg_seed)
+
+    music_bus = _build_crossfaded_bed(resolved_music_segs, n, sr, fade_s=0.80, synth_fn=_render_music_key)
+    # Gentle overall fade-in & fade-out on music bus so start/end feel relaxed and intentional
+    music_bus = _fade_edges(music_bus, sr, fade_in_s=min(0.65, dur * 0.1), fade_out_s=min(1.25, dur * 0.15))
+
+    # Bus 3: Layered Scene Ambience Beds (quiet, warm, smooth crossfades)
+    amb_map = cue_map.get("ambience", {}) if isinstance(cue_map.get("ambience"), dict) else {}
     amb_segs = [(sh["start"], sh["end"], sh["ambience"]) for sh in shots]
-    amb_bus = _build_crossfaded_bed(amb_segs, n, sr, fade_s=0.18, synth_fn=synth_ambience)
 
-    # Bus 4: Stereo Spot SFX & Foley with calibrated synthetic room IR reverb
+    def _render_amb_key(env_name: str, seg_dur: float, seg_sr: int, seg_seed: int) -> np.ndarray:
+        entry = amb_map.get(env_name)
+        if isinstance(entry, dict) and entry.get("file"):
+            cand = _resolve_spec_path(str(entry["file"]), repo_root, episode_dir)
+            if cand.exists():
+                ok, src_tag = _verify_audio_license(cand, repo_root, oga_packs, fs_files)
+                if ok:
+                    g = float(entry.get("gain", 0.45))
+                    lp_hz = entry.get("lp_hz", 3600)
+                    clip = _load_audio_clip(
+                        cand, sr=seg_sr, target_dur=seg_dur, loop=True,
+                        trim_silence=False, fade_in_s=0.18, fade_out_s=0.18,
+                        lp_hz=lp_hz, target_rms=0.052 * g,
+                    )
+                    rel_p = _rel_display(cand)
+                    library_files_used.add(rel_p)
+                    if not any(a["file"] == rel_p and a["ambience"] == env_name for a in ambience_files_used):
+                        ambience_files_used.append({"ambience": env_name, "file": rel_p, "source": src_tag})
+                    return clip
+                else:
+                    print(f"[LICENSE WARN] rejected unverified ambience file: {cand} ({src_tag})", flush=True)
+                    license_issues.append({"bus": "ambience", "file": _rel_display(cand), "reason": src_tag})
+        return synth_ambience(env_name, seg_dur, sr=seg_sr, seed=seg_seed)
+
+    amb_bus = _build_crossfaded_bed(amb_segs, n, sr, fade_s=0.35, synth_fn=_render_amb_key)
+
+    # Bus 4: Stereo Spot SFX & Foley (prefer curated CC0 files via cue_map.json or explicit cue["file"])
+    sfx_map = cue_map.get("sfx", {}) if isinstance(cue_map.get("sfx"), dict) else {}
     sfx_by_space: dict[str, np.ndarray] = {}
     resolved_cues: list[dict[str, Any]] = []
     unresolved_cues: list[dict[str, Any]] = []
@@ -1958,12 +2207,52 @@ def mix_audio(
                 return sh["ambience"]
         return shots[-1]["ambience"] if shots else "house_interior"
 
+    def _load_sfx_from_spec(spec: dict[str, Any], cue_idx: int, pan: float, pitch: float, req_dur: float | None = None) -> tuple[np.ndarray, str, str] | None:
+        files: list[str] = []
+        if spec.get("variants") and isinstance(spec["variants"], list):
+            files = [str(x) for x in spec["variants"] if x]
+        elif spec.get("file"):
+            files = [str(spec["file"])]
+        if not files:
+            return None
+        chosen = files[cue_idx % len(files)]
+        cand = _resolve_spec_path(chosen, repo_root, episode_dir)
+        if not cand.exists():
+            return None
+        ok, src_tag = _verify_audio_license(cand, repo_root, oga_packs, fs_files)
+        if not ok:
+            print(f"[LICENSE WARN] rejected unverified SFX file: {cand} ({src_tag})", flush=True)
+            license_issues.append({"bus": "sfx", "file": _rel_display(cand), "reason": src_tag})
+            return None
+        max_dur = req_dur if req_dur is not None else spec.get("max_dur")
+        lp_hz = spec.get("lp_hz")
+        trim = bool(spec.get("trim_silence", True))
+        cache_key = f"{cand.resolve()}|{max_dur}|{lp_hz}|{trim}"
+        if cache_key not in clip_cache:
+            clip_cache[cache_key] = _load_audio_clip(
+                cand, sr=sr, target_dur=None, loop=False,
+                trim_silence=trim, max_dur=float(max_dur) if max_dur else None,
+                fade_in_s=0.008, fade_out_s=0.04,
+                lp_hz=float(lp_hz) if lp_hz else None, target_peak=0.84,
+            )
+        clip = clip_cache[cache_key].copy()
+        spec_gain = float(spec.get("gain", 1.0))
+        clip = clip * spec_gain
+        if abs(pan) > 0.01:
+            clip = _to_stereo(clip, pan, sr=sr)
+        if abs(pitch - 1.0) >= 0.01:
+            clip = _pitch_shift_simple(clip, pitch)
+        rel_p = _rel_display(cand)
+        library_files_used.add(rel_p)
+        return _sanitize_audio(clip, max_peak=0.88), src_tag, rel_p
+
     def _queue_cue(cue: dict[str, Any], shot_ctx: dict[str, Any] | None, idx: int) -> None:
         ctype = str(cue.get("type", "")).strip()
-        if not ctype:
+        if not ctype and not cue.get("file"):
             return
-        canon = SFX_ALIASES.get(ctype, ctype)
-        if canon not in SFX_REGISTRY:
+        canon = SFX_ALIASES.get(ctype, ctype) if ctype else "custom_file"
+        has_mapped_sfx = (canon in sfx_map) or (ctype in sfx_map) or bool(cue.get("file"))
+        if not has_mapped_sfx and canon not in SFX_REGISTRY:
             unresolved_cues.append({"type": ctype, "reason": "unknown_sfx_type", "shot": shot_ctx["id"] if shot_ctx else None})
             return
 
@@ -2008,29 +2297,48 @@ def mix_audio(
         if ts >= dur:
             return
 
-        gain = float(cue.get("gain", 0.5))
+        gain = float(cue.get("gain", 0.32))
         pan = float(cue.get("pan", 0.0))
         pitch = float(cue.get("pitch", 1.0))
         space = str(cue.get("space") or (shot_ctx["ambience"] if shot_ctx else _space_for_time(ts)))
-        reverb_wet = float(cue.get("reverb", ROOM_REVERB_WET.get(space, 0.15)))
+        reverb_wet = float(cue.get("reverb", ROOM_REVERB_WET.get(space, 0.14)))
 
-        gen_kw: dict[str, Any] = {}
-        for k in ("dur", "count", "surface", "enter_end"):
-            if k in cue and cue[k] is not None:
-                gen_kw[k] = cue[k]
+        source_kind = "procedural_fallback"
+        source_file: str | None = None
+        clip: np.ndarray | None = None
 
-        clip = synth_sfx(canon, sr=sr, seed=1000 + idx * 73 + int(ts * 100), pitch=pitch, pan=pan, **gen_kw)
+        # 1) Explicit file field on cue
+        if cue.get("file"):
+            loaded = _load_sfx_from_spec(cue, idx, pan=pan, pitch=pitch, req_dur=cue.get("dur"))
+            if loaded is not None:
+                clip, source_kind, source_file = loaded
+        # 2) Curated CC0 cue_map.json mapping
+        if clip is None:
+            spec = sfx_map.get(ctype) or sfx_map.get(canon)
+            if isinstance(spec, dict):
+                loaded = _load_sfx_from_spec(spec, idx, pan=pan, pitch=pitch, req_dur=cue.get("dur"))
+                if loaded is not None:
+                    clip, source_kind, source_file = loaded
+        # 3) Procedural fallback ONLY when no curated CC0 file is mapped
+        if clip is None:
+            gen_kw: dict[str, Any] = {}
+            for k in ("dur", "count", "surface", "enter_end"):
+                if k in cue and cue[k] is not None:
+                    gen_kw[k] = cue[k]
+            clip = synth_sfx(canon, sr=sr, seed=1000 + idx * 73 + int(ts * 100), pitch=pitch, pan=pan, **gen_kw)
+
         if space not in sfx_by_space:
             sfx_by_space[space] = np.zeros((n, 2), dtype=np.float32)
         _add_at(sfx_by_space[space], clip, ts, sr, gain=gain)
 
-        if canon in ("shock_stinger", "boom", "door_slam", "slam"):
-            if gain >= 0.55:
-                impact_drop_times.append(ts)
+        if canon in ("shock_stinger", "boom", "door_slam", "slam") and gain >= 0.42:
+            impact_drop_times.append(ts)
 
         resolved_cues.append({
             "type": canon,
-            "requested_type": ctype,
+            "requested_type": ctype or canon,
+            "source": source_kind,
+            "file": source_file,
             "time": round(ts, 4),
             "dur": round(clip.shape[0] / sr, 4),
             "gain": round(gain, 3),
@@ -2050,11 +2358,9 @@ def mix_audio(
         })
 
     cue_idx = 0
-    # Top-level legacy cues
     for cue in episode.get("sfx_cues", []):
         _queue_cue(cue, None, cue_idx)
         cue_idx += 1
-    # Per-shot cues
     for sh in shots:
         for cue in sh.get("sfx_cues", []):
             _queue_cue(cue, sh, cue_idx)
@@ -2063,33 +2369,37 @@ def mix_audio(
     # Convolve each space bucket with its calibrated room IR reverb and sum to SFX bus
     sfx_bus = np.zeros((n, 2), dtype=np.float32)
     for space, sp_buf in sfx_by_space.items():
-        wet = ROOM_REVERB_WET.get(space, 0.15)
+        wet = ROOM_REVERB_WET.get(space, 0.14)
         sfx_bus += _apply_room_reverb(sp_buf, space, wet=wet, sr=sr)
 
-    # Brief dramatic pre-impact music breath drop before big shock hits
+    # Subtle gentle pre-impact music breath drop before big impact moments
     pre_drop = np.ones(n, dtype=np.float32)
     for imp_t in impact_drop_times:
-        d_s = max(0, int((imp_t - 0.14) * sr))
+        d_s = max(0, int((imp_t - 0.16) * sr))
         d_e = min(n, int(imp_t * sr))
         if d_e > d_s:
-            ramp = np.linspace(1.0, 0.35, d_e - d_s, dtype=np.float32)
+            ramp = np.linspace(1.0, 0.55, d_e - d_s, dtype=np.float32)
             pre_drop[d_s:d_e] = np.minimum(pre_drop[d_s:d_e], ramp)
-    # Smooth powerdown fade-out if blackout shot ends with powerdown
     for rc in resolved_cues:
         if rc["type"] == "powerdown" and rc["time"] >= dur - 1.5:
             f0 = max(0, int(rc["time"] * sr))
             if f0 < n:
-                fade = np.linspace(1.0, 0.12, n - f0, dtype=np.float32)
+                fade = np.linspace(1.0, 0.15, n - f0, dtype=np.float32)
                 pre_drop[f0:] = np.minimum(pre_drop[f0:], fade)
 
-    # Dynamic ducking: Music breathes in gaps, tucks cleanly under VO; Ambience stays alive & natural
-    music_duck = (0.34 * (1.0 - vo_act) + 0.14 * vo_act) * pre_drop
-    amb_duck = 0.42 * (1.0 - vo_act) + 0.22 * vo_act
+    # Relaxed, warm ducking: VO leads clearly, emotional piano sits softly underneath, ambience stays gentle
+    music_gap_g = float(audio_cfg.get("music_gap_gain", 0.30))
+    music_vo_g = float(audio_cfg.get("music_vo_gain", 0.15))
+    amb_gap_g = float(audio_cfg.get("ambience_gap_gain", 0.28))
+    amb_vo_g = float(audio_cfg.get("ambience_vo_gain", 0.15))
+    sfx_bus_g = float(audio_cfg.get("sfx_bus_gain", 0.40))
 
-    # Subtle soft limiting on individual buses before summing (calibrated so VO leads on phone speakers)
-    music_out = _soft_limit(music_bus * music_duck[:, None], ceiling=0.65, knee=0.45)
-    amb_out = _soft_limit(amb_bus * amb_duck[:, None], ceiling=0.50, knee=0.35)
-    sfx_out = _soft_limit(sfx_bus * 0.48, ceiling=0.72, knee=0.48)
+    music_duck = (music_gap_g * (1.0 - vo_act) + music_vo_g * vo_act) * pre_drop
+    amb_duck = amb_gap_g * (1.0 - vo_act) + amb_vo_g * vo_act
+
+    music_out = _soft_limit(music_bus * music_duck[:, None], ceiling=0.55, knee=0.38)
+    amb_out = _soft_limit(amb_bus * amb_duck[:, None], ceiling=0.40, knee=0.28)
+    sfx_out = _soft_limit(sfx_bus * sfx_bus_g, ceiling=0.65, knee=0.42)
 
     mix_stereo = vo_bus * 1.00 + music_out + amb_out + sfx_out
     mix_stereo = _soft_limit(mix_stereo, ceiling=0.94, knee=0.72)
@@ -2111,6 +2421,9 @@ def mix_audio(
             "cues": [c["type"] for c in sh_cues],
         })
 
+    cc0_cue_count = sum(1 for c in resolved_cues if str(c.get("source", "")).startswith("cc0"))
+    proc_cue_count = sum(1 for c in resolved_cues if c.get("source") == "procedural_fallback")
+
     cue_report = {
         "episode_id": episode.get("id"),
         "audio_file": final_p.name,
@@ -2118,9 +2431,17 @@ def mix_audio(
         "sample_rate": sr,
         "channels": 2,
         "total_cues": len(resolved_cues),
+        "cues_per_sec": round(len(resolved_cues) / max(dur, 0.1), 3),
+        "cc0_cue_count": cc0_cue_count,
+        "procedural_cue_count": proc_cue_count,
+        "music_tracks_used": music_tracks_used,
+        "ambience_files_used": ambience_files_used,
+        "library_files_used": sorted(library_files_used),
+        "license_issues": license_issues,
+        "license_verified": len(license_issues) == 0,
         "unresolved_cues": unresolved_cues,
         "ambience_segments": [{"start": round(s, 3), "end": round(e, 3), "ambience": k} for s, e, k in amb_segs],
-        "music_segments": [{"start": round(s, 3), "end": round(e, 3), "music_mood": k} for s, e, k in music_segs],
+        "music_segments": [{"start": round(s, 3), "end": round(e, 3), "music_mood": k} for s, e, k in music_mood_segs],
         "shots": shot_reports,
         "cues": sorted(resolved_cues, key=lambda c: c["time"]),
         "loudnorm_pass1": loud_meta,
@@ -2128,8 +2449,9 @@ def mix_audio(
     report_p.write_text(json.dumps(cue_report, indent=2, ensure_ascii=False), encoding="utf-8")
 
     print(
-        f"[MIX] {final_p.name}: {dur:.2f}s stereo 4-bus | {len(resolved_cues)} SFX cues | "
-        f"{len(amb_segs)} amb segs | {len(music_segs)} moods | manifest={report_p.name}",
+        f"[MIX] {final_p.name}: {dur:.2f}s stereo 4-bus | {len(resolved_cues)} SFX cues "
+        f"({cc0_cue_count} CC0, {proc_cue_count} proc) | {len(music_tracks_used)} CC0 music track(s) | "
+        f"license_ok={len(license_issues) == 0} | manifest={report_p.name}",
         flush=True,
     )
     return final_p

@@ -1,6 +1,7 @@
 # Earl Studio — Universal Style Bible (A-Tier Masterpiece Standard)
 
-> **Status:** **LOCKED (`r6_v4` + Masterpiece v4 Bar)** — Updated `2026-12-25` (`DP-015`).
+> **Status:** **LOCKED (`r6_v4` + Masterpiece v4 Bar)** — Updated `2026-12-25` (`DP-015`–`DP-018`).
+> **One-Shot Master Playbook:** [`design-system/ONE_SHOT_EPISODE_BLUEPRINT.md`](./ONE_SHOT_EPISODE_BLUEPRINT.md)
 > **Machine-Readable Tokens:** [`design-system/tokens.json`](./tokens.json)
 > **Prompt & Critique History:** [`design-system/USER_ITERATION_HISTORY.md`](./USER_ITERATION_HISTORY.md)
 
@@ -52,7 +53,7 @@ Every character, room, exterior street, prop, vehicle, VFX element, sound cue, a
 1. **NO literal thought / memory bubbles.** Show internal memories, guilt, or dreams visually through real cutaways, close-ups, lighting shifts, props, and character acting — never floating comic/3D thought bubbles over heads.
 2. **NO continuous camera shake / idle handheld jitter.** Cameras glide smoothly; ONLY genuine physical impacts (door slam, thrown duffel thud, sudden rage punch) may invoke `getImpactShake(kind, localT, dur)` with a fast decaying envelope (`<= 0.35s`), returning exact `0` otherwise.
 3. **NO static PowerPoint slides.** Every set runs `group.userData.updateAmbient(t, rawU)` and every character follows JT-animation principles ([`guides/ANIMATION_AND_ACTING_GUIDE.md`](./guides/ANIMATION_AND_ACTING_GUIDE.md)).
-4. **NO hollow 6-beep audio.** Every video mixes a 4-bus stereo soundtrack with cross-faded location ambience, surface-matched footsteps, physical foley, dynamic music mood arc, and `-14 LUFS` mastering ([`guides/AUDIO_SFX_AND_MIX_GUIDE.md`](./guides/AUDIO_SFX_AND_MIX_GUIDE.md)).
+4. **NO hollow 6-beep audio AND NO frantic/random SFX clutter.** Follow the **Relaxed & Fitting Audio Mandate** (`DP-017`/`DP-018`): less is more — every cue must match a visible action or genuine emotional beat. Always prefer curated **CC0 recordings** from [`assets/audio/`](../assets/audio/README.md) (`people/`, `sfx/`, `ambience/`, `music/`) over harsh procedural synths, paired with gentle mood-matched ducked music, subtle stereo ambience, and `-14 LUFS` mastering ([`guides/AUDIO_SFX_AND_MIX_GUIDE.md`](./guides/AUDIO_SFX_AND_MIX_GUIDE.md)).
 
 ---
 
@@ -77,9 +78,10 @@ Every character, room, exterior street, prop, vehicle, VFX element, sound cue, a
 
 ## 7. Mandatory Companion Guides (All Enforced Together)
 
+- [`ONE_SHOT_EPISODE_BLUEPRINT.md`](./ONE_SHOT_EPISODE_BLUEPRINT.md) — **Read first** before any episode (pre-build thinking pass, 6-genre matrix, visual checklist, relaxed CC0 audio mandate, exact CLI pipeline).
 - [`guides/ENVIRONMENT_AND_ARCHITECTURE_GUIDE.md`](./guides/ENVIRONMENT_AND_ARCHITECTURE_GUIDE.md) — Architectural shells, mandatory ceilings, PBR textures, grounded props, living ambient motion.
 - [`guides/ANIMATION_AND_ACTING_GUIDE.md`](./guides/ANIMATION_AND_ACTING_GUIDE.md) — JT-animation 6 principles, articulated `r6_v4` rig, foot-slide prevention, pure `t`-driven acting, camera discipline.
-- [`guides/AUDIO_SFX_AND_MIX_GUIDE.md`](./guides/AUDIO_SFX_AND_MIX_GUIDE.md) — 4-bus stereo mix, 7 ambience beds, surface footsteps, 30+ foley cues, word-anchored timing, `-14 LUFS`.
+- [`guides/AUDIO_SFX_AND_MIX_GUIDE.md`](./guides/AUDIO_SFX_AND_MIX_GUIDE.md) — 4-bus stereo mix, CC0 audio library priority, ambience beds, `-14 LUFS`.
 - [`guides/QA_ARCHITECTURE_CHECKER_PROTOCOL.md`](./guides/QA_ARCHITECTURE_CHECKER_PROTOCOL.md) — Doubtful adversarial QA checker, automated checks, start/mid/end full-res visual inspection, F–A+ blocking rubric.
 - [`guides/PACING_GUIDE.md`](./guides/PACING_GUIDE.md) — `21–34s` retention sweet spot, frame-0 hook, `2–3s` resets, `0.10–0.20s` breath pauses.
 - [`guides/NEW_ASSET_GUIDE.md`](./guides/NEW_ASSET_GUIDE.md) · [`guides/CHARACTER_ARCHETYPE_GUIDE.md`](./guides/CHARACTER_ARCHETYPE_GUIDE.md) · [`guides/BOSS_AND_MONSTER_GUIDE.md`](./guides/BOSS_AND_MONSTER_GUIDE.md).

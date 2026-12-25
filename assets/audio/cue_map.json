@@ -1,0 +1,271 @@
+{
+  "_comment": "Curated CC0 audio cue map for Earl Studio (relaxed & fitting default). Procedural synthesis is fallback only.",
+  "music": {
+    "default": {
+      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
+      "gain": 0.95,
+      "lp_hz": 4800
+    },
+    "tense_memory": {
+      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
+      "gain": 0.95,
+      "lp_hz": 4800
+    },
+    "melancholy": {
+      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
+      "gain": 0.95,
+      "lp_hz": 4800
+    },
+    "time_skip": {
+      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
+      "gain": 0.95,
+      "lp_hz": 4800
+    },
+    "grinding": {
+      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
+      "gain": 0.92,
+      "lp_hz": 4600
+    },
+    "warm_hope": {
+      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
+      "gain": 0.95,
+      "lp_hz": 5200
+    },
+    "somber_loss": {
+      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
+      "gain": 0.95,
+      "lp_hz": 4800
+    },
+    "payday_bright": {
+      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
+      "gain": 0.95,
+      "lp_hz": 5200
+    },
+    "omen": {
+      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
+      "gain": 0.95,
+      "lp_hz": 4600
+    },
+    "rage": {
+      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
+      "gain": 1.0,
+      "lp_hz": 5000
+    },
+    "tragic_cliff": {
+      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
+      "gain": 0.95,
+      "lp_hz": 4500
+    },
+    "contemplation": {
+      "file": "assets/audio/music/sad_contemplation/contemplation.mp3",
+      "gain": 0.90,
+      "lp_hz": 4800
+    },
+    "chill": {
+      "file": "assets/audio/music/chill_loopable/a_chill_fever_0.mp3",
+      "gain": 0.85,
+      "lp_hz": 5000
+    },
+    "music_box": {
+      "file": "assets/audio/music/sad_music_box/musicbox3_sad_tune.ogg",
+      "gain": 0.85,
+      "lp_hz": 5000
+    },
+    "courtroom_tense": {
+      "file": "assets/audio/music/tense_courtroom/courtroom_0.ogg",
+      "gain": 0.85,
+      "lp_hz": 4500
+    }
+  },
+  "ambience": {
+    "street_night": {
+      "file": "assets/audio/ambience/crickets_night/crickets_1.mp3",
+      "gain": 0.42,
+      "lp_hz": 3800
+    },
+    "house_porch": {
+      "file": "assets/audio/ambience/crickets_night/crickets_1.mp3",
+      "gain": 0.38,
+      "lp_hz": 3600
+    }
+  },
+  "sfx": {
+    "door_creak": {
+      "file": "assets/audio/sfx/creaky_door/creaky_door_hinge.wav",
+      "max_dur": 0.85,
+      "gain": 0.72,
+      "lp_hz": 3200,
+      "trim_silence": true
+    },
+    "door_open": {
+      "file": "assets/audio/sfx/wood_metal_foley/door_open_01.ogg",
+      "max_dur": 0.9,
+      "gain": 0.85,
+      "lp_hz": 4000,
+      "trim_silence": true
+    },
+    "door_latch": {
+      "file": "assets/audio/sfx/wood_metal_foley/lock_open_01.ogg",
+      "max_dur": 0.55,
+      "gain": 0.72,
+      "lp_hz": 4200,
+      "trim_silence": true
+    },
+    "door_slam": {
+      "variants": [
+        "assets/audio/sfx/wood_metal_foley/wood_slam_01.ogg",
+        "assets/audio/sfx/wood_metal_foley/wood_slam_02.ogg"
+      ],
+      "max_dur": 0.95,
+      "gain": 0.92,
+      "lp_hz": 4200,
+      "trim_silence": true
+    },
+    "slam": {
+      "variants": [
+        "assets/audio/sfx/wood_metal_foley/wood_hit_02.ogg",
+        "assets/audio/sfx/impacts_breaking/bfh1_wood_hit_01.ogg"
+      ],
+      "max_dur": 0.65,
+      "gain": 0.85,
+      "lp_hz": 3600,
+      "trim_silence": true
+    },
+    "book_thud": {
+      "file": "assets/audio/sfx/wood_metal_foley/wood_close_01.ogg",
+      "max_dur": 0.55,
+      "gain": 0.75,
+      "lp_hz": 3200,
+      "trim_silence": true
+    },
+    "duffel_thump": {
+      "file": "assets/audio/sfx/impacts_breaking/bfh1_wood_hit_01.ogg",
+      "max_dur": 0.65,
+      "gain": 0.78,
+      "lp_hz": 2200,
+      "trim_silence": true
+    },
+    "laptop_slide": {
+      "file": "assets/audio/sfx/wood_metal_foley/wood_close_02.ogg",
+      "max_dur": 0.6,
+      "gain": 0.78,
+      "lp_hz": 3500,
+      "trim_silence": true
+    },
+    "stamp_thunk": {
+      "file": "assets/audio/sfx/wood_metal_foley/wood_hit_04.ogg",
+      "max_dur": 0.5,
+      "gain": 0.75,
+      "lp_hz": 3200,
+      "trim_silence": true
+    },
+    "footstep_wood": {
+      "variants": [
+        "assets/audio/sfx/footsteps/01_footstep_0.ogg",
+        "assets/audio/sfx/footsteps/02_footstep.ogg",
+        "assets/audio/sfx/footsteps/03_footstep.ogg"
+      ],
+      "max_dur": 0.35,
+      "gain": 0.68,
+      "lp_hz": 2600,
+      "trim_silence": true
+    },
+    "footstep_tile": {
+      "variants": [
+        "assets/audio/sfx/footsteps/02_footstep.ogg",
+        "assets/audio/sfx/footsteps/03_footstep.ogg",
+        "assets/audio/sfx/footsteps/04_footstep.ogg"
+      ],
+      "max_dur": 0.32,
+      "gain": 0.62,
+      "lp_hz": 3400,
+      "trim_silence": true
+    },
+    "footstep_pavement": {
+      "variants": [
+        "assets/audio/sfx/footsteps/01_footstep_0.ogg",
+        "assets/audio/sfx/footsteps/03_footstep.ogg",
+        "assets/audio/sfx/footsteps/04_footstep.ogg"
+      ],
+      "max_dur": 0.35,
+      "gain": 0.65,
+      "lp_hz": 2800,
+      "trim_silence": true
+    },
+    "footstep_mall": {
+      "variants": [
+        "assets/audio/sfx/footsteps/02_footstep.ogg",
+        "assets/audio/sfx/footsteps/04_footstep.ogg"
+      ],
+      "max_dur": 0.3,
+      "gain": 0.58,
+      "lp_hz": 3600,
+      "trim_silence": true
+    },
+    "cloth_rustle": {
+      "variants": [
+        "assets/audio/sfx/cloth_rustle_bag/568991_inventory_close.ogg",
+        "assets/audio/sfx/cloth_rustle_bag/568992_inventory_open.ogg"
+      ],
+      "max_dur": 0.75,
+      "gain": 0.68,
+      "lp_hz": 4200,
+      "trim_silence": true
+    },
+    "bag_crinkle": {
+      "variants": [
+        "assets/audio/sfx/cloth_rustle_bag/568992_inventory_open.ogg",
+        "assets/audio/sfx/cloth_rustle_bag/568991_inventory_close.ogg"
+      ],
+      "max_dur": 0.72,
+      "gain": 0.65,
+      "lp_hz": 4600,
+      "trim_silence": true
+    },
+    "coin_jingle": {
+      "variants": [
+        "assets/audio/sfx/money_coins/336576_coins_in_cloth_08_wav.ogg",
+        "assets/audio/sfx/money_coins/336580_coins_in_cloth_09_wav.ogg"
+      ],
+      "max_dur": 0.85,
+      "gain": 0.68,
+      "lp_hz": 6500,
+      "trim_silence": true
+    },
+    "shop_bell": {
+      "file": "assets/audio/sfx/phone/879797_shine_chime.ogg",
+      "max_dur": 1.1,
+      "gain": 0.52,
+      "lp_hz": 5500,
+      "trim_silence": true
+    },
+    "phone_chime": {
+      "file": "assets/audio/sfx/phone/777572_synthesized_phone_notification_sound.ogg",
+      "max_dur": 0.65,
+      "gain": 0.52,
+      "lp_hz": 4800,
+      "trim_silence": true
+    },
+    "sigh": {
+      "file": "assets/audio/people/sigh/427715_04_suspiro_ni_a_wav.ogg",
+      "max_dur": 1.1,
+      "gain": 0.62,
+      "lp_hz": 4200,
+      "trim_silence": true
+    },
+    "heartbeat": {
+      "file": "assets/audio/sfx/heartbeat/232481_rwheart_wav.ogg",
+      "max_dur": 1.35,
+      "gain": 0.65,
+      "lp_hz": 420,
+      "trim_silence": true
+    },
+    "shock_stinger": {
+      "file": "assets/audio/sfx/sting_dramatic_hit/578351_dissonant_piano_sting_2.ogg",
+      "max_dur": 1.25,
+      "gain": 0.62,
+      "lp_hz": 3400,
+      "trim_silence": true
+    }
+  }
+}

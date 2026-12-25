@@ -21,12 +21,14 @@
 | **2. Visible-Only Living Motion** | `qa_env_audit.py` (`t` vs `t + 0.35`) | `PASS / FAIL` | `staticSets: _`, `clockHandles: secondHand/minuteHand`, `hiddenMotesExcluded: yes/no` |
 | **3. Audio Mix, Loudness & Alignment** | `python3 engine/qa_audio_audit.py --audio <ep_dir>/out/audio/mix_final.wav --timings <ep_dir>/out/audio/timings.json --episode <ep_dir>/episode.json` | `PASS / FAIL` | `LUFS: _`, `TP: _ dBTP`, `LRA: _`, `cues: _`, `dryShots: _`, `ttsMismatches: _` |
 
-*(Execution rule: Run steps `1–3` locally in the VM. Full 24fps MP4 encoding runs exclusively on Google Colab L4 via `production/manifest.json` using static zero-edit `colab/runner.ipynb` with SwiftShader CPU-WebGL deterministic rendering.)*
+*(Execution rule: Run steps `1–3` locally in the VM. Full 24fps MP4 encoding runs exclusively on Google Colab via `production/manifest.json` with `quality.workers: "auto"` using static zero-edit `colab/runner.ipynb` (`DP-016` auto-scales GPU EGL/NVENC with SwiftShader/`libx264` fallback).)*
 
 ---
 
 ## 2. Locked Prohibition & Blind-Spot Checks (Zero Tolerance)
 
+- [ ] **Relaxed & Fitting Audio:** Audio is calm, cohesive, and free of random/unfitting SFX; curated **CC0 recordings** from `assets/audio/` preferred over harsh synths
+- [ ] **Blind-Agent Replicability:** A fresh blind agent reading only this repo ([`ONE_SHOT_EPISODE_BLUEPRINT.md`](../design-system/ONE_SHOT_EPISODE_BLUEPRINT.md)) could hit A-tier in a different genre
 - [ ] Zero pink tongues in `faces_v4.js` (`v4.2+`)
 - [ ] Zero literal thought / memory bubbles
 - [ ] Zero continuous idle camera shake (`getImpactShake()` punch-only `<= 0.35s`)

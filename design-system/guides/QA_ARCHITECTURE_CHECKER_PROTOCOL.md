@@ -58,17 +58,20 @@ A single `FAIL` below **immediately caps the score at `C` (or `F`) and blocks sh
 - [ ] Glossy vinyl `chunky_toy` look or heavy black cel outlines (`beveled_r6_anime`).
 
 ### F. Audio, Foley & Subtitles
-- [ ] Missing/silent location ambience bed, mono-only output, or dry shots with zero physical foley cues.
-- [ ] Missing surface-matched footsteps or mismatched action SFX (door slam, cloth whip, laptop slide, typing, etc.).
+- [ ] **Relaxed & Fitting Audio Gate:** *Is the audio calm, cohesive, and free of random/unfitting SFX?* Reject frantic/over-stuffed SFX clutter, harsh synth spam, or cues that do not match a visible action or genuine emotional beat. Prefer curated **CC0 recordings** from `assets/audio/` (`people/`, `sfx/`, `ambience/`, `music/`) over harsh procedural synths.
+- [ ] Missing/silent location ambience bed, mono-only output, or genuinely action-bearing shots missing fitting foley.
 - [ ] Clipping, `TP > -1.2 dBTP`, loudness outside `-14 ± 1.0 LUFS`, or `LRA > 9.0`.
 - [ ] Missing `earl_bold_gold_pop` styling, subtitle-word desync (`> ±50ms`), or **actor chin/mouth/key prop colliding with the `top: 66–80%` subtitle band**.
 - [ ] **Subtitle stroke-welding on long Tagalog words** — cap chunk length to **max 2 words if any word `>= 10` characters** (or widen `#caption-wrap` gap) so the `14px` outer stroke never welds words together (e.g., `NUNGNAGKATRABAHONA`).
+
+### G. Cross-Genre Replicability Gate
+- [ ] **Blind-Agent Test:** *Could a fresh blind agent read only this repo ([`ONE_SHOT_EPISODE_BLUEPRINT.md`](../ONE_SHOT_EPISODE_BLUEPRINT.md) + governance files) and hit A-tier in a different genre?* Flag any undocumented magic numbers, missing references, or episode-specific hacks that fail to generalize.
 
 ---
 
 ## 3. Mandatory Automated Audit Suite (Exact Execution Order)
 
-> **Local VM vs Google Colab L4 rule:** Run steps `1–3` below locally in the VM (`--stills-only --qa-strict`). Full 24fps MP4 encoding runs exclusively on **Google Colab L4** via `production/manifest.json` (static zero-edit `colab/runner.ipynb`, SwiftShader CPU-WebGL deterministic rendering).
+> **Local VM vs Google Colab rule (`DP-016`):** Run steps `1–3` below locally in the VM (`--stills-only --qa-strict`). Full 24fps MP4 encoding runs exclusively on **Google Colab** via `production/manifest.json` (`quality.workers: "auto"`, static zero-edit `colab/runner.ipynb`). `build_episode.py` auto-detects CPU/RAM/VRAM/NVENC (`--gpu auto`, `--encoder auto`, `--workers auto`) and falls back cleanly to SwiftShader + `libx264` on CPU-only machines.
 
 Run in exact order before manual frame review:
 

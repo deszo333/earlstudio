@@ -79,6 +79,11 @@
 - `sfx_and_mix.py` had only **6 mono synths** and zero ambience beds, footsteps, foley, or stereo width (`S03`, `S07`, `S12` were completely dry!).
 - Governance docs (`STYLE_BIBLE.md`, `tokens.json`, `README.md`, `HANDOVER.md`) were still pointing at obsolete `DP-003` dual-style drafts!
 
+### Phase 11 — Hardware Auto-Scaling, CC0 Audio Library & Relaxed Audio Mandate (`DP-016`–`DP-018`, `2026-12-25`)
+- **`DP-016` (Hardware Auto-Scaling Renderer):** Upgraded `engine/build_episode.py` to probe CPU/RAM/VRAM/NVENC (`--workers auto`, `--gpu auto`, `--encoder auto`), using GPU EGL + `h264_nvenc` when usable with SwiftShader + `libx264` fallback, and scaling workers to `min(CPU, RAM, VRAM)`. `production/manifest.json` uses `quality.workers: "auto"` while `colab/runner.ipynb` stays static zero-edit.
+- **`DP-017`–`DP-018` (55-Pack CC0 Audio Library):** Ingested verified **CC0 (public domain)** recordings via `tools/ingest_oga.py` (OpenGameArt) and `tools/ingest_freesound.py` (Freesound) — **55 packs / 537 files (~59 MB)** across `assets/audio/{people,sfx,ambience,music}/` with per-folder `README.md`, `_sources.json`, and `_freesound_sources.json`.
+- **New Audio Iteration Lesson (*Messy Audio → Relaxed & Fitting Audio*):** Over-packed, frantic procedural SFX (e.g., dense `92`-cue synth mixes) sound **messy, harsh, and distracting**. New locked rule: **less is more.** Never spam random SFX. Every cue must match a **visible action** or **genuine emotional beat**; prefer curated **CC0 recordings** from `assets/audio/` over harsh procedural synths, backed by gentle ducked music and subtle room ambience.
+
 ---
 
 ## 2. "Never Repeat These Mistakes" Anti-Pattern Table
@@ -93,18 +98,19 @@
 | 6 | Literal floating thought/memory bubbles | Over-literalizing script suggestions | Banned in `STYLE_BIBLE.md`; express memory/thought via visual cuts, lighting, and acting |
 | 7 | Continuous camera jitter/shaking | Applying handheld noise on every frame | Banned; only `getImpactShake()` decaying `<= 0.35s` punch on real physical impacts |
 | 8 | Glossy plastic characters or black outlines | Using `beveled_r6_anime` or `chunky_toy` defaults | Locked matte `r6_v4` (`roughness >= 0.88`, `metalness: 0.0`, `LatheGeometry` head) — automated check incl. glasses |
-| 9 | Hollow 6-beep mono audio / silent cuts | Relying on generic `whoosh`/`boom` only | 4-bus stereo engine (`VO + Music + Ambience + SFX/Foley`), 30+ procedural cues, word-anchored sync, `qa_audio_audit.py` |
+| 9 | Hollow 6-beep mono audio / silent cuts | Relying on generic `whoosh`/`boom` only | 4-bus stereo engine (`VO + Music + Ambience + SFX/Foley`), subtle ambience beds, `-14 LUFS`, `qa_audio_audit.py` |
 | 10 | Cropped actors / subtitle collisions / forehead hair z-fighting | Inspecting only a tiny contact sheet | Full-res `start`/`mid`/`end` individual still review + `actorNdc` subtitle-band check + Doubtful QA Reviewer blocking below **A** |
-| 11 | Asking user to edit Colab cells or leaving docs stale | Breaking repo contracts across turns | Static `colab/runner.ipynb`, control via `production/manifest.json`, keep `AGENT_RULES`/`HANDOVER`/`STYLE_BIBLE`/`registry.json` synced |
+| 11 | Asking user to edit Colab cells or leaving docs stale | Breaking repo contracts across turns | Static `colab/runner.ipynb`, control via `production/manifest.json` (`workers: "auto"`), keep `AGENT_RULES`/`HANDOVER`/`STYLE_BIBLE`/`registry.json` synced |
+| 12 | **Messy / frantic SFX clutter & harsh synth spam** | Over-filling timelines with dense procedural cues regardless of visible action | **Relaxed & Fitting Audio Mandate:** less is more; match cues strictly to visible actions/emotional beats; prefer **CC0 recordings** from `assets/audio/` over harsh synths |
 
 ---
 
 ## 3. Standing User Preferences & How Future Videos Automatically Inherit Them
 
-Every future episode starts automatically at **A-tier Masterpiece** because:
-1. [`AGENT_RULES.md`](../AGENT_RULES.md) forces **every** agent to read `STYLE_BIBLE.md`, `USER_ITERATION_HISTORY.md`, and all 4 Masterpiece guides **before writing a single line of scene/asset code**.
+Every future episode starts automatically at **A-tier Masterpiece** across **any genre** because:
+1. [`AGENT_RULES.md`](../AGENT_RULES.md) forces **every** agent to read [`ONE_SHOT_EPISODE_BLUEPRINT.md`](./ONE_SHOT_EPISODE_BLUEPRINT.md), `STYLE_BIBLE.md`, `USER_ITERATION_HISTORY.md`, and all Masterpiece guides **before writing a single line of scene/asset code**.
 2. [`tokens.json`](./tokens.json) machine-locks `active_style: "r6_v4"`, matte roughness `>= 0.88`, `zero_solid_colors: true`, `allow_pink_tongues: false`, `no_continuous_camera_shake: true`, `no_literal_thought_bubbles: true`, `-14 LUFS`, and `minimum_ship_grade: "A"`.
-3. Reusable engine modules (`pbr_textures.js`, `interior_sets_kit.js`, `detailed_city_kit.js`, `r6_v4.js`, `faces_v4.js`, `animator.js`, `story_fx.js`, `sfx_and_mix.py`) bake the bar directly into shared code instead of relying on prompt memory.
-4. Automated gates (`engine/qa_env_audit.py`, `engine/qa_audio_audit.py`, `engine/build_episode.py --qa-strict`) plus the adversarial **Doubtful QA Checker** (`guides/QA_ARCHITECTURE_CHECKER_PROTOCOL.md`) reject any C-tier regression before the user ever sees it.
-5. `colab/runner.ipynb` remains **static zero-edit**; future jobs simply update `production/manifest.json` and sync `main` → `production`.
+3. Reusable engine modules (`pbr_textures.js`, `interior_sets_kit.js`, `detailed_city_kit.js`, `r6_v4.js`, `faces_v4.js`, `animator.js`, `story_fx.js`, `sfx_and_mix.py`) and the 55-pack CC0 audio library (`assets/audio/`) bake the bar directly into shared assets instead of relying on prompt memory.
+4. Automated gates (`engine/qa_env_audit.py`, `engine/qa_audio_audit.py`, `engine/build_episode.py --qa-strict`) plus the adversarial **Doubtful QA Checker** (`guides/QA_ARCHITECTURE_CHECKER_PROTOCOL.md`) reject any C-tier regression — including noisy/unfitting audio — before the user ever sees it.
+5. `colab/runner.ipynb` remains **static zero-edit** with `DP-016` hardware auto-scaling (`quality.workers: "auto"`); future jobs simply update `production/manifest.json` and sync `main` → `production`.
 6. **Note on earlier verbatim wording:** Verbatim user quotes from `DP-014` and `DP-015` are preserved in full above (sourced from `ORIGINAL_REQUEST.md`). Earlier turns (`DP-001`–`DP-013`) are summarized accurately from `DECISIONS.md` where verbatim chat transcripts were not archived in-repo.
