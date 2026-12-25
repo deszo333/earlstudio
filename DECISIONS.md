@@ -221,4 +221,20 @@ Every meaningful user prompt, design choice, improvement, bugfix, and gate trans
   - Rewrote [`stories/ep01-pov-ng-anak/pt1/episode.json`](./stories/ep01-pov-ng-anak/pt1/episode.json) & [`engine/web/episodes/ep01_pt1_scene.js`](./engine/web/episodes/ep01_pt1_scene.js) into **16 rapid-fire living scenes** (`~1.6s` average per cut), bumped [`production/manifest.json`](./production/manifest.json) to `ep01-pov-ng-anak-pt1-v2`.
 - **Verification / Status:** Visually inspected all 16 panels on the 4×4 contact sheet across 2 QA passes (`0 console errors`), fixed door/cubicle blocking & bubble z-depth, and pushed to `main` & `production` ready for 1-tap Colab L4 render.
 
+---
+
+## DP-014 — Masterpiece v3 Polish: Clean v4.2 Mouths (No Tongues), Zero Camera Vibration, No Literal Bubbles, 3-Point Filmic Lighting & 48-Frame QA
+- **Date:** `2026-12-25 09:19 UTC`
+- **Prompt Category:** `Final Masterpiece Polish / Expressions / Cinematography / QA`
+- **Improvement Category:** `Visual Quality / Animation / Lighting / Bugfix`
+- **User Expressed:** Liked v2's living energy, but hated the goofy pink tongues, said the literal memory bubbles were too literal, noticed continuous camera shaking, missing/blocked faces, dark frames, and edge clipping. Asked for one final masterpiece run where every single frame is thoroughly detailed and spotless.
+- **Agent Interpretation & Actions:**
+  - Redrew [`engine/web/core/faces_v4.js`](./engine/web/core/faces_v4.js) (`v4.2`): removed ALL pink tongues; replaced with crisp classic white-teeth smiles (kept smiling even while talking), fierce gritted-teeth shout, clean dark-oval shock/talk mouths, and sparkling animated tears.
+  - Upgraded [`engine/web/core/story_fx.js`](./engine/web/core/story_fx.js): replaced continuous vibrating shake with `getImpactShake()` (**zero jitter** on normal shots, decaying 0.28s impact punch ONLY on slams/shouts); lowered flying-clothes trajectories below Tatay's face; added `buildAmbientMotes()`.
+  - Upgraded [`engine/web/environments/interior_sets_kit.js`](./engine/web/environments/interior_sets_kit.js): lowered office back divider for clean reverse close-ups, softened `monitorGlow` to eliminate forehead blue hotspot, and added a printed red `TUITION ₱ DUE TODAY` slip right beside Anak's keyboard.
+  - Upgraded [`engine/web/episodes/ep01_pt1_scene.js`](./engine/web/episodes/ep01_pt1_scene.js) & [`stories/ep01-pov-ng-anak/pt1/episode.json`](./stories/ep01-pov-ng-anak/pt1/episode.json): removed literal memory bubbles, added 3-point + cool rim + soft facial bounce lighting so night shots glow clearly, and re-directed all 16 cuts cleanly (`S01`–`S16`).
+  - Bumped [`production/manifest.json`](./production/manifest.json) to `ep01-pov-ng-anak-pt1-v3`.
+- **Verification / Status:** Visually inspected **48 keyframes** (`start`, `mid`, `end` across all 16 shots, `0 console errors`) + final surgical pass (`S05`, `S06`, `S07`, `S10`, `S13`). Pushed to `main` & `production`.
+
+
 

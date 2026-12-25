@@ -1,5 +1,5 @@
 {
-  "job_id": "ep01-pov-ng-anak-pt1-v2",
+  "job_id": "ep01-pov-ng-anak-pt1-v3",
   "branch": "production",
   "mode": "episode",
   "target": "stories/ep01-pov-ng-anak/pt1",
@@ -12,8 +12,8 @@
   },
   "voice_provider": "edge_tts_draft_fast",
   "subtitle_style": "earl_bold_gold_pop",
-  "output_drive_dir": "EarlStudio/outputs/ep01-pov-ng-anak-pt1-v2",
+  "output_drive_dir": "EarlStudio/outputs/ep01-pov-ng-anak-pt1-v3",
   "push_back_to_github": true,
-  "release_tag": "run-ep01-pt1-v2",
-  "notes": "EP01 Part 1 v2 — Full living short movie upgrade: 16 rapid-fire cuts (26.25s, 4.3 wps, zero dead pauses), 6 full-blown detailed sets, 10 distinct custom-dressed r6_v4 characters, procedural skeletal acting (animator.js), 3D memory bubbles, and mid-air flying clothes!"
+  "release_tag": "run-ep01-pt1-v3",
+  "notes": "EP01 Part 1 v3 MASTERPIECE: clean v4.2 faces (zero pink tongues!), smooth cinematic camera (zero idle vibration, decaying impact hits only), NO literal memory bubbles (pure filmic storytelling + printed tuition slip), 3-point + face bounce rim lighting, ambient dust motes, low-arc flying clothes, 16 verified cuts (48 keyframes checked, 0 errors)."
 }

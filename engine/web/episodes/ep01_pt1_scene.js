@@ -2,7 +2,7 @@ import * as THREE from '../vendor/three.module.js';
 import { RoundedBoxGeometry } from '../vendor/RoundedBoxGeometry.js';
 import { buildR6V4 } from '../archetypes/r6_v4.js';
 import { applyActionPose } from '../core/animator.js';
-import { buildMemoryBubble, buildFlyingClothesSystem, getCameraShake } from '../core/story_fx.js';
+import { buildFlyingClothesSystem, getImpactShake, buildAmbientMotes } from '../core/story_fx.js';
 import { buildDetailedCityStreet } from '../environments/detailed_city_kit.js';
 import {
   buildHouseInterior,
@@ -29,16 +29,26 @@ renderer.setPixelRatio(1);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
-renderer.toneMappingExposure = 1.06;
+renderer.toneMappingExposure = 1.12;
 
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(50, 1080 / 1920, 0.2, 180);
 
-const hemi = new THREE.HemisphereLight(0xa4b8e0, 0x3b3532, 0.95);
-const key = new THREE.DirectionalLight(0xffe6cc, 1.08);
+// 3-Point Filmic Lighting Rig (Hemisphere + Key + Soft Cool Rim + Facial Bounce Fill!)
+const hemi = new THREE.HemisphereLight(0xa4b8e0, 0x453b36, 1.05);
+const key = new THREE.DirectionalLight(0xffe6cc, 1.18);
 key.position.set(10, 16, 12);
 key.castShadow = true;
-scene.add(hemi, key);
+const rim = new THREE.DirectionalLight(0x8ec5ff, 0.65);
+rim.position.set(-10, 9, -12);
+const faceFill = new THREE.PointLight(0xffe8cc, 1.45, 16, 1.3);
+faceFill.position.set(0, 3.0, 2.2);
+scene.add(hemi, key, rim, faceFill);
+
+// Subtle filmic ambient dust motes for living depth across every shot!
+const motesWarm = buildAmbientMotes(26, 0xffe6b0, { x: 8, y: 4.5, z: 8 });
+const motesCool = buildAmbientMotes(24, 0xbae6fd, { x: 8, y: 4.5, z: 8 });
+scene.add(motesWarm, motesCool);
 
 // =========================================================================
 // 6 FULL-BLOWN DETAILED ENVIRONMENTS
@@ -58,7 +68,7 @@ const { fanBlades } = buildStudyDiningRoom(grpStudyDining);
 const { laptop, cashStack } = buildPawnshopInterior(grpPawnshop);
 buildMallStoreInterior(grpMallStore);
 
-// House Front Porch sits directly on the Detailed Night Street + Flying Clothes System!
+// House Front Porch sits directly on the Detailed Night Street + Low-Arc Flying Clothes!
 buildDetailedCityStreet(grpHousePorch);
 buildHouseFrontPorch(grpHousePorch);
 const flyingClothes = buildFlyingClothesSystem();
@@ -76,7 +86,7 @@ const allSets = {
 Object.values(allSets).forEach((g) => { g.visible = false; scene.add(g); });
 
 // =========================================================================
-// DISTINCT CUSTOM-DRESSED CAST (ALL DERIVED FROM LOCKED r6_v4!)
+// DISTINCT CUSTOM-DRESSED CAST (LOCKED r6_v4 + Clean v4.2 Mouths, Zero Tongues!)
 // =========================================================================
 const anakKid = buildR6V4('baby', 'shocked', {}, {
   scale: 0.76,
@@ -211,7 +221,7 @@ const actorMap = {
 Object.values(actorMap).forEach((c) => { c.visible = false; scene.add(c); });
 
 // =========================================================================
-// HAND-SOCKET PROPS (Attached directly to animated hands!)
+// HAND-SOCKET PROPS
 // =========================================================================
 function makePhoneProp() {
   const g = new THREE.Group();
@@ -248,16 +258,6 @@ anakBagR.visible = false;
 anakBagL.visible = false;
 anakCasual.userData.rig.handR.add(anakBagR);
 anakCasual.userData.rig.handL.add(anakBagL);
-
-// =========================================================================
-// 3D THOUGHT / MEMORY BUBBLES
-// =========================================================================
-const bubbles = {
-  affair_heart: buildMemoryBubble('affair_heart'),
-  tuition_peso: buildMemoryBubble('tuition_peso'),
-  laptop_dream: buildMemoryBubble('laptop_dream'),
-};
-Object.values(bubbles).forEach((b) => { b.visible = false; scene.add(b); });
 
 // =========================================================================
 // TIMING & SUBTITLES (Locked earl_bold_gold_pop)
@@ -334,6 +334,10 @@ window.loadEpisodeData = async function (epUrl, tmUrl) {
   return { duration: timings.duration, shots: shotWindows.length };
 };
 
+window.getShotWindows = function () {
+  return shotWindows.map((s) => ({ id: s.id, start: s.start, end: s.end }));
+};
+
 function isSpeaking(t) {
   return timings.words.some((w) => t >= w.start && t <= w.end);
 }
@@ -342,7 +346,8 @@ window.setFrame = function (t) {
   if (!episode || !timings) return;
   let active = shotWindows[shotWindows.length - 1];
   for (const sw of shotWindows) if (t >= sw.start && t < sw.end) { active = sw; break; }
-  const rawU = Math.max(0, Math.min(1, (t - active.start) / Math.max(0.05, active.end - active.start)));
+  const localT = Math.max(0, t - active.start);
+  const rawU = Math.max(0, Math.min(1, localT / Math.max(0.05, active.end - active.start)));
   const u = easeInOut(rawU);
 
   // Toggle active full-blown set
@@ -350,8 +355,13 @@ window.setFrame = function (t) {
     grp.visible = active.set === name;
   }
 
-  // Live background environment motion!
+  // Live background motion!
   fanBlades.rotation.z = t * 14.0;
+  motesWarm.visible = active.mood !== 'office_cool';
+  motesCool.visible = active.mood === 'office_cool';
+  motesWarm.userData.update(t);
+  motesCool.userData.update(t);
+
   if (active.set === 'pawnshop') {
     const ls = active.laptop_slide ?? 0;
     const slideAmt = ls > 0 ? easeInOut(rawU) : 0;
@@ -370,67 +380,81 @@ window.setFrame = function (t) {
     }
   }
 
-  // Lighting mood presets
+  // Filmic Lighting Mood Presets (NO muddy black night faces!)
   if (active.mood === 'night') {
-    scene.background = new THREE.Color(0x101626);
-    scene.fog = new THREE.Fog(0x101626, 14, 58);
-    hemi.color.set(0x748dc2); hemi.intensity = 0.78;
-    key.color.set(0xffcda0); key.intensity = 0.75;
+    scene.background = new THREE.Color(0x162138);
+    scene.fog = new THREE.Fog(0x162138, 16, 62);
+    hemi.color.set(0x9ab4ea); hemi.intensity = 1.05;
+    key.color.set(0xffdfb8); key.intensity = 1.08;
+    rim.color.set(0x7cc4ff); rim.intensity = 0.85;
+    faceFill.color.set(0xffdfb8); faceFill.intensity = 1.95;
   } else if (active.mood === 'warm_dim') {
-    scene.background = new THREE.Color(0x28211d);
-    scene.fog = new THREE.Fog(0x28211d, 14, 40);
-    hemi.color.set(0xffd9b0); hemi.intensity = 0.90;
-    key.color.set(0xffcf99); key.intensity = 0.85;
+    scene.background = new THREE.Color(0x322720);
+    scene.fog = new THREE.Fog(0x322720, 16, 44);
+    hemi.color.set(0xffe0bc); hemi.intensity = 1.05;
+    key.color.set(0xffd7a8); key.intensity = 1.05;
+    rim.color.set(0x93c5fd); rim.intensity = 0.55;
+    faceFill.color.set(0xffe3bd); faceFill.intensity = 1.7;
   } else if (active.mood === 'office_cool') {
-    scene.background = new THREE.Color(0x1e293b);
-    scene.fog = new THREE.Fog(0x1e293b, 16, 48);
-    hemi.color.set(0xdbeafe); hemi.intensity = 1.05;
-    key.color.set(0xe0f2fe); key.intensity = 0.95;
+    scene.background = new THREE.Color(0x213047);
+    scene.fog = new THREE.Fog(0x213047, 18, 52);
+    hemi.color.set(0xe0f2fe); hemi.intensity = 1.18;
+    key.color.set(0xf0f9ff); key.intensity = 1.08;
+    rim.color.set(0x38bdf8); rim.intensity = 0.72;
+    faceFill.color.set(0xe0f2fe); faceFill.intensity = 1.75;
   } else if (active.mood === 'pawn_warm') {
-    scene.background = new THREE.Color(0x2b2620);
-    scene.fog = new THREE.Fog(0x2b2620, 14, 42);
-    hemi.color.set(0xfef3c7); hemi.intensity = 1.0;
-    key.color.set(0xffe0a3); key.intensity = 0.98;
+    scene.background = new THREE.Color(0x342c24);
+    scene.fog = new THREE.Fog(0x342c24, 16, 46);
+    hemi.color.set(0xfef3c7); hemi.intensity = 1.12;
+    key.color.set(0xffe2a8); key.intensity = 1.12;
+    rim.color.set(0xa7f3d0); rim.intensity = 0.45;
+    faceFill.color.set(0xffe7b8); faceFill.intensity = 1.85;
   } else if (active.mood === 'bright_mall') {
     scene.background = new THREE.Color(0xf5efe6);
-    scene.fog = new THREE.Fog(0xf5efe6, 18, 52);
-    hemi.color.set(0xffffff); hemi.intensity = 1.15;
-    key.color.set(0xfff1d6); key.intensity = 1.10;
+    scene.fog = new THREE.Fog(0xf5efe6, 20, 56);
+    hemi.color.set(0xffffff); hemi.intensity = 1.2;
+    key.color.set(0xfff1d6); key.intensity = 1.15;
+    rim.color.set(0xfef3c7); rim.intensity = 0.35;
+    faceFill.color.set(0xffffff); faceFill.intensity = 0.9;
   } else {
-    scene.background = new THREE.Color(0x3a2f26);
-    scene.fog = new THREE.Fog(0x3a2f26, 14, 46);
-    hemi.color.set(0xffe4c4); hemi.intensity = 1.02;
-    key.color.set(0xffe2b5); key.intensity = 1.05;
+    scene.background = new THREE.Color(0x42352b);
+    scene.fog = new THREE.Fog(0x42352b, 16, 50);
+    hemi.color.set(0xffe8cc); hemi.intensity = 1.12;
+    key.color.set(0xffe4b8); key.intensity = 1.15;
+    rim.color.set(0xfde68a); rim.intensity = 0.45;
+    faceFill.color.set(0xffe8cc); faceFill.intensity = 1.5;
   }
 
-  // Camera + Handheld Shake!
-  const shk = getCameraShake(t, active.shake ?? 0.015);
-  camera.fov = active.fov ?? 48;
+  // Smooth cinematic camera (ZERO idle shake! Impact punch ONLY if active.impact > 0!)
+  const imp = getImpactShake(localT, active.impact ?? 0);
+  camera.fov = active.fov ?? 50;
   camera.updateProjectionMatrix();
-  camera.position.set(
-    lerp(active.cam_from.pos[0], active.cam_to.pos[0], u) + shk.x,
-    lerp(active.cam_from.pos[1], active.cam_to.pos[1], u) + shk.y,
-    lerp(active.cam_from.pos[2], active.cam_to.pos[2], u),
-  );
+  const cx = lerp(active.cam_from.pos[0], active.cam_to.pos[0], u);
+  const cy = lerp(active.cam_from.pos[1], active.cam_to.pos[1], u);
+  const cz = lerp(active.cam_from.pos[2], active.cam_to.pos[2], u);
+  camera.position.set(cx + imp.x, cy + imp.y, cz);
   camera.lookAt(
     lerp(active.cam_from.look[0], active.cam_to.look[0], u),
     lerp(active.cam_from.look[1], active.cam_to.look[1], u),
     lerp(active.cam_from.look[2], active.cam_to.look[2], u),
   );
 
-  // Live blink cycle + lip-sync
-  const blinkPhase = t % 2.9;
-  const blink = blinkPhase > 2.75 ? Math.sin(((blinkPhase - 2.75) / 0.15) * Math.PI) : 0;
-  const talk = isSpeaking(t) ? 0.38 + 0.52 * Math.abs(Math.sin(t * 24)) : 0;
+  // Move soft facial bounce light gently in front of the camera for consistently glowing readable faces!
+  faceFill.position.set(cx, cy + 0.65, cz + 0.5);
+
+  // Live staggered blink cycle (each actor blinks independently like a real animated film!)
+  const talk = isSpeaking(t) ? 0.35 + 0.55 * Math.abs(Math.sin(t * 22)) : 0;
 
   // Reset hand props
   tatayPhone.visible = false;
   anakBagR.visible = false;
   anakBagL.visible = false;
 
-  // Update ALL actors with real skeletal acting!
+  // Update ALL actors with real skeletal acting + clean v4.2 expressions!
+  let actorIdx = 0;
   for (const [id, mesh] of Object.entries(actorMap)) {
     const spec = active.actors?.[id];
+    actorIdx++;
     if (!spec) { mesh.visible = false; continue; }
     mesh.visible = true;
     const x = spec.to ? lerp(spec.pos[0], spec.to[0], u) : spec.pos[0];
@@ -452,24 +476,40 @@ window.setFrame = function (t) {
       anakBagL.visible = true;
     }
 
+    const bp = (t + actorIdx * 0.73) % 3.15;
+    const actorBlink = bp > 3.00 ? Math.sin(((bp - 3.00) / 0.15) * Math.PI) : 0;
+    const eyeGlance = spec.eyeX ?? (Math.sin(t * 1.15 + actorIdx) * 0.12);
     mesh.userData.setFaceState(spec.face ?? 'neutral', {
       t,
-      blink,
+      blink: actorBlink,
       talk: spec.speak ? talk : 0,
-      eyeX: spec.eyeX ?? 0,
+      eyeX: eyeGlance,
       tremble: spec.tremble ?? 0,
     });
   }
 
-  // Update 3D Memory / Thought Bubble!
-  for (const [kind, b] of Object.entries(bubbles)) {
-    if (active.bubble && active.bubble.kind === kind) {
-      b.visible = true;
-      b.position.set(active.bubble.pos[0], active.bubble.pos[1], active.bubble.pos[2]);
-      b.lookAt(camera.position);
-      b.userData.update(t, rawU);
+  // Subtle mood color-grade overlay (gives unified animated-short cinema color!)
+  const grade = document.getElementById('grade');
+  if (grade) {
+    const gradeMap = {
+      warm_dim: 'linear-gradient(180deg, rgba(255,190,120,0.45), rgba(65,30,15,0.55))',
+      night: 'linear-gradient(180deg, rgba(80,130,220,0.50), rgba(15,28,55,0.60))',
+      office_cool: 'linear-gradient(180deg, rgba(120,195,255,0.42), rgba(20,38,65,0.52))',
+      pawn_warm: 'linear-gradient(180deg, rgba(255,215,130,0.40), rgba(60,42,20,0.45))',
+      bright_mall: 'linear-gradient(180deg, rgba(255,244,214,0.35), rgba(255,210,165,0.28))',
+      warm: 'linear-gradient(180deg, rgba(255,210,145,0.40), rgba(100,60,25,0.35))',
+    };
+    grade.style.background = gradeMap[active.mood] ?? 'transparent';
+  }
+
+  // Subtle fast cut-dip transition on major location/time jumps (feels intentionally edited!)
+  const flash = document.getElementById('cut-flash');
+  if (flash) {
+    const isJump = ['S05_growup_street', 'S06_office_wide', 'S09_pawn_arrive', 'S11_payday_mall_walk', 'S13_arrive_home_tension'].includes(active.id);
+    if (isJump && localT < 0.085) {
+      flash.style.opacity = String(Math.max(0, (1 - localT / 0.085) * 0.55));
     } else {
-      b.visible = false;
+      flash.style.opacity = '0';
     }
   }
 

@@ -345,17 +345,17 @@ export function buildOfficeWorkplace(group) {
   const sheetTex = makeMonitorTex('sheet');
   const buildDeskStation = (dx, dz, rotY = 0) => {
     const st = new THREE.Group();
-    // Cubicle divider walls
-    const divBack = new THREE.Mesh(new THREE.BoxGeometry(3.2, 2.25, 0.12), matte('#64748b'));
-    divBack.position.set(0, 1.12, -0.95);
-    const divL = new THREE.Mesh(new THREE.BoxGeometry(0.12, 2.25, 1.9), matte('#64748b'));
-    divL.position.set(-1.58, 1.12, 0);
+    // Sleek open-office half-height divider wall (lets cameras shoot clean reverse close-ups!)
+    const divBack = new THREE.Mesh(new THREE.BoxGeometry(3.2, 1.52, 0.12), matte('#64748b'));
+    divBack.position.set(0, 0.76, -0.95);
+    const divL = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.85, 1.9), matte('#64748b'));
+    divL.position.set(-1.58, 0.92, 0);
     const divR = divL.clone();
     divR.position.x = 1.58;
     // Sticky notes on corkboard!
     ['#fef08a', '#fda4af', '#93c5fd', '#86efac'].forEach((col, i) => {
       const note = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.24, 0.02), matte(col));
-      note.position.set(-1.0 + i * 0.34, 1.82 + (i % 2) * 0.14, -0.87);
+      note.position.set(-1.0 + i * 0.34, 1.32 + (i % 2) * 0.10, -0.87);
       st.add(note);
     });
     // Desk surface + legs
@@ -366,18 +366,25 @@ export function buildOfficeWorkplace(group) {
       leg.position.set(lx, 0.57, -0.18);
       st.add(leg);
     });
-    // Dual glowing monitors!
-    [-0.58, 0.58].forEach((mx, i) => {
-      const stand = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.35, 0.12), matte('#1e293b'));
-      stand.position.set(mx, 1.35, -0.58);
-      const bezel = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.66, 0.07), matte('#1e293b'));
-      bezel.position.set(mx, 1.72, -0.56);
-      bezel.rotation.y = i === 0 ? 0.14 : -0.14;
-      const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.92, 0.56), new THREE.MeshBasicMaterial({ map: sheetTex }));
-      scr.position.set(mx, 1.72, -0.52);
+    // Dual glowing monitors angled slightly wider for clean face sightline!
+    [-0.78, 0.78].forEach((mx, i) => {
+      const stand = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.30, 0.12), matte('#1e293b'));
+      stand.position.set(mx, 1.33, -0.58);
+      const bezel = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.58, 0.07), matte('#1e293b'));
+      bezel.position.set(mx, 1.66, -0.56);
+      bezel.rotation.y = i === 0 ? 0.24 : -0.24;
+      const scr = new THREE.Mesh(new THREE.PlaneGeometry(0.84, 0.50), new THREE.MeshBasicMaterial({ map: sheetTex }));
+      scr.position.set(mx, 1.66, -0.52);
       scr.rotation.y = bezel.rotation.y;
       st.add(stand, bezel, scr);
     });
+    // Printed TUITION DUE slip right beside keyboard for authentic cinematic storytelling!
+    const slipTex = makeSignTex('TUITION', '₱ DUE TODAY', '#fef2f2', '#dc2626', '#dc2626');
+    const slip = new THREE.Mesh(new THREE.PlaneGeometry(0.56, 0.32), new THREE.MeshBasicMaterial({ map: slipTex }));
+    slip.rotation.x = -Math.PI / 2;
+    slip.rotation.z = -0.18;
+    slip.position.set(-0.98, 1.225, 0.12);
+    st.add(slip);
     // Keyboard, mouse, coffee mug, folder stack
     const kb = new THREE.Mesh(new THREE.BoxGeometry(0.76, 0.04, 0.28), matte('#1e293b'));
     kb.position.set(-0.08, 1.23, 0.10);
@@ -423,8 +430,8 @@ export function buildOfficeWorkplace(group) {
 
   const officeLight1 = new THREE.PointLight(0xe0f2fe, 2.8, 16, 1.2);
   officeLight1.position.set(0, 4.8, -1.2);
-  const monitorGlow = new THREE.PointLight(0x60a5fa, 2.2, 7, 1.4);
-  monitorGlow.position.set(0, 2.0, -2.0);
+  const monitorGlow = new THREE.PointLight(0x60a5fa, 0.85, 6, 1.6);
+  monitorGlow.position.set(0, 1.55, -2.5);
 
   group.add(floor, wallBack, wallL, wallR, ceiling, officeClock, cooler, plant, officeLight1, monitorGlow);
 }
