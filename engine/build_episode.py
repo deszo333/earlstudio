@@ -50,14 +50,188 @@ def _find_chrome() -> str | None:
     return None
 
 
-def _launch_args() -> list[str]:
+def _detect_resources() -> dict[str, Any]:
+    cpu_cnt = os.cpu_count() or 2
+
+    mem_total_gb = 8.0
+    mem_avail_gb = 4.0
+    try:
+        info: dict[str, int] = {}
+        with open("/proc/meminfo", encoding="utf-8") as fh:
+            for line in fh:
+                parts = line.split()
+                if len(parts) >= 2 and parts[1].isdigit():
+                    info[parts[0].rstrip(":")] = int(parts[1])
+        if "MemTotal" in info:
+            mem_total_gb = info["MemTotal"] / (1024 * 1024)
+        if "MemAvailable" in info:
+            mem_avail_gb = info["MemAvailable"] / (1024 * 1024)
+        elif "MemFree" in info:
+            mem_avail_gb = info["MemFree"] / (1024 * 1024)
+    except OSError:
+        pass
+
+    gpu_name = None
+    vram_total_gb = 0.0
+    vram_free_gb = 0.0
+    try:
+        out = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=name,memory.total,memory.free", "--format=csv,noheader,nounits"],
+            stderr=subprocess.DEVNULL,
+            text=True,
+            timeout=4,
+        ).strip()
+        if out:
+            first = out.splitlines()[0].split(",")
+            if len(first) >= 3:
+                gpu_name = first[0].strip()
+                vram_total_gb = float(first[1].strip()) / 1024.0
+                vram_free_gb = float(first[2].strip()) / 1024.0
+    except Exception:
+        pass
+
+    has_nvenc = False
+    if gpu_name:
+        try:
+            enc = subprocess.check_output(
+                ["ffmpeg", "-hide_banner", "-encoders"],
+                stderr=subprocess.DEVNULL,
+                text=True,
+                timeout=4,
+            )
+            has_nvenc = "h264_nvenc" in enc
+            if has_nvenc:
+                t = subprocess.run(
+                    ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=256x256:d=0.2",
+                     "-c:v", "h264_nvenc", "-f", "null", "-"],
+                    stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15,
+                )
+                has_nvenc = t.returncode == 0
+        except Exception:
+            has_nvenc = False
+
+    shm_free_gb = 0.0
+    try:
+        shm_free_gb = shutil.disk_usage("/dev/shm").free / (1024 ** 3)
+    except OSError:
+        pass
+
+    return {
+        "cpu_cnt": cpu_cnt,
+        "mem_total_gb": round(mem_total_gb, 1),
+        "mem_avail_gb": round(mem_avail_gb, 1),
+        "gpu_name": gpu_name,
+        "vram_total_gb": round(vram_total_gb, 1),
+        "vram_free_gb": round(vram_free_gb, 1),
+        "has_nvenc": has_nvenc,
+        "shm_free_gb": round(shm_free_gb, 1),
+    }
+
+
+def _compute_optimal_plan(
+    res: dict[str, Any],
+    req_workers: str,
+    req_gpu: str,
+    req_encoder: str,
+    req_scale: float,
+    total_frames: int,
+) -> dict[str, Any]:
+    has_gpu = bool(res["gpu_name"]) and res["vram_total_gb"] >= 2.0
+    if req_gpu == "auto":
+        gpu_mode = "egl" if has_gpu else "swiftshader"
+    else:
+        gpu_mode = req_gpu
+
+    if req_encoder == "auto":
+        encoder = "h264_nvenc" if (has_gpu and res["has_nvenc"]) else "libx264"
+    else:
+        encoder = req_encoder
+
+    # Auto-upgrade to native 1080x1920 when strong GPU + high RAM available (zero upscale blur!)
+    scale = req_scale
+    if has_gpu and res["vram_total_gb"] >= 14.0 and res["mem_total_gb"] >= 24.0 and req_scale < 1.0:
+        scale = 1.0
+
+    # Estimate safe proportional worker count from CPU, RAM, and GPU VRAM
+    cpu_cnt = res["cpu_cnt"]
+    mem_avail = res["mem_avail_gb"]
+    vram_free = res["vram_free_gb"]
+
+    # Each headless Chromium + Three.js PBR + FFmpeg worker budget:
+    # Reserve ~2.5 GB CPU RAM for OS/Python/audio; ~2.0 GB per worker on CPU-heavy or ~1.7 GB with GPU offload.
+    ram_per_worker = 1.75 if gpu_mode != "swiftshader" else 2.2
+    ram_cap = max(1, int(max(0.0, mem_avail - 2.5) // ram_per_worker))
+
+    if gpu_mode != "swiftshader":
+        # With hardware GPU rendering, allow modest CPU oversubscription (1.5x) for Playwright IPC/JPEG overlap
+        cpu_cap = max(1, int(round(cpu_cnt * 1.5)))
+        vram_cap = max(1, int(max(0.0, vram_free - 1.5) // 1.15))
+    else:
+        cpu_cap = max(1, cpu_cnt)
+        vram_cap = 999
+
+    auto_workers = max(1, min(cpu_cap, ram_cap, vram_cap, 24))
+    if req_workers == "auto" or req_workers == "0":
+        workers = auto_workers
+    else:
+        try:
+            workers = max(1, min(int(req_workers), ram_cap, vram_cap))
+        except ValueError:
+            workers = auto_workers
+
+    workers = max(1, min(workers, max(1, total_frames)))
+
+    # Use /dev/shm RAM disk for intermediate chunks when ample space exists (>= 2.5 GB free)
+    use_ramdisk = res["shm_free_gb"] >= 2.5
+
+    return {
+        "workers": workers,
+        "gpu_mode": gpu_mode,
+        "encoder": encoder,
+        "scale": scale,
+        "use_ramdisk": use_ramdisk,
+        "caps": {"cpu": cpu_cap, "ram": ram_cap, "vram": vram_cap},
+    }
+
+
+def _launch_args(gpu_mode: str = "swiftshader") -> list[str]:
+    base = [
+        "--ignore-gpu-blocklist",
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
+    ]
+    if gpu_mode == "egl":
+        return [
+            "--use-gl=angle",
+            "--use-angle=gl-egl",
+            "--enable-gpu-rasterization",
+            "--enable-webgl",
+            *base,
+        ]
     return [
         "--use-gl=angle",
         "--use-angle=swiftshader",
         "--enable-unsafe-swiftshader",
-        "--ignore-gpu-blocklist",
-        "--no-sandbox",
-        "--disable-dev-shm-usage",
+        *base,
+    ]
+
+
+def _ffmpeg_encode_args(encoder: str, fps: int, chunk_mp4: str) -> list[str]:
+    head = [
+        "ffmpeg", "-y", "-v", "error",
+        "-f", "image2pipe", "-vcodec", "mjpeg", "-framerate", str(fps), "-i", "-",
+        "-vf", "scale=1080:1920:flags=lanczos",
+    ]
+    if encoder == "h264_nvenc":
+        return [
+            *head,
+            "-c:v", "h264_nvenc", "-preset", "p4", "-cq", "19", "-pix_fmt", "yuv420p",
+            chunk_mp4,
+        ]
+    return [
+        *head,
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+        chunk_mp4,
     ]
 
 
@@ -72,24 +246,28 @@ def _render_chunk(
     tm_url: str,
     chunk_mp4: str,
     scale: float,
+    gpu_mode: str,
+    encoder: str,
 ) -> tuple[int, int, list[str]]:
     chrome = _find_chrome()
-    ffmpeg_cmd = [
-        "ffmpeg", "-y", "-v", "error",
-        "-f", "image2pipe", "-vcodec", "mjpeg", "-framerate", str(fps), "-i", "-",
-        "-vf", "scale=1080:1920:flags=lanczos",
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-        chunk_mp4,
-    ]
+    ffmpeg_cmd = _ffmpeg_encode_args(encoder, fps, chunk_mp4)
     proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
     assert proc.stdin is not None
     worker_errors: list[str] = []
 
     with sync_playwright() as p:
-        kwargs: dict[str, Any] = {"headless": True, "args": _launch_args()}
+        kwargs: dict[str, Any] = {"headless": True, "args": _launch_args(gpu_mode)}
         if chrome:
             kwargs["executable_path"] = chrome
-        browser = p.chromium.launch(**kwargs)
+        try:
+            browser = p.chromium.launch(**kwargs)
+        except Exception as exc:
+            if gpu_mode != "swiftshader":
+                worker_errors.append(f"[W{worker_id}] GPU launch failed ({exc}); falling back to swiftshader")
+                kwargs["args"] = _launch_args("swiftshader")
+                browser = p.chromium.launch(**kwargs)
+            else:
+                raise
         page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=scale)
         page.on("pageerror", lambda e: worker_errors.append(f"[W{worker_id} pageerror] {e}"))
         page.on(
@@ -102,7 +280,7 @@ def _render_chunk(
         total = end_f - start_f
         for i, fi in enumerate(range(start_f, end_f)):
             page.evaluate("(t) => window.setFrame(t)", fi / fps)
-            proc.stdin.write(page.screenshot(type="jpeg", quality=90))
+            proc.stdin.write(page.screenshot(type="jpeg", quality=92))
             if i % 40 == 0 or i == total - 1:
                 print(f"[W{worker_id}] {i+1}/{total} frames", flush=True)
         browser.close()
@@ -110,7 +288,7 @@ def _render_chunk(
     proc.stdin.close()
     ret = proc.wait()
     if ret != 0:
-        raise RuntimeError(f"Worker {worker_id} FFmpeg failed ({ret})")
+        raise RuntimeError(f"Worker {worker_id} FFmpeg ({encoder}) failed ({ret})")
     return worker_id, total, worker_errors
 
 
@@ -136,7 +314,9 @@ def main() -> None:
     ap.add_argument("--stills-only", action="store_true")
     ap.add_argument("--qa-strict", action="store_true")
     ap.add_argument("--skip-audio", action="store_true")
-    ap.add_argument("--workers", type=int, default=4)
+    ap.add_argument("--workers", default="auto")
+    ap.add_argument("--gpu", default="auto", choices=["auto","egl","swiftshader"])
+    ap.add_argument("--encoder", default="auto", choices=["auto","h264_nvenc","libx264"])
     ap.add_argument("--fps", type=int, default=24)
     ap.add_argument("--scale", type=float, default=0.6667)
     args = ap.parse_args()
@@ -275,7 +455,13 @@ def main() -> None:
     t0 = time.time()
     total_frames = int(round(float(timings["duration"]) * args.fps))
     cpu_cnt = os.cpu_count() or 2
-    workers = max(1, min(args.workers, total_frames, cpu_cnt))
+    res = _detect_resources()
+    plan = _compute_optimal_plan(res, str(args.workers), args.gpu, args.encoder, args.scale, total_frames)
+    if plan["encoder"] == "h264_nvenc":
+        plan["workers"] = min(plan["workers"], 8)
+    workers = plan["workers"]
+    args.scale = plan["scale"]
+    print(f"[HW] {res} -> plan={plan}", flush=True)
     chunk_dir = ep_dir / "out" / "chunks"
     chunk_dir.mkdir(parents=True, exist_ok=True)
     for old_cf in chunk_dir.glob("chunk_*.mp4"):
@@ -294,6 +480,7 @@ def main() -> None:
             ex.submit(
                 _render_chunk, i, bounds[i], bounds[i + 1], args.fps, port,
                 stage_html, ep_url, tm_url, str(chunk_files[i]), args.scale,
+                plan["gpu_mode"], plan["encoder"],
             )
             for i in range(workers)
         ]
@@ -331,6 +518,8 @@ def main() -> None:
         "fps": args.fps,
         "scale": args.scale,
         "workers": workers,
+        "hardware": res,
+        "plan": plan,
         "render_time_s": elapsed,
         "mp4_file": out_mp4.name,
         "mp4_size_mb": size_mb,

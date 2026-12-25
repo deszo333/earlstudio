@@ -270,3 +270,6 @@ Every meaningful user prompt, design choice, improvement, bugfix, and gate trans
 
 
 
+
+## DP-016 — Hardware auto-scaling renderer
+`build_episode.py` detects CPU/RAM/VRAM/NVENC (probed), picks GPU EGL + NVENC when usable (SwiftShader/libx264 fallback), scales workers to min(CPU, RAM, VRAM), upgrades to native 1080x1920 on strong GPUs. Manifest `quality.workers: "auto"` (number = cap). Notebook stays zero-edit.
