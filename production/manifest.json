@@ -1,5 +1,5 @@
 {
-  "job_id": "ep01-pov-ng-anak-pt1-v3",
+  "job_id": "ep01-pov-ng-anak-pt1-v4-masterpiece",
   "branch": "production",
   "mode": "episode",
   "target": "stories/ep01-pov-ng-anak/pt1",
@@ -12,8 +12,8 @@
   },
   "voice_provider": "edge_tts_draft_fast",
   "subtitle_style": "earl_bold_gold_pop",
-  "output_drive_dir": "EarlStudio/outputs/ep01-pov-ng-anak-pt1-v3",
+  "output_drive_dir": "EarlStudio/outputs/ep01-pov-ng-anak-pt1-v4-masterpiece",
   "push_back_to_github": true,
-  "release_tag": "run-ep01-pt1-v3",
-  "notes": "EP01 Part 1 v3 MASTERPIECE: clean v4.2 faces (zero pink tongues!), smooth cinematic camera (zero idle vibration, decaying impact hits only), NO literal memory bubbles (pure filmic storytelling + printed tuition slip), 3-point + face bounce rim lighting, ambient dust motes, low-arc flying clothes, 16 verified cuts (48 keyframes checked, 0 errors)."
+  "release_tag": "run-ep01-pt1-v4",
+  "notes": "EP01 Part 1 v4 MASTERPIECE: full procedural Canvas2D PBR textures across all 7 living sets + hero props (0 solid colors!), ceilings & grounded details everywhere, articulated matte r6_v4 rigs (hair fixed, roughness >= 0.88) + 12 clean v4.2 zero-tongue expressions + word-timed faceFlips, JT-style fluid acting + synced flying clothes pile + dust/rain/moths FX, 4-bus stereo audio (57 SFX generators, 7 ambience beds, 10 music moods, 92 cues, -14 LUFS), 2048px shadows + PMREM bounce + film grain/halation, strict qa_audio_audit & qa_env_audit PASS."
 }

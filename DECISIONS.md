@@ -236,5 +236,37 @@ Every meaningful user prompt, design choice, improvement, bugfix, and gate trans
   - Bumped [`production/manifest.json`](./production/manifest.json) to `ep01-pov-ng-anak-pt1-v3`.
 - **Verification / Status:** Visually inspected **48 keyframes** (`start`, `mid`, `end` across all 16 shots, `0 console errors`) + final surgical pass (`S05`, `S06`, `S07`, `S10`, `S13`). Pushed to `main` & `production`.
 
+---
+
+## DP-015 — A-Tier Masterpiece Upgrade, Permanent Persistence, Zero-Solid-Color PBR, JT-Animation, 4-Bus Stereo SFX & Doubtful QA Checker
+- **Date:** `2026-12-25 09:45 UTC`
+- **Prompt Category:** `Quality Critique / Masterpiece Standard / Governance Persistence / QA Gate`
+- **Improvement Category:** `Major Studio Standard Lock / Engine Architecture / Audio / Documentation / QA`
+- **User Expressed:** Rated EP01 Part 1 `v3` as **C-tier** (*"Nowhere near masterpiece level"*). Identified 4 core gaps and demanded permanent persistence so future videos automatically inherit A-tier without repeating prompts:
+  1. **Dead, plain backgrounds:** Wanted every background/architectural element fully detailed and alive — zero plain solid colors.
+  2. **Stiff movement:** Walking, hands, and body acting still felt stiff — demanded genuine **JT-animation** aliveness.
+  3. **Sparse sound effects:** Needed rich foley/SFX beyond 6 basic synths (throwing books/clothes, working/typing, shock, door, footsteps, ambience, and many more — not limited to user examples).
+  4. **Doubtful QA Checker & Prompt History:** Add an adversarial QA video-frames & architecture checker that rejects neglected windows/floors/solid colors, and save the full iteration history of user prompts/critiques inside the repository.
+- **Root Causes Diagnosed (Audit of baseline `147876f`):**
+  - `158 / 173` (`91.3%`) environment/prop materials were flat solid colors with `0%` bump/roughness maps; `3/6` interior sets lacked ceilings (`study_dining`, `pawnshop`, `mall_store`); dining chairs lacked legs; porch lacked iron railings & swallowed the asphalt road; `interior_sets_kit.js` had `0` `castShadow` meshes; `messy_dad` hair z-fought across 6 shots.
+  - `6` shots cropped/hid key actors outside frustums (`S04`, `S06`, `S07`, `S09`, `S10`, `S13`, `S14`).
+  - `r6_v4.js` lacked elbow/knee/wrist/ankle/hair secondary pivots & reallocated `1024×1024` canvases every frame; `animator.js` used symmetric un-eased sine loops, foot-sliding, phantom `talk: 0.25`, and unsynced `rage_throw`/`flyingClothes` (duffel `i=9` landed at `u = 1.055`).
+  - `sfx_and_mix.py` had only `6` mono synths and `0` ambience beds/footsteps/foley (`S03`, `S07`, `S12` dry).
+  - Governance docs (`STYLE_BIBLE.md`, `tokens.json`, `README.md`, `HANDOVER.md`, `assets/registry.json`) were stale against `DP-013`/`DP-014`.
+- **Agent Interpretation & Actions (M4 Governance & Standards Persistence — paired with M1–M6 engine/audio/QA upgrades):**
+  - Rewrote [`design-system/STYLE_BIBLE.md`](./design-system/STYLE_BIBLE.md) & updated [`design-system/tokens.json`](./design-system/tokens.json): locked `active_style: "r6_v4"` (`roughness >= 0.88`, `metalness: 0.0`, `LatheGeometry` head), `v4.2+` zero-tongue faces, Zero Solid Colors Mandate, no literal thought bubbles, zero continuous camera shake, `2048px` shadows + `PMREMGenerator` bounce, locked `earl_bold_gold_pop` subtitles, and archived `chunky_toy` / `beveled_r6` as `rejected_by_user` (preserving keys for legacy `turntable.js` compatibility).
+  - Created [`design-system/USER_ITERATION_HISTORY.md`](./design-system/USER_ITERATION_HISTORY.md): complete chronological `DP-001`→`DP-015` chronicle with verbatim user critiques, "Never Repeat These Mistakes" anti-pattern table, and automatic inheritance mechanism.
+  - Created 4 locked Masterpiece guides + reusable QA report template:
+    - [`design-system/guides/ENVIRONMENT_AND_ARCHITECTURE_GUIDE.md`](./design-system/guides/ENVIRONMENT_AND_ARCHITECTURE_GUIDE.md)
+    - [`design-system/guides/ANIMATION_AND_ACTING_GUIDE.md`](./design-system/guides/ANIMATION_AND_ACTING_GUIDE.md)
+    - [`design-system/guides/AUDIO_SFX_AND_MIX_GUIDE.md`](./design-system/guides/AUDIO_SFX_AND_MIX_GUIDE.md)
+    - [`design-system/guides/QA_ARCHITECTURE_CHECKER_PROTOCOL.md`](./design-system/guides/QA_ARCHITECTURE_CHECKER_PROTOCOL.md)
+    - [`templates/qa_report_template.md`](./templates/qa_report_template.md)
+  - Updated [`design-system/guides/PACING_GUIDE.md`](./design-system/guides/PACING_GUIDE.md) (cross-linked `AUDIO_SFX_AND_MIX_GUIDE.md` & `0.10–0.20s` dramatic breath pause standard).
+  - Updated [`AGENT_RULES.md`](./AGENT_RULES.md) (mandatory read-first links + Doubtful QA gate), [`HANDOVER.md`](./HANDOVER.md), [`README.md`](./README.md) (removed stale dual-style blurb), and [`assets/registry.json`](./assets/registry.json) (registered `pbr_textures`, `interior_sets_kit`, `animator`, `story_fx`, `sfx_and_mix`, `qa_env_audit`, `qa_audio_audit`, all new guides, `faces_v4.2+`, articulated `r6_v4`).
+  - Preserved static zero-edit [`colab/runner.ipynb`](./colab/runner.ipynb) and locked [`assets/subtitles/styles.json`](./assets/subtitles/styles.json) untouched.
+- **Verification / Status:** JSON validation passed on `tokens.json` & `registry.json`; zero stale `pending_hitl_selection` / dual-style references remain; `DP-001`–`DP-014` preserved intact; awaiting M1–M3/M5 code implementation + M6 Doubtful QA Checker **A-tier** sign-off before pushing `main` & `production`.
+
+
 
 

@@ -2,239 +2,389 @@
   "id": "ep01-pov-ng-anak-pt1",
   "title": "POV ng Anak — Part 1: Wala Kang Utang na Loob",
   "stage_html": "engine/web/ep01_pt1.html",
-  "tail_hold": 0.45,
+  "tail_hold": 0.48,
   "keywords": ["KABIT", "GANUN", "TUITION", "LAPTOP", "SAHOD", "TINAPON", "UTANG", "LOOB", "HULING"],
   "lines": [
-    { "id": "L01", "speaker": "anak", "tts_text": "Nung bata pa ako,", "display_text": "Nung bata pa ako,", "gap_after": 0.04 },
-    { "id": "L02", "speaker": "anak", "tts_text": "nahuli ko si Tatay na may kabit!", "display_text": "nahuli ko si Tatay na may kabit!", "gap_after": 0.06 },
-    { "id": "L03", "speaker": "anak", "tts_text": "Nung una, akala ko,", "display_text": "Nung una, akala ko,", "gap_after": 0.04 },
-    { "id": "L04", "speaker": "anak", "tts_text": "hindi lang siya tapos sa pagkabinata.", "display_text": "di lang siya tapos sa pagkabinata.", "gap_after": 0.06 },
-    { "id": "L05", "speaker": "anak", "tts_text": "Pero hanggang paglaki ko, ganun pa rin siya!", "display_text": "Pero hanggang paglaki ko, ganun pa rin!", "gap_after": 0.06 },
-    { "id": "L06", "speaker": "anak", "tts_text": "Nung nagkatrabaho na ako,", "display_text": "Nung nagkatrabaho na ako,", "gap_after": 0.04 },
-    { "id": "L07", "speaker": "anak", "tts_text": "ako na lahat ang kumakayod,", "display_text": "ako na lahat ang kumakayod,", "gap_after": 0.04 },
-    { "id": "L08", "speaker": "anak", "tts_text": "para mapag-aral ang mga kapatid ko.", "display_text": "para mapag-aral ang mga kapatid ko.", "gap_after": 0.06 },
-    { "id": "L09", "speaker": "anak", "tts_text": "Umabot pa sa point na isinangla ko,", "display_text": "Umabot pa sa point na isinangla ko,", "gap_after": 0.04 },
-    { "id": "L10", "speaker": "anak", "tts_text": "yung laptop na pinag-ipunan ko para may pang-tuition sila.", "display_text": "yung laptop ko para may pang-tuition sila.", "gap_after": 0.06 },
-    { "id": "L11", "speaker": "anak", "tts_text": "Isang gabi ng sahod ko, hindi muna ako umuwi.", "display_text": "Isang gabi ng sahod, di muna ako umuwi.", "gap_after": 0.04 },
-    { "id": "L12", "speaker": "anak", "tts_text": "Bumili ako ng gusto ko. Hindi ko siya binigyan.", "display_text": "Bumili ako ng gusto ko. Di ko siya binigyan.", "gap_after": 0.06 },
-    { "id": "L13", "speaker": "anak", "tts_text": "Pag-uwi ko, nagalit siya ng sobra!", "display_text": "Pag-uwi ko, nagalit siya ng sobra!", "gap_after": 0.04 },
-    { "id": "L14", "speaker": "anak", "tts_text": "Tinapon niya lahat ng damit ko sa labas!", "display_text": "Tinapon niya lahat ng damit ko sa labas!", "gap_after": 0.05 },
-    { "id": "L15", "speaker": "tatay", "tts_text": "Wala kang utang na loob na anak!", "display_text": "Wala kang utang na loob na anak!", "gap_after": 0.10 },
-    { "id": "L16", "speaker": "anak", "tts_text": "Hindi ko alam, yun na pala ang huling gabing tahimik ang bahay.", "display_text": "Yun na pala ang huling gabing tahimik ang bahay.", "gap_after": 0.04 }
+    { "id": "L01", "speaker": "anak", "tts_text": "Nung bata pa ako,", "display_text": "Nung bata pa ako,", "gap_after": 0.12 },
+    { "id": "L02", "speaker": "anak", "tts_text": "nahuli ko si Tatay na may kabit!", "display_text": "nahuli ko si Tatay na may kabit!", "gap_after": 0.08 },
+    { "id": "L03", "speaker": "anak", "tts_text": "Nung una, akala ko,", "display_text": "Nung una, akala ko,", "gap_after": 0.05 },
+    { "id": "L04", "speaker": "anak", "tts_text": "hindi lang siya tapos sa pagkabinata.", "display_text": "di lang siya tapos sa pagkabinata.", "gap_after": 0.08 },
+    { "id": "L05", "speaker": "anak", "tts_text": "Pero hanggang paglaki ko, ganun pa rin!", "display_text": "Pero hanggang paglaki ko, ganun pa rin!", "gap_after": 0.08 },
+    { "id": "L06", "speaker": "anak", "tts_text": "Nung nagkatrabaho na ako,", "display_text": "Nung nagkatrabaho na ako,", "gap_after": 0.05 },
+    { "id": "L07", "speaker": "anak", "tts_text": "ako na lahat ang kumakayod,", "display_text": "ako na lahat ang kumakayod,", "gap_after": 0.05 },
+    { "id": "L08", "speaker": "anak", "tts_text": "para mapag-aral ang mga kapatid ko.", "display_text": "para mapag-aral ang mga kapatid ko.", "gap_after": 0.08 },
+    { "id": "L09", "speaker": "anak", "tts_text": "Umabot pa sa point na isinangla ko,", "display_text": "Umabot pa sa point na isinangla ko,", "gap_after": 0.12 },
+    { "id": "L10", "speaker": "anak", "tts_text": "yung laptop ko para may pang-tuition sila.", "display_text": "yung laptop ko para may pang-tuition sila.", "gap_after": 0.08 },
+    { "id": "L11", "speaker": "anak", "tts_text": "Isang gabi ng sahod, hindi muna ako umuwi.", "display_text": "Isang gabi ng sahod, di muna ako umuwi.", "gap_after": 0.05 },
+    { "id": "L12", "speaker": "anak", "tts_text": "Bumili ako ng gusto ko. Hindi ko siya binigyan.", "display_text": "Bumili ako ng gusto ko. Di ko siya binigyan.", "gap_after": 0.08 },
+    { "id": "L13", "speaker": "anak", "tts_text": "Pag-uwi ko, nagalit siya ng sobra!", "display_text": "Pag-uwi ko, nagalit siya ng sobra!", "gap_after": 0.14 },
+    { "id": "L14", "speaker": "anak", "tts_text": "Tinapon niya lahat ng damit ko sa labas!", "display_text": "Tinapon niya lahat ng damit ko sa labas!", "gap_after": 0.14 },
+    { "id": "L15", "speaker": "tatay", "tts_text": "Wala kang utang na loob na anak!", "display_text": "Wala kang utang na loob na anak!", "gap_after": 0.16 },
+    { "id": "L16", "speaker": "anak", "tts_text": "Yun na pala ang huling gabing tahimik ang bahay.", "display_text": "Yun na pala ang huling gabing tahimik ang bahay.", "gap_after": 0.06 }
   ],
-  "sfx_cues": [
-    { "line_id": "L01", "at": "start", "type": "whoosh", "gain": 0.45 },
-    { "line_id": "L02", "at": "start", "type": "boom", "gain": 0.60 },
-    { "line_id": "L04", "at": "start", "type": "chime", "gain": 0.30 },
-    { "line_id": "L05", "at": "start", "type": "whoosh", "gain": 0.45 },
-    { "line_id": "L06", "at": "start", "type": "whoosh", "gain": 0.42 },
-    { "line_id": "L08", "at": "start", "type": "chime", "gain": 0.32 },
-    { "line_id": "L09", "at": "start", "type": "whoosh", "gain": 0.40 },
-    { "line_id": "L10", "at": "start", "type": "boom", "gain": 0.46 },
-    { "line_id": "L11", "at": "start", "type": "chime", "gain": 0.45 },
-    { "line_id": "L13", "at": "start", "type": "boom", "gain": 0.56 },
-    { "line_id": "L14", "at": "start", "type": "slam", "gain": 0.72 },
-    { "line_id": "L15", "at": "start", "type": "boom", "gain": 0.68 },
-    { "line_id": "L16", "at": "start", "type": "heartbeat", "gain": 0.55 },
-    { "line_id": "L16", "at": "end", "offset": -0.30, "type": "powerdown", "gain": 0.58 }
-  ],
+  "sfx_cues": [],
   "shots": [
     {
       "id": "S01_sneak_peek",
       "start_line": "L01", "end_line": "L01",
       "set": "house_interior", "mood": "warm_dim",
-      "fov": 52, "impact": 0,
-      "cam_from": { "pos": [-1.25, 1.85, 3.35], "look": [0.35, 1.65, -2.8] },
-      "cam_to":   { "pos": [-0.80, 1.80, 2.45], "look": [0.45, 1.72, -3.5] },
+      "ambience": "house_interior", "music_mood": "tense_memory",
+      "fov": 58, "impact": 0,
+      "cam_from": { "pos": [-1.20, 1.96, 3.65], "look": [0.32, 1.48, -2.9] },
+      "cam_to":   { "pos": [-0.82, 1.92, 2.85], "look": [0.40, 1.50, -3.5] },
       "actors": {
-        "anak_kid": { "pos": [-0.72, 0, 1.15], "to": [-0.45, 0, 0.90], "rot_y": 2.72, "face": "shocked", "action": "sneak_peek" },
-        "tatay":    { "pos": [0.15, 0, -4.0], "rot_y": 0.50, "face": "happy", "action": "flirt_affair", "side": 1, "prop": "phone" },
-        "babae":    { "pos": [1.50, 0, -4.15], "rot_y": -0.55, "face": "happy", "action": "flirt_affair", "side": -1 }
-      }
+        "anak_kid": { "pos": [-0.72, 0, -0.25], "to": [-0.50, 0, -0.52], "rot_y": 2.68, "face": "shocked", "action": "sneak_peek", "headYaw": -0.18 },
+        "tatay":    { "pos": [-0.12, 0, -4.34], "rot_y": 0.42, "face": "smug", "action": "flirt_affair", "side": 1, "prop": "phone" },
+        "babae":    { "pos": [1.54, 0, -4.40], "rot_y": -0.46, "face": "laugh", "action": "flirt_affair", "side": -1 }
+      },
+      "sfx_cues": [
+        { "type": "whoosh", "at": "start", "offset": 0.0, "gain": 0.30, "pan": 0.0 },
+        { "type": "door_creak", "at": "start", "offset": 0.10, "gain": 0.42, "pan": 0.25 },
+        { "type": "footstep_wood", "at": "start", "offset": 0.26, "gain": 0.30, "pan": -0.25 },
+        { "type": "footstep_wood", "at": "start", "offset": 0.58, "gain": 0.32, "pan": -0.18 },
+        { "type": "phone_tap", "word": "ako", "offset": 0.0, "gain": 0.22, "pan": 0.35 }
+      ]
     },
     {
       "id": "S02_affair_sala",
       "start_line": "L02", "end_line": "L02",
       "set": "house_interior", "mood": "warm_dim",
-      "fov": 52, "impact": 0,
-      "cam_from": { "pos": [0.65, 2.25, -0.10], "look": [0.78, 2.05, -4.1] },
-      "cam_to":   { "pos": [0.75, 2.20, -0.75], "look": [0.80, 2.05, -4.1] },
+      "ambience": "house_interior", "music_mood": "tense_memory",
+      "fov": 60, "impact": 0,
+      "cam_from": { "pos": [0.72, 2.34, 1.72], "look": [0.74, 2.02, -4.35] },
+      "cam_to":   { "pos": [0.74, 2.28, 1.12], "look": [0.74, 2.04, -4.35] },
       "actors": {
-        "tatay": { "pos": [0.05, 0, -4.05], "to": [0.22, 0, -4.02], "rot_y": 0.42, "face": "happy", "action": "flirt_affair", "side": 1, "prop": "phone" },
-        "babae": { "pos": [1.50, 0, -4.12], "to": [1.34, 0, -4.06], "rot_y": -0.48, "face": "happy", "action": "flirt_affair", "side": -1 }
-      }
+        "tatay": {
+          "pos": [-0.14, 0, -4.36], "to": [-0.04, 0, -4.34], "rot_y": 0.38,
+          "face": "smug", "action": "flirt_affair", "side": 1, "prop": "phone",
+          "faceFlips": [{ "word": "kabit", "face": "guilty", "eyeX": 0.72, "offset": -0.04 }]
+        },
+        "babae": {
+          "pos": [1.58, 0, -4.40], "to": [1.58, 0, -4.36], "rot_y": -0.40,
+          "face": "laugh", "action": "flirt_affair", "side": -1,
+          "faceFlips": [{ "word": "kabit", "face": "shocked", "offset": -0.04 }]
+        }
+      },
+      "sfx_cues": [
+        { "type": "cloth_rustle", "at": "start", "offset": 0.0, "gain": 0.26, "pan": 0.12 },
+        { "type": "phone_chime", "at": "start", "offset": 0.16, "gain": 0.30, "pan": -0.25 },
+        { "type": "tension_riser", "word": "kabit", "offset": -0.34, "dur": 0.34, "gain": 0.38, "pan": 0.0 },
+        { "type": "shock_stinger", "word": "kabit", "offset": 0.0, "gain": 0.68, "pan": 0.0 },
+        { "type": "boom", "word": "kabit", "offset": 0.0, "gain": 0.56, "pan": 0.0 }
+      ]
     },
     {
       "id": "S03_caught_freeze",
       "start_line": "L03", "end_line": "L03",
       "set": "house_interior", "mood": "warm_dim",
-      "fov": 56, "impact": 0.025,
-      "cam_from": { "pos": [0.75, 2.30, 0.55], "look": [0.75, 2.05, -4.15] },
-      "cam_to":   { "pos": [0.75, 2.26, -0.10], "look": [0.75, 2.08, -4.15] },
+      "ambience": "house_interior", "music_mood": "tense_memory",
+      "fov": 66, "impact": 0.024, "impact_kind": "gasp", "impact_dur": 0.26,
+      "cam_from": { "pos": [0.77, 2.34, 1.56], "look": [0.77, 2.04, -4.38] },
+      "cam_to":   { "pos": [0.77, 2.30, 1.24], "look": [0.77, 2.06, -4.38] },
       "actors": {
-        "tatay": { "pos": [0.05, 0, -4.10], "rot_y": 0.14, "face": "guilty", "eyeX": 0.72, "action": "caught_freeze", "prop": "phone" },
-        "babae": { "pos": [1.52, 0, -4.22], "rot_y": -0.32, "face": "shocked", "action": "shock_recoil" }
-      }
+        "tatay": { "pos": [-0.30, 0, -4.38], "rot_y": 0.14, "face": "guilty", "eyeX": 0.72, "action": "caught_freeze", "prop": "phone" },
+        "babae": { "pos": [1.84, 0, -4.42], "rot_y": -0.28, "face": "shocked", "action": "shock_recoil" }
+      },
+      "sfx_cues": [
+        { "type": "gasp", "at": "start", "offset": 0.0, "gain": 0.38, "pan": 0.22 },
+        { "type": "cloth_whip", "at": "start", "offset": 0.06, "gain": 0.38, "pan": 0.30 },
+        { "type": "footstep_wood", "at": "start", "offset": 0.12, "gain": 0.30, "pan": 0.32 },
+        { "type": "phone_tap", "at": "start", "offset": 0.26, "gain": 0.28, "pan": -0.25 },
+        { "type": "clock_tick", "word": "akala", "offset": 0.0, "gain": 0.38, "pan": -0.35 }
+      ]
     },
     {
       "id": "S04_kid_heartbreak",
       "start_line": "L04", "end_line": "L04",
       "set": "house_interior", "mood": "warm_dim",
-      "fov": 50, "impact": 0,
-      "cam_from": { "pos": [-0.35, 1.78, -0.35], "look": [-0.20, 1.62, -2.95] },
-      "cam_to":   { "pos": [-0.25, 1.75, -0.85], "look": [-0.18, 1.62, -2.95] },
+      "ambience": "house_interior", "music_mood": "melancholy",
+      "fov": 58, "impact": 0,
+      "cam_from": { "pos": [-0.45, 1.92, 0.62], "look": [0.10, 1.66, -3.55] },
+      "cam_to":   { "pos": [-0.30, 1.88, 0.12], "look": [0.10, 1.68, -3.55] },
       "actors": {
-        "anak_kid": { "pos": [-0.20, 0, -2.95], "rot_y": 0.18, "face": "sad", "action": "think_worry", "speak": true },
-        "tatay":    { "pos": [1.35, 0, -5.05], "rot_y": -0.35, "face": "happy", "action": "flirt_affair", "side": -1 }
-      }
+        "anak_kid": {
+          "pos": [-0.34, 0, -2.85], "rot_y": 0.20, "face": "sad", "action": "think_worry", "speak": true,
+          "faceFlips": [{ "word": "pagkabinata", "face": "crying", "offset": -0.08 }]
+        },
+        "tatay":    { "pos": [0.88, 0, -4.95], "rot_y": -0.38, "face": "smug", "action": "idle_talk", "prop": "phone" }
+      },
+      "sfx_cues": [
+        { "type": "chime", "at": "start", "offset": 0.0, "gain": 0.32, "pan": 0.0 },
+        { "type": "sigh", "at": "start", "offset": 0.08, "gain": 0.28, "pan": -0.10 },
+        { "type": "heartbeat", "word": "tapos", "offset": 0.0, "gain": 0.32, "pan": 0.0 },
+        { "type": "whoosh", "at": "end", "offset": -0.26, "gain": 0.36, "pan": 0.0 }
+      ]
     },
     {
       "id": "S05_growup_street",
       "start_line": "L05", "end_line": "L05",
       "set": "street_night", "mood": "night",
-      "fov": 56, "impact": 0,
-      "cam_from": { "pos": [-0.05, 2.38, 3.25], "look": [0.22, 1.92, -4.0] },
-      "cam_to":   { "pos": [0.08, 2.32, 2.35], "look": [0.22, 1.92, -4.4] },
+      "ambience": "street_night", "music_mood": "time_skip",
+      "fov": 60, "impact": 0,
+      "cam_from": { "pos": [-0.08, 2.52, 4.10], "look": [0.18, 2.08, -4.4] },
+      "cam_to":   { "pos": [0.06, 2.45, 3.15], "look": [0.18, 2.10, -4.8] },
       "actors": {
-        "anak_casual": { "pos": [-0.52, 0, -1.85], "to": [-0.36, 0, -1.15], "rot_y": 0.18, "face": "sad", "action": "walk_sad", "speak": true },
-        "tatay":       { "pos": [0.55, 0, -4.35], "to": [0.75, 0, -5.65], "rot_y": 0.15, "face": "happy", "action": "walk", "speed": 0.95 },
-        "babae":       { "pos": [1.55, 0, -4.55], "to": [1.75, 0, -5.85], "rot_y": -0.15, "face": "happy", "action": "walk", "speed": 0.95 }
-      }
+        "anak_casual": {
+          "pos": [-0.55, 0.04, -1.85], "to": [-0.36, 0.04, -1.10], "rot_y": 0.16,
+          "face": "exhausted", "action": "walk_sad", "speak": true,
+          "faceFlips": [{ "word": "ganun", "face": "sad", "offset": -0.05 }]
+        },
+        "tatay": { "pos": [0.34, 0.04, -4.35], "to": [0.50, 0.04, -5.60], "rot_y": 0.14, "face": "smug", "action": "walk", "speed": 0.95 },
+        "babae": { "pos": [1.80, 0.04, -4.55], "to": [1.96, 0.04, -5.80], "rot_y": -0.14, "face": "laugh", "action": "walk", "speed": 0.95 }
+      },
+      "sfx_cues": [
+        { "type": "whoosh", "at": "start", "offset": 0.0, "gain": 0.42, "pan": 0.0 },
+        { "type": "footstep_pavement", "at": "start", "offset": 0.16, "gain": 0.36, "pan": -0.12 },
+        { "type": "footstep_pavement", "at": "start", "offset": 0.56, "gain": 0.36, "pan": -0.08 },
+        { "type": "footstep_pavement", "at": "start", "offset": 0.96, "gain": 0.36, "pan": -0.10 },
+        { "type": "footstep_pavement", "at": "start", "offset": 1.36, "gain": 0.34, "pan": -0.06 },
+        { "type": "motorcycle_doppler", "at": "start", "offset": 0.42, "dur": 1.35, "gain": 0.24, "pan": 0.25 },
+        { "type": "boom", "word": "ganun", "offset": 0.0, "gain": 0.38, "pan": 0.0 }
+      ]
     },
     {
       "id": "S06_office_wide",
       "start_line": "L06", "end_line": "L06",
       "set": "office_workplace", "mood": "office_cool",
-      "fov": 58, "impact": 0,
-      "cam_from": { "pos": [1.55, 2.85, -4.85], "look": [0.0, 2.02, -1.15] },
-      "cam_to":   { "pos": [1.15, 2.75, -4.35], "look": [0.0, 2.02, -1.15] },
+      "ambience": "office_workplace", "music_mood": "grinding",
+      "fov": 64, "impact": 0,
+      "cam_from": { "pos": [1.55, 2.95, 2.75], "look": [-0.30, 2.08, -3.85] },
+      "cam_to":   { "pos": [1.25, 2.85, 2.20], "look": [-0.30, 2.08, -3.95] },
       "actors": {
-        "anak_office": { "pos": [0.0, 0, -1.15], "rot_y": 3.14, "face": "neutral", "action": "work_type" },
-        "coworker1":   { "pos": [-3.4, 0, -4.40], "rot_y": 3.14, "face": "neutral", "action": "work_type" },
-        "coworker2":   { "pos": [3.4, 0, -4.40], "rot_y": 3.14, "face": "neutral", "action": "work_type" }
-      }
+        "anak_office": { "pos": [0.0, 0, -1.08], "rot_y": 3.1416, "face": "exhausted", "action": "work_type", "headYaw": 0.20 },
+        "coworker1":   { "pos": [-1.85, 0, -4.15], "rot_y": 3.05, "face": "neutral", "action": "work_type" },
+        "coworker2":   { "pos": [1.25, 0, -3.65], "to": [0.85, 0, -3.65], "rot_y": -1.45, "face": "neutral", "action": "walk", "speed": 0.85 }
+      },
+      "sfx_cues": [
+        { "type": "whoosh", "at": "start", "offset": 0.0, "gain": 0.36, "pan": 0.0 },
+        { "type": "fluorescent_flicker", "at": "start", "offset": 0.04, "gain": 0.34, "pan": 0.35 },
+        { "type": "keyboard_typing", "at": "start", "offset": 0.12, "dur": 1.05, "gain": 0.38, "pan": 0.0, "enter_end": false },
+        { "type": "mouse_click", "at": "start", "offset": 0.52, "count": 2, "gain": 0.28, "pan": 0.22 },
+        { "type": "printer_whir", "at": "start", "offset": 0.78, "gain": 0.20, "pan": -0.45 }
+      ]
     },
     {
       "id": "S07_office_tuition_cu",
       "start_line": "L07", "end_line": "L07",
       "set": "office_workplace", "mood": "office_cool",
-      "fov": 54, "impact": 0,
-      "cam_from": { "pos": [-0.52, 2.62, -4.15], "look": [0.0, 2.05, -1.15] },
-      "cam_to":   { "pos": [-0.28, 2.55, -3.65], "look": [0.0, 2.08, -1.15] },
+      "ambience": "office_workplace", "music_mood": "grinding",
+      "fov": 64, "impact": 0,
+      "cam_from": { "pos": [-0.39, 2.56, -4.45], "look": [0.04, 1.44, -1.08] },
+      "cam_to":   { "pos": [-0.24, 2.50, -4.08], "look": [0.04, 1.46, -1.08] },
       "actors": {
-        "anak_office": { "pos": [0.0, 0, -1.15], "rot_y": 3.14, "face": "sad", "action": "work_type", "speak": true },
-        "coworker1":   { "pos": [-3.4, 0, -4.40], "rot_y": 3.14, "face": "neutral", "action": "work_type" }
-      }
+        "anak_office": {
+          "pos": [0.0, 0, -1.08], "rot_y": 3.04, "face": "exhausted", "action": "work_type", "speak": true,
+          "faceFlips": [{ "word": "kumakayod", "face": "determined", "offset": -0.04 }]
+        },
+        "coworker1": { "pos": [-1.10, 0, 1.15], "to": [-0.82, 0, 0.95], "rot_y": 2.15, "face": "exhausted", "action": "walk", "speed": 0.75 }
+      },
+      "sfx_cues": [
+        { "type": "keyboard_typing", "at": "start", "offset": 0.0, "dur": 0.82, "gain": 0.42, "pan": 0.0, "enter_end": true },
+        { "type": "paper_rustle", "word": "lahat", "offset": 0.0, "gain": 0.34, "pan": -0.25 },
+        { "type": "sigh", "word": "kumakayod", "offset": 0.0, "gain": 0.28, "pan": 0.0 },
+        { "type": "chair_creak", "at": "end", "offset": -0.28, "gain": 0.26, "pan": 0.15 }
+      ]
     },
     {
       "id": "S08_siblings_studying",
       "start_line": "L08", "end_line": "L08",
       "set": "study_dining", "mood": "warm",
-      "fov": 58, "impact": 0,
-      "cam_from": { "pos": [0.20, 2.75, 1.85], "look": [0.0, 1.82, -3.15] },
-      "cam_to":   { "pos": [-0.15, 2.65, 1.15], "look": [0.0, 1.86, -3.15] },
+      "ambience": "study_dining", "music_mood": "warm_hope",
+      "fov": 66, "impact": 0,
+      "cam_from": { "pos": [1.35, 2.95, 4.15], "look": [-0.42, 2.08, -3.35] },
+      "cam_to":   { "pos": [0.95, 2.84, 3.55], "look": [-0.38, 2.08, -3.35] },
       "actors": {
-        "kapatid_girl": { "pos": [-0.62, 0.50, -3.25], "rot_y": 0.14, "face": "happy", "action": "study_write" },
-        "kapatid_boy":  { "pos": [0.62, 0.44, -3.25], "rot_y": -0.14, "face": "happy", "action": "study_write" }
-      }
+        "kapatid_girl": { "pos": [-0.82, 0.35, -3.32], "rot_y": 0.16, "face": "happy", "action": "study_write" },
+        "kapatid_boy":  { "pos": [0.82, 0.32, -3.32], "rot_y": -0.16, "face": "determined", "action": "study_write" }
+      },
+      "sfx_cues": [
+        { "type": "chime", "at": "start", "offset": 0.0, "gain": 0.34, "pan": 0.0 },
+        { "type": "pen_write", "at": "start", "offset": 0.12, "dur": 1.15, "gain": 0.34, "pan": -0.28 },
+        { "type": "pen_write", "at": "start", "offset": 0.28, "dur": 1.05, "gain": 0.28, "pan": 0.28 },
+        { "type": "page_flip", "word": "mapag-aral", "offset": 0.25, "gain": 0.36, "pan": -0.22 },
+        { "type": "book_thud", "word": "kapatid", "offset": 0.18, "gain": 0.26, "pan": 0.24 }
+      ]
     },
     {
       "id": "S09_pawn_arrive",
       "start_line": "L09", "end_line": "L09",
       "set": "pawnshop", "mood": "pawn_warm",
-      "fov": 58, "impact": 0,
+      "ambience": "pawnshop", "music_mood": "somber_loss",
+      "fov": 68, "impact": 0,
       "laptop_slide": 0.0, "cash_slide": 0.0,
-      "cam_from": { "pos": [2.25, 2.55, 1.55], "look": [0.0, 2.35, -2.05] },
-      "cam_to":   { "pos": [1.85, 2.45, 0.95], "look": [0.0, 2.32, -2.05] },
+      "cam_from": { "pos": [0.35, 2.72, 4.10], "look": [0.0, 2.66, -2.75] },
+      "cam_to":   { "pos": [0.22, 2.66, 3.55], "look": [0.0, 2.64, -2.75] },
       "actors": {
-        "anak_casual": { "pos": [-0.35, 0, -0.05], "to": [-0.25, 0, -0.58], "rot_y": 2.65, "face": "sad", "action": "walk_sad" },
-        "clerk":       { "pos": [0.32, 0, -2.95], "rot_y": -0.12, "face": "neutral", "action": "clerk_inspect" }
-      }
+        "anak_casual": { "pos": [-0.42, 0, 0.12], "to": [-0.30, 0, -0.46], "rot_y": 2.65, "face": "sad", "action": "walk_sad" },
+        "clerk":       { "pos": [0.30, 0, -2.95], "rot_y": -0.14, "face": "neutral", "action": "clerk_inspect" }
+      },
+      "sfx_cues": [
+        { "type": "shop_bell", "at": "start", "offset": 0.02, "gain": 0.46, "pan": -0.25 },
+        { "type": "door_latch", "at": "start", "offset": 0.14, "gain": 0.32, "pan": -0.25 },
+        { "type": "footstep_tile", "at": "start", "offset": 0.32, "gain": 0.34, "pan": -0.12 },
+        { "type": "footstep_tile", "at": "start", "offset": 0.72, "gain": 0.34, "pan": -0.08 },
+        { "type": "footstep_tile", "at": "start", "offset": 1.12, "gain": 0.32, "pan": -0.05 },
+        { "type": "cloth_rustle", "word": "isinangla", "offset": 0.0, "gain": 0.34, "pan": 0.0 }
+      ]
     },
     {
       "id": "S10_pawn_handover_cu",
       "start_line": "L10", "end_line": "L10",
       "set": "pawnshop", "mood": "pawn_warm",
-      "fov": 56, "impact": 0,
+      "ambience": "pawnshop", "music_mood": "somber_loss",
+      "fov": 68, "impact": 0,
       "laptop_slide": 1.0, "cash_slide": 1.0,
-      "cam_from": { "pos": [0.75, 2.75, -2.35], "look": [-0.15, 2.15, -0.85] },
-      "cam_to":   { "pos": [0.55, 2.68, -1.95], "look": [-0.15, 2.15, -0.85] },
+      "cam_from": { "pos": [0.00, 2.64, 3.45], "look": [0.0, 2.58, -2.45] },
+      "cam_to":   { "pos": [-0.04, 2.60, 3.05], "look": [0.0, 2.58, -2.45] },
       "actors": {
-        "anak_casual": { "pos": [-0.15, 0, -0.68], "rot_y": 2.90, "face": "crying", "action": "pawn_handover", "speak": true },
-        "clerk":       { "pos": [-1.05, 0, -2.95], "rot_y": 0.45, "face": "neutral", "action": "clerk_inspect" }
-      }
+        "anak_casual": { "pos": [-0.84, 0, -0.48], "rot_y": 2.28, "face": "crying", "action": "pawn_handover", "speak": true, "headYaw": -0.24 },
+        "clerk":       { "pos": [0.58, 0, -2.78], "rot_y": -0.24, "face": "neutral", "action": "clerk_inspect" }
+      },
+      "sfx_cues": [
+        { "type": "boom", "at": "start", "offset": 0.0, "gain": 0.44, "pan": 0.0 },
+        { "type": "laptop_slide", "word": "laptop", "offset": 0.0, "gain": 0.48, "pan": -0.15 },
+        { "type": "glass_tap", "word": "ko", "offset": 0.0, "gain": 0.30, "pan": 0.18 },
+        { "type": "stamp_thunk", "word": "para", "offset": 0.02, "gain": 0.48, "pan": 0.22 },
+        { "type": "cash_count", "word": "pang-tuition", "offset": -0.10, "count": 4, "gain": 0.44, "pan": 0.15 },
+        { "type": "sniffle", "word": "sila", "offset": 0.0, "gain": 0.26, "pan": -0.20 }
+      ]
     },
     {
       "id": "S11_payday_mall_walk",
       "start_line": "L11", "end_line": "L11",
       "set": "mall_store", "mood": "bright_mall",
-      "fov": 54, "impact": 0,
-      "cam_from": { "pos": [-0.55, 2.38, 2.25], "look": [0.0, 2.10, -2.8] },
-      "cam_to":   { "pos": [0.30, 2.32, 1.45], "look": [0.0, 2.12, -2.2] },
+      "ambience": "mall_store", "music_mood": "payday_bright",
+      "fov": 62, "impact": 0,
+      "cam_from": { "pos": [-0.45, 2.55, 3.85], "look": [0.0, 2.18, -2.8] },
+      "cam_to":   { "pos": [0.25, 2.45, 2.85], "look": [0.0, 2.18, -2.4] },
       "actors": {
-        "anak_casual": { "pos": [-0.50, 0, -3.05], "to": [0.10, 0, -1.25], "rot_y": 0.22, "face": "happy", "action": "shop_walk", "prop": "bags", "speak": true }
-      }
+        "anak_casual": { "pos": [-0.48, 0, -3.05], "to": [0.08, 0, -1.35], "rot_y": 0.20, "face": "laugh", "action": "shop_walk", "prop": "bags", "speak": true }
+      },
+      "sfx_cues": [
+        { "type": "sparkle_chime", "at": "start", "offset": 0.0, "gain": 0.46, "pan": 0.0 },
+        { "type": "footstep_mall", "at": "start", "offset": 0.16, "gain": 0.32, "pan": -0.08 },
+        { "type": "footstep_mall", "at": "start", "offset": 0.54, "gain": 0.32, "pan": 0.08 },
+        { "type": "footstep_mall", "at": "start", "offset": 0.92, "gain": 0.32, "pan": -0.06 },
+        { "type": "footstep_mall", "at": "start", "offset": 1.30, "gain": 0.32, "pan": 0.06 },
+        { "type": "bag_crinkle", "at": "start", "offset": 0.34, "gain": 0.34, "pan": -0.25 },
+        { "type": "coin_jingle", "word": "sahod", "offset": 0.0, "count": 4, "gain": 0.28, "pan": 0.25 },
+        { "type": "bag_crinkle", "word": "umuwi", "offset": -0.10, "gain": 0.32, "pan": 0.25 }
+      ]
     },
     {
       "id": "S12_payday_admire",
       "start_line": "L12", "end_line": "L12",
       "set": "mall_store", "mood": "bright_mall",
-      "fov": 50, "impact": 0,
-      "cam_from": { "pos": [0.45, 2.28, 1.65], "look": [0.0, 2.12, -1.45] },
-      "cam_to":   { "pos": [-0.20, 2.22, 1.15], "look": [0.0, 2.14, -1.45] },
+      "ambience": "mall_store", "music_mood": "omen",
+      "fov": 62, "impact": 0,
+      "cam_from": { "pos": [0.55, 2.46, 3.45], "look": [0.0, 2.15, -1.65] },
+      "cam_to":   { "pos": [-0.20, 2.38, 2.85], "look": [0.0, 2.16, -1.65] },
       "actors": {
-        "anak_casual": { "pos": [0.0, 0, -1.45], "rot_y": 0.08, "face": "happy", "action": "shop_admire", "prop": "bags", "speak": true }
-      }
+        "anak_casual": {
+          "pos": [0.0, 0, -1.65], "rot_y": 0.08, "face": "happy", "action": "shop_admire", "prop": "bags", "speak": true,
+          "faceFlips": [{ "word": "Di", "face": "determined", "offset": -0.04 }]
+        }
+      },
+      "sfx_cues": [
+        { "type": "bag_crinkle", "at": "start", "offset": 0.12, "gain": 0.34, "pan": -0.22 },
+        { "type": "pos_beep", "word": "gusto", "offset": 0.0, "gain": 0.32, "pan": -0.35 },
+        { "type": "receipt_tear", "word": "gusto", "offset": 0.22, "gain": 0.28, "pan": -0.30 },
+        { "type": "tension_riser", "at": "end", "offset": -0.45, "dur": 0.45, "gain": 0.40, "pan": 0.0 }
+      ]
     },
     {
       "id": "S13_arrive_home_tension",
       "start_line": "L13", "end_line": "L13",
       "set": "house_porch", "mood": "night",
-      "fov": 56, "impact": 0,
-      "cam_from": { "pos": [2.25, 2.45, 2.45], "look": [-0.10, 2.05, -2.95] },
-      "cam_to":   { "pos": [1.85, 2.38, 1.85], "look": [-0.10, 2.08, -3.15] },
+      "ambience": "house_porch", "music_mood": "omen",
+      "fov": 64, "impact": 0.022, "impact_kind": "slam", "impact_dur": 0.24,
+      "cam_from": { "pos": [1.85, 2.55, 1.85], "look": [-0.26, 2.02, -5.8] },
+      "cam_to":   { "pos": [1.45, 2.48, 1.15], "look": [-0.26, 2.05, -6.0] },
       "actors": {
-        "anak_casual": { "pos": [-1.25, 0, -0.35], "to": [-1.15, 0, -1.05], "rot_y": 2.15, "face": "shocked", "action": "walk", "prop": "bags" },
-        "tatay":       { "pos": [0.75, 0.45, -3.85], "rot_y": -0.35, "face": "angry", "action": "rage_point" }
-      }
+        "anak_casual": {
+          "pos": [-0.95, 0.04, -3.72], "to": [-0.78, 0.04, -4.30], "rot_y": 2.42,
+          "face": "happy", "action": "walk", "prop": "bags",
+          "faceFlips": [{ "word": "nagalit", "face": "shocked", "offset": -0.05 }]
+        },
+        "tatay": { "pos": [0.42, 0.46, -7.85], "rot_y": -0.26, "face": "angry", "action": "rage_point" }
+      },
+      "sfx_cues": [
+        { "type": "door_open", "at": "start", "offset": 0.0, "gain": 0.50, "pan": 0.25 },
+        { "type": "bag_crinkle", "at": "start", "offset": 0.08, "gain": 0.32, "pan": -0.30 },
+        { "type": "footstep_pavement", "at": "start", "offset": 0.14, "gain": 0.30, "pan": -0.30 },
+        { "type": "footstep_pavement", "at": "start", "offset": 0.42, "gain": 0.28, "pan": -0.28 },
+        { "type": "shock_stinger", "word": "nagalit", "offset": 0.0, "gain": 0.62, "pan": 0.15 },
+        { "type": "boom", "word": "nagalit", "offset": 0.0, "gain": 0.54, "pan": 0.0 }
+      ]
     },
     {
       "id": "S14_clothes_thrown_action",
       "start_line": "L14", "end_line": "L14",
       "set": "house_porch", "mood": "night",
-      "fov": 56, "impact": 0.035,
+      "ambience": "house_porch", "music_mood": "rage",
+      "fov": 64, "impact": 0.035, "impact_kind": "slam", "impact_dur": 0.32,
       "clothes_mode": "flying",
-      "cam_from": { "pos": [1.85, 2.35, 2.45], "look": [-0.15, 1.80, -2.65] },
-      "cam_to":   { "pos": [1.25, 2.28, 1.75], "look": [-0.20, 1.72, -2.50] },
+      "cam_from": { "pos": [1.95, 2.65, 2.15], "look": [-0.28, 1.56, -5.6] },
+      "cam_to":   { "pos": [1.48, 2.55, 1.45], "look": [-0.30, 1.52, -5.5] },
       "actors": {
-        "tatay":       { "pos": [0.30, 0.45, -3.85], "rot_y": -0.14, "face": "angry", "action": "rage_throw", "tremble": 0.7 },
-        "anak_casual": { "pos": [-1.25, 0, -0.95], "to": [-1.55, 0, -0.35], "rot_y": 2.35, "face": "shocked", "action": "shock_recoil" }
-      }
+        "tatay":       { "pos": [0.42, 0.46, -7.75], "rot_y": -0.18, "face": "angry", "action": "rage_throw", "tremble": 0.72 },
+        "anak_casual": { "pos": [-0.92, 0.04, -3.98], "to": [-1.10, 0.04, -3.28], "rot_y": 2.40, "face": "scared", "action": "shock_recoil" }
+      },
+      "sfx_cues": [
+        { "type": "door_slam", "at": "start", "offset": 0.0, "gain": 0.72, "pan": 0.22 },
+        { "type": "gasp", "at": "start", "offset": 0.14, "gain": 0.36, "pan": -0.35 },
+        { "type": "cloth_whip", "at": "start", "offset": 0.10, "gain": 0.42, "pan": 0.18 },
+        { "type": "cloth_whip", "at": "start", "offset": 0.28, "gain": 0.40, "pan": -0.15 },
+        { "type": "cloth_whip", "at": "start", "offset": 0.48, "gain": 0.42, "pan": 0.22 },
+        { "type": "cloth_thud", "at": "start", "offset": 0.56, "gain": 0.36, "pan": -0.28 },
+        { "type": "cloth_whip", "at": "start", "offset": 0.68, "gain": 0.40, "pan": -0.12 },
+        { "type": "cloth_thud", "at": "start", "offset": 0.78, "gain": 0.34, "pan": 0.20 },
+        { "type": "cloth_thud", "at": "start", "offset": 0.98, "gain": 0.36, "pan": -0.20 },
+        { "type": "duffel_thump", "at": "end", "offset": -0.32, "gain": 0.58, "pan": 0.12 }
+      ]
     },
     {
       "id": "S15_tatay_rage_cu",
       "start_line": "L15", "end_line": "L15",
       "set": "house_porch", "mood": "night",
-      "fov": 54, "impact": 0.04,
+      "ambience": "house_porch", "music_mood": "rage",
+      "fov": 60, "impact": 0.04, "impact_kind": "slam", "impact_dur": 0.32,
       "clothes_mode": "scattered",
-      "cam_from": { "pos": [-0.22, 2.45, 0.15], "look": [0.10, 2.45, -3.75] },
-      "cam_to":   { "pos": [0.02, 2.48, -0.45], "look": [0.10, 2.48, -3.75] },
+      "cam_from": { "pos": [-0.18, 2.54, -2.55], "look": [0.22, 2.48, -7.85] },
+      "cam_to":   { "pos": [0.06, 2.56, -3.25], "look": [0.22, 2.50, -7.85] },
       "actors": {
-        "tatay": { "pos": [0.10, 0.45, -3.75], "rot_y": 0.0, "face": "angry", "action": "rage_point", "speak": true, "tremble": 0.85 }
-      }
+        "tatay": { "pos": [0.22, 0.46, -7.85], "rot_y": 0.0, "face": "angry", "action": "rage_point", "speak": true, "tremble": 0.85 }
+      },
+      "sfx_cues": [
+        { "type": "boom", "at": "start", "offset": 0.0, "gain": 0.68, "pan": 0.0 },
+        { "type": "slam", "word": "utang", "offset": 0.0, "gain": 0.42, "pan": 0.08 },
+        { "type": "footstep_pavement", "word": "loob", "offset": 0.0, "gain": 0.36, "pan": -0.12 },
+        { "type": "boom", "word": "anak", "offset": 0.0, "gain": 0.52, "pan": 0.0 }
+      ]
     },
     {
       "id": "S16_crouch_cry_cliff",
       "start_line": "L16", "end_line": "L16",
       "set": "house_porch", "mood": "night",
-      "fov": 54, "impact": 0,
+      "ambience": "house_porch", "music_mood": "tragic_cliff",
+      "fov": 62, "impact": 0,
       "clothes_mode": "scattered",
       "blackout": true,
-      "cam_from": { "pos": [-0.55, 2.05, 2.85], "look": [-0.30, 1.35, -1.25] },
-      "cam_to":   { "pos": [-0.35, 1.85, 1.95], "look": [-0.30, 1.38, -1.25] },
+      "cam_from": { "pos": [-0.95, 2.68, 2.15], "look": [-0.22, 1.32, -5.65] },
+      "cam_to":   { "pos": [-0.52, 2.34, 1.25], "look": [-0.24, 1.28, -5.55] },
       "actors": {
-        "anak_casual": { "pos": [-0.30, 0, -1.25], "rot_y": 0.12, "face": "crying", "action": "crouch_cry", "speak": true, "tremble": 0.7 }
-      }
+        "anak_casual": { "pos": [-0.30, 0.04, -3.50], "rot_y": 0.18, "face": "crying", "action": "crouch_cry", "speak": true, "tremble": 0.72 }
+      },
+      "sfx_cues": [
+        { "type": "cloth_rustle", "at": "start", "offset": 0.0, "gain": 0.32, "pan": 0.0 },
+        { "type": "heartbeat", "at": "start", "offset": 0.08, "gain": 0.52, "pan": 0.0 },
+        { "type": "door_latch", "at": "start", "offset": 0.52, "gain": 0.30, "pan": 0.18 },
+        { "type": "heartbeat", "word": "huling", "offset": 0.0, "gain": 0.52, "pan": 0.0 },
+        { "type": "sniffle", "word": "tahimik", "offset": 0.0, "gain": 0.28, "pan": -0.10 },
+        { "type": "dog_bark_far", "word": "tahimik", "offset": 0.18, "gain": 0.24, "pan": -0.55 },
+        { "type": "heartbeat", "word": "bahay", "offset": -0.18, "gain": 0.50, "pan": 0.0 },
+        { "type": "powerdown", "at": "end", "offset": -0.34, "gain": 0.62, "pan": 0.0 }
+      ]
     }
   ]
 }

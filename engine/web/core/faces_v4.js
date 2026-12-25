@@ -1,10 +1,16 @@
 /**
- * Earl Studio — v4.2 Clean Cinematic Animated 2D Roblox Face Engine (1024x1024).
- * Zero goofy pink tongues. Clean, iconic, high-contrast expressions inspired by
- * top Roblox story Shorts:
- *   - Crisp solid pill eyes w/ subtle catchlight & live blinks
- *   - Expressive thick brows, animated eye darts & trembling pupils
- *   - Clean white-teeth / dark-oval mouths (NO tongues!)
+ * Earl Studio — v4.3 Clean Cinematic Animated 2D Roblox Face Engine (1024x1024).
+ * Locked clean style:
+ *   - ZERO tongues anywhere! Only #18181f cavity + #f8fafc teeth/grin.
+ *   - Crisp solid pill eyes w/ subtle catchlight, live blinks & pupil tracking.
+ *   - Expressive thick brows, trembling pupils, tear shimmer & sweat/anger FX.
+ *   - 12 expressions: neutral, happy, sad, crying, guilty, angry, shocked,
+ *     scared, determined, exhausted, smug, laugh.
+ *
+ * Dual-signature compatibility:
+ *   1) Legacy / canvas-returning: drawFaceV4(expression, opts) -> HTMLCanvasElement
+ *      (pass opts.canvas to reuse a cached 1024x1024 offscreen canvas per actor!)
+ *   2) Ctx-first contract: drawFaceV4(ctx, expr, talk, blink, lookX, lookY, opts)
  */
 export const EXPRESSIONS = [
   'neutral',
@@ -15,30 +21,81 @@ export const EXPRESSIONS = [
   'angry',
   'shocked',
   'scared',
+  'determined',
+  'exhausted',
+  'smug',
+  'laugh',
 ];
 
-export function drawFaceV4(expression, opts = {}) {
-  const size = 1024;
-  const c = document.createElement('canvas');
-  c.width = size;
-  c.height = size;
-  const ctx = c.getContext('2d');
+function clamp(x, a, b) {
+  return Math.max(a, Math.min(b, x));
+}
 
+function isCanvasContext(v) {
+  return Boolean(v && typeof v === 'object' && typeof v.beginPath === 'function' && typeof v.stroke === 'function');
+}
+
+export function drawFaceV4(arg0, arg1, arg2, arg3, arg4, arg5, arg6) {
+  let ctx;
+  let canvas;
+  let expression;
+  let opts;
+  let anim;
+
+  if (isCanvasContext(arg0)) {
+    // New contract signature: drawFaceV4(ctx, expr, talk, blink, lookX, lookY, opts)
+    ctx = arg0;
+    canvas = ctx.canvas || null;
+    expression = arg1 || 'neutral';
+    opts = arg6 || {};
+    anim = {
+      ...(opts.anim || {}),
+      talk: arg2 ?? opts.anim?.talk ?? 0,
+      blink: arg3 ?? opts.anim?.blink ?? 0,
+      eyeX: arg4 ?? opts.anim?.eyeX ?? 0,
+      eyeY: arg5 ?? opts.anim?.eyeY ?? 0,
+    };
+  } else {
+    // Legacy signature: drawFaceV4(expression, opts)
+    expression = arg0 || 'neutral';
+    opts = arg1 || {};
+    anim = opts.anim || {};
+    const size = opts.size || 1024;
+    if (opts.canvas) {
+      canvas = opts.canvas;
+      if (canvas.width !== size) canvas.width = size;
+      if (canvas.height !== size) canvas.height = size;
+    } else {
+      canvas = document.createElement('canvas');
+      canvas.width = size;
+      canvas.height = size;
+    }
+    ctx = canvas.getContext('2d');
+  }
+
+  const size = canvas ? canvas.width : 1024;
   const skin = opts.skinHex || '#dfb089';
   const transparent = Boolean(opts.transparent);
-  const anim = opts.anim || {};
   const t = anim.t ?? 0;
-  const blink = Math.max(0, Math.min(1, anim.blink ?? 0));
-  const talk = Math.max(0, Math.min(1, anim.talk ?? 0));
-  const eyeOffX = (anim.eyeX ?? 0) * 34;
-  const eyeOffY = (anim.eyeY ?? 0) * 20;
-  const shake = anim.tremble ? Math.sin(t * 48) * 6 * anim.tremble : 0;
+  const blink = clamp(anim.blink ?? 0, 0, 1);
+  const talk = clamp(anim.talk ?? 0, 0, 1);
+  const eyeInputX = clamp(anim.eyeX ?? anim.lookX ?? 0, -1, 1);
+  const eyeInputY = clamp(anim.eyeY ?? anim.lookY ?? 0, -1, 1);
+  const eyeOffX = eyeInputX * 34;
+  const eyeOffY = eyeInputY * 20;
+  const tremble = anim.tremble ?? 0;
+  const shake = tremble ? Math.sin(t * 48) * 6 * tremble : 0;
+
+  ctx.save();
+  if (size !== 1024) {
+    ctx.setTransform(size / 1024, 0, 0, size / 1024, 0, 0);
+  }
 
   if (!transparent) {
     ctx.fillStyle = skin;
-    ctx.fillRect(0, 0, size, size);
+    ctx.fillRect(0, 0, 1024, 1024);
   } else {
-    ctx.clearRect(0, 0, size, size);
+    ctx.clearRect(0, 0, 1024, 1024);
   }
 
   ctx.strokeStyle = '#111216';
@@ -56,16 +113,25 @@ export function drawFaceV4(expression, opts = {}) {
     const h = Math.max(10, ry * (1 - blink));
 
     if (blink > 0.85 || options.closed) {
+      const sq = options.squint ?? 0;
       ctx.strokeStyle = '#111216';
-      ctx.lineWidth = 40;
+      ctx.lineWidth = options.lineW ?? 40;
       ctx.beginPath();
-      ctx.moveTo(px - rx * 1.08, py + (options.happy ? 10 : 0));
-      ctx.quadraticCurveTo(px, py + (options.happy ? -46 : 36), px + rx * 1.08, py + (options.happy ? 10 : 0));
+      if (options.happy) {
+        ctx.moveTo(px - rx * 1.08, py + 10);
+        ctx.quadraticCurveTo(px, py - 48 - sq * 12, px + rx * 1.08, py + 10);
+      } else {
+        // Subtle squint-pulse curve (used on crying so eyes feel alive!)
+        ctx.moveTo(px - rx * 1.08, py - sq * 8);
+        ctx.quadraticCurveTo(px, py + 36 + sq * 18, px + rx * 1.08, py - sq * 8);
+      }
       ctx.stroke();
       return;
     }
 
     if (options.hollow) {
+      const lX = options.lookX ?? eyeInputX * 0.65;
+      const lY = options.lookY ?? eyeInputY * 0.60;
       ctx.fillStyle = '#ffffff';
       ctx.strokeStyle = '#111216';
       ctx.lineWidth = 26;
@@ -73,16 +139,58 @@ export function drawFaceV4(expression, opts = {}) {
       ctx.ellipse(px, py, rx * 1.16, h * 1.10, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.stroke();
+
+      const pupilX = clamp(lX, -1, 1) * rx * 0.48;
+      const pupilY = clamp(lY, -1, 1) * h * 0.42;
+      const pJitterX = options.pupilShake ? Math.sin(t * 58) * options.pupilShake * 4 : 0;
+      const pJitterY = options.pupilShake ? Math.cos(t * 64) * options.pupilShake * 3 : 0;
       ctx.fillStyle = '#111216';
       const pr = options.smallPupil ? rx * 0.34 : rx * 0.46;
       const ph = options.smallPupil ? h * 0.34 : h * 0.46;
       ctx.beginPath();
-      ctx.ellipse(px + (options.lookX ?? 0) * 28, py + (options.lookY ?? 0) * 14, pr, ph, 0, 0, Math.PI * 2);
+      ctx.ellipse(px + pupilX + pJitterX, py + pupilY + pJitterY, pr, ph, 0, 0, Math.PI * 2);
       ctx.fill();
       ctx.fillStyle = 'rgba(255,255,255,0.92)';
       ctx.beginPath();
-      ctx.arc(px + (options.lookX ?? 0) * 28 - pr * 0.32, py + (options.lookY ?? 0) * 14 - ph * 0.32, Math.max(6, pr * 0.28), 0, Math.PI * 2);
+      ctx.arc(
+        px + pupilX + pJitterX - pr * 0.32,
+        py + pupilY + pJitterY - ph * 0.32,
+        Math.max(6, pr * 0.28),
+        0,
+        Math.PI * 2,
+      );
       ctx.fill();
+      return;
+    }
+
+    if (options.halfLid) {
+      // Crisp half-lidded eye (safe for transparent canvases — zero hole punching!)
+      const lidFrac = clamp(options.halfLid, 0.15, 0.65);
+      const topCut = py - h + h * 2 * lidFrac;
+      ctx.save();
+      ctx.beginPath();
+      ctx.rect(px - rx * 1.4, topCut, rx * 2.8, h * 2.4);
+      ctx.clip();
+      ctx.fillStyle = '#111216';
+      ctx.beginPath();
+      ctx.ellipse(px, py, rx, h, 0, 0, Math.PI * 2);
+      ctx.fill();
+      if (options.glint !== false && lidFrac < 0.56) {
+        ctx.fillStyle = 'rgba(255,255,255,0.88)';
+        ctx.beginPath();
+        ctx.arc(px - rx * 0.22, topCut + Math.max(12, h * 0.24), Math.max(7, rx * 0.20), 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Thick straight upper lid bar
+      const lidTilt = options.lidTilt ?? 0;
+      ctx.strokeStyle = '#111216';
+      ctx.lineWidth = options.lidWidth ?? 24;
+      ctx.beginPath();
+      ctx.moveTo(px - rx * 1.08, topCut + lidTilt);
+      ctx.lineTo(px + rx * 1.08, topCut - lidTilt);
+      ctx.stroke();
       return;
     }
 
@@ -153,7 +261,7 @@ export function drawFaceV4(expression, opts = {}) {
   const mouthY = 696;
   const mouthX = 512 + shake * 0.4;
 
-  // Clean animated speaking mouth (NO tongue — crisp white teeth bar inside dark cavity!)
+  // Clean animated speaking mouth (dark cavity #18181f + crisp white teeth #f8fafc ONLY!)
   const drawCleanTalkMouth = (openAmt, wBase = 86, frown = false) => {
     if (openAmt <= 0.12) return false;
     const h = 24 + openAmt * 52;
@@ -167,7 +275,6 @@ export function drawFaceV4(expression, opts = {}) {
     ctx.fill();
     ctx.clip();
 
-    // Crisp subtle white upper teeth band (only when open enough)
     if (h > 36) {
       ctx.fillStyle = '#f8fafc';
       ctx.fillRect(mouthX - w, my - h * 0.55, w * 2, Math.max(18, h * 0.26));
@@ -192,7 +299,7 @@ export function drawFaceV4(expression, opts = {}) {
     if (talk > 0.12) {
       drawCleanTalkMouth(talk, 108, true);
     } else {
-      // Classic fierce gritted-teeth shout/clench!
+      // Fierce gritted-teeth clench (#f8fafc + #111216 grid)
       ctx.save();
       ctx.beginPath();
       ctx.roundRect(mouthX - 118, mouthY - 34, 236, 78, 22);
@@ -229,58 +336,114 @@ export function drawFaceV4(expression, opts = {}) {
       ctx.stroke();
     }
   } else if (expression === 'crying') {
-    drawBrow(-1, 60, -52, 42);
-    drawBrow(1, 60, -52, 42);
-    drawBoldEye(cxL, eyeY + 18, 64, 78, { closed: true });
-    drawBoldEye(cxR, eyeY + 18, 64, 78, { closed: true });
+    // Alive sobbing squint-pulse instead of permanently frozen closed arcs!
+    const sobPulse = 0.5 + 0.5 * Math.sin(t * 7.8);
+    const blinkSquint = Math.max(blink * 0.65, sobPulse * 0.85);
+    drawBrow(-1, 60 + sobPulse * 6, -52 - sobPulse * 8, 42);
+    drawBrow(1, 60 + sobPulse * 6, -52 - sobPulse * 8, 42);
+    drawBoldEye(cxL, eyeY + 18 + sobPulse * 4, 64, 78, { closed: true, squint: blinkSquint });
+    drawBoldEye(cxR, eyeY + 18 + sobPulse * 4, 64, 78, { closed: true, squint: blinkSquint });
 
-    // Clean streaming translucent tears + animated highlight drops
-    const dropY = (t * 170) % 150;
-    ctx.fillStyle = 'rgba(96, 199, 255, 0.90)';
+    // Streaming translucent tears + shimmering animated drip drops
+    const dropY1 = (t * 175) % 165;
+    const dropY2 = (t * 155 + 78) % 165;
+    const shimmer = 0.78 + 0.20 * Math.sin(t * 11.0);
+    ctx.fillStyle = `rgba(96, 199, 255, ${shimmer.toFixed(2)})`;
     ctx.beginPath();
     ctx.roundRect(cxL - 28, eyeY + 44, 56, 232, 28);
     ctx.fill();
     ctx.beginPath();
     ctx.roundRect(cxR - 28, eyeY + 44, 56, 232, 28);
     ctx.fill();
-    ctx.fillStyle = '#e0f7ff';
+
+    // Bright inner streak highlight pulsing softly
+    ctx.fillStyle = 'rgba(224, 247, 255, 0.72)';
     ctx.beginPath();
-    ctx.ellipse(cxL, eyeY + 78 + dropY, 15, 26, 0, 0, Math.PI * 2);
+    ctx.roundRect(cxL - 10, eyeY + 56, 12, 200, 6);
     ctx.fill();
     ctx.beginPath();
-    ctx.ellipse(cxR, eyeY + 135 + ((dropY + 60) % 150), 15, 26, 0, 0, Math.PI * 2);
+    ctx.roundRect(cxR - 10, eyeY + 56, 12, 200, 6);
     ctx.fill();
 
-    // Clean crying arched mouth (no pink tongue!)
+    // Shimmering tear drops running down streams
+    ctx.fillStyle = '#e0f7ff';
+    ctx.beginPath();
+    ctx.ellipse(cxL + 4, eyeY + 78 + dropY1, 16, 26, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.beginPath();
+    ctx.ellipse(cxR - 4, eyeY + 86 + dropY2, 16, 26, 0, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Clean crying arched mouth + dark cavity talk modulation
     ctx.strokeStyle = '#111216';
     ctx.lineWidth = 36;
     ctx.beginPath();
     ctx.arc(mouthX, mouthY + 96, 98, 1.15 * Math.PI, 1.85 * Math.PI);
     ctx.stroke();
     if (talk > 0.12) {
-      ctx.fillStyle = '#18181f';
+      ctx.save();
       ctx.beginPath();
       ctx.ellipse(mouthX, mouthY + 26, 68 + talk * 16, 26 + talk * 28, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#18181f';
       ctx.fill();
+      ctx.clip();
+      if (talk > 0.35) {
+        ctx.fillStyle = '#f8fafc';
+        ctx.fillRect(mouthX - 70, mouthY + 26 - (26 + talk * 28), 140, 22);
+      }
+      ctx.restore();
+      ctx.strokeStyle = '#111216';
+      ctx.lineWidth = 24;
+      ctx.beginPath();
+      ctx.ellipse(mouthX, mouthY + 26, 68 + talk * 16, 26 + talk * 28, 0, 0, Math.PI * 2);
       ctx.stroke();
     }
   } else if (expression === 'shocked') {
-    drawBrow(-1, -56, -56, 38);
-    drawBrow(1, -56, -56, 38);
-    drawBoldEye(cxL, eyeY + 8, 62, 98, { hollow: true, smallPupil: true });
-    drawBoldEye(cxR, eyeY + 8, 62, 98, { hollow: true, smallPupil: true });
+    const dartX = eyeInputX !== 0 ? eyeInputX : Math.sin(t * 9.5) * 0.16;
+    const dartY = eyeInputY !== 0 ? eyeInputY : Math.cos(t * 6.2) * 0.10;
+    const gasp = talk > 0.10 ? talk * 0.35 : Math.abs(Math.sin(t * 5.2)) * 0.10;
+    drawBrow(-1, -56 - gasp * 18, -56 - gasp * 18, 38);
+    drawBrow(1, -56 - gasp * 18, -56 - gasp * 18, 38);
+    drawBoldEye(cxL, eyeY + 8, 62, 98, {
+      hollow: true,
+      smallPupil: true,
+      lookX: dartX,
+      lookY: dartY,
+      pupilShake: 0.45,
+    });
+    drawBoldEye(cxR, eyeY + 8, 62, 98, {
+      hollow: true,
+      smallPupil: true,
+      lookX: dartX,
+      lookY: dartY,
+      pupilShake: 0.45,
+    });
+    // Gasp/talk modulated O-mouth (#18181f cavity + hint of upper teeth #f8fafc when wide!)
+    const mw = 72 + gasp * 34;
+    const mh = 96 + gasp * 42;
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(mouthX, mouthY + 18, mw, mh, 0, 0, Math.PI * 2);
     ctx.fillStyle = '#18181f';
+    ctx.fill();
+    ctx.clip();
+    if (gasp > 0.16) {
+      ctx.fillStyle = '#f8fafc';
+      ctx.fillRect(mouthX - mw, mouthY + 18 - mh, mw * 2, 26);
+    }
+    ctx.restore();
     ctx.strokeStyle = '#111216';
     ctx.lineWidth = 26;
     ctx.beginPath();
-    ctx.ellipse(mouthX, mouthY + 18, 76, 108, 0, 0, Math.PI * 2);
-    ctx.fill();
+    ctx.ellipse(mouthX, mouthY + 18, mw, mh, 0, 0, Math.PI * 2);
     ctx.stroke();
   } else if (expression === 'guilty') {
     drawBrow(-1, 24, -22, 42);
     drawBrow(1, 18, -18, 42);
-    drawBoldEye(cxL, eyeY + 10, 62, 76, { hollow: true, lookX: 0.72, lookY: 0.08 });
-    drawBoldEye(cxR, eyeY + 10, 62, 76, { hollow: true, lookX: 0.72, lookY: 0.08 });
+    const gx = eyeInputX !== 0 ? eyeInputX : 0.72;
+    const gy = eyeInputY !== 0 ? eyeInputY : 0.08;
+    drawBoldEye(cxL, eyeY + 10, 62, 76, { hollow: true, lookX: gx, lookY: gy });
+    drawBoldEye(cxR, eyeY + 10, 62, 76, { hollow: true, lookX: gx, lookY: gy });
     drawSweat(852, 248, 0.96);
     if (!drawCleanTalkMouth(talk, 72, true)) {
       ctx.strokeStyle = '#111216';
@@ -291,18 +454,123 @@ export function drawFaceV4(expression, opts = {}) {
       ctx.stroke();
     }
   } else if (expression === 'scared') {
+    const dartX = eyeInputX !== 0 ? eyeInputX : Math.sin(t * 14.0) * 0.28;
+    const dartY = eyeInputY !== 0 ? eyeInputY : Math.cos(t * 11.0) * 0.14;
     drawBrow(-1, 56, -52, 40);
     drawBrow(1, 56, -52, 40);
-    drawBoldEye(cxL, eyeY + 12, 62, 90, { hollow: true, smallPupil: true });
-    drawBoldEye(cxR, eyeY + 12, 62, 90, { hollow: true, smallPupil: true });
+    drawBoldEye(cxL, eyeY + 12, 62, 90, {
+      hollow: true,
+      smallPupil: true,
+      lookX: dartX,
+      lookY: dartY,
+      pupilShake: 0.85,
+    });
+    drawBoldEye(cxR, eyeY + 12, 62, 90, {
+      hollow: true,
+      smallPupil: true,
+      lookX: dartX,
+      lookY: dartY,
+      pupilShake: 0.85,
+    });
     drawSweat(168, 260, 0.90);
     drawSweat(852, 240, 0.96);
-    ctx.strokeStyle = '#111216';
-    ctx.lineWidth = 38;
+    if (!drawCleanTalkMouth(talk * 0.9, 86, true)) {
+      const wJitter = Math.sin(t * 32) * 5;
+      ctx.strokeStyle = '#111216';
+      ctx.lineWidth = 38;
+      ctx.beginPath();
+      ctx.moveTo(mouthX - 118, mouthY + 14);
+      ctx.bezierCurveTo(
+        mouthX - 64, mouthY - 40 + wJitter,
+        mouthX - 20, mouthY + 58 - wJitter,
+        mouthX, mouthY + 14,
+      );
+      ctx.bezierCurveTo(
+        mouthX + 20, mouthY - 40 + wJitter,
+        mouthX + 64, mouthY + 58 - wJitter,
+        mouthX + 118, mouthY + 14,
+      );
+      ctx.stroke();
+    }
+  } else if (expression === 'determined') {
+    // Focused grit: angled low-inner brows, sharp steady eyes, firm line or clean speaking mouth
+    drawBrow(-1, -18, 42, 48);
+    drawBrow(1, -18, 42, 48);
+    drawBoldEye(cxL, eyeY + 12, 56, 76, { halfLid: 0.24, lidTilt: 6, lidWidth: 20 });
+    drawBoldEye(cxR, eyeY + 12, 56, 76, { halfLid: 0.24, lidTilt: -6, lidWidth: 20 });
+    if (!drawCleanTalkMouth(talk, 88, false)) {
+      ctx.strokeStyle = '#111216';
+      ctx.lineWidth = 36;
+      ctx.beginPath();
+      ctx.moveTo(mouthX - 96, mouthY + 12);
+      ctx.quadraticCurveTo(mouthX, mouthY + 2, mouthX + 102, mouthY + 6);
+      ctx.stroke();
+    }
+  } else if (expression === 'exhausted') {
+    // Heavy tired half-lidded eyes, subtle under-eye lines, slanted weary brows, sigh mouth
+    drawBrow(-1, 34, -18, 38);
+    drawBrow(1, 34, -18, 38);
+    drawBoldEye(cxL, eyeY + 18, 56, 78, { halfLid: 0.48, lidTilt: -4, lidWidth: 24 });
+    drawBoldEye(cxR, eyeY + 18, 56, 78, { halfLid: 0.48, lidTilt: 4, lidWidth: 24 });
+    // Faint under-eye fatigue bags
+    ctx.strokeStyle = 'rgba(17, 18, 22, 0.34)';
+    ctx.lineWidth = 14;
     ctx.beginPath();
-    ctx.moveTo(mouthX - 118, mouthY + 14);
-    ctx.bezierCurveTo(mouthX - 64, mouthY - 40, mouthX - 20, mouthY + 58, mouthX, mouthY + 14);
-    ctx.bezierCurveTo(mouthX + 20, mouthY - 40, mouthX + 64, mouthY + 58, mouthX + 118, mouthY + 14);
+    ctx.arc(cxL + eyeOffX, eyeY + 64 + eyeOffY, 44, 0.22 * Math.PI, 0.78 * Math.PI);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cxR + eyeOffX, eyeY + 64 + eyeOffY, 44, 0.22 * Math.PI, 0.78 * Math.PI);
+    ctx.stroke();
+    if (!drawCleanTalkMouth(talk, 68, true)) {
+      // Small oval sigh mouth (weary breathing pulse)
+      const sigh = Math.sin(t * 2.6) * 6;
+      ctx.fillStyle = '#18181f';
+      ctx.strokeStyle = '#111216';
+      ctx.lineWidth = 22;
+      ctx.beginPath();
+      ctx.ellipse(mouthX, mouthY + 22, 46 + sigh, 24 + sigh * 0.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+  } else if (expression === 'smug') {
+    // Asymmetric confident brows + sly smirk + side-glance half-lidded eyes
+    drawBrow(-1, 8, -14, 40);
+    drawBrow(1, -44, -22, 42);
+    drawBoldEye(cxL, eyeY + 12, 56, 76, { halfLid: 0.32, lidTilt: 4, lidWidth: 20 });
+    drawBoldEye(cxR, eyeY + 12, 56, 76, { halfLid: 0.26, lidTilt: -4, lidWidth: 20 });
+    if (!drawCleanTalkMouth(talk, 78, false)) {
+      ctx.strokeStyle = '#111216';
+      ctx.lineWidth = 36;
+      ctx.beginPath();
+      ctx.moveTo(mouthX - 92, mouthY + 24);
+      ctx.quadraticCurveTo(mouthX + 18, mouthY + 22, mouthX + 114, mouthY - 26);
+      ctx.stroke();
+    }
+  } else if (expression === 'laugh') {
+    // Joyful arched eyes, high raised brows, big clean white-teeth laugh (NO tongue!)
+    const bounce = Math.sin(t * 14.0) * 8;
+    drawBrow(-1, -42, -56, 38);
+    drawBrow(1, -42, -56, 38);
+    drawBoldEye(cxL, eyeY + 6 + bounce * 0.3, 62, 84, { closed: true, happy: true, squint: 0.4, lineW: 42 });
+    drawBoldEye(cxR, eyeY + 6 + bounce * 0.3, 62, 84, { closed: true, happy: true, squint: 0.4, lineW: 42 });
+
+    const rMouth = 132 + talk * 18 + Math.abs(bounce) * 1.1;
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(mouthX, mouthY - 56, rMouth, 0.08 * Math.PI, 0.92 * Math.PI);
+    ctx.closePath();
+    ctx.fillStyle = '#18181f';
+    ctx.fill();
+    ctx.clip();
+    // Crisp bright upper teeth bar
+    ctx.fillStyle = '#f8fafc';
+    ctx.fillRect(mouthX - rMouth, mouthY - 56, rMouth * 2, 42);
+    ctx.restore();
+    ctx.strokeStyle = '#111216';
+    ctx.lineWidth = 28;
+    ctx.beginPath();
+    ctx.arc(mouthX, mouthY - 56, rMouth, 0.08 * Math.PI, 0.92 * Math.PI);
+    ctx.closePath();
     ctx.stroke();
   } else if (expression === 'happy') {
     drawBrow(-1, -18, -32, 38);
@@ -358,5 +626,6 @@ export function drawFaceV4(expression, opts = {}) {
     }
   }
 
-  return c;
+  ctx.restore();
+  return canvas || ctx;
 }

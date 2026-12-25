@@ -1,6 +1,7 @@
 """Fast-paced Filipino Edge-TTS generator with internal silence compression & exact WordBoundary timestamps."""
 
 import asyncio
+import difflib
 import json
 import re
 import subprocess
@@ -22,6 +23,141 @@ VOICES = {
 
 def _clean_word(token: str) -> str:
     return re.sub(r"^[^\w₱]+|[^\w₱]+$", "", token)
+
+
+_ALIGN_SYNONYMS = {
+    "di": "hindi",
+    "nung": "noong",
+    "yung": "iyong",
+    "yun": "iyon",
+    "dun": "doon",
+    "yan": "iyan",
+    "pag": "kapag",
+    "bat": "bakit",
+    "tas": "tapos",
+    "saka": "tsaka",
+}
+
+
+def _norm_align_token(token: str) -> str:
+    low = re.sub(r"[^\w₱]+", "", token).lower()
+    return _ALIGN_SYNONYMS.get(low, low)
+
+
+def _align_display_tokens(
+    mapped_words: list[dict[str, Any]],
+    disp_tokens: list[str],
+    line_start: float,
+    line_end: float,
+) -> list[tuple[str, float, float]]:
+    """Monotonically align every display_text token to spoken WordBoundary spans.
+
+    Uses difflib.SequenceMatcher anchors for exact/synonym matches (e.g., 'di' <-> 'hindi')
+    and character-weighted proportional interpolation across unmatched runs so contractions,
+    dropped filler words, and inserted display tokens never silently fall back to raw tts_text.
+    """
+    n_disp = len(disp_tokens)
+    n_tts = len(mapped_words)
+    dur = max(0.04, line_end - line_start)
+    if n_disp == 0:
+        return []
+    if n_tts == 0:
+        weights = [max(1, len(_clean_word(t))) for t in disp_tokens]
+        total_w = float(sum(weights))
+        cur = line_start
+        res: list[tuple[str, float, float]] = []
+        for t, w in zip(disp_tokens, weights):
+            seg = dur * (w / total_w)
+            res.append((t, cur, min(line_end, cur + max(0.04, seg))))
+            cur += seg
+        return res
+
+    # Exact 1-to-1 fast path
+    if n_tts == n_disp:
+        out: list[tuple[str, float, float]] = []
+        prev_end = line_start
+        for rw, dt in zip(mapped_words, disp_tokens):
+            ws = max(prev_end, max(line_start, line_start + float(rw["start"])))
+            we = min(line_end, max(ws + 0.04, line_start + float(rw["end"])))
+            ws = min(ws, max(line_start, line_end - 0.04))
+            we = min(line_end, max(ws + 0.01, we))
+            out.append((dt, ws, we))
+            prev_end = min(ws + 0.001, we)
+        return out
+
+    norm_tts = [_norm_align_token(rw["word"]) for rw in mapped_words]
+    norm_disp = [_norm_align_token(dt) for dt in disp_tokens]
+    sm = difflib.SequenceMatcher(None, norm_tts, norm_disp, autojunk=False)
+    blocks = sm.get_matching_blocks()
+
+    # Build sentinel-bounded anchor list (tts_idx, disp_idx)
+    anchors: list[tuple[int, int]] = []
+    for blk in blocks:
+        for k in range(blk.size):
+            anchors.append((blk.a + k, blk.b + k))
+
+    assigned: list[tuple[float, float] | None] = [None] * n_disp
+    for ti, di in anchors:
+        rw = mapped_words[ti]
+        ws = max(line_start, line_start + float(rw["start"]))
+        we = min(line_end, max(ws + 0.04, line_start + float(rw["end"])))
+        assigned[di] = (ws, we)
+
+    # Interpolate any unmatched display runs across the corresponding TTS time window
+    # Create sentinel segments: (-1, -1) -> (0, 0) ... (n_tts, n_disp)
+    bound_pairs: list[tuple[int, int]] = [(-1, -1)] + anchors + [(n_tts, n_disp)]
+    for idx in range(len(bound_pairs) - 1):
+        t0, d0 = bound_pairs[idx]
+        t1, d1 = bound_pairs[idx + 1]
+        gap_d = d1 - d0 - 1
+        if gap_d <= 0:
+            continue
+
+        # Determine time span [span_s, span_e] for the unmatched display tokens
+        if t1 - t0 > 1:
+            # Prefer exact spoken span of the unmatched TTS words between anchors
+            first_rw = mapped_words[t0 + 1]
+            last_rw = mapped_words[t1 - 1]
+            span_s = max(line_start, line_start + float(first_rw["start"]))
+            span_e = min(line_end, line_start + float(last_rw["end"]))
+        else:
+            # Pure display insertion/contraction between adjacent anchors
+            span_s = assigned[d0][1] if (0 <= d0 < n_disp and assigned[d0] is not None) else line_start
+            span_e = assigned[d1][0] if (0 <= d1 < n_disp and assigned[d1] is not None) else line_end
+
+        if span_e <= span_s + 0.02:
+            # Borrow slight room from line bounds if needed
+            left_lim = assigned[d0][0] if (0 <= d0 < n_disp and assigned[d0] is not None) else line_start
+            right_lim = assigned[d1][1] if (0 <= d1 < n_disp and assigned[d1] is not None) else line_end
+            span_s = max(line_start, min(span_s, left_lim))
+            span_e = min(line_end, max(span_e, right_lim))
+
+        weights = [max(1, len(_clean_word(disp_tokens[di]))) for di in range(d0 + 1, d1)]
+        total_w = float(sum(weights))
+        avail = max(0.04 * gap_d, span_e - span_s)
+        cur = span_s
+        for k, di in enumerate(range(d0 + 1, d1)):
+            seg = avail * (weights[k] / total_w)
+            ws = max(line_start, min(line_end - 0.01, cur))
+            we = min(line_end, max(ws + 0.04, ws + seg))
+            assigned[di] = (ws, we)
+            cur += seg
+
+    # Final monotonic sanitization pass (never reverse timestamps, stay inside [line_start, line_end])
+    result: list[tuple[str, float, float]] = []
+    prev_s = line_start
+    for di, dt in enumerate(disp_tokens):
+        pair = assigned[di]
+        if pair is None:
+            ws = prev_s
+            we = min(line_end, ws + 0.04)
+        else:
+            ws, we = pair
+        ws = max(prev_s, max(line_start, min(ws, line_end - 0.01)))
+        we = min(line_end, max(ws + 0.01, we))
+        result.append((dt, ws, we))
+        prev_s = ws + 0.001
+    return result
 
 
 async def _synth(text: str, cfg: dict[str, str], mp3_path: Path) -> list[dict[str, Any]]:
@@ -171,42 +307,21 @@ def build_voiceover(episode_dir: Path, episode: dict[str, Any]) -> dict[str, Any
         le = ls + dur
         disp_tokens = line.get("display_text", line["tts_text"]).split()
 
-        if mapped_words and len(mapped_words) == len(disp_tokens):
-            for rw, dt in zip(mapped_words, disp_tokens):
-                ws = max(ls, ls + rw["start"])
-                we = min(le, max(ws + 0.04, ls + rw["end"]))
-                all_words.append({
-                    "word": dt,
-                    "clean": _clean_word(dt).upper(),
-                    "start": round(ws, 4),
-                    "end": round(we, 4),
-                    "line_id": line["id"],
-                    "speaker": speaker,
-                })
-        elif mapped_words:
-            for rw in mapped_words:
-                ws = max(ls, ls + rw["start"])
-                we = min(le, max(ws + 0.04, ls + rw["end"]))
-                all_words.append({
-                    "word": rw["word"],
-                    "clean": _clean_word(rw["word"]).upper(),
-                    "start": round(ws, 4),
-                    "end": round(we, 4),
-                    "line_id": line["id"],
-                    "speaker": speaker,
-                })
-        else:
-            step = dur / max(1, len(disp_tokens))
-            for wi, dt in enumerate(disp_tokens):
-                ws = ls + wi * step
-                all_words.append({
-                    "word": dt,
-                    "clean": _clean_word(dt).upper(),
-                    "start": round(ws, 4),
-                    "end": round(ws + step, 4),
-                    "line_id": line["id"],
-                    "speaker": speaker,
-                })
+        aligned = _align_display_tokens(mapped_words, disp_tokens, ls, le)
+        if mapped_words and len(mapped_words) != len(disp_tokens):
+            print(
+                f"[TTS] Aligned {line['id']}: tts={len(mapped_words)} -> disp={len(disp_tokens)} tokens",
+                flush=True,
+            )
+        for dt, ws, we in aligned:
+            all_words.append({
+                "word": dt,
+                "clean": _clean_word(dt).upper(),
+                "start": round(ws, 4),
+                "end": round(we, 4),
+                "line_id": line["id"],
+                "speaker": speaker,
+            })
 
         segments.append(audio)
         gap = float(line.get("gap_after", 0.05))

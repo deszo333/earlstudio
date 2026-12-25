@@ -1,24 +1,128 @@
 {
   "studio": "Earl Studio",
-  "active_style": "r6_v4 (LOCKED — matte + bold curved Roblox R6)",
+  "active_style": "r6_v4 (LOCKED — matte + bold curved Roblox R6, Masterpiece v4)",
+  "masterpiece_standard": {
+    "version": "v4",
+    "decision_ref": "DP-015",
+    "style_bible": "design-system/STYLE_BIBLE.md",
+    "tokens": "design-system/tokens.json",
+    "iteration_history": "design-system/USER_ITERATION_HISTORY.md",
+    "qa_template": "templates/qa_report_template.md",
+    "minimum_ship_grade": "A"
+  },
   "design_system": {
-    "r6_v4": { "status": "locked", "version": "v4", "locked_date": "2026-12-25" },
+    "r6_v4": { "status": "locked", "version": "v4.2", "locked_date": "2026-12-25" },
     "guides": {
       "NEW_ASSET_GUIDE": { "status": "locked", "path": "design-system/guides/NEW_ASSET_GUIDE.md" },
       "CHARACTER_ARCHETYPE_GUIDE": { "status": "locked", "path": "design-system/guides/CHARACTER_ARCHETYPE_GUIDE.md" },
       "BOSS_AND_MONSTER_GUIDE": { "status": "locked", "path": "design-system/guides/BOSS_AND_MONSTER_GUIDE.md" },
-      "PACING_GUIDE": { "status": "locked", "path": "design-system/guides/PACING_GUIDE.md" }
+      "PACING_GUIDE": { "status": "locked", "path": "design-system/guides/PACING_GUIDE.md" },
+      "ENVIRONMENT_AND_ARCHITECTURE_GUIDE": { "status": "locked", "path": "design-system/guides/ENVIRONMENT_AND_ARCHITECTURE_GUIDE.md" },
+      "ANIMATION_AND_ACTING_GUIDE": { "status": "locked", "path": "design-system/guides/ANIMATION_AND_ACTING_GUIDE.md" },
+      "AUDIO_SFX_AND_MIX_GUIDE": { "status": "locked", "path": "design-system/guides/AUDIO_SFX_AND_MIX_GUIDE.md" },
+      "QA_ARCHITECTURE_CHECKER_PROTOCOL": { "status": "locked", "path": "design-system/guides/QA_ARCHITECTURE_CHECKER_PROTOCOL.md" }
     }
   },
   "archetypes": {
-    "human": { "status": "locked", "version": "v4", "builder": "engine/web/archetypes/r6_v4.js" },
-    "baby": { "status": "locked", "version": "v4", "builder": "engine/web/archetypes/r6_v4.js" }
+    "human": { "status": "locked", "version": "v4.2_articulated", "builder": "engine/web/archetypes/r6_v4.js" },
+    "baby": { "status": "locked", "version": "v4.2_articulated", "builder": "engine/web/archetypes/r6_v4.js" }
   },
   "faces": {
-    "bold_matte_2d_animated_v4": { "status": "locked", "version": "v4", "builder": "engine/web/core/faces_v4.js" }
+    "bold_matte_2d_animated_v4": {
+      "status": "locked",
+      "version": "v4.2+",
+      "builder": "engine/web/core/faces_v4.js",
+      "notes": "Zero pink tongues, 12 expressions, live lookX/lookY, staggered blinks, cached 1024px canvas"
+    }
   },
   "subtitles": {
     "earl_bold_gold_pop": { "status": "locked", "path": "assets/subtitles/styles.json", "reference": "HEADS SHORTER." }
+  },
+  "core_engines": {
+    "pbr_textures": {
+      "status": "in_review",
+      "version": "v1",
+      "builder": "engine/web/core/pbr_textures.js",
+      "notes": "Cached procedural canvas map + bumpMap + roughnessMap factories + enableSetShadows()"
+    },
+    "animator": {
+      "status": "in_review",
+      "version": "v2",
+      "builder": "engine/web/core/animator.js",
+      "notes": "JT-animation pure t-driven easing, anticipation/overshoot/settle, speed-coupled walk stride"
+    },
+    "story_fx": {
+      "status": "in_review",
+      "version": "v2",
+      "builder": "engine/web/core/story_fx.js",
+      "notes": "Textured flying clothes & grounded pile (u<=0.88), dust puffs, rain/moths, punch-only getImpactShake()"
+    },
+    "sfx_and_mix": {
+      "status": "verified",
+      "version": "v2",
+      "builder": "engine/sfx_and_mix.py",
+      "catalog_counts": {
+        "sfx_generators": 57,
+        "sfx_aliases": 8,
+        "ambience_beds": 7,
+        "music_moods": 10
+      },
+      "notes": "4-bus stereo 44.1kHz mixer, 57 procedural SFX/foley generators + 8 aliases, 7 stereo ambience beds, 10 music moods, word-anchored cues, synthetic IR reverb, -14 LUFS"
+    },
+    "tts_edge_draft": {
+      "status": "verified",
+      "version": "v2.1",
+      "builder": "engine/tts_edge_draft.py",
+      "notes": "Edge-TTS draft timing + silence compression + WordBoundary & display_text alignment"
+    }
+  },
+  "qa_tools": {
+    "qa_env_audit": {
+      "status": "m6_fix_wave_1",
+      "version": "v2",
+      "builder": "engine/qa_env_audit.py",
+      "notes": "Checks solidColorMaterials, missingBumpOrRough (hard-fail on large opaque boards/posters), ceilings, shadows, rig roughness, full-body bbox + face/subtitle overlap, visible-only motionFingerprint, clockHandles.secondHand/.minuteHand"
+    },
+    "qa_audio_audit": {
+      "status": "verified",
+      "version": "v1",
+      "builder": "engine/qa_audio_audit.py",
+      "notes": "Checks stereo 44.1kHz, -14 LUFS, TP <= -1.2 dBTP, LRA <= 9, clipping, ambience continuity, cue density (>=25), 0 dry shots, display_text alignment"
+    }
+  },
+  "episodes": {
+    "ep01-pov-ng-anak-pt1-v4": {
+      "status": "m6_r3_pending_final_signoff",
+      "path": "stories/ep01-pov-ng-anak/pt1/episode.json",
+      "metrics": {
+        "cuts": 16,
+        "duration_s": 25.08,
+        "words": 104,
+        "wps": 4.23,
+        "sfx_cues": 92,
+        "integrated_lufs": -13.8,
+        "true_peak_dbtp": -1.6,
+        "lra_lu": 4.3,
+        "clip_count": 0
+      },
+      "notes": "M6 R3 surgical fixes applied (S03 arm/phone clearance, S05 babae shift, S12 APEX bag dropY, parted swooshCap recess, feathered puddles); status honestly m6_r3_pending_final_signoff pending final R3 verification. Full 24fps MP4 encoding runs on Google Colab L4 via production/manifest.json."
+    }
+  },
+  "environments": {
+    "interior_sets_kit": {
+      "status": "in_review",
+      "version": "v2",
+      "builder": "engine/web/environments/interior_sets_kit.js",
+      "sets": ["house_interior", "office_workplace", "study_dining", "pawnshop", "mall_store", "house_porch"],
+      "notes": "PBR textured, mandatory ceilings, chair legs, porch railings, road-collision fix, updateAmbient()"
+    },
+    "detailed_city_kit": {
+      "status": "in_review",
+      "version": "v2",
+      "builder": "engine/web/environments/detailed_city_kit.js",
+      "notes": "Procedural sky dome, utility poles/wires, skyscraper beacons, passing traffic, wet puddles, updateAmbient()"
+    },
+    "modular_scene_kit": { "status": "in_review", "version": "v1", "builder": "engine/web/environments/modular_scene_kit.js" }
   },
   "bosses": {
     "chronoweft_boss_kit": {
@@ -29,12 +133,12 @@
       "preview": "assets/props/v6_chronoweft_monster_lineup.png"
     }
   },
-  "environments": {
-    "detailed_city_kit": { "status": "in_review", "version": "v1", "builder": "engine/web/environments/detailed_city_kit.js" },
-    "modular_scene_kit": { "status": "in_review", "version": "v1", "builder": "engine/web/environments/modular_scene_kit.js" }
-  },
   "props": {
     "fantasy_horror_kit": { "status": "in_review", "version": "v1", "builder": "engine/web/props/fantasy_horror_kit.js" }
+  },
+  "rejected_styles": {
+    "chunky_toy": { "status": "rejected_by_user", "decision_ref": "DP-005" },
+    "beveled_r6_anime": { "status": "rejected_by_user", "decision_ref": "DP-006" }
   },
   "voice": { "status": "next", "recommended": ["elevenlabs (Colab Secret)", "own Android voice recording"] }
 }

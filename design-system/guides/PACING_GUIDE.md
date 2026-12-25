@@ -16,10 +16,10 @@ Built from 2026 short-form retention research (TikTok, YouTube Shorts, Reels) an
 ## 3. Pattern Interrupt Cadence (Keep Thumbs From Scrolling)
 - **Hard Visual Reset every `2.0–3.0 seconds`:** Cut angle, change shot size (Wide ↔ Medium ↔ Reaction Close-Up), swap expression (`faces_v4.js`), trigger a prop/VFX pop, or shift camera speed.
 - **Never hold a static camera `> 3.5 seconds`:** Even during dialogue, add subtle slow push-in (`+8–12%` zoom) or micro head/eye movement (`blink`, `talk`, `eyeX`).
-- **Audio Resets:** Layer subtle SFX (`whoosh`, `pop`, `chime`, `boom`, `riser`, `powerdown`) on major beat flips. Cut music briefly for `0.2–0.35s` right before a horror/drama reveal so the line hits hard.
+- **Audio Resets:** Follow [`AUDIO_SFX_AND_MIX_GUIDE.md`](./AUDIO_SFX_AND_MIX_GUIDE.md) — **4-bus stereo mix** (`VO + Dynamic Music Score + Layered 7-Set Ambience + 30+ Prop/Action Foley & Surface Footsteps`, `-14 LUFS`, `TP <= -1.2 dBTP`). Cut music briefly for `0.20–0.35s` right before a horror/drama reveal so the line hits hard.
 
 ## 4. Narration & Gap Timing
-- **Zero dead air:** Trim leading/trailing silence on every TTS/voice line. Inter-sentence gaps: **`0.08–0.14s`** (dramatic twist pause max **`0.25–0.35s`**).
+- **Zero dead air (with purposeful breath beats):** Trim leading/trailing silence on every TTS/voice line. Standard inter-sentence gaps: **`0.08–0.14s`**, with **`0.10–0.20s` dramatic breath pauses** before major reveals/slams/impacts so foley lands cleanly (twist pause max **`0.25–0.35s`**).
 - **Brisk conversational cadence:** Keep sentences short (`5–10 words`) so captions flash cleanly every **`0.6–1.1s`**.
 - **Voice quality rule:** Never ship monotone `edge-tts` for final uploads — use **ElevenLabs** (Colab Secret key) or **your own Android voice recording** w/ compression & `-14 LUFS` normalization.
 
