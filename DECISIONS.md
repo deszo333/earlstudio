@@ -276,3 +276,6 @@ Every meaningful user prompt, design choice, improvement, bugfix, and gate trans
 
 ## DP-017 — CC0 audio library
 `assets/audio/{sfx,music,ambience}/<pack>/` from OpenGameArt (CC0 verified by `tools/ingest_oga.py`), each folder has README.md (source, license, where to use, per-file length/hints); `_sources.json` is the registry. Mixer hook-up (library first, generated fallback) is pending. Never add unlicensed or NC audio.
+
+## DP-018 — Freesound CC0 people & action SFX expansion
+Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction packs + 13 `sfx/*` packs for throws, slaps, glass, dishes, phone, coins, stingers, risers, heartbeat, clock). Total library: 55 packs / 537 files (~59 MB). Every folder has a `README.md` with source, license, and where-to-use guide; `_freesound_sources.json` logs every clip. Mixer hook-up (library first, generated fallback) is next.
