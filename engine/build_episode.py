@@ -280,7 +280,12 @@ def _render_chunk(
         total = end_f - start_f
         for i, fi in enumerate(range(start_f, end_f)):
             page.evaluate("(t) => window.setFrame(t)", fi / fps)
-            proc.stdin.write(page.screenshot(type="jpeg", quality=92))
+            try:
+                shot = page.screenshot(type="jpeg", quality=92, timeout=120000)
+            except Exception as _ss_err:
+                worker_errors.append(f"[W{worker_id}] screenshot retry on frame {fi}: {_ss_err}")
+                shot = page.screenshot(type="jpeg", quality=92, timeout=120000)
+            proc.stdin.write(shot)
             if i % 40 == 0 or i == total - 1:
                 print(f"[W{worker_id}] {i+1}/{total} frames", flush=True)
         browser.close()
@@ -467,7 +472,7 @@ def main() -> None:
     res = _detect_resources()
     plan = _compute_optimal_plan(res, str(args.workers), args.gpu, args.encoder, args.scale, total_frames)
     if plan["encoder"] == "h264_nvenc":
-        plan["workers"] = min(plan["workers"], 16)
+        plan["workers"] = min(plan["workers"], 12)
     workers = plan["workers"]
     args.scale = plan["scale"]
     print(f"[HW] {res} -> plan={plan}", flush=True)
