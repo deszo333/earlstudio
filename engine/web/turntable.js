@@ -68,15 +68,18 @@ function clearContent() {
 }
 
 function applyStudioLights(styleName) {
-  const lt = tokens.styles[styleName].lighting;
+  const key = styleName === 'beveled_r6_anime' ? 'beveled_r6' : styleName;
+  const lt = tokens.styles[key].lighting;
   keyLight.color.set(lt.key_color);
-  keyLight.intensity = lt.key_intensity;
+  keyLight.intensity = styleName === 'beveled_r6_anime' ? 1.85 : lt.key_intensity;
   rimLight.color.set(lt.rim_color);
   rimLight.intensity = lt.rim_intensity;
   hemi.color.set(lt.hemi_sky);
   hemi.groundColor.set(lt.hemi_ground);
-  hemi.intensity = lt.hemi_intensity;
-  scene.background = new THREE.Color(styleName === 'chunky_toy' ? 0x2b2635 : 0x1f2a3a);
+  hemi.intensity = styleName === 'beveled_r6_anime' ? 1.15 : lt.hemi_intensity;
+  scene.background = new THREE.Color(
+    styleName === 'chunky_toy' ? 0x2b2635 : styleName === 'beveled_r6_anime' ? 0x252c44 : 0x1f2a3a,
+  );
 }
 
 window.loadTokens = async function () {
@@ -85,19 +88,19 @@ window.loadTokens = async function () {
   return true;
 };
 
-window.showSingle = function (styleName, archetype, rotY = 0.28, expr = 'neutral', label = '') {
+window.showSingle = function (styleName, archetype, rotY = 0.28, expr = 'neutral', label = '', anim = {}) {
   clearContent();
   applyStudioLights(styleName);
-  const rig = buildCharacterArchetype(archetype, styleName, tokens, expr);
+  const rig = buildCharacterArchetype(archetype, styleName, tokens, expr, anim);
   rig.rotation.y = rotY;
   contentGroup.add(rig);
 
   if (archetype === 'baby') {
-    camera.position.set(0, 1.45, 4.5);
-    camera.lookAt(0, 0.95, 0);
+    camera.position.set(0, 1.42, 4.3);
+    camera.lookAt(0, 0.96, 0);
   } else {
-    camera.position.set(0, 2.15, 6.4);
-    camera.lookAt(0, 1.55, 0);
+    camera.position.set(0, 2.15, 6.2);
+    camera.lookAt(0, 1.56, 0);
   }
   labelEl.textContent = label || `${styleName} · ${archetype}`;
   renderer.render(scene, camera);
@@ -118,6 +121,23 @@ window.showLineup = function (styleName, rotY = 0, label = '') {
   camera.position.set(0, 2.1, 6.9);
   camera.lookAt(0, 1.42, 0);
   labelEl.textContent = label || `${styleName} · Lineup`;
+  renderer.render(scene, camera);
+};
+
+window.showFaceCloseup = function (styleName, archetype, expr, label = '', anim = {}) {
+  clearContent();
+  applyStudioLights(styleName);
+  const rig = buildCharacterArchetype(archetype, styleName, tokens, expr, anim);
+  rig.rotation.y = 0.14;
+  contentGroup.add(rig);
+  if (archetype === 'baby') {
+    camera.position.set(0, 1.48, 2.5);
+    camera.lookAt(0, 1.38, 0);
+  } else {
+    camera.position.set(0, 2.46, 2.55);
+    camera.lookAt(0, 2.42, 0);
+  }
+  labelEl.textContent = label;
   renderer.render(scene, camera);
 };
 

@@ -1,10 +1,10 @@
-"""Render fast HITL review previews for Earl Studio.
+"""Render fast HITL review previews for Earl Studio v2 (Anime-Toon Beveled R6).
 
 Outputs:
-  engine/out/previews/style_compare_4way.png
-  engine/out/previews/turntable_beveled_r6.png
-  engine/out/previews/turntable_chunky_toy.png
-  engine/out/previews/expressions_grid.png
+  engine/out/previews/anime_r6_v2_compare.png
+  engine/out/previews/anime_turntable_v2.png
+  engine/out/previews/anime_expressions_v2.png
+  engine/out/previews/anime_face_motion_strip.png
 """
 
 import base64
@@ -17,7 +17,7 @@ import threading
 from pathlib import Path
 from typing import Any
 
-from PIL import Image, ImageDraw
+from PIL import Image
 from playwright.sync_api import sync_playwright
 
 ROOT_DIR = Path(__file__).resolve().parent.parent
@@ -37,7 +37,7 @@ def _start_server() -> tuple[socketserver.TCPServer, int]:
     return httpd, httpd.server_address[1]
 
 
-def _make_grid(images: list[Image.Image], cols: int, bg=(20, 25, 35)) -> Image.Image:
+def _make_grid(images: list[Image.Image], cols: int, bg=(18, 22, 34)) -> Image.Image:
     w, h = images[0].size
     rows = (len(images) + cols - 1) // cols
     pad = 16
@@ -74,47 +74,56 @@ def main() -> None:
         page.goto(url, wait_until="networkidle")
         page.evaluate("async () => await window.loadTokens()")
 
-        def snap() -> Image.Image:
+        def snap(sz=640) -> Image.Image:
             raw = page.screenshot(type="png")
-            return Image.open(io.BytesIO(raw)).convert("RGB").resize((640, 640), Image.Resampling.LANCZOS)
+            return Image.open(io.BytesIO(raw)).convert("RGB").resize((sz, sz), Image.Resampling.LANCZOS)
 
-        # 1) 4-Way Style & Archetype Comparison
-        compare_specs = [
-            ("beveled_r6", "human", 0.32, "neutral", "STYLE A: BEVELED R6  ·  HUMAN"),
-            ("chunky_toy", "human", 0.32, "neutral", "STYLE B: CHUNKY TOY-3D  ·  HUMAN"),
-            ("beveled_r6", "baby", 0.28, "happy", "STYLE A: BEVELED R6  ·  BABY"),
-            ("chunky_toy", "baby", 0.28, "happy", "STYLE B: CHUNKY TOY-3D  ·  BABY"),
+        # 1) v1 Plain Beveled R6 vs v2 Anime-Toon Beveled R6 (Human + Baby)
+        cmp_specs = [
+            ("beveled_r6", "human", 0.30, "neutral", "BEFORE: STYLE A (PLAIN R6) · HUMAN"),
+            ("beveled_r6_anime", "human", 0.30, "neutral", "AFTER: STYLE A-ANIME (TOON + INK) · HUMAN"),
+            ("beveled_r6", "baby", 0.28, "happy", "BEFORE: STYLE A (PLAIN R6) · BABY"),
+            ("beveled_r6_anime", "baby", 0.28, "happy", "AFTER: STYLE A-ANIME (TOON + INK) · BABY"),
         ]
-        compare_imgs = []
-        for st, ar, ry, ex, lbl in compare_specs:
+        imgs = []
+        for st, ar, ry, ex, lbl in cmp_specs:
             page.evaluate("([s,a,r,e,l]) => window.showSingle(s,a,r,e,l)", [st, ar, ry, ex, lbl])
-            compare_imgs.append(snap())
-        grid4 = _make_grid(compare_imgs, cols=2)
-        grid4.save(OUT_DIR / "style_compare_4way.png")
-        print("[OK] style_compare_4way.png")
+            imgs.append(snap())
+        _make_grid(imgs, cols=2).save(OUT_DIR / "anime_r6_v2_compare.png")
+        print("[OK] anime_r6_v2_compare.png")
 
-        # 2) 4-Angle Turntable Lineups (Human + Baby scale check)
-        angles = [
-            (0.0, "FRONT"),
-            (math.pi * 0.22, "3/4 VIEW"),
-            (math.pi * 0.5, "SIDE"),
-            (math.pi, "BACK"),
+        # 2) 4-Angle Turntable Lineup for Style A-Anime
+        angles = [(0.0, "FRONT"), (math.pi * 0.22, "3/4 VIEW"), (math.pi * 0.5, "SIDE"), (math.pi, "BACK")]
+        t_imgs = []
+        for ry, albl in angles:
+            page.evaluate("([s,r,l]) => window.showLineup(s,r,l)", ["beveled_r6_anime", ry, f"STYLE A-ANIME · {albl}"])
+            t_imgs.append(snap())
+        _make_grid(t_imgs, cols=4).save(OUT_DIR / "anime_turntable_v2.png")
+        print("[OK] anime_turntable_v2.png")
+
+        # 3) Live 6-Frame Animated Face Motion Strip (close-up on Human & Baby)
+        motion_specs = [
+            ("human", "neutral", "1. IDLE", {"t": 0.0, "blink": 0.0, "talk": 0.0}),
+            ("human", "neutral", "2. BLINKING", {"t": 0.4, "blink": 0.92, "talk": 0.0}),
+            ("human", "neutral", "3. TALKING (LIP-SYNC)", {"t": 0.8, "blink": 0.0, "talk": 0.85}),
+            ("human", "guilty", "4. GUILTY SIDE-EYE", {"t": 1.2, "eyeX": 0.75, "talk": 0.2}),
+            ("baby", "crying", "5. FALLING TEARS", {"t": 1.6, "tremble": 1.0, "talk": 0.5}),
+            ("human", "angry", "6. ANGRY PULSE", {"t": 2.0, "tremble": 0.8, "talk": 0.6}),
         ]
-        for st, pretty in [("beveled_r6", "STYLE A (BEVELED R6)"), ("chunky_toy", "STYLE B (CHUNKY TOY-3D)")]:
-            imgs = []
-            for ry, albl in angles:
-                page.evaluate("([s,r,l]) => window.showLineup(s,r,l)", [st, ry, f"{pretty}  ·  {albl}"])
-                imgs.append(snap())
-            sheet = _make_grid(imgs, cols=4)
-            out_p = OUT_DIR / f"turntable_{st}.png"
-            sheet.save(out_p)
-            print(f"[OK] {out_p.name}")
+        m_imgs = []
+        for ar, ex, lbl, anim in motion_specs:
+            page.evaluate(
+                "([s,a,e,l,an]) => window.showFaceCloseup(s,a,e,l,an)",
+                ["beveled_r6_anime", ar, ex, lbl, anim],
+            )
+            m_imgs.append(snap(480))
+        _make_grid(m_imgs, cols=3).save(OUT_DIR / "anime_face_motion_strip.png")
+        print("[OK] anime_face_motion_strip.png")
 
-        # 3) Universal 1024px 2D Expressions Sheet
+        # 4) Universal 1024px Anime 2D Expression Sheet
         data_url = page.evaluate("() => window.renderExpressionDataUrl(false)")
-        b64 = data_url.split(",", 1)[1]
-        (OUT_DIR / "expressions_grid.png").write_bytes(base64.b64decode(b64))
-        print("[OK] expressions_grid.png")
+        (OUT_DIR / "anime_expressions_v2.png").write_bytes(base64.b64decode(data_url.split(",", 1)[1]))
+        print("[OK] anime_expressions_v2.png")
 
         print(f"[DONE] Console errors: {len(errors)}", errors[:3] if errors else "")
         browser.close()

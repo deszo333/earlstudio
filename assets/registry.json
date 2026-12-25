@@ -1,35 +1,37 @@
 {
   "studio": "Earl Studio",
-  "active_style": "pending_hitl_selection",
+  "active_style": "beveled_r6_anime (in_review v2)",
   "design_system": {
-    "beveled_r6": { "status": "in_review", "version": "v1" },
-    "chunky_toy": { "status": "in_review", "version": "v1" }
+    "beveled_r6": { "status": "superseded_baseline", "version": "v1" },
+    "chunky_toy": { "status": "rejected_by_user", "version": "v1" },
+    "beveled_r6_anime": { "status": "in_review", "version": "v2" }
   },
   "archetypes": {
     "human": {
       "status": "in_review",
-      "version": "v1",
+      "version": "v2",
       "previews": [
-        "assets/archetypes/human/previews/style_compare_4way.png",
-        "assets/archetypes/human/previews/turntable_beveled_r6.png",
-        "assets/archetypes/human/previews/turntable_chunky_toy.png"
+        "assets/archetypes/human/previews/anime_r6_v2_compare.png",
+        "assets/archetypes/human/previews/anime_turntable_v2.png",
+        "assets/archetypes/human/previews/anime_face_motion_strip.png"
       ]
     },
     "baby": {
       "status": "in_review",
-      "version": "v1",
+      "version": "v2",
       "previews": [
-        "assets/archetypes/baby/previews/style_compare_4way.png",
-        "assets/archetypes/baby/previews/turntable_beveled_r6.png",
-        "assets/archetypes/baby/previews/turntable_chunky_toy.png"
+        "assets/archetypes/baby/previews/anime_r6_v2_compare.png",
+        "assets/archetypes/baby/previews/anime_turntable_v2.png",
+        "assets/archetypes/baby/previews/anime_face_motion_strip.png"
       ]
     }
   },
   "faces": {
-    "universal_2d_decals": {
+    "universal_anime_2d_animated": {
       "status": "in_review",
-      "version": "v1",
-      "preview": "assets/faces/previews/expressions_grid.png"
+      "version": "v2",
+      "preview": "assets/faces/previews/anime_expressions_v2.png",
+      "live_params": ["blink", "talk", "eyeX", "eyeY", "tremble", "t"]
     }
   },
   "environments": {},

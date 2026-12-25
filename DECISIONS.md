@@ -75,3 +75,19 @@ Every meaningful user prompt, design choice, improvement, bugfix, and gate trans
   - Added [`HANDOVER.md`](./HANDOVER.md) (single-page live state snapshot, open gates, verified commands).
   - Added [`DECISIONS.md`](./DECISIONS.md) (this structured chronological log, backfilled from `DP-001` to `DP-004`).
 - **Verification / Status:** Committed to `main` and synced to `production`.
+
+---
+
+## DP-005 — Select Style A Direction & Upgrade to `beveled_r6_anime` + Animated 2D Faces
+- **Date:** `2026-12-25 06:14 UTC`
+- **Prompt Category:** `Style / Character Polish / Animation`
+- **Improvement Category:** `Feature / Visual Upgrade`
+- **User Expressed:** Chose **Style A (Beveled Roblox R6)** over Chunky Toy-3D, but wanted it *"more anime, 2D Roblox style"* with **anime facial features** and **moving/animated expressions** (not static frozen decals).
+- **Agent Interpretation & Actions:**
+  - Upgraded [`engine/web/core/faces.js`](./engine/web/core/faces.js) into a **live animated 2D anime face engine** (`1024×1024` transparent decals) with:
+    - Thick stylized upper eyelashes, gradient jewel irises, dual catchlights, tiny anime nose shadow, blush hatch lines (`///`), gloom dread lines (`|||`), floating sweat drop, pulsing red anger vein (`💢`), and animated falling tear drops.
+    - Live per-frame animation parameters: `blink`, `talk` (lip-sync), `eyeX`/`eyeY` (darting gaze), `tremble`, and `t`.
+  - Upgraded [`engine/web/archetypes/rig_builder.js`](./engine/web/archetypes/rig_builder.js) to add **`beveled_r6_anime`**: 3-step `MeshToonMaterial` cel-shading ramp, crisp inverted-hull dark ink outlines (`BackSide`), anime hair halo highlight, and live `root.userData.setFaceState(expr, anim)` hook.
+  - Updated [`engine/web/turntable.js`](./engine/web/turntable.js) and [`engine/render_previews.py`](./engine/render_previews.py) to render `anime_r6_v2_compare.png`, `anime_turntable_v2.png`, `anime_face_motion_strip.png`, and `anime_expressions_v2.png`.
+  - Marked `chunky_toy` as `rejected_by_user` and `beveled_r6_anime` as `in_review` v2 in [`assets/registry.json`](./assets/registry.json).
+- **Verification / Status:** Rendered all 4 sheets in `19s` with `0 console errors`; visually inspected with `view_file`. **Gate:** `in_review` — awaiting human approval or tweaks before locking.
