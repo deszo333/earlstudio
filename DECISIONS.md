@@ -273,3 +273,6 @@ Every meaningful user prompt, design choice, improvement, bugfix, and gate trans
 
 ## DP-016 — Hardware auto-scaling renderer
 `build_episode.py` detects CPU/RAM/VRAM/NVENC (probed), picks GPU EGL + NVENC when usable (SwiftShader/libx264 fallback), scales workers to min(CPU, RAM, VRAM), upgrades to native 1080x1920 on strong GPUs. Manifest `quality.workers: "auto"` (number = cap). Notebook stays zero-edit.
+
+## DP-017 — CC0 audio library
+`assets/audio/{sfx,music,ambience}/<pack>/` from OpenGameArt (CC0 verified by `tools/ingest_oga.py`), each folder has README.md (source, license, where to use, per-file length/hints); `_sources.json` is the registry. Mixer hook-up (library first, generated fallback) is pending. Never add unlicensed or NC audio.
