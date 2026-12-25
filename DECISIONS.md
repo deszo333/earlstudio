@@ -285,3 +285,8 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
 - Decluttered EP01 Part 1 from **92 → 24 cues** (`3.67 → 0.96 cues/sec`, `-74%`), using unbroken `sad_emotional_piano/piano_20loop.ogg` + `crickets_1.mp3` + 19 verified CC0 files (`-14.0 LUFS`, `-1.2 dBTP`, `0` clips, QA `PASS`).
 - Updated `engine/qa_audio_audit.py` to enforce `max_cues_per_sec=1.5` anti-clutter cap and CC0 license verification.
 - Created `design-system/ONE_SHOT_EPISODE_BLUEPRINT.md` and updated `AGENT_RULES.md`, `HANDOVER.md`, `STYLE_BIBLE.md`, `USER_ITERATION_HISTORY.md`, `AUDIO_SFX_AND_MIX_GUIDE.md`, `QA_ARCHITECTURE_CHECKER_PROTOCOL.md`, and `templates/qa_report_template.md` for one-shot cross-genre replicability.
+
+## DP-020 — M8 Blind Part 2 One-Shot Proof & M9 Independent Validation
+- **M8 (blind fresh agent, zero coaching):** Built `stories/ep01-pov-ng-anak/pt2` (*"Hindi Ko Kapatid"*) using only repo docs, blueprint, and assets: 16 shots, `23.64s`, `86` words (`3.64` wps), `0` console errors, Env QA `PASS` (`16/16`, `0` err, `0` warn), Audio QA `PASS` (`20/20` = **100% CC0**, `0.846 cues/sec`, `-14.0 LUFS`, `-1.2 dBTP`, `LRA 1.4 LU`, `license_verified: true`).
+- **M9 (independent read-only validator vs Pt1 golden base):** **`PASS WITH MINOR POLISH`** (Grade **`B+`**; Technical/Audio **`A`**, Visual Staging/Twist Payoff **`B-`**). Protected files untouched.
+- **Polish before Colab render of Pt2:** widen `S04_boss_scold` spacing, improve `S12`–`S15` hazard/twist face readability (`other_kid` cap angle & brighter amber glow), pull back `S01` camera to show the open door clearly, then drop in user Fish Audio `01.mp3–03.mp3`.
