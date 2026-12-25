@@ -1,0 +1,77 @@
+# Earl Studio — Decision & Prompt-Interpretation Log
+
+Every meaningful user prompt, design choice, improvement, bugfix, and gate transition is logged here chronologically. Read newest entries first (bottom of file) along with [`HANDOVER.md`](./HANDOVER.md).
+
+---
+
+## DP-001 — V1 Proof-of-Concept & Initial Lessons Learned
+- **Date:** `2026-12-25 05:42 UTC`
+- **Prompt Category:** `Exploration / Limit Test`
+- **Improvement Category:** `Prototype / Benchmark`
+- **User Expressed:** Wanted to test creating trendy Filipino *"In This Town"* Roblox-style short videos with reusable MD skills, modular code, and an Android-friendly workflow; gave agent full reins to produce a reviewable V1 output.
+- **Agent Interpretation & Actions:**
+  - Researched late-2026 viral formats (`laSenu/roblox-in-this-town`, `playlikemen/roblox-reels-skill`, pacing, caption safe zone at `71%`).
+  - Built `/home/antigravity/sa-barangay-na-ito` (separate POC repo) using `edge-tts` (`fil-PH-AngeloNeural`, `fil-PH-BlessicaNeural`), procedural SFX/music mixer (`-14 LUFS`), local Three.js R6 renderer, and Playwright Chromium → FFmpeg.
+  - Rendered **EP01 (`ep01-utang-counter.mp4`, `1080×1920`, `24fps`, `30.42s`, `10.6 MB`)**.
+- **User Review Outcome:** Confirmed pipeline works end-to-end, **but** identified two quality gaps:
+  1. `edge-tts` voice is **too monotone** for engaging storytelling.
+  2. Raw `BoxGeometry` characters are **not polished enough**.
+- **Verification / Status:** Benchmark completed; archived as reference POC at `/home/antigravity/sa-barangay-na-ito`.
+
+---
+
+## DP-002 — Pivot to Genre-Agnostic Studio & Zero-Edit Colab Architecture
+- **Date:** `2026-12-25 05:56 UTC`
+- **Prompt Category:** `Architecture / Workflow`
+- **Improvement Category:** `Planning / System Design`
+- **User Expressed:**
+  - Did **not** want the studio locked to "barangay" stories — wants **any story genre** (e.g., child POV inside a house, father cheating, family drama, horror, comedy).
+  - Wants **one Universal Style System** so future requested objects (e.g., *"a car"*) automatically adapt and match existing assets.
+  - Wants **zero-edit Google Colab** usage from Android: GitHub holds instructions (`production/manifest.json`), static Colab notebook pulls and runs.
+  - Wants **strict Human-in-the-Loop (HITL) supervision** (one-by-one preview sheets before any MP4 encoding) with plain-language feedback mapping.
+- **Agent Interpretation & Actions:**
+  - Designed 4-layer architecture: `design-system/` → `assets/` → `stories/` → `production/manifest.json` + static `colab/runner.ipynb`.
+  - Documented HITL protocol: `DRAFT → PREVIEW (PNG/grid/sample) → FEEDBACK → REVISE → LOCK → ENCODE`.
+  - Noted transparently that switching active chat model to Gemini Neon must be done by the user in the UI selector.
+- **Verification / Status:** Approved by user (`"Okay, I like that plan"`).
+
+---
+
+## DP-003 — Scaffold Earl Studio, Dual-Style Comparison & Human/Baby Archetypes
+- **Date:** `2026-12-25 06:08 UTC`
+- **Prompt Category:** `Style / Asset / Repository`
+- **Improvement Category:** `Feature / QA Bugfix / Scaffolding`
+- **User Expressed:**
+  - Name the repository **Earl Studio** (`earl-studio`).
+  - Hold off on locking one visual style — **build BOTH** so the user can visually compare in HITL review.
+  - **Build BOTH `human` (adult) and `baby` (toddler/child)** archetypes immediately in both 3D styles plus 2D expression decals.
+- **Agent Interpretation & Actions:**
+  - Initialized `/home/antigravity/earl-studio` (`main` + `production` branches, commit `921b3f4`).
+  - Created [`design-system/tokens.json`](./design-system/tokens.json) & [`design-system/STYLE_BIBLE.md`](./design-system/STYLE_BIBLE.md) defining **Style A (`beveled_r6`)** and **Style B (`chunky_toy`)**.
+  - Created [`production/manifest.json`](./production/manifest.json), [`colab/runner.ipynb`](./colab/runner.ipynb), and [`assets/registry.json`](./assets/registry.json).
+  - Vendored local `three.module.js`, `three.core.js`, and `RoundedBoxGeometry.js` (patched import to `./three.module.js`).
+  - Built [`engine/web/core/faces.js`](./engine/web/core/faces.js) (1024×1024 universal 2D decals: `neutral`, `happy`, `sad`, `crying`, `guilty`, `angry`, `shocked`, `scared`), [`engine/web/archetypes/rig_builder.js`](./engine/web/archetypes/rig_builder.js) (beveled limbs, sculpted layered hair, baby curls, rosy cheeks, polo/onesie decals, ears), [`engine/web/turntable.html`](./engine/web/turntable.html), [`engine/web/turntable.js`](./engine/web/turntable.js), and [`engine/render_previews.py`](./engine/render_previews.py).
+  - **QA Fixes Caught & Applied Before Handing to User:**
+    1. Fixed stray horizontal stroke connecting eye ellipses on `guilty`, `shocked`, and `scared` (added explicit `ctx.beginPath()` via `drawWhiteEye`).
+    2. Switched 3D head face decal to `transparent: true` overlay so square plane corners never peek past heavily rounded `chunky_toy` head bevels.
+- **Verification / Status:**
+  - Rendered all 4 sheets cleanly (`~18s`, `0 console errors`) and visually inspected with `view_file`:
+    - `assets/archetypes/human/previews/style_compare_4way.png`
+    - `assets/archetypes/human/previews/turntable_beveled_r6.png`
+    - `assets/archetypes/human/previews/turntable_chunky_toy.png`
+    - `assets/faces/previews/expressions_grid.png`
+  - **Remote note:** `gh repo create earl-studio --private` failed with `Resource not accessible by integration (createRepository)`. Local `main` + `production` are ready to push once the repo exists on GitHub.
+  - **Gate:** `in_review` — waiting on human style choice + character/expression notes.
+
+---
+
+## DP-004 — Add Decision Point Log & Anti-Hallucination Handover System
+- **Date:** `2026-12-25 06:09 UTC`
+- **Prompt Category:** `Documentation / Handover`
+- **Improvement Category:** `Governance / Continuity`
+- **User Expressed:** Wants a structured decision point log inside the repository documenting date, prompt interpretation category, improvement category, user intent, and exact file changes — plus detailed Markdown handover state — so any compacted chat or future model fully understands the exact repo state without hallucinating.
+- **Agent Interpretation & Actions:**
+  - Added [`AGENT_RULES.md`](./AGENT_RULES.md) (mandatory read-first + log-every-turn protocol).
+  - Added [`HANDOVER.md`](./HANDOVER.md) (single-page live state snapshot, open gates, verified commands).
+  - Added [`DECISIONS.md`](./DECISIONS.md) (this structured chronological log, backfilled from `DP-001` to `DP-004`).
+- **Verification / Status:** Committed to `main` and synced to `production`.

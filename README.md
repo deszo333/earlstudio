@@ -10,6 +10,9 @@ Whether the story is a **child's POV family drama inside a house**, an **"In Thi
 3. **Render on Google Colab (zero edits):** Open `colab/runner.ipynb` and tap **Run All**. Colab pulls the `production` branch, reads `production/manifest.json`, runs the queued job, and saves the output to your Google Drive.
 
 ## Key Files
+- [`AGENT_RULES.md`](./AGENT_RULES.md) — **Read first (for any AI agent/model):** mandatory logging & HITL rules.
+- [`HANDOVER.md`](./HANDOVER.md) — Live single-page studio state snapshot (anti-hallucination handover).
+- [`DECISIONS.md`](./DECISIONS.md) — Chronological decision-point & prompt-interpretation log (`DP-001`…).
 - `production/manifest.json` — Remote control read by Colab.
 - `colab/runner.ipynb` — Static 1-tap runner notebook.
 - `design-system/STYLE_BIBLE.md` & `tokens.json` — Universal look (currently testing **Style A: Beveled R6** vs **Style B: Chunky Toy-3D**).
