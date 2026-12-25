@@ -1,28 +1,33 @@
 {
   "studio": "Earl Studio",
-  "active_style": "beveled_r6_anime (in_review v2)",
+  "active_style": "classic_r6_curved (in_review v3)",
   "design_system": {
     "beveled_r6": { "status": "superseded_baseline", "version": "v1" },
     "chunky_toy": { "status": "rejected_by_user", "version": "v1" },
-    "beveled_r6_anime": { "status": "in_review", "version": "v2" }
+    "beveled_r6_anime": { "status": "superseded_by_v3_curved_head", "version": "v2" },
+    "classic_r6_curved": { "status": "in_review", "version": "v3" }
   },
   "archetypes": {
     "human": {
       "status": "in_review",
-      "version": "v2",
+      "version": "v3",
+      "builder": "engine/web/archetypes/classic_r6_curved.js",
       "previews": [
-        "assets/archetypes/human/previews/anime_r6_v2_compare.png",
-        "assets/archetypes/human/previews/anime_turntable_v2.png",
-        "assets/archetypes/human/previews/anime_face_motion_strip.png"
+        "assets/archetypes/human/previews/v2_vs_v3_curved_compare.png",
+        "assets/archetypes/human/previews/v3_curved_turntable.png",
+        "assets/archetypes/human/previews/v3_curved_motion_strip.png",
+        "assets/archetypes/human/previews/v3_curved_outdoor_shot.png"
       ]
     },
     "baby": {
       "status": "in_review",
-      "version": "v2",
+      "version": "v3",
+      "builder": "engine/web/archetypes/classic_r6_curved.js",
       "previews": [
-        "assets/archetypes/baby/previews/anime_r6_v2_compare.png",
-        "assets/archetypes/baby/previews/anime_turntable_v2.png",
-        "assets/archetypes/baby/previews/anime_face_motion_strip.png"
+        "assets/archetypes/baby/previews/v2_vs_v3_curved_compare.png",
+        "assets/archetypes/baby/previews/v3_curved_turntable.png",
+        "assets/archetypes/baby/previews/v3_curved_motion_strip.png",
+        "assets/archetypes/baby/previews/v3_curved_outdoor_shot.png"
       ]
     }
   },
@@ -31,7 +36,8 @@
       "status": "in_review",
       "version": "v2",
       "preview": "assets/faces/previews/anime_expressions_v2.png",
-      "live_params": ["blink", "talk", "eyeX", "eyeY", "tremble", "t"]
+      "live_params": ["blink", "talk", "eyeX", "eyeY", "tremble", "t"],
+      "note": "User approved expression direction; mapped onto curved CylinderGeometry arc in v3."
     }
   },
   "environments": {},

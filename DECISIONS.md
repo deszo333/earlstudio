@@ -91,3 +91,21 @@ Every meaningful user prompt, design choice, improvement, bugfix, and gate trans
   - Updated [`engine/web/turntable.js`](./engine/web/turntable.js) and [`engine/render_previews.py`](./engine/render_previews.py) to render `anime_r6_v2_compare.png`, `anime_turntable_v2.png`, `anime_face_motion_strip.png`, and `anime_expressions_v2.png`.
   - Marked `chunky_toy` as `rejected_by_user` and `beveled_r6_anime` as `in_review` v2 in [`assets/registry.json`](./assets/registry.json).
 - **Verification / Status:** Rendered all 4 sheets in `19s` with `0 console errors`; visually inspected with `view_file`. **Gate:** `in_review` — awaiting human approval or tweaks before locking.
+
+---
+
+## DP-006 — Pivot to `classic_r6_curved` (Rounded Roblox Head + Wrapped Textures) From User Reference
+- **Date:** `2026-12-25 06:21 UTC`
+- **Prompt Category:** `Style Reference / Character Silhouette`
+- **Improvement Category:** `Feature / Visual Upgrade / QA Bugfix`
+- **User Expressed:** Liked the v2 **anime expressions & animated features**, **but** disliked the square cube Roblox head; uploaded a `@r6rants` YouTube Shorts screenshot showing classic **curved Roblox rounded-cylinder heads**, **no heavy black body outlines**, **detailed wrapped clothing textures**, and **bright clean daylight lighting**.
+- **Agent Interpretation & Actions:**
+  - Created [`engine/web/archetypes/classic_r6_curved.js`](./engine/web/archetypes/classic_r6_curved.js):
+    - **True classic Roblox rounded-cylinder head** built with `LatheGeometry` (36 radial segments, softly domed top & bottom rims).
+    - **Curved face decal arc** (`CylinderGeometry` segment) hugging the rounded head seamlessly using our animated 1024px anime 2D face engine (`blink`, `talk`, `eyeX`/`eyeY`, `tremble`, falling tears, sweat drop, anger vein).
+    - **Full-wrap painted 2D clothing textures** (open plaid flannel over white tee, golden-stitched denim jeans w/ hip pockets, belt loops & sneakers; baby striped shirt + denim overalls w/ star patch).
+    - **Clean PBR daylight lighting** (removed black inverted-hull outlines).
+  - Created [`engine/render_v3_previews.py`](./engine/render_v3_previews.py) and added `showOutdoorPair()` in [`engine/web/turntable.js`](./engine/web/turntable.js).
+  - **QA Fixes Applied Before Sharing:**
+    1. First v3 draft had adult hair sitting too low over brows & mid-thigh pocket seams → raised sleek hair crown high above hairline (100% of brows/sweat drop/anger vein visible) and lifted pocket stitching to hip height.
+- **Verification / Status:** Rendered all 4 sheets in `22s` with `0 console errors`; visually inspected with `view_file`. **Gate:** `in_review` — waiting on user `LOCK` or tweaks.

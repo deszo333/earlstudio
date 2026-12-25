@@ -1,5 +1,6 @@
 import * as THREE from './vendor/three.module.js';
 import { buildCharacterArchetype } from './archetypes/rig_builder.js';
+import { buildClassicCurvedR6 } from './archetypes/classic_r6_curved.js';
 import { drawFaceCanvas, EXPRESSIONS } from './core/faces.js';
 
 const canvas = document.getElementById('gl');
@@ -67,18 +68,27 @@ function clearContent() {
   }
 }
 
+function buildAny(styleName, archetype, expr, anim = {}) {
+  if (styleName === 'classic_r6_curved') {
+    return buildClassicCurvedR6(archetype, expr, anim);
+  }
+  return buildCharacterArchetype(archetype, styleName, tokens, expr, anim);
+}
+
 function applyStudioLights(styleName) {
-  const key = styleName === 'beveled_r6_anime' ? 'beveled_r6' : styleName;
+  floor.visible = true;
+  ring.visible = true;
+  const key = styleName === 'chunky_toy' ? 'chunky_toy' : 'beveled_r6';
   const lt = tokens.styles[key].lighting;
   keyLight.color.set(lt.key_color);
-  keyLight.intensity = styleName === 'beveled_r6_anime' ? 1.85 : lt.key_intensity;
+  keyLight.intensity = styleName === 'classic_r6_curved' ? 1.85 : styleName === 'beveled_r6_anime' ? 1.85 : lt.key_intensity;
   rimLight.color.set(lt.rim_color);
-  rimLight.intensity = lt.rim_intensity;
+  rimLight.intensity = styleName === 'classic_r6_curved' ? 0.85 : lt.rim_intensity;
   hemi.color.set(lt.hemi_sky);
   hemi.groundColor.set(lt.hemi_ground);
-  hemi.intensity = styleName === 'beveled_r6_anime' ? 1.15 : lt.hemi_intensity;
+  hemi.intensity = styleName === 'classic_r6_curved' ? 1.15 : lt.hemi_intensity;
   scene.background = new THREE.Color(
-    styleName === 'chunky_toy' ? 0x2b2635 : styleName === 'beveled_r6_anime' ? 0x252c44 : 0x1f2a3a,
+    styleName === 'chunky_toy' ? 0x2b2635 : styleName === 'beveled_r6_anime' ? 0x252c44 : 0x1f2b3c,
   );
 }
 
@@ -91,16 +101,16 @@ window.loadTokens = async function () {
 window.showSingle = function (styleName, archetype, rotY = 0.28, expr = 'neutral', label = '', anim = {}) {
   clearContent();
   applyStudioLights(styleName);
-  const rig = buildCharacterArchetype(archetype, styleName, tokens, expr, anim);
+  const rig = buildAny(styleName, archetype, expr, anim);
   rig.rotation.y = rotY;
   contentGroup.add(rig);
 
   if (archetype === 'baby') {
-    camera.position.set(0, 1.42, 4.3);
-    camera.lookAt(0, 0.96, 0);
+    camera.position.set(0, 1.38, 4.15);
+    camera.lookAt(0, 0.92, 0);
   } else {
-    camera.position.set(0, 2.15, 6.2);
-    camera.lookAt(0, 1.56, 0);
+    camera.position.set(0, 2.12, 6.0);
+    camera.lookAt(0, 1.54, 0);
   }
   labelEl.textContent = label || `${styleName} · ${archetype}`;
   renderer.render(scene, camera);
@@ -110,15 +120,15 @@ window.showLineup = function (styleName, rotY = 0, label = '') {
   clearContent();
   applyStudioLights(styleName);
   const rigWrap = new THREE.Group();
-  const adult = buildCharacterArchetype('human', styleName, tokens, 'neutral');
+  const adult = buildAny(styleName, 'human', 'neutral');
   adult.position.x = -0.82;
-  const baby = buildCharacterArchetype('baby', styleName, tokens, 'happy');
+  const baby = buildAny(styleName, 'baby', 'happy');
   baby.position.x = 0.88;
   rigWrap.add(adult, baby);
   rigWrap.rotation.y = rotY;
   contentGroup.add(rigWrap);
 
-  camera.position.set(0, 2.1, 6.9);
+  camera.position.set(0, 2.1, 6.8);
   camera.lookAt(0, 1.42, 0);
   labelEl.textContent = label || `${styleName} · Lineup`;
   renderer.render(scene, camera);
@@ -127,16 +137,66 @@ window.showLineup = function (styleName, rotY = 0, label = '') {
 window.showFaceCloseup = function (styleName, archetype, expr, label = '', anim = {}) {
   clearContent();
   applyStudioLights(styleName);
-  const rig = buildCharacterArchetype(archetype, styleName, tokens, expr, anim);
-  rig.rotation.y = 0.14;
+  const rig = buildAny(styleName, archetype, expr, anim);
+  rig.rotation.y = 0.16;
   contentGroup.add(rig);
   if (archetype === 'baby') {
-    camera.position.set(0, 1.48, 2.5);
-    camera.lookAt(0, 1.38, 0);
+    camera.position.set(0, 1.44, 2.38);
+    camera.lookAt(0, 1.32, 0);
   } else {
-    camera.position.set(0, 2.46, 2.55);
-    camera.lookAt(0, 2.42, 0);
+    camera.position.set(0, 2.46, 2.52);
+    camera.lookAt(0, 2.40, 0);
   }
+  labelEl.textContent = label;
+  renderer.render(scene, camera);
+};
+
+window.showOutdoorPair = function (label = 'V3 OUTDOOR LOOK TEST') {
+  clearContent();
+  floor.visible = false;
+  ring.visible = false;
+  scene.background = new THREE.Color(0x52b7ff);
+  hemi.color.set(0xdff4ff);
+  hemi.groundColor.set(0x4f9d4c);
+  hemi.intensity = 1.15;
+  keyLight.color.set(0xfff6e0);
+  keyLight.intensity = 1.85;
+  rimLight.intensity = 0.65;
+
+  const grass = new THREE.Mesh(
+    new THREE.PlaneGeometry(60, 60),
+    new THREE.MeshStandardMaterial({ color: 0x4db359, roughness: 0.92 }),
+  );
+  grass.rotation.x = -Math.PI / 2;
+  grass.receiveShadow = true;
+  contentGroup.add(grass);
+
+  // Clean classic Roblox-style round trees in background
+  const addTree = (x, z, s) => {
+    const t = new THREE.Group();
+    const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.28, 0.34, 2.8, 12), new THREE.MeshStandardMaterial({ color: 0x7b5230, roughness: 0.85 }));
+    trunk.position.y = 1.4;
+    const crown = new THREE.Mesh(new THREE.SphereGeometry(1.7, 20, 16), new THREE.MeshStandardMaterial({ color: 0x2f9e44, roughness: 0.78 }));
+    crown.position.y = 3.5;
+    t.add(trunk, crown);
+    t.scale.setScalar(s);
+    t.position.set(x, 0, z);
+    contentGroup.add(t);
+  };
+  addTree(-2.8, -5.2, 1.05);
+  addTree(2.9, -6.5, 0.92);
+  addTree(0.2, -9.8, 1.35);
+
+  const dad = buildClassicCurvedR6('human', 'guilty', { t: 1.0, eyeX: 0.55, talk: 0.25 });
+  dad.position.set(-0.92, 0, 0);
+  dad.rotation.y = 0.42;
+  const kid = buildClassicCurvedR6('baby', 'shocked', { t: 1.0, eyeX: -0.35 });
+  kid.position.set(0.95, 0, 0.25);
+  kid.rotation.y = -0.38;
+  contentGroup.add(dad, kid);
+
+  camera.position.set(0.1, 2.0, 5.4);
+  camera.lookAt(0, 1.42, -0.2);
   labelEl.textContent = label;
   renderer.render(scene, camera);
 };
