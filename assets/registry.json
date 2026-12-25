@@ -1,57 +1,68 @@
 {
   "studio": "Earl Studio",
-  "active_style": "r6_v4 (in_review v4 — matte + bold @PetersGang-inspired)",
+  "active_style": "r6_v4 (LOCKED — matte + bold curved Roblox R6)",
   "design_system": {
     "beveled_r6": { "status": "superseded", "version": "v1" },
     "chunky_toy": { "status": "rejected_by_user", "version": "v1" },
     "beveled_r6_anime": { "status": "superseded", "version": "v2" },
-    "classic_r6_curved": { "status": "superseded_too_shiny_small_face", "version": "v3" },
-    "r6_v4": { "status": "in_review", "version": "v4" }
+    "classic_r6_curved": { "status": "superseded", "version": "v3" },
+    "r6_v4": { "status": "locked", "version": "v4", "locked_date": "2026-12-25" }
   },
   "archetypes": {
     "human": {
-      "status": "in_review",
+      "status": "locked",
       "version": "v4",
       "builder": "engine/web/archetypes/r6_v4.js",
-      "previews": [
-        "assets/archetypes/human/previews/v3_vs_v4_matte_compare.png",
-        "assets/archetypes/human/previews/v4_street_scene_test.png",
-        "assets/archetypes/human/previews/v4_window_interior_test.png"
-      ]
+      "locked_date": "2026-12-25"
     },
     "baby": {
-      "status": "in_review",
+      "status": "locked",
       "version": "v4",
       "builder": "engine/web/archetypes/r6_v4.js",
-      "previews": [
-        "assets/archetypes/baby/previews/v3_vs_v4_matte_compare.png",
-        "assets/archetypes/baby/previews/v4_street_scene_test.png",
-        "assets/archetypes/baby/previews/v4_window_interior_test.png"
-      ]
+      "locked_date": "2026-12-25"
     }
   },
   "faces": {
     "bold_matte_2d_animated_v4": {
-      "status": "in_review",
+      "status": "locked",
       "version": "v4",
       "builder": "engine/web/core/faces_v4.js",
-      "preview": "assets/faces/previews/v4_face_grid.png",
+      "locked_date": "2026-12-25",
       "live_params": ["blink", "talk", "eyeX", "eyeY", "tremble", "t"]
     }
   },
   "environments": {
-    "modular_scene_kit": {
+    "modular_scene_kit": { "status": "in_review", "version": "v1", "builder": "engine/web/environments/modular_scene_kit.js" },
+    "detailed_city_kit": {
       "status": "in_review",
       "version": "v1",
-      "builder": "engine/web/environments/modular_scene_kit.js",
-      "scenes": ["suburban_street", "window_interior_cutaway"],
+      "builder": "engine/web/environments/detailed_city_kit.js",
       "previews": [
-        "assets/environments/exteriors/v4_street_scene_test.png",
-        "assets/environments/interiors/v4_window_interior_test.png"
+        "assets/environments/exteriors/v5_fantasy_horror_street.png",
+        "assets/environments/exteriors/v5_city_giant_scale.png"
       ]
     }
   },
-  "props": {},
+  "props": {
+    "fire_sword": {
+      "status": "in_review",
+      "version": "v1",
+      "builder": "engine/web/props/fantasy_horror_kit.js",
+      "preview": "assets/props/v5_fire_sword_hero.png"
+    },
+    "horror_monster": {
+      "status": "in_review",
+      "version": "v1",
+      "builder": "engine/web/props/fantasy_horror_kit.js",
+      "preview": "assets/props/v5_fantasy_horror_street.png"
+    },
+    "city_giant": {
+      "status": "in_review",
+      "version": "v1",
+      "builder": "engine/web/props/fantasy_horror_kit.js",
+      "preview": "assets/props/v5_city_giant_scale.png"
+    }
+  },
   "vehicles": {
     "blocky_sedan_proto": { "status": "in_review", "version": "v1", "builder": "modular_scene_kit.js" }
   },

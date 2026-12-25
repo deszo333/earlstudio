@@ -123,3 +123,17 @@ Every meaningful user prompt, design choice, improvement, bugfix, and gate trans
   - Created [`engine/web/environments/modular_scene_kit.js`](./engine/web/environments/modular_scene_kit.js): reusable matte Roblox kit containing `buildSuburbanStreetScene` (asphalt road w/ double yellow lines, sidewalks, white picket fences, brick-and-siding houses w/ shutters, blocky cars, streetlamps, pine-covered hills) and `buildWindowInteriorScene` (brick-framed mullioned window looking into a lit room).
   - Created [`engine/render_v4_previews.py`](./engine/render_v4_previews.py) and updated [`engine/web/turntable.js`](./engine/web/turntable.js).
 - **Verification / Status:** Rendered all 4 sheets in `16s` with `0 console errors`; visually inspected with `view_file`. **Gate:** `in_review` — awaiting human `LOCK` or tweaks (note: camera can pull back slightly wider on street/window frames in next pass).
+
+---
+
+## DP-008 — LOCK `r6_v4` + Build v5 Fantasy/Horror/City-Giant & Detailed Street Proof
+- **Date:** `2026-12-25 06:41 UTC`
+- **Prompt Category:** `Approval / Adaptability Stress Test / Environment Detail`
+- **Improvement Category:** `Milestone Lock / Feature / Environment Upgrade`
+- **User Expressed:** **Approved `r6_v4`**, but wanted proof the studio can adapt to **any genre/scale** before creating the GitHub repo — specifically requesting a **fantasy + horror** test with a **Fire Sword**, a **Monster**, and a **Giant bigger than the city**, plus **richer environment details**.
+- **Agent Interpretation & Actions:**
+  - Marked `r6_v4`, `human`, `baby`, and `faces_v4` as **`locked`** in [`assets/registry.json`](./assets/registry.json).
+  - Created [`engine/web/props/fantasy_horror_kit.js`](./engine/web/props/fantasy_horror_kit.js): `buildFireSword()` (pommel, leather-wrapped grip, winged golden crossguard, ruby core, glowing fuller, layered flames, embers, orange point light), `buildHorrorMonster()` (ribbed hunched torso, glowing chest core, shoulder spikes, long claws, horned head & gaping maw), and `buildCityGiant()` (colossal monolith towering above skyscrapers w/ glowing eyes & lava chest fissures).
+  - Created [`engine/web/environments/detailed_city_kit.js`](./engine/web/environments/detailed_city_kit.js): asphalt grit + crosswalk + wet puddles, brick/siding houses w/ window sills, shutters, glowing windows, chimneys, porch railings/steps, bushes, mailboxes, trash bins, streetlamps w/ light pools, layered pine trees, and skyline skyscrapers.
+  - Created [`engine/web/v5_showcase.html`](./engine/web/v5_showcase.html), [`engine/web/v5_showcase.js`](./engine/web/v5_showcase.js), and [`engine/render_v5_adapt_test.py`](./engine/render_v5_adapt_test.py).
+- **Verification / Status:** Rendered all 3 showcase images in `12s` with `0 console errors`; visually inspected with `view_file`. **Gate:** `r6_v4` + cast + faces are **`locked`**; v5 kits are `in_review`.

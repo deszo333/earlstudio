@@ -1,7 +1,7 @@
 # Earl Studio — Live Agent Handover State
 
 > **Purpose:** Single-page briefing so any compacted session or new AI model understands the exact current state of **Earl Studio** without re-reading chat history or hallucinating.
-> **Last Updated:** `2026-12-25 06:34 UTC`
+> **Last Updated:** `2026-12-25 06:41 UTC`
 > **Active Branch(es):** `main` (stable) · `production` (target branch read by static Google Colab runner)
 > **Local Path:** `/home/antigravity/earl-studio`
 > **Remote Push Status:** Pending remote creation — `gh repo create` returned `Resource not accessible by integration (createRepository)`. Local `main` and `production` branches are committed and ready to push to `https://github.com/deszo333/earl-studio.git` once created manually or attached to a project.
@@ -9,21 +9,21 @@
 ---
 
 ## 1. Studio Vision (What We Are Building)
-- **Genre-agnostic, modular 3D short-video studio** (NOT limited to one barangay premise). Supports **child-POV family drama**, **"In This Town..."** surreal rules, **Pinoy horror**, **comedy**, etc.
-- **Active Direction:** **v4 `r6_v4` (matched to user's 9 `@PetersGang` references)** — Soft **matte** (`roughness: 0.90–0.94`, `metalness: 0.0`) classic Roblox **rounded-cylinder head (`LatheGeometry`)** + **BIG, bold, high-contrast live-animated 2D faces** (`1.88 rad` curved arc) + **wrapped clothing textures** + **modular matte scene kit** (`suburban_street`, `window_interior_cutaway`).
-- **Phone-steered supervision:** User works primarily from Android. All reviews happen via fast lightweight PNG sheets (`turntable`, `expressions`, `street_scene`, `window_scene`, `shot_sheet`).
+- **Genre-agnostic, modular 3D short-video studio** (drama POV, *"In This Town..."*, **fantasy + horror**, **comedy**, city-scale titans — anything!).
+- **LOCKED Visual System:** **`r6_v4`** — Soft **matte** (`roughness: 0.90–0.94`, `metalness: 0.0`) classic Roblox **rounded-cylinder head (`LatheGeometry`)** + **BIG, bold, high-contrast live-animated 2D faces** (`1.88 rad` curved arc) + **wrapped clothing textures**.
+- **Phone-steered supervision:** Fast lightweight PNG sheets (`turntable`, `expressions`, `street_scene`, `v5_showcase`).
 - **Zero-edit Google Colab execution:** One static notebook ([`colab/runner.ipynb`](./colab/runner.ipynb)) pulls `production`, reads [`production/manifest.json`](./production/manifest.json), executes the queued job, and saves outputs directly to Google Drive.
-- **Universal Style System:** Every future asset (houses, rooms, props, **cars**, VFX, subtitles) inherits [`design-system/tokens.json`](./design-system/tokens.json) and [`design-system/STYLE_BIBLE.md`](./design-system/STYLE_BIBLE.md).
 
 ## 2. Current Asset & System State (Matches `assets/registry.json`)
 
 | Component | Status | Version | Key Files | Waiting On |
 | :--- | :--- | :---: | :--- | :--- |
-| **`r6_v4` (Matte + Bold `@PetersGang` R6)** | `in_review` | `v4` | `engine/web/archetypes/r6_v4.js` | Human `LOCK` or tweaks |
-| **Bold Matte Animated 2D Faces (1024px)** | `in_review` | `v4` | `engine/web/core/faces_v4.js`, `assets/faces/previews/v4_face_grid.png` | Human review of 1–8 or `LOCK` |
-| **Modular Scene Kit (Street + Window)** | `in_review` | `v1` | `engine/web/environments/modular_scene_kit.js` | Human review; can widen framing & add indoor props |
-| **Archetype: `human` & `baby`** | `in_review` | `v4` | `assets/archetypes/*/previews/v4_*.png` | Human `LOCK` |
-| **Prior Iterations (`v1`–`v3`)** | `superseded` | — | Archived in repo for comparison only | — |
+| **`r6_v4` (Matte + Bold `@PetersGang` R6)** | **`locked`** | `v4` | `engine/web/archetypes/r6_v4.js` | Approved `2026-12-25` |
+| **Archetype: `human` & `baby`** | **`locked`** | `v4` | `engine/web/archetypes/r6_v4.js` | Approved `2026-12-25` |
+| **Bold Matte Animated 2D Faces (1024px)** | **`locked`** | `v4` | `engine/web/core/faces_v4.js` | Approved `2026-12-25` |
+| **`detailed_city_kit` (Street + Skyline)** | `in_review` | `v1` | `engine/web/environments/detailed_city_kit.js` | Human review |
+| **`fantasy_horror_kit` (Fire Sword, Monster, Giant)** | `in_review` | `v1` | `engine/web/props/fantasy_horror_kit.js` | Human review |
+| **Static Colab Runner + Manifest** | `draft` (ready) | `v1` | `colab/runner.ipynb`, `production/manifest.json` | Needs `deszo333/earl-studio` created on GitHub |
 | **Static Colab Runner + Manifest** | `draft` (ready) | `v1` | `colab/runner.ipynb`, `production/manifest.json` | Needs `deszo333/earl-studio` created on GitHub |
 | **Environments / Props / Vehicles** | `draft` | `v0` | `assets/environments/`, `assets/props/`, `assets/vehicles/` | Start after style + archetypes are locked |
 | **Voice (Non-Monotone) & Subtitles** | `draft` | `v0` | `voice/providers/`, `assets/subtitles/` | Test ElevenLabs vs own Android voice recording |

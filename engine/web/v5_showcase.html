@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Earl Studio — V5 Adaptability Showcase</title>
+  <link rel="icon" href="data:," />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body { width: 960px; height: 960px; overflow: hidden; background: #0f121a; font-family: "DejaVu Sans", sans-serif; }
+    #gl { width: 960px; height: 960px; display: block; }
+    #label {
+      position: absolute; left: 26px; top: 24px;
+      padding: 10px 22px; border-radius: 999px;
+      background: rgba(12, 14, 22, 0.82);
+      border: 2px solid rgba(255, 168, 66, 0.9);
+      color: #ffd066; font-size: 21px; font-weight: 800; letter-spacing: 0.7px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="gl" width="960" height="960"></canvas>
+  <div id="label"></div>
+  <script type="module" src="./v5_showcase.js"></script>
+</body>
+</html>
