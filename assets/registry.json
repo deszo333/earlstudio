@@ -1,48 +1,60 @@
 {
   "studio": "Earl Studio",
-  "active_style": "classic_r6_curved (in_review v3)",
+  "active_style": "r6_v4 (in_review v4 — matte + bold @PetersGang-inspired)",
   "design_system": {
-    "beveled_r6": { "status": "superseded_baseline", "version": "v1" },
+    "beveled_r6": { "status": "superseded", "version": "v1" },
     "chunky_toy": { "status": "rejected_by_user", "version": "v1" },
-    "beveled_r6_anime": { "status": "superseded_by_v3_curved_head", "version": "v2" },
-    "classic_r6_curved": { "status": "in_review", "version": "v3" }
+    "beveled_r6_anime": { "status": "superseded", "version": "v2" },
+    "classic_r6_curved": { "status": "superseded_too_shiny_small_face", "version": "v3" },
+    "r6_v4": { "status": "in_review", "version": "v4" }
   },
   "archetypes": {
     "human": {
       "status": "in_review",
-      "version": "v3",
-      "builder": "engine/web/archetypes/classic_r6_curved.js",
+      "version": "v4",
+      "builder": "engine/web/archetypes/r6_v4.js",
       "previews": [
-        "assets/archetypes/human/previews/v2_vs_v3_curved_compare.png",
-        "assets/archetypes/human/previews/v3_curved_turntable.png",
-        "assets/archetypes/human/previews/v3_curved_motion_strip.png",
-        "assets/archetypes/human/previews/v3_curved_outdoor_shot.png"
+        "assets/archetypes/human/previews/v3_vs_v4_matte_compare.png",
+        "assets/archetypes/human/previews/v4_street_scene_test.png",
+        "assets/archetypes/human/previews/v4_window_interior_test.png"
       ]
     },
     "baby": {
       "status": "in_review",
-      "version": "v3",
-      "builder": "engine/web/archetypes/classic_r6_curved.js",
+      "version": "v4",
+      "builder": "engine/web/archetypes/r6_v4.js",
       "previews": [
-        "assets/archetypes/baby/previews/v2_vs_v3_curved_compare.png",
-        "assets/archetypes/baby/previews/v3_curved_turntable.png",
-        "assets/archetypes/baby/previews/v3_curved_motion_strip.png",
-        "assets/archetypes/baby/previews/v3_curved_outdoor_shot.png"
+        "assets/archetypes/baby/previews/v3_vs_v4_matte_compare.png",
+        "assets/archetypes/baby/previews/v4_street_scene_test.png",
+        "assets/archetypes/baby/previews/v4_window_interior_test.png"
       ]
     }
   },
   "faces": {
-    "universal_anime_2d_animated": {
+    "bold_matte_2d_animated_v4": {
       "status": "in_review",
-      "version": "v2",
-      "preview": "assets/faces/previews/anime_expressions_v2.png",
-      "live_params": ["blink", "talk", "eyeX", "eyeY", "tremble", "t"],
-      "note": "User approved expression direction; mapped onto curved CylinderGeometry arc in v3."
+      "version": "v4",
+      "builder": "engine/web/core/faces_v4.js",
+      "preview": "assets/faces/previews/v4_face_grid.png",
+      "live_params": ["blink", "talk", "eyeX", "eyeY", "tremble", "t"]
     }
   },
-  "environments": {},
+  "environments": {
+    "modular_scene_kit": {
+      "status": "in_review",
+      "version": "v1",
+      "builder": "engine/web/environments/modular_scene_kit.js",
+      "scenes": ["suburban_street", "window_interior_cutaway"],
+      "previews": [
+        "assets/environments/exteriors/v4_street_scene_test.png",
+        "assets/environments/interiors/v4_window_interior_test.png"
+      ]
+    }
+  },
   "props": {},
-  "vehicles": {},
+  "vehicles": {
+    "blocky_sedan_proto": { "status": "in_review", "version": "v1", "builder": "modular_scene_kit.js" }
+  },
   "subtitles": { "status": "draft", "version": "v0" },
   "voice": { "status": "draft", "version": "v0" }
 }

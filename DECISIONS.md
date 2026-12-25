@@ -109,3 +109,17 @@ Every meaningful user prompt, design choice, improvement, bugfix, and gate trans
   - **QA Fixes Applied Before Sharing:**
     1. First v3 draft had adult hair sitting too low over brows & mid-thigh pocket seams → raised sleek hair crown high above hairline (100% of brows/sweat drop/anger vein visible) and lifted pocket stitching to hip height.
 - **Verification / Status:** Rendered all 4 sheets in `22s` with `0 console errors`; visually inspected with `view_file`. **Gate:** `in_review` — waiting on user `LOCK` or tweaks.
+
+---
+
+## DP-007 — Match `@PetersGang` Reference Set (`r6_v4`: Matte + Bold Faces + Modular Scene Kit)
+- **Date:** `2026-12-25 06:34 UTC`
+- **Prompt Category:** `Style Reference / Face Readability / Adaptive Environments`
+- **Improvement Category:** `Feature / Visual Upgrade / Modularity`
+- **User Expressed:** Sent 9 `@PetersGang` (*"A Sink MONSTER Lives in This TOWN"*) screenshots; noted v3 was **too shiny**, **facial features were too small**, and requested that the repo **adaptively build matching environments/backgrounds** when asked for a specific scene.
+- **Agent Interpretation & Actions:**
+  - Created [`engine/web/core/faces_v4.js`](./engine/web/core/faces_v4.js): **BIG, bold, high-contrast 1024px animated 2D faces** spanning ~70% of the curved head width (bold pill eyes, thick expressive brows, crisp mouths + live `blink`, `talk`, `eyeX`/`eyeY`, `tremble`, tears, sweat, anger vein).
+  - Created [`engine/web/archetypes/r6_v4.js`](./engine/web/archetypes/r6_v4.js): **Soft matte finish (`roughness: 0.90–0.94`, `metalness: 0.0`)** eliminating plastic shine; wider curved face arc (`1.88 rad`); varsity green jacket + white tee + cap (`human`) and striped shirt + overalls (`baby`).
+  - Created [`engine/web/environments/modular_scene_kit.js`](./engine/web/environments/modular_scene_kit.js): reusable matte Roblox kit containing `buildSuburbanStreetScene` (asphalt road w/ double yellow lines, sidewalks, white picket fences, brick-and-siding houses w/ shutters, blocky cars, streetlamps, pine-covered hills) and `buildWindowInteriorScene` (brick-framed mullioned window looking into a lit room).
+  - Created [`engine/render_v4_previews.py`](./engine/render_v4_previews.py) and updated [`engine/web/turntable.js`](./engine/web/turntable.js).
+- **Verification / Status:** Rendered all 4 sheets in `16s` with `0 console errors`; visually inspected with `view_file`. **Gate:** `in_review` — awaiting human `LOCK` or tweaks (note: camera can pull back slightly wider on street/window frames in next pass).
