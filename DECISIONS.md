@@ -205,3 +205,20 @@ Every meaningful user prompt, design choice, improvement, bugfix, and gate trans
   - Updated [`.gitignore`](./.gitignore) to ignore `**/out/`.
 - **Verification / Status:** Local `--stills-only --skip-audio` passed (`errors=0`), `py_compile` & `runner.ipynb` JSON validation passed. Pushed to `main` & `production`.
 
+---
+
+## DP-013 — Short-Movie Engine Overhaul: Skeletal Acting, 6 Full-Blown Sets, 3D Memory Bubbles, Zero-Pause Pacing & 16-Cut EP01 v2
+- **Date:** `2026-12-25 08:47 UTC`
+- **Prompt Category:** `Quality Overhaul / Living Animation / Rich Environments / Fast Pacing`
+- **Improvement Category:** `Major Engine Upgrade / Reusable Studio Library / EP01 v2`
+- **User Expressed:** Rated v1 Colab render (`8` static cuts, `30.08s`) as **F-tier** — felt like a PowerPoint slideshow with dead pauses, stiff unmoving clones, sparse rooms, and too few scenes. Demanded a living short movie with real walking, sneaking, peeking, flirting, thinking (memory bubbles), working in a full-blown office, full-blown house, detailed props, and rapid-fire scene density.
+- **Agent Interpretation & Actions:**
+  - Upgraded [`engine/web/archetypes/r6_v4.js`](./engine/web/archetypes/r6_v4.js) with **articulated joints** (`body`, `upperBody` waist, `head`, `armL`/`armR` shoulders, `handL`/`handR` prop sockets, `legL`/`legR` hips) + **custom cast outfits & hairstyles** (`parted`, `messy_dad`, `long_hair`, `pigtails`, `clerk_neat`, `cap`, `office_polo` w/ ID lanyard, `sando_tatay`, `dress_glam`, `school_girl`/`school_boy`, `clerk_vest`, `hoodie`, `baby_overalls`) — backwards-compatible with locked `r6_v4`.
+  - Built reusable [`engine/web/core/animator.js`](./engine/web/core/animator.js) — 15 procedural skeletal acting presets (`walk`, `walk_sad`, `run`, `sneak_peek`, `flirt_affair`, `caught_freeze`, `work_type`, `study_write`, `think_worry`, `pawn_handover`, `clerk_inspect`, `shop_walk`, `shop_admire`, `rage_throw`, `rage_point`, `shock_recoil`, `crouch_cry`, `idle_talk`).
+  - Built reusable [`engine/web/core/story_fx.js`](./engine/web/core/story_fx.js) — 3D spring-pop **Memory/Thought Bubbles** (`affair_heart`, `tuition_peso`, `laptop_dream`), **parabolic mid-air flying clothes system**, and cinematic handheld camera shake.
+  - Built reusable [`engine/web/environments/interior_sets_kit.js`](./engine/web/environments/interior_sets_kit.js) — 6 full-blown detailed matte sets: `buildHouseInterior`, `buildOfficeWorkplace` (dual glowing monitors, overtime clock, night skyline, coworkers), `buildStudyDiningRoom` (kitchen, spinning electric fan, tuition envelope), `buildPawnshopInterior` (`"SANGLAAN"`, steel bars, pawned shelves, sliding laptop + ₱1000 bills), `buildMallStoreInterior` (`"PAYDAY SALE"`, clothing racks, pedestals), and `buildHouseFrontPorch`.
+  - Upgraded [`engine/tts_edge_draft.py`](./engine/tts_edge_draft.py) with automatic **internal silence compression** (squeezes any mid-sentence silence `> 0.085s` down to `0.045s` while remapping `WordBoundary` timestamps) + faster delivery (`+18%`), cutting dead air (`26.25s | 111 words | 4.3 wps`).
+  - Rewrote [`stories/ep01-pov-ng-anak/pt1/episode.json`](./stories/ep01-pov-ng-anak/pt1/episode.json) & [`engine/web/episodes/ep01_pt1_scene.js`](./engine/web/episodes/ep01_pt1_scene.js) into **16 rapid-fire living scenes** (`~1.6s` average per cut), bumped [`production/manifest.json`](./production/manifest.json) to `ep01-pov-ng-anak-pt1-v2`.
+- **Verification / Status:** Visually inspected all 16 panels on the 4×4 contact sheet across 2 QA passes (`0 console errors`), fixed door/cubicle blocking & bubble z-depth, and pushed to `main` & `production` ready for 1-tap Colab L4 render.
+
+
