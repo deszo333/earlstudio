@@ -1009,7 +1009,8 @@ def main() -> None:
     print(f"[DONE] {out_mp4} ({size_mb} MB) in {total_s}s | backend={webgl_backend} | errors={len(errors)}", flush=True)
     if errors:
         print(f"[WARN] Console/Page errors captured: {errors[:5]}", flush=True)
-        sys.exit(1)
+        if any("screenshot retry" not in e for e in errors):
+            sys.exit(1)
 
 
 if __name__ == "__main__":
