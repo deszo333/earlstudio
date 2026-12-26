@@ -15,6 +15,7 @@
 4. **Zero Solid Colors & Living World:** Procedural/painted textures on every wall, road, floor, fence, ceiling, and prop + visible `updateAmbient(t, rawU)` motion every shot.
 5. **Pacing, Acting & Captions:** `<= 5.5s` shot cap, real walking locomotion (zero treadmills), expressive limbs/faces, zero literal thought bubbles, zero idle camera shake, `<= 14`-char `earl_bold_gold_pop` captions clear of mouths/props.
 6. **Relaxed CC0 Audio:** `qa_audio_audit.py` **PASS** (`-14 LUFS`, `TP <= -1.2 dBTP`, `<= 1.5 cues/sec`, `license_verified: true`).
+7. **Zero Neglected Props & Real-Character Photos:** Every framed photo, screen, poster, ID, or mirror depicting a person renders actual locked character cutout detail (no blank frames, no crude oval/rect stand-ins), every secondary prop is textured & detailed, and zero shots are skipped or rushed because of story length (Parts 1–3 built independently at full Grade A).
 
 ---
 

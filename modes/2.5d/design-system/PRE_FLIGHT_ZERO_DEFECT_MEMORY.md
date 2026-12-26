@@ -47,3 +47,9 @@
 - Target **`0.25–0.85` SFX cues/sec** (hard fail `> 1.5/s`); every cue matches a visible action or emotional beat.
 - Prefer verified CC0 clips from `assets/audio/` (`cue_map.json`, `license_verified: true`) over harsh procedural synths.
 - Mix target: `-14.0 ± 1.5 LUFS`, `TP <= -1.2 dBTP`, `LRA <= 9.0`, `0` clips.
+
+## 8. Nothing Neglected — Hero Props, Photos & Part 1–3 One-Shot Lock (EP01 "My Twin" Lesson)
+- **Zero placeholder props / plain photos:** Any framed photo, Polaroid, screen, poster, ID card, or mirror showing a person MUST render/composite the actual locked character cutout design (`cutout_people_locked.js`: real hair, eyes, eyebrows, nose, mouth, outfit, shading) — **NEVER** primitive ovals/circles/rects or a blank colored frame!
+- **Every visible prop gets full detail before coding:** Before writing scene code, list every visible hero and background prop (including secondary props like calendars, uniforms, food, utensils, latches, signs) and commit its exact texture, silhouette, and motion. Nothing is skipped because it feels "minor."
+- **Active movement every shot:** No frozen mannequins — even quiet/still beats carry subtle breathing/blink/gaze/hand drift plus living set motion (`updateAmbient`).
+- **Part 1–3 one-shot discipline:** Long stories split into **Parts 1–3**, and **each part is built independently at full Grade A detail** (never compressed or rushed into one giant pass). Main Creator must aim for **0 defects / 0 polish passes** on Submission #1 so Role 2 QA is a single clean verification pass.
