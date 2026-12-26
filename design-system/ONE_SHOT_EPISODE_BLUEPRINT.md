@@ -29,6 +29,29 @@ Never jump straight into Three.js geometry. Map the whole short on paper first s
 
 ---
 
+## 1.5. Anti-C+ Craft Contract (Hard Automated Gates in `qa_env_audit.py`, `DP-022`)
+
+> **Why this exists:** Our first blind one-shot test (EP01 Part 2) passed every basic technical check (`0` solid colors, `0` console errors, `100%` CC0 audio) yet still felt **`C+`** to the user because of slow treadmill walks, a `10.7s` dead shot hold, `44%` generic `idle_talk`/`caught_freeze` poses, `50%` of shots on one street set, and thin episode-specific props. **`qa_env_audit.py` now automatically FAILS all of these.**
+
+1. **Audio-First Shot Count & Hard `<= 5.5s` Shot Cap (`FAIL` if violated):**
+   - Lock your voiceover duration **first** (especially with natural-paced Fish Audio!). Plan **`~1 shot per 2.2–3.0s`** (`25s` → `12–16` shots; `55–60s` → **`20–24` shots**).
+   - **No single shot may exceed `5.5s`!** Split long emotional lines into multiple beats: speaking MCU → close-up hand/prop insert → listener reaction → angle change.
+2. **Real Locomotion — ZERO Treadmills (`FAIL` if violated):**
+   - Every `walk` (`> 2.0s`) must travel **`>= 1.10` world units AND `>= 0.50 u/s`** (`walk_sad`: `>= 0.50 u`, `>= 0.30 u/s`).
+   - Every `run` / `sprint` must travel **`>= 2.20` world units AND `>= 1.35 u/s`**.
+   - **Never cancel motion with a lockstep follow-cam!** Angle the camera **across** the path (3/4 front approach, lateral pass, low angled pan, or stationary anchor with foreground landmarks passing) so movement is unmistakable on screen.
+3. **Rich Acting — ZERO Generic Pose Spam (`FAIL` if violated):**
+   - Generic fallback actions (`idle_talk` + `caught_freeze`) must stay **`<= 32%`** of all actor slots (EP01 Part 1 golden base is `6.5%`!).
+   - Any `12+` shot episode must use **`>= 8` unique expressive actions** (and add custom pose choreography when a beat demands it — e.g., slumped sway, kneeling reach, pouring, holding/throwing a prop).
+   - Every visible actor must show live motion (`actorsMoved: true` — even lying/unconscious characters need subtle breathing motion).
+4. **Episode-Specific Details & Set Diversity (`FAIL` if violated):**
+   - No single set may exceed **`45%`** of shots in a multi-scene episode (unless `"single_location": true` is explicitly set for a true bottle episode).
+   - **Never just drop actors into unmodified stock rooms.** Every new episode MUST build **`4–6+` bespoke story props & set-dressing details** (clutter, signage, personal items, foreground silhouettes, practical lights) so the plot reads clearly **even on mute**.
+5. **User Fish Audio Workflow (Zero Pause Crushing):**
+   - When the user supplies Fish Audio clips, keep their natural pauses intact, stitch to `ep_dir/voice/voiceover.wav` (`44.1 kHz`), transcribe/align with `faster-whisper` (`small`, Tagalog/English) to `ep_dir/voice/timings.json`, and **size your shot list to the real Fish duration**. `engine/build_episode.py` automatically detects and reuses `voice/voiceover.wav` + `voice/timings.json` on Colab.
+
+---
+
 ## 2. Genre-Agnostic Translation Matrix
 
 Apply the **exact same A-tier rigor** regardless of genre — only the set dressing, palette, camera grammar, acting energy, and audio bed change:

@@ -114,3 +114,15 @@ Every future episode starts automatically at **A-tier Masterpiece** across **any
 4. Automated gates (`engine/qa_env_audit.py`, `engine/qa_audio_audit.py`, `engine/build_episode.py --qa-strict`) plus the adversarial **Doubtful QA Checker** (`guides/QA_ARCHITECTURE_CHECKER_PROTOCOL.md`) reject any C-tier regression — including noisy/unfitting audio — before the user ever sees it.
 5. `colab/runner.ipynb` remains **static zero-edit** with `DP-016` hardware auto-scaling (`quality.workers: "auto"`); future jobs simply update `production/manifest.json` and sync `main` → `production`.
 6. **Note on earlier verbatim wording:** Verbatim user quotes from `DP-014` and `DP-015` are preserved in full above (sourced from `ORIGINAL_REQUEST.md`). Earlier turns (`DP-001`–`DP-013`) are summarized accurately from `DECISIONS.md` where verbatim chat transcripts were not archived in-repo.
+
+---
+
+### Phase 12 (`DP-020`–`DP-022`) — Blind Part 2 Reality Check (`C+`) → Hard Automated Craft Gates
+- **User Critique:** *"Its good but maybe C+. Its lacking in details and scene, some walks or runs dont move etc. We dont meet the replicability. Try to improve how we handle replicability please and ill do new story after."*
+- **Root Causes Diagnosed:**
+  1. **Treadmill walks/runs & lockstep cameras:** `S01` (`0.39 u/s`), `S06` (`0.32 u/s`), and `S08` (`0.80 u/s`) barely translated, while `S11` tracked the camera in lockstep with the runner so motion looked frozen.
+  2. **Stale shot holds when Fish Audio lengthened the episode:** 16 shots stretched over `58.5s` created a `5.9s` shot (`S10`) and a **`10.7s` dead hold** (`S14`).
+  3. **Generic pose spam & thin set dressing:** `44%` of actor slots reused `idle_talk`/`caught_freeze` (vs `6.5%` in Part 1), `50%` of shots reused the same `street_night` set (vs `25%` max in Part 1), and `S12`'s lying kid had `actorsMoved=false`.
+- **Permanent Fix (`DP-022`):**
+  - **Code-enforced in `engine/qa_env_audit.py`:** Automatically **FAILS** any episode with treadmill walks/runs, single shots `> 5.5s`, `> 32%` `idle_talk`/`caught_freeze` spam, `< 8` unique actions, `actorsMoved=false`, or `> 45%` set monotony (and warns on lockstep follow-cams and static cameras). Verified: **Part 1 golden base = `PASS` (0 errors)**, **Part 2 blind build = `FAIL` (9 errors)**.
+  - **Documented in `design-system/ONE_SHOT_EPISODE_BLUEPRINT.md` (Section 1.5 Anti-C+ Craft Contract) & `AGENT_RULES.md`:** Audio-first shot sizing (`~1 shot per 2.2–3.0s`), `4–6+` bespoke story props per episode, angled cross-motion cameras, and strict 2-pass visual mute test before Colab.

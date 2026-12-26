@@ -299,3 +299,17 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
 - Updated `engine/build_episode.py` to auto-detect and reuse `ep_dir/voice/voiceover.wav` + `timings.json` so Colab never overwrites user Fish Audio with Edge-TTS.
 - Verification: Audio QA **`PASS`** (`-14.0 LUFS`, `-1.2 dBTP`, `LRA 4.6 LU`, `20/20` CC0 cues, `0.342 cues/sec`, `license_verified: true`), Stills **`errors=0`**, Env QA **`PASS` (`16/16`, `0` err, `0` warn)**.
 - Queued `production/manifest.json` for `ep01-pov-ng-anak-pt2-fish-audio`.
+
+## DP-022 — Replicability Lock v2: Hard Automated Craft Gates in `qa_env_audit.py`
+- **Date:** 2026-12-26 00:55 UTC
+- **Prompt Category:** QA / Replicability
+- **User Expressed:** EP01 Part 2 Colab render felt **`C+`** ("lacking in details and scene, some walks or runs dont move, we dont meet the replicability") — strengthen replicability before starting a new story.
+- **Agent Interpretation & Actions:**
+  - Upgraded `engine/qa_env_audit.py` with `_audit_episode_craft()` reading `episode.json` alongside `qa_env_report.json` to **automatically FAIL** C-tier shortcuts:
+    1. `treadmill_walk` / `treadmill_run` (walks `>2s` must travel `>=1.10u` & `>=0.50 u/s`; runs `>=2.20u` & `>=1.35 u/s`) + `camera_cancels_locomotion` warning when camera tracks in lockstep.
+    2. `shot_too_long` (hard `<=5.5s` single-shot cap so 55–60s Fish Audio episodes get 20–24 dynamic cuts instead of 10s dead holds).
+    3. `generic_pose_spam` (`idle_talk` + `caught_freeze` `<=32%` of actor slots) and `low_action_variety` (`>=8` unique actions).
+    4. `static_actor_pose` (`actorsMoved=true` required on every shot with visible actors).
+    5. `set_monotony` (no single set `>45%` of shots unless `"single_location": true`).
+  - Added Section 1.5 (**Anti-C+ Craft Contract**) to `design-system/ONE_SHOT_EPISODE_BLUEPRINT.md`, updated `AGENT_RULES.md` and `design-system/USER_ITERATION_HISTORY.md` (Phase 12).
+- **Verification:** `python3 -m py_compile engine/qa_env_audit.py` OK; `qa_env_audit.py` on **EP01 Part 1** = **`PASS` (16/16, 0 errors)**; on **EP01 Part 2** = **`FAIL` (9 errors — caught every user-reported defect)**.

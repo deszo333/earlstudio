@@ -119,7 +119,7 @@ def _fp_diff(a: Any, b: Any) -> bool:
     return json.dumps(a, sort_keys=True) != json.dumps(b, sort_keys=True)
 
 
-def audit_report(report: dict[str, Any]) -> dict[str, Any]:
+def audit_report(report: dict[str, Any], episode_data: dict[str, Any] | None = None) -> dict[str, Any]:
     failures: list[str] = []
     warnings: list[str] = []
     shot_summaries: list[dict[str, Any]] = []
@@ -231,15 +231,171 @@ def audit_report(report: dict[str, Any]) -> dict[str, Any]:
             "errors": shot_errs,
         })
 
+        # Enforce actor motion on every shot with visible actors (catches frozen lying/standing rigs)
+        if actors and not actors_moved:
+            msg = "static_actor_pose(actorsMoved=false)"
+            shot_errs.append(msg)
+            failures.append(f"{sid} ({sset}): {msg}")
+            shot_summaries[-1]["pass"] = False
+
+    craft_summary = _audit_episode_craft(report, episode_data, failures, warnings)
+
     return {
         "episode_id": report.get("episode_id", ""),
         "verdict": "PASS" if not failures else "FAIL",
         "shot_count": len(shots),
         "shots_passed": sum(1 for s in shot_summaries if s["pass"]),
         "console_errors": len(console_errors),
+        "craft_gates": craft_summary,
         "failures": failures,
         "warnings": warnings,
         "shots": shot_summaries,
+    }
+
+
+def _vec_dist(a: list[float], b: list[float]) -> float:
+    return sum((float(x) - float(y)) ** 2 for x, y in zip(a, b)) ** 0.5
+
+
+def _audit_episode_craft(
+    report: dict[str, Any],
+    episode_data: dict[str, Any] | None,
+    failures: list[str],
+    warnings: list[str],
+) -> dict[str, Any]:
+    """Cinematic & Motion Craft Gates (DP-022): catches C-tier shortcuts that pass basic tech checks."""
+    shots_rep = report.get("shots", [])
+    dur_by_id = {
+        s.get("id", ""): max(0.05, float(s.get("end", 0)) - float(s.get("start", 0)))
+        for s in shots_rep
+    }
+    max_shot_dur = max(dur_by_id.values()) if dur_by_id else 0.0
+    avg_shot_dur = (sum(dur_by_id.values()) / len(dur_by_id)) if dur_by_id else 0.0
+
+    # 1. Shot pacing / stale-hold gate: no shot > 5.5s (forces reaction/angle cuts on longer audio!)
+    long_shots: list[str] = []
+    for sid, sdur in dur_by_id.items():
+        if sdur > 5.5:
+            long_shots.append(f"{sid}({sdur:.1f}s)")
+            failures.append(f"{sid}: shot_too_long({sdur:.1f}s>5.5s) — split into reaction/insert/angle cuts!")
+    if avg_shot_dur > 3.6 and len(dur_by_id) >= 6:
+        warnings.append(f"slow_cut_rhythm(avg={avg_shot_dur:.2f}s>3.6s) — add tighter visual beats/cuts")
+
+    if not episode_data:
+        return {
+            "episode_json_loaded": False,
+            "max_shot_dur_s": round(max_shot_dur, 2),
+            "avg_shot_dur_s": round(avg_shot_dur, 2),
+            "long_shots": long_shots,
+        }
+
+    ep_shots = episode_data.get("shots", [])
+    single_loc = bool(episode_data.get("single_location", False))
+    set_counts: dict[str, int] = {}
+    action_counts: dict[str, int] = {}
+    total_actor_slots = 0
+    treadmills: list[str] = []
+    cam_cancels: list[str] = []
+    static_cams: list[str] = []
+
+    WALK_ACTIONS = {"walk", "shop_walk"}
+    SLOW_WALK_ACTIONS = {"walk_sad"}
+    RUN_ACTIONS = {"run", "sprint", "rush", "chase"}
+    GENERIC_ACTIONS = {"idle_talk", "caught_freeze"}
+
+    for s in ep_shots:
+        sid = s.get("id", "?")
+        sset = s.get("set", "?")
+        set_counts[sset] = set_counts.get(sset, 0) + 1
+        sdur = dur_by_id.get(sid, 2.0)
+
+        cf_pos = s.get("cam_from", {}).get("pos", [0, 0, 0])
+        ct_pos = s.get("cam_to", {}).get("pos", [0, 0, 0])
+        cf_look = s.get("cam_from", {}).get("look", [0, 0, 0])
+        ct_look = s.get("cam_to", {}).get("look", [0, 0, 0])
+        cam_move = _vec_dist(cf_pos, ct_pos)
+        look_move = _vec_dist(cf_look, ct_look)
+        if cam_move < 0.20 and look_move < 0.15:
+            static_cams.append(sid)
+            warnings.append(f"{sid}: static_camera(cam_move={cam_move:.2f},look_move={look_move:.2f})")
+
+        cam_delta = [float(b) - float(a) for a, b in zip(cf_pos, ct_pos)]
+
+        for aid, a in s.get("actors", {}).items():
+            act = a.get("action", "idle_talk")
+            action_counts[act] = action_counts.get(act, 0) + 1
+            total_actor_slots += 1
+
+            pos = a.get("pos", [0, 0, 0])
+            to = a.get("to")
+            dist = _vec_dist(pos, to) if to else 0.0
+            speed_ups = dist / max(0.1, sdur)
+
+            if act in WALK_ACTIONS:
+                min_dist = 0.30 if sdur <= 1.3 else 0.55
+                min_spd = 0.28 if sdur <= 1.3 else 0.34
+                # Stricter for longer hero walks (>2.0s) so slow creepers fail
+                if sdur > 2.0:
+                    min_dist, min_spd = 1.10, 0.50
+                if dist < min_dist or speed_ups < min_spd:
+                    msg = f"{sid}.{aid}({act}: dist={dist:.2f}u, {speed_ups:.2f}u/s)"
+                    treadmills.append(msg)
+                    failures.append(f"{sid}: treadmill_walk({msg}) — walk must visibly travel (>={min_dist:.2f}u, >={min_spd:.2f}u/s)!")
+            elif act in SLOW_WALK_ACTIONS:
+                if dist < 0.50 or speed_ups < 0.30:
+                    msg = f"{sid}.{aid}({act}: dist={dist:.2f}u, {speed_ups:.2f}u/s)"
+                    treadmills.append(msg)
+                    failures.append(f"{sid}: treadmill_walk_sad({msg}) — slow walk must still travel (>=0.50u, >=0.30u/s)!")
+            elif act in RUN_ACTIONS:
+                if dist < 2.20 or speed_ups < 1.35:
+                    msg = f"{sid}.{aid}({act}: dist={dist:.2f}u, {speed_ups:.2f}u/s)"
+                    treadmills.append(msg)
+                    failures.append(f"{sid}: treadmill_run({msg}) — run must visibly sprint (>=2.20u and >=1.35u/s)!")
+
+            # Check if camera tracks in lockstep with a walking/running actor, making motion feel frozen
+            if (act in WALK_ACTIONS or act in SLOW_WALK_ACTIONS or act in RUN_ACTIONS) and to and dist >= 0.90:
+                act_delta = [float(b) - float(p) for p, b in zip(pos, to)]
+                rel_delta = _vec_dist(cam_delta, act_delta)
+                if rel_delta < 0.28 * dist:
+                    cam_cancels.append(f"{sid}.{aid}(rel={rel_delta:.2f}/{dist:.2f})")
+                    warnings.append(
+                        f"{sid}: camera_cancels_locomotion({aid} moves {dist:.2f}u, cam tracks in lockstep; angle camera across motion!)"
+                    )
+
+    # 3. Action variety / generic-pose spam gate
+    generic_slots = sum(action_counts.get(k, 0) for k in GENERIC_ACTIONS)
+    generic_pct = (100.0 * generic_slots / total_actor_slots) if total_actor_slots else 0.0
+    unique_actions = len(action_counts)
+    if total_actor_slots >= 10 and generic_pct > 32.0:
+        failures.append(
+            f"generic_pose_spam({generic_slots}/{total_actor_slots}={generic_pct:.0f}% > 32% in idle_talk/caught_freeze) — use specific expressive actions!"
+        )
+    if len(ep_shots) >= 12 and unique_actions < 8:
+        failures.append(f"low_action_variety({unique_actions}<8 unique actions across {len(ep_shots)} shots)")
+
+    # 4. Set variety / monotony gate (unless single_location bottle episode)
+    max_set_name, max_set_cnt = max(set_counts.items(), key=lambda kv: kv[1]) if set_counts else ("?", 0)
+    max_set_pct = (100.0 * max_set_cnt / len(ep_shots)) if ep_shots else 0.0
+    if not single_loc and len(ep_shots) >= 10:
+        if max_set_pct > 45.0:
+            failures.append(
+                f"set_monotony({max_set_name}={max_set_cnt}/{len(ep_shots)}={max_set_pct:.0f}% > 45%) — diversify locations or sub-sets!"
+            )
+        if len(set_counts) < 3:
+            warnings.append(f"low_set_variety({len(set_counts)} sets < 3)")
+
+    return {
+        "episode_json_loaded": True,
+        "max_shot_dur_s": round(max_shot_dur, 2),
+        "avg_shot_dur_s": round(avg_shot_dur, 2),
+        "long_shots": long_shots,
+        "treadmills": treadmills,
+        "cam_cancels": cam_cancels,
+        "static_cams": static_cams,
+        "unique_actions": unique_actions,
+        "generic_pose_pct": round(generic_pct, 1),
+        "distinct_sets": len(set_counts),
+        "dominant_set": f"{max_set_name} ({max_set_cnt}/{len(ep_shots)}, {max_set_pct:.0f}%)",
     }
 
 
@@ -247,17 +403,28 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--report", default=None, help="Path to qa_env_report.json")
     ap.add_argument("--episode", default=None, help="Episode directory to inspect live with Playwright")
+    ap.add_argument("--episode-json", default=None, help="Optional explicit path to episode.json for craft gates")
     ap.add_argument("--json-out", default=None, help="Optional path to save audit summary JSON")
     args = ap.parse_args()
 
+    ep_json_path: Path | None = Path(args.episode_json) if args.episode_json else None
     if args.report:
-        raw = json.loads(Path(args.report).read_text(encoding="utf-8"))
+        rep_p = Path(args.report).resolve()
+        raw = json.loads(rep_p.read_text(encoding="utf-8"))
+        if ep_json_path is None:
+            cand = rep_p.parent.parent.parent / "episode.json"
+            if cand.exists():
+                ep_json_path = cand
     elif args.episode:
-        raw = _run_live_inspect(Path(args.episode))
+        ep_dir = Path(args.episode).resolve()
+        raw = _run_live_inspect(ep_dir)
+        if ep_json_path is None and (ep_dir / "episode.json").exists():
+            ep_json_path = ep_dir / "episode.json"
     else:
         ap.error("Provide either --report <qa_env_report.json> or --episode <ep_dir>")
 
-    result = audit_report(raw)
+    episode_data = json.loads(ep_json_path.read_text(encoding="utf-8")) if (ep_json_path and ep_json_path.exists()) else None
+    result = audit_report(raw, episode_data)
     if args.json_out:
         Path(args.json_out).write_text(json.dumps(result, indent=2), encoding="utf-8")
 
@@ -269,3 +436,4 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
