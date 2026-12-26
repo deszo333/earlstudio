@@ -413,3 +413,12 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
   - `colab/runner.ipynb` Cell 2: Added `libvulkan1 vulkan-tools libpci3 dbus`, auto-detects `nvidia-smi` driver major version and installs matching `libnvidia-gl-${major}`, starts `dbus`, and prints Vulkan ICD files + `vulkaninfo --summary` GPU check.
   - `engine/build_episode.py`: Added `_find_nvidia_vulkan_icd()` (sets `VK_ICD_FILENAMES`), `_build_launch_kwargs()` (strips SwiftShader defaults via `ignore_default_args`, uses `channel="chromium"` for `vulkan_headless_new` with safe fallback), wired into both `_probe_gpu_backend()` and `_render_chunk()`, and prints `[WEBGL-PROBE] <backend> -> <renderer>` per candidate.
 - **Verification:** `py_compile` + `json.tool colab/runner.ipynb` passed; pushed to `main` and `production`.
+
+## DP-031 — Add NVIDIA EGL Vendor Forcing & Exact GL/Vulkan User-Space Diagnostics
+- **Date:** `2026-12-26 03:09 UTC`
+- **Prompt Category:** Bugfix / Performance / Colab GPU Diagnostics
+- **User Evidence:** Colab L4 probe showed `vulkan_headless_new -> NO_WEBGL`, `angle_egl -> ANGLE (Mesa, llvmpipe)`, `egl_native -> NO_WEBGL`, while rendering started immediately on 12 workers using `/dev/shm` RAM disk.
+- **Agent Actions:**
+  - `engine/build_episode.py`: Added `_find_nvidia_egl_vendor()` + `_log_gpu_diagnostics()` (prints exact `driver`, `vk_icd`, `egl_vendor`, `libEGL_nvidia`), passes `__EGL_VENDOR_LIBRARY_FILENAMES` + `__GLX_VENDOR_LIBRARY_NAME=nvidia` on EGL backends so ANGLE stops picking Mesa `llvmpipe`, and emits a clear warning if user-space NVIDIA GL/Vulkan libs are missing.
+  - `colab/runner.ipynb` Cell 2: Stopped silencing `apt-get install libnvidia-gl-${major}` output and prints its exit code.
+- **Verification:** `py_compile` + `json.tool` passed; pushed to `main` and `production`.

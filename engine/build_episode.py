@@ -122,6 +122,38 @@ def _find_nvidia_vulkan_icd() -> str | None:
     return None
 
 
+def _find_nvidia_egl_vendor() -> str | None:
+    for d in ("/etc/glvnd/egl_vendor.d", "/usr/share/glvnd/egl_vendor.d"):
+        if os.path.isdir(d):
+            for fn in sorted(os.listdir(d)):
+                if "nvidia" in fn.lower() and fn.endswith(".json"):
+                    return os.path.join(d, fn)
+    return None
+
+
+def _log_gpu_diagnostics() -> dict[str, Any]:
+    drv = "unknown"
+    try:
+        drv = subprocess.check_output(
+            ["nvidia-smi", "--query-gpu=driver_version", "--format=csv,noheader"],
+            stderr=subprocess.DEVNULL, text=True, timeout=4,
+        ).strip().splitlines()[0]
+    except Exception:
+        pass
+    vk_icd = _find_nvidia_vulkan_icd()
+    egl_vendor = _find_nvidia_egl_vendor()
+    has_libegl_nv = any(
+        os.path.exists(p)
+        for p in (
+            "/usr/lib/x86_64-linux-gnu/libEGL_nvidia.so.0",
+            "/usr/lib/x86_64-linux-gnu/libEGL_nvidia.so",
+        )
+    )
+    info = {"driver": drv, "vk_icd": vk_icd, "egl_vendor": egl_vendor, "libEGL_nvidia": has_libegl_nv}
+    print(f"[GPU-DIAG] {info}", flush=True)
+    return info
+
+
 def _build_launch_kwargs(backend: str, chrome: str | None) -> dict[str, Any]:
     kwargs: dict[str, Any] = {"headless": True, "args": _launch_args(backend)}
     if chrome:
@@ -140,6 +172,10 @@ def _build_launch_kwargs(backend: str, chrome: str | None) -> dict[str, Any]:
         icd = _find_nvidia_vulkan_icd()
         if icd and "VK_ICD_FILENAMES" not in env:
             env["VK_ICD_FILENAMES"] = icd
+        egl_v = _find_nvidia_egl_vendor()
+        if egl_v and backend in ("angle_egl", "egl", "egl_native"):
+            env.setdefault("__EGL_VENDOR_LIBRARY_FILENAMES", egl_v)
+            env.setdefault("__GLX_VENDOR_LIBRARY_NAME", "nvidia")
         kwargs["env"] = env
     return kwargs
 
@@ -149,8 +185,18 @@ def _probe_gpu_backend(has_gpu: bool, req_gpu: str) -> tuple[str, str, float]:
     t0 = time.time()
     if req_gpu == "swiftshader" or not has_gpu:
         return "swiftshader", "no_gpu_detected (CPU SwiftShader)", 0.0
-    candidates = ["vulkan_headless_new", "angle_egl", "egl_native", "swiftshader"]
 
+    diag = _log_gpu_diagnostics()
+    if not diag["vk_icd"] and not diag["egl_vendor"] and not diag["libEGL_nvidia"]:
+        major = diag["driver"].split(".")[0] if diag["driver"] != "unknown" else "<major>"
+        print(
+            f"[WARN] Missing NVIDIA GL/Vulkan user-space libs (no nvidia_icd.json / 10_nvidia.json / libEGL_nvidia). "
+            f"Re-open colab/runner.ipynb from GitHub so Cell 2 installs libnvidia-gl-{major}, "
+            f"or run: !apt-get install -y libnvidia-gl-{major}",
+            flush=True,
+        )
+
+    candidates = ["vulkan_headless_new", "angle_egl", "egl_native", "swiftshader"]
     chrome = _find_chrome()
     last_renderer = "unknown"
     probe_js = """() => {
