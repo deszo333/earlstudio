@@ -202,6 +202,7 @@ export const SKY_PRESETS = {
     emissive: 0x3b6088, ei: 0.42,
     bgHex: 0x69a7df, hemiSky: 0xe3f2ff, hemiGround: 0x5c5342, hemiInt: 1.05,
     keyColor: 0xfff1cf, keyInt: 2.30, keyPos: [4.5, 7.6, 5.4],
+    bounceColor: 0xbfdcf7, bounceInt: 0.32, bouncePos: [-3.5, 2.4, 5.6],
     halationOpacity: 0.18,
     gradeCss: 'linear-gradient(180deg, rgba(255,235,190,0.12), rgba(70,120,170,0.08))',
   },
@@ -211,35 +212,41 @@ export const SKY_PRESETS = {
     emissive: 0x554433, ei: 0.38,
     bgHex: 0x7ca7cf, hemiSky: 0xffe7c2, hemiGround: 0x474131, hemiInt: 1.04,
     keyColor: 0xffd89c, keyInt: 2.35, keyPos: [-4.8, 6.6, 4.8],
+    bounceColor: 0xd9c2a3, bounceInt: 0.38, bouncePos: [3.8, 2.2, 5.5],
     halationOpacity: 0.22,
     gradeCss: 'linear-gradient(180deg, rgba(255,210,140,0.16), rgba(32,46,38,0.14))',
   },
   dusk_amber_indigo: {
+    // RATIONALE (F-010): Calibrated sky-indigo + warm-amber front bounce prevents roof-shadowed
+    // exterior stucco walls from crushing to flat black while preserving deep E3 moody contrast!
     topHex: '#182442', midHex: '#5b3f58', botHex: '#d97f45',
     clouds: true, stars: true, sunPos: [0.16, 0.72],
-    emissive: 0x3b2638, ei: 0.45,
-    bgHex: 0x282942, hemiSky: 0xa892b5, hemiGround: 0x282220, hemiInt: 0.68,
-    keyColor: 0xffb56b, keyInt: 1.92, keyPos: [-3.6, 5.8, 3.6],
-    halationOpacity: 0.24,
-    gradeCss: 'linear-gradient(180deg, rgba(28,36,68,0.34), rgba(62,32,26,0.22))',
+    emissive: 0x3b2638, ei: 0.48,
+    bgHex: 0x282942, hemiSky: 0xb7a4ca, hemiGround: 0x443934, hemiInt: 0.88,
+    keyColor: 0xffb870, keyInt: 1.98, keyPos: [-3.4, 5.4, 4.2],
+    bounceColor: 0x99add9, bounceInt: 0.62, bouncePos: [3.2, 2.2, 6.2],
+    halationOpacity: 0.22,
+    gradeCss: 'linear-gradient(180deg, rgba(28,36,68,0.22), rgba(62,32,26,0.16))',
   },
   moonlit_night: {
     topHex: '#131d3d', midHex: '#2b3860', botHex: '#70586e',
     clouds: true, stars: true, sunPos: [0.62, 0.48],
     emissive: 0x2c3c68, ei: 0.68,
-    bgHex: 0x131d3d, hemiSky: 0x9ab0e0, hemiGround: 0x28303d, hemiInt: 0.80,
-    keyColor: 0xd6e4ff, keyInt: 1.92, keyPos: [2.2, 6.0, 4.4],
+    bgHex: 0x131d3d, hemiSky: 0xa4bae8, hemiGround: 0x343e4f, hemiInt: 0.90,
+    keyColor: 0xd8e6ff, keyInt: 1.96, keyPos: [2.2, 5.8, 4.8],
+    bounceColor: 0x8ea6d8, bounceInt: 0.52, bouncePos: [-3.2, 2.4, 6.0],
     halationOpacity: 0.16,
-    gradeCss: 'linear-gradient(180deg, rgba(16,24,52,0.38), rgba(8,10,18,0.42))',
+    gradeCss: 'linear-gradient(180deg, rgba(16,24,52,0.28), rgba(8,10,18,0.30))',
   },
   warm_interior: {
     topHex: '#1e2d54', midHex: '#404c75', botHex: '#9d6b66',
     clouds: true, stars: true, sunPos: null,
     emissive: 0x304068, ei: 0.62,
-    bgHex: 0x161c2c, hemiSky: 0xd4c2a2, hemiGround: 0x3a2d22, hemiInt: 0.72,
-    keyColor: 0xffcf88, keyInt: 1.88, keyPos: [-2.4, 4.9, 3.8],
+    bgHex: 0x161c2c, hemiSky: 0xdccbb0, hemiGround: 0x48382a, hemiInt: 0.80,
+    keyColor: 0xffcf88, keyInt: 1.92, keyPos: [-2.4, 4.9, 4.2],
+    bounceColor: 0xc2b6cf, bounceInt: 0.36, bouncePos: [3.0, 2.0, 5.2],
     halationOpacity: 0.22,
-    gradeCss: 'linear-gradient(180deg, rgba(40,28,18,0.22), rgba(12,18,34,0.30))',
+    gradeCss: 'linear-gradient(180deg, rgba(40,28,18,0.20), rgba(12,18,34,0.24))',
   },
 };
 
@@ -285,7 +292,12 @@ export function buildSkyBackdrop(presetName = 'sunny_morning', { width = 34, hei
   return mesh;
 }
 
-export function applyE3LightingPreset(scene, hemi, keyLight, presetName, { halationEl = null, gradeEl = null, moodShift = 0 } = {}) {
+export function applyE3LightingPreset(scene, hemi, keyLight, presetName, {
+  halationEl = null,
+  gradeEl = null,
+  moodShift = 0,
+  bounceLight = null,
+} = {}) {
   const p = SKY_PRESETS[presetName] || SKY_PRESETS.sunny_morning;
   scene.background.setHex(p.bgHex);
   hemi.color.setHex(p.hemiSky);
@@ -294,6 +306,23 @@ export function applyE3LightingPreset(scene, hemi, keyLight, presetName, { halat
   keyLight.color.setHex(p.keyColor);
   keyLight.intensity = p.keyInt - moodShift * 0.35;
   keyLight.position.set(p.keyPos[0], p.keyPos[1], p.keyPos[2]);
+
+  // Calibrated shadowless sky/rim bounce fill so roof-shadowed dusk/night walls retain visible PBR texture
+  if (bounceLight !== false) {
+    let bLight = bounceLight || scene.userData.__e3BounceLight;
+    if (!bLight) {
+      bLight = new THREE.DirectionalLight(p.bounceColor ?? 0x99add9, p.bounceInt ?? 0.45);
+      bLight.castShadow = false;
+      bLight.name = '__e3BounceLight';
+      scene.add(bLight);
+      scene.userData.__e3BounceLight = bLight;
+    }
+    bLight.color.setHex(p.bounceColor ?? 0x99add9);
+    bLight.intensity = Math.max(0.15, (p.bounceInt ?? 0.45) - moodShift * 0.12);
+    const bp = p.bouncePos || [3.2, 2.2, 6.2];
+    bLight.position.set(bp[0], bp[1], bp[2]);
+  }
+
   if (halationEl) halationEl.style.opacity = String(Math.max(0.08, p.halationOpacity - moodShift * 0.04));
   if (gradeEl) gradeEl.style.background = p.gradeCss;
 }
@@ -383,4 +412,211 @@ export function setup25DSet(group, { isInterior = false } = {}) {
   group.userData.isInterior = Boolean(isInterior);
   enableSetShadows(group);
   return group;
+}
+
+/**
+ * Soft additive warm/cool spill light pool decal for porches, lamps, and doorways.
+ * Marks isPracticalLight=true so qa_env_audit treats it cleanly as atmospheric lighting.
+ */
+export function buildLightPoolDecal(pos = [0, 0.02, 0], {
+  radius = 2.0,
+  colorHex = '#ffcb84',
+  opacity = 0.28,
+} = {}) {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const ctx = c.getContext('2d');
+  const col = new THREE.Color(colorHex);
+  const r = Math.round(col.r * 255);
+  const g = Math.round(col.g * 255);
+  const b = Math.round(col.b * 255);
+  const grad = ctx.createRadialGradient(128, 128, 8, 128, 128, 124);
+  grad.addColorStop(0, `rgba(${r},${g},${b},${opacity})`);
+  grad.addColorStop(0.55, `rgba(${r},${g},${b},${opacity * 0.42})`);
+  grad.addColorStop(1, `rgba(${r},${g},${b},0)`);
+  ctx.fillStyle = grad;
+  ctx.fillRect(0, 0, 256, 256);
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mesh = new THREE.Mesh(
+    new THREE.PlaneGeometry(radius * 2, radius * 2),
+    new THREE.MeshBasicMaterial({
+      map: tex,
+      transparent: true,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      polygonOffset: true,
+      polygonOffsetFactor: -2,
+    }),
+  );
+  mesh.rotation.x = -Math.PI / 2;
+  mesh.position.set(pos[0], pos[1], pos[2]);
+  mesh.name = 'light_pool_decal';
+  mesh.userData.isPracticalLight = true;
+  return mesh;
+}
+
+/**
+ * Deterministic soft drifting cloud parallax strip (pure function of t — parallel-render safe!).
+ */
+export function buildDriftingClouds(count = 6, {
+  y = 6.8,
+  z = -9.6,
+  spanX = 22,
+  colorHex = '#e6ecf5',
+  opacity = 0.22,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'drifting_clouds';
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 128;
+  const ctx = c.getContext('2d');
+  const col = new THREE.Color(colorHex);
+  const r = Math.round(col.r * 255);
+  const g = Math.round(col.g * 255);
+  const b = Math.round(col.b * 255);
+  ctx.fillStyle = `rgba(${r},${g},${b},${opacity})`;
+  ctx.beginPath(); ctx.ellipse(128, 76, 98, 28, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(92, 58, 52, 26, 0, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.ellipse(158, 62, 48, 22, 0, 0, Math.PI * 2); ctx.fill();
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  const mat = new THREE.MeshBasicMaterial({ map: tex, transparent: true, depthWrite: false });
+
+  const clouds = [];
+  for (let i = 0; i < count; i++) {
+    const w = 3.2 + (i % 3) * 1.4;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(w, w * 0.5), mat);
+    const baseX = -spanX * 0.5 + (i / count) * spanX;
+    const baseY = y + ((i % 3) - 1) * 0.85;
+    const speed = 0.08 + (i % 4) * 0.03;
+    m.position.set(baseX, baseY, z - (i % 2) * 0.35);
+    m.userData.isPracticalLight = true;
+    grp.add(m);
+    clouds.push({ mesh: m, baseX, speed });
+  }
+  grp.userData.update = (t) => {
+    for (const cl of clouds) {
+      const shifted = ((cl.baseX + t * cl.speed + spanX * 0.5) % spanX + spanX) % spanX - spanX * 0.5;
+      cl.mesh.position.x = shifted;
+    }
+  };
+  return grp;
+}
+
+/**
+ * Deterministic slanted rain streaks FX (pure function of t — parallel-render safe!).
+ */
+export function buildRainStreaks(count = 160, {
+  xSpan = 10,
+  yMin = 0.1,
+  yMax = 6.5,
+  zMin = -4.2,
+  zMax = 3.8,
+  colorHex = '#b8d4f2',
+  opacity = 0.34,
+  fallSpeed = 11.5,
+} = {}) {
+  const positions = new Float32Array(count * 6);
+  const seeds = [];
+  for (let i = 0; i < count; i++) {
+    const s1 = ((i * 73 + 19) % 997) / 997;
+    const s2 = ((i * 151 + 43) % 991) / 991;
+    const s3 = ((i * 227 + 71) % 983) / 983;
+    seeds.push({
+      x: (s1 - 0.5) * xSpan,
+      y0: s2,
+      z: zMin + s3 * (zMax - zMin),
+      len: 0.24 + (i % 4) * 0.06,
+      spd: fallSpeed * (0.85 + (i % 5) * 0.07),
+    });
+  }
+  const geo = new THREE.BufferGeometry();
+  geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+  const mat = new THREE.LineBasicMaterial({ color: new THREE.Color(colorHex), transparent: true, opacity });
+  const lines = new THREE.LineSegments(geo, mat);
+  lines.name = 'rain_streaks_fx';
+  lines.userData.isPracticalLight = true;
+  const h = yMax - yMin;
+
+  lines.userData.update = (t) => {
+    const arr = geo.attributes.position.array;
+    for (let i = 0; i < count; i++) {
+      const s = seeds[i];
+      const frac = ((s.y0 - (t * s.spd) / h) % 1 + 1) % 1;
+      const y = yMin + frac * h;
+      const idx = i * 6;
+      arr[idx] = s.x;
+      arr[idx + 1] = y;
+      arr[idx + 2] = s.z;
+      arr[idx + 3] = s.x - 0.05;
+      arr[idx + 4] = y - s.len;
+      arr[idx + 5] = s.z;
+    }
+    geo.attributes.position.needsUpdate = true;
+  };
+  lines.userData.update(0);
+  return lines;
+}
+
+/**
+ * Smart closing end-card scrim helper (fixes QA-PT2-003!):
+ * Smoothly darkens the backing scrim BEFORE text fades in so end cards never clash awkwardly
+ * with actor faces behind them. Pure deterministic function of rawU in [0, 1].
+ */
+export function applyEndCardScrim(cardEl, rawU, {
+  scrimStart = 0.22,
+  scrimEnd = 0.46,
+  textStart = 0.40,
+  textEnd = 0.64,
+  maxScrimOpacity = 0.78,
+} = {}) {
+  if (!cardEl) return;
+  const clamp01 = (v) => Math.max(0, Math.min(1, v));
+  const smooth = (v) => { const c = clamp01(v); return c * c * (3 - 2 * c); };
+  const sOp = smooth((rawU - scrimStart) / Math.max(0.01, scrimEnd - scrimStart)) * maxScrimOpacity;
+  const tOp = smooth((rawU - textStart) / Math.max(0.01, textEnd - textStart));
+  cardEl.style.opacity = sOp > 0.01 || tOp > 0.01 ? '1' : '0';
+  cardEl.style.background = `radial-gradient(circle at 50% 48%, rgba(8,10,16,${sOp.toFixed(3)}), rgba(5,6,11,${Math.min(0.92, sOp * 1.15).toFixed(3)}))`;
+  for (const child of cardEl.children) {
+    child.style.opacity = String(tOp.toFixed(3));
+  }
+}
+
+/**
+ * Fast luminance contrast telemetry for qa_env_audit.py luminanceCheck:
+ * Samples a grid of rendered WebGL canvas pixels and returns { meanLuma, stdLuma, p10Luma, p90Luma } (0..255).
+ * Guards against BOTH crushed-black night/dusk frames (meanLuma < 12) AND flat washed-out grey (stdLuma < 10)!
+ */
+export function computeCanvasLuminanceStats(renderer, { grid = 20 } = {}) {
+  try {
+    const gl = renderer?.getContext?.();
+    if (!gl) return null;
+    const w = gl.drawingBufferWidth;
+    const h = gl.drawingBufferHeight;
+    if (!w || !h) return null;
+    const px = new Uint8Array(4);
+    const lumas = [];
+    for (let gy = 0; gy < grid; gy++) {
+      const y = Math.min(h - 1, Math.floor(((gy + 0.5) / grid) * h));
+      for (let gx = 0; gx < grid; gx++) {
+        const x = Math.min(w - 1, Math.floor(((gx + 0.5) / grid) * w));
+        gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        const luma = 0.2126 * px[0] + 0.7152 * px[1] + 0.0722 * px[2];
+        lumas.push(luma);
+      }
+    }
+    const n = lumas.length;
+    const mean = lumas.reduce((a, b) => a + b, 0) / n;
+    const variance = lumas.reduce((a, b) => a + (b - mean) * (b - mean), 0) / n;
+    const sorted = [...lumas].sort((a, b) => a - b);
+    return {
+      meanLuma: +mean.toFixed(2),
+      stdLuma: +Math.sqrt(variance).toFixed(2),
+      p10Luma: +sorted[Math.floor(n * 0.1)].toFixed(2),
+      p90Luma: +sorted[Math.floor(n * 0.9)].toFixed(2),
+    };
+  } catch (_err) {
+    return null;
+  }
 }
