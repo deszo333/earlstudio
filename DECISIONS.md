@@ -496,3 +496,13 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
   - Built `modes/2.5d/engine/web/core/cutout_people_v2_ph.js` (5 authentic PH cutout styles `P1_storyahe_ph`–`P5_bold_graphic_ph`, 4 PH family presets `ate`/`kuya`/`nanay`/`bata`, kayumanggi skin, dark brown eyes, soft Pinoy noses, messy *pusod*/barbers/*nanay* bun/*bata* bangs, *pambahay*/*daster*/*sando*/hoodie/*tsinelas*, zero pink tongues, alpha-tested silhouette shadows) + `modes/2.5d/engine/render_hitl_25d_v2.py` + updated `hitl_25d_showcase.js`.
   - Rendered and visually verified all 4 HITL v2 sheets (`5-way Studio`, `Live Inside Locked E3 Barrio + Indoor Table`, `PH Family Cast Range`, `Close-Up PH Features & Emotions`); caught & fixed Canvas2D `ctx.restore()` cheek-ring stroke bug and per-style close-up framing.
 - **Verification / Gate:** Syntax + JSON validation passed; all 4 HITL v2 sheets rendered (`errors=0`) and verified clean. **Environment:** **`LOCKED (`E3`)`**. **People:** **`in_review`** — awaiting user HITL confirmation (`LOCK P#` or hybrid).
+
+## DP-038 — 2.5D Mode FULL STYLE LOCK: `H1_p1p4_bold` People + `E3_cinematic_mood_25d` Environment (`DP25-003` / `DP25-004`)
+- **Date:** `2026-12-26 05:02 UTC`
+- **Prompt Category:** Style HITL Lock (Final Approval)
+- **Improvement Category:** Governance / Character Design / Production Lock
+- **User Expressed:** Requested a custom hybrid combining `P1`'s bold iconic style with `P4`'s expressive PH features & character distinction; reviewed HITL v3 (`H1`/`H2`/`H3` bridge, live inside locked `E3`, 5-character PH family cast `Ate`/`Kuya`/`Nanay`/`Tatay`/`Bata`, and 6 close-up expressions) and selected **`H1`** (`H1_p1p4_bold`).
+- **Agent Actions:**
+  - Created canonical locked builders `modes/2.5d/engine/web/core/cutout_people_locked.js` (`H1_p1p4_bold`) and `modes/2.5d/engine/web/core/env_25d_locked.js` (`E3_cinematic_mood_25d`).
+  - Froze `modes/2.5d/design-system/{tokens.json,STYLE_BIBLE.md}`, `modes/2.5d/assets/registry.json`, `modes/2.5d/HANDOVER.md`, and `modes/2.5d/DECISIONS_25D.md` (`DP25-003`, `DP25-004`) to **`style_status: "locked"`**.
+- **Verification / Gate:** JSON + JS syntax checks passed; all HITL v3 visual proofs verified clean (`errors=0`). **2.5D Mode Status:** **`LOCKED`** (`H1_p1p4_bold` + `E3_cinematic_mood_25d`) — ready for first 2.5D episode!

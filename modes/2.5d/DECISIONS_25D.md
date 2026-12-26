@@ -38,3 +38,14 @@ Every 2.5D mode decision point is logged here (`DP25-XXX`) and mirrored in the r
   - Expanded `PH_ROLES` to 5 distinct Filipino family archetypes (`ate`, `kuya`, `nanay`, `tatay`, `bata`) with distinct jaw shapes (`soft_oval`, `square_jaw`, `warm_round`, `chubby`), shoulder breadths, subtle feminine lashes, gold/pearl stud earrings, Nanay's wire-rim reading glasses & smile lines, and Tatay's mustache & silver temple hair.
   - Built `modes/2.5d/engine/render_hitl_25d_v3.py`, rendered & visually inspected all 4 HITL v3 comparison sheets (upgraded hard vertical cheek shadow rects to smooth curved crescents after first self-QA check; re-verified `errors=0`).
 - **Gate Status:** **Environment:** **`LOCKED (`E3`)`**. **People:** **`in_review`** (`earl_studio_25d_hitl_review_v3.md`) — awaiting **`LOCK H1` / `LOCK H2` / `LOCK H3`**.
+
+## DP25-004 — FULL 2.5D STYLE LOCK: `H1_p1p4_bold` People + `E3_cinematic_mood_25d` Environment (`DP-038`)
+- **Date:** `2026-12-26 05:02 UTC`
+- **Prompt Category:** Style HITL Lock (Final Approval)
+- **Improvement Category:** Governance / Production Lock / Replicability
+- **User Expressed:** Confirmed **`H1`** (`H1_p1p4_bold` — bold `P1` espresso silhouette & iconic compact proportions paired with `P4`'s rich PH facial features, emotion-reactive eyelids/tears, and unmistakable 5-character PH distinction) to pair with previously locked **`E3`** (`E3_cinematic_mood_25d`).
+- **Agent Actions:**
+  - Created canonical locked production wrappers `modes/2.5d/engine/web/core/cutout_people_locked.js` (`buildLocked25DPerson` → `H1_p1p4_bold`) and `modes/2.5d/engine/web/core/env_25d_locked.js` (`buildLocked25DEnvironment` → `E3_cinematic_mood_25d`).
+  - Froze `modes/2.5d/design-system/tokens.json`, `modes/2.5d/assets/registry.json`, `modes/2.5d/design-system/STYLE_BIBLE.md`, and `modes/2.5d/HANDOVER.md` to **`style_status: "locked"`** (archiving all unselected candidates).
+  - Mirrored lock in root `DECISIONS.md` (`DP-038`).
+- **Gate Status:** **`LOCKED`** — 2.5D Mode is now cleared for full episode production (`H1_p1p4_bold` + `E3_cinematic_mood_25d`).
