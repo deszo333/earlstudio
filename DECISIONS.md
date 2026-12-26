@@ -401,3 +401,15 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
   - `Playwright JPEG`: `5,312 ms/frame` (1080 GL) → **`2,270 ms/frame`** (720 GL = **2.34× faster**; **2.78× faster** vs DP-027 CDP `6,300 ms`).
   - `_probe_gpu_backend` on CPU VM: `18.84s` → **`0.0s`**.
   - `_make_contact_sheet_from_mp4` (16 shots): `6.54s` sequential → **`3.41s` parallel** (vs ~2–4 min pre-render browser pass).
+
+## DP-030 — Fix Colab L4 Silent SwiftShader Fallback (NVIDIA GL/Vulkan ICD + Full Chromium + Probe Diagnostics)
+- **Date:** `2026-12-26 03:03 UTC`
+- **Prompt Category:** Bugfix / Performance / Colab GPU Acceleration
+- **User Evidence:** Colab L4 output confirmed `[WEBGL] backend=swiftshader | renderer=...SwiftShader Device (Subzero)...` and `[WARN] GPU 'NVIDIA L4' detected, but Chromium WebGL fell back to SOFTWARE rendering!`. All 3 GPU probe candidates fell back in `2.15s`.
+- **Root Causes (Research-Backed):**
+  1. Colab ships compute-only NVIDIA drivers (`nvidia-smi` / NVENC work) without matching `libnvidia-gl-<driver_major>` (`nvidia_icd.json` Vulkan ICD / EGL libs), so `vulkaninfo` sees 0 GPUs.
+  2. Playwright's `headless=True` uses stripped-down `chromium_headless_shell` instead of full Chromium (`channel="chromium"` + `--headless=new`), and may inject SwiftShader defaults.
+- **Agent Actions:**
+  - `colab/runner.ipynb` Cell 2: Added `libvulkan1 vulkan-tools libpci3 dbus`, auto-detects `nvidia-smi` driver major version and installs matching `libnvidia-gl-${major}`, starts `dbus`, and prints Vulkan ICD files + `vulkaninfo --summary` GPU check.
+  - `engine/build_episode.py`: Added `_find_nvidia_vulkan_icd()` (sets `VK_ICD_FILENAMES`), `_build_launch_kwargs()` (strips SwiftShader defaults via `ignore_default_args`, uses `channel="chromium"` for `vulkan_headless_new` with safe fallback), wired into both `_probe_gpu_backend()` and `_render_chunk()`, and prints `[WEBGL-PROBE] <backend> -> <renderer>` per candidate.
+- **Verification:** `py_compile` + `json.tool colab/runner.ipynb` passed; pushed to `main` and `production`.

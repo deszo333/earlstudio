@@ -110,6 +110,40 @@ def _launch_args(backend: str = "swiftshader") -> list[str]:
     ]
 
 
+def _find_nvidia_vulkan_icd() -> str | None:
+    for cand in (
+        "/etc/vulkan/icd.d/nvidia_icd.json",
+        "/usr/share/vulkan/icd.d/nvidia_icd.json",
+        "/etc/vulkan/icd.d/nvidia_icd.x86_64.json",
+        "/usr/share/vulkan/icd.d/nvidia_icd.x86_64.json",
+    ):
+        if os.path.exists(cand):
+            return cand
+    return None
+
+
+def _build_launch_kwargs(backend: str, chrome: str | None) -> dict[str, Any]:
+    kwargs: dict[str, Any] = {"headless": True, "args": _launch_args(backend)}
+    if chrome:
+        kwargs["executable_path"] = chrome
+    if backend != "swiftshader":
+        # Playwright/Chromium may inject SwiftShader defaults that silently override Vulkan/EGL.
+        kwargs["ignore_default_args"] = [
+            "--use-angle=swiftshader-webgl",
+            "--use-angle=swiftshader",
+            "--enable-unsafe-swiftshader",
+        ]
+        # Prefer full Chromium binary (supports --headless=new GPU) instead of headless_shell when no system Chrome.
+        if not chrome and backend == "vulkan_headless_new":
+            kwargs["channel"] = "chromium"
+        env = os.environ.copy()
+        icd = _find_nvidia_vulkan_icd()
+        if icd and "VK_ICD_FILENAMES" not in env:
+            env["VK_ICD_FILENAMES"] = icd
+        kwargs["env"] = env
+    return kwargs
+
+
 def _probe_gpu_backend(has_gpu: bool, req_gpu: str) -> tuple[str, str, float]:
     """Quickly probe which Chromium WebGL2 backend actually engages hardware GPU."""
     t0 = time.time()
@@ -130,20 +164,28 @@ def _probe_gpu_backend(has_gpu: bool, req_gpu: str) -> tuple[str, str, float]:
     for backend in candidates:
         try:
             with sync_playwright() as p:
-                kwargs: dict[str, Any] = {"headless": True, "args": _launch_args(backend)}
-                if chrome:
-                    kwargs["executable_path"] = chrome
-                browser = p.chromium.launch(**kwargs)
+                try:
+                    browser = p.chromium.launch(**_build_launch_kwargs(backend, chrome))
+                except Exception as ch_exc:
+                    # Retry without channel="chromium" if installed Playwright version lacks it.
+                    kw = _build_launch_kwargs(backend, chrome)
+                    if "channel" in kw:
+                        kw.pop("channel", None)
+                        browser = p.chromium.launch(**kw)
+                    else:
+                        raise ch_exc
                 page = browser.new_page(viewport={"width": 64, "height": 64})
                 renderer = str(page.evaluate(probe_js))
                 browser.close()
             last_renderer = renderer
+            print(f"[WEBGL-PROBE] {backend} -> {renderer}", flush=True)
             if backend == "swiftshader":
                 break
             if renderer and renderer != "NO_WEBGL" and not _is_software_renderer(renderer):
                 return backend, renderer, round(time.time() - t0, 2)
         except Exception as exc:
-            last_renderer = f"ERR({backend}): {str(exc)[:120]}"
+            last_renderer = f"ERR({backend}): {str(exc)[:140]}"
+            print(f"[WEBGL-PROBE] {backend} -> {last_renderer}", flush=True)
             continue
 
     return "swiftshader", last_renderer, round(time.time() - t0, 2)
@@ -328,16 +370,23 @@ def _render_chunk(
     proc: subprocess.Popen[bytes] | None = None
 
     with sync_playwright() as p:
-        kwargs: dict[str, Any] = {"headless": True, "args": _launch_args(gpu_backend)}
-        if chrome:
-            kwargs["executable_path"] = chrome
         try:
-            browser = p.chromium.launch(**kwargs)
+            browser = p.chromium.launch(**_build_launch_kwargs(gpu_backend, chrome))
         except Exception as exc:
-            if gpu_backend != "swiftshader":
+            kw = _build_launch_kwargs(gpu_backend, chrome)
+            if "channel" in kw:
+                try:
+                    kw.pop("channel", None)
+                    browser = p.chromium.launch(**kw)
+                except Exception as exc2:
+                    if gpu_backend != "swiftshader":
+                        worker_errors.append(f"[W{worker_id}] GPU launch failed ({exc2}); falling back to swiftshader")
+                        browser = p.chromium.launch(**_build_launch_kwargs("swiftshader", chrome))
+                    else:
+                        raise
+            elif gpu_backend != "swiftshader":
                 worker_errors.append(f"[W{worker_id}] GPU launch failed ({exc}); falling back to swiftshader")
-                kwargs["args"] = _launch_args("swiftshader")
-                browser = p.chromium.launch(**kwargs)
+                browser = p.chromium.launch(**_build_launch_kwargs("swiftshader", chrome))
             else:
                 raise
 
