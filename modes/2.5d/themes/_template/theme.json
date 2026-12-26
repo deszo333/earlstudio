@@ -1,0 +1,41 @@
+{
+  "id": "__THEME_ID__",
+  "label": "__THEME_LABEL__",
+  "version": "1.0.0",
+  "style_environment": "E3_cinematic_mood_25d",
+  "style_people": "H1_p1p4_bold",
+  "lighting_default": "dusk_amber_indigo",
+  "supported_lighting_presets": [
+    "sunny_morning",
+    "golden_afternoon",
+    "dusk_amber_indigo",
+    "moonlit_night"
+  ],
+  "tags": ["exterior", "philippines"],
+  "palette": {
+    "wall": "#97a99d",
+    "wainscot": "#7a857e",
+    "trim": "#e0d8c7",
+    "roof": "#7c3f2f",
+    "porch": "#beb7a9",
+    "wood": "#6b472f",
+    "shutter": "#4f6258",
+    "metal": "#545b63",
+    "road": "#3b3e42",
+    "lawn": "#567d3b"
+  },
+  "scale": {
+    "porchHeight": 0.22,
+    "fenceMaxHeight": 1.40,
+    "doorWidth": 1.24,
+    "doorHeight": 2.68
+  },
+  "modules": {
+    "textures": "textures.js",
+    "architecture": "architecture.js",
+    "props": "props.js",
+    "audio_map": "audio_map.json",
+    "usage": "USAGE.md"
+  },
+  "audio_map": "audio_map.json"
+}

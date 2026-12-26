@@ -1,0 +1,14 @@
+{
+  "_comment": "Verified CC0 audio refs for __THEME_ID__ — MUST reference existing cues in assets/audio/cue_map.json.",
+  "theme_id": "__THEME_ID__",
+  "music": {
+    "default": { "cue": "contemplation", "file": "assets/audio/music/sad_contemplation/contemplation.mp3" }
+  },
+  "ambience": {
+    "default": { "cue": "house_porch", "file": "assets/audio/ambience/crickets_night/crickets_1.mp3" }
+  },
+  "sfx": {
+    "door_open": { "cue": "door_open", "file": "assets/audio/sfx/wood_metal_foley/door_open_01.ogg" },
+    "footstep": { "cue": "footstep_pavement", "file": "assets/audio/sfx/footsteps/01_footstep_0.ogg" }
+  }
+}
