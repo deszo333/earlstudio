@@ -1,0 +1,188 @@
+{
+  "episode_id": "ep02-mang-brian-pt1-25d",
+  "part": "pt1",
+  "title": "EP02 Part 1 — Si Mang Brian (2.5D)",
+  "auditor": "Independent Adversarial QA Agent (Role 2)",
+  "audit_timestamp": "2026-12-26T07:35:00Z",
+  "submission_1_verdict": "FAIL",
+  "submission_1_note": "Main Creator reported catching and fixing F-006 defects on Submission #1 (5 out-of-frustum crops, fence height hiding Mang Brian, watering can position, mug steam near Paul, clock/photo outside 9:16 crop, drawLocked25DPortrait headroom crop, S01/S04 walk speeds). However, FAILURE_LEDGER.md still lists Total Recorded Failures = 5 and does not yet contain an F-006 entry on disk.",
+  "current_verdict": "FAIL",
+  "grade": "B+",
+  "creator_failures_count": 3,
+  "polish_iterations_required": 1,
+  "remaining_defects_summary": {
+    "must_fix_before_colab": 3,
+    "minor_notes": 4,
+    "pipeline_or_doc_notes": 3
+  },
+  "checks": {
+    "director_rationale_proof_of_read": {
+      "status": "PASS",
+      "evidence": "DIRECTOR_RATIONALE.md cites exact FAILURE_LEDGER.md count (5 = 3 2.5D + 2 Shared), 3 concrete F-XXX preventions (F-001, F-002, F-003) + F-004/F-005 checks, complete prop & cast inventory, 14-shot rationalization table, and audio/timing plan."
+    },
+    "real_locked_cutout_portraits": {
+      "status": "PASS",
+      "evidence": "ep02_mang_brian_pt1_sets.js:82 calls drawLocked25DPortrait() -> cutout_people_locked.js:43 -> paintPHCutout(). Visually confirmed crisp real locked dad/boy/girl cutouts with clean headroom inside framed family portraits in S01, S02, S10, and S11."
+    },
+    "timings_and_episode_schema": {
+      "status": "PASS",
+      "evidence": "voice/timings.json contains duration=44.196, word_count=94 (matches exact line word sum), wps=2.13, lines=13 (L01..L13). episode.json has 14 shots (all <= 4.56s, avg 3.16s), every actor defines action, sfx_cues=10 (0.226 cues/sec <= 1.5). S01 boy walk: 1.953u / 3.330s = 0.586 u/s; S04 boy walk: 1.940u / 3.380s = 0.574 u/s."
+    },
+    "audio_mix_report": {
+      "status": "PASS",
+      "evidence": "out/audio/mix_cue_report.json: total_cues=10, cc0_cue_count=10, procedural_cue_count=0, unresolved_cues=[], license_verified=true, license_issues=[], cues_per_sec=0.226, loudnorm_pass1 output_i=-14.96 LUFS (-14.0 +/- 1.5), output_tp=-1.20 dBTP (<= -1.2), output_lra=3.90 (<= 9.0)."
+    },
+    "pink_tongues_check": {
+      "status": "PASS",
+      "evidence": "No pink tongues visible in any full-res still; mouth cavities use dark #18181f with crisp white teeth."
+    },
+    "caption_safe_band_check": {
+      "status": "PASS",
+      "evidence": "All captions stay <= 14 chars per line in earl_bold_gold_pop 73% safe band and remain clear of all actor faces (minor lower-prop overlap noted in S04 red ball and S12 gift bag)."
+    },
+    "run_report": {
+      "status": "PASS",
+      "evidence": "out/final/run_report.json reports status='stills_only', duration=44.196, errors=[]. Note qa_strict=false."
+    },
+    "visual_inspection": {
+      "status": "FAIL",
+      "evidence": "Inspected contact_sheet.jpg plus full-res stills S01, S02, S03, S04, S05, S06, S07, S08, S09, S10, S11, S12, S13. Found 3 real remaining visual defects (QA-001 boy pigtails, QA-002 orphan water droplets in S04, QA-003 coplanar curtain/mullion z-fighting)."
+    }
+  },
+  "findings": [
+    {
+      "id": "QA-001",
+      "severity": "major",
+      "category": "character_consistency",
+      "shots": [
+        "S01",
+        "S02",
+        "S04",
+        "S11",
+        "S12",
+        "S13",
+        "portraits_S01_S02_S10_S11"
+      ],
+      "description": "The boy ('anak kong lalaki', gender: 'male') renders with two side pigtails and red hair ties (#ef4444) in every appearance AND inside the framed family portrait.",
+      "evidence": "modes/2.5d/engine/web/episodes/ep02_mang_brian_cast.js:65-80 assigns hairStyle='bata_bangs' to boy (gender: 'male'). modes/2.5d/engine/web/core/cutout_people_v2_ph.js:599-612 draws two oval side pigtails with #ef4444 hair ties for 'bata_bangs'. Visually confirmed in S01_0.1s.png, S02_3.3s.png, S04_10.7s.png, S11_33.3s.png, S12_36.7s.png, and S13_39.2s.png.",
+      "fix": "Add a boy-appropriate short hairstyle (or assign 'barbers_part' / new 'bata_short_male' without pigtails/ties) to boy in ep02_mang_brian_cast.js so both live actor and portrait match."
+    },
+    {
+      "id": "QA-002",
+      "severity": "major",
+      "category": "prop_visibility_logic",
+      "shots": [
+        "S04"
+      ],
+      "description": "Three animated blue water droplets fall across Mang Brian's chest/shirt in S04 while he stands in arms_out pose with no watering can visible.",
+      "evidence": "modes/2.5d/engine/web/episodes/ep02_mang_brian_pt1_sets.js:636-642 adds the 12 droplet meshes directly to set group 'g' instead of 'waterGrp'. modes/2.5d/engine/web/episodes/ep02_mang_brian_pt1_scene.js:273-275 only toggles activeSet.userData.waterGrp.visible = Boolean(sh.showWatering), leaving orphan drops visible in S04 (visually confirmed in S04_10.7s.png).",
+      "fix": "Attach the droplet meshes to waterGrp (using local coordinates relative to waterGrp) or toggle a dropsGrp alongside waterGrp.visible."
+    },
+    {
+      "id": "QA-003",
+      "severity": "moderate",
+      "category": "z_fighting",
+      "shots": [
+        "S01",
+        "S02",
+        "S03",
+        "S04",
+        "S07"
+      ],
+      "description": "Thin horizontal dark stipple/z-fighting line runs across the middle of the window curtains.",
+      "evidence": "modes/2.5d/engine/web/episodes/ep02_mang_brian_pt1_sets.js:324 places horizontal mullion mh (depth 0.08, centered z=0 -> front face at z=+0.04) exactly coplanar with cLeft/cRight curtains at z=+0.04 (lines 350, 353). Visually confirmed in S01_0.1s.png, S02_3.3s.png, S03_6.1s.png, S04_10.7s.png, and S07_19.6s.png.",
+      "fix": "Move cLeft/cRight forward to z=0.055 (or slightly recess mh) so curtains never share z=+0.04 with the horizontal mullion."
+    },
+    {
+      "id": "QA-004",
+      "severity": "minor",
+      "category": "framing_and_readability",
+      "shots": [
+        "S03",
+        "S08"
+      ],
+      "description": "In S03, the dark galvanized watering can blends into the shadowy wooden door behind it; in S08, Paul's 'reach_cheeks' pose angles his right arm awkwardly across his chest/left arm.",
+      "evidence": "Visually confirmed in S03_6.1s.png and S08_22.9s.png.",
+      "fix": "Optional polish: brighten watering can metallic value slightly for silhouette contrast, and use 'point' or 'arms_out' instead of 'reach_cheeks' on Paul in S08."
+    },
+    {
+      "id": "QA-005",
+      "severity": "minor",
+      "category": "lighting_darkness",
+      "shots": [
+        "S03",
+        "S06",
+        "S07",
+        "S08",
+        "S12",
+        "S13"
+      ],
+      "description": "Upper exterior house facade plaster above doors/windows reads very dark (near-black), matching moody E3 dusk/night tone in S06-S13 but slightly heavy in daytime S03.",
+      "evidence": "Visually confirmed in S03_6.1s.png, S06_17.9s.png, S07_19.6s.png, S08_22.9s.png, S12_36.7s.png, and S13_39.2s.png.",
+      "fix": "Optional polish: lift ambient/fill slightly on brian_lawn (S03) facade."
+    },
+    {
+      "id": "QA-006",
+      "severity": "minor",
+      "category": "caption_lower_prop_overlap",
+      "shots": [
+        "S04",
+        "S12"
+      ],
+      "description": "Captions stay completely clear of all actor faces (pass safe-band rule), but partially overlap secondary lower props: the red ball behind 'YUNG' in S04 and the front of the gift bag behind 'NAKIKIPAG-USAP' in S12.",
+      "evidence": "Visually confirmed in S04_10.7s.png and S12_36.7s.png.",
+      "fix": "Informational only — locked earl_bold_gold_pop 73% safe band is respected."
+    },
+    {
+      "id": "QA-007",
+      "severity": "info",
+      "category": "pipeline_contact_sheet",
+      "shots": [
+        "S14"
+      ],
+      "description": "build_episode.py sampled S14 at start_line L13 (39.2s) instead of 41.95-44.196s, so out/stills/S13_39.2s.png and S14_39.2s.png are byte-identical (359786 bytes) and the Part 2 teaser card is not visible on contact_sheet.jpg.",
+      "evidence": "out/stills/S13_39.2s.png == out/stills/S14_39.2s.png (359786 bytes); episode.json S14 starts at 41.95s with start_line='L13'.",
+      "fix": "Known build_episode.py contact-sheet sampling behavior; consider sampling by shot.start + 0.1s in a future pipeline update."
+    },
+    {
+      "id": "QA-008",
+      "severity": "info",
+      "category": "doc_sync",
+      "shots": [
+        "all"
+      ],
+      "description": "FAILURE_LEDGER.md still lists Total Recorded Failures = 5 and does not yet contain an F-006 entry for Submission #1 fixes or these remaining QA findings.",
+      "evidence": "FAILURE_LEDGER.md:15 reads '**Total Recorded Failures** | **`5`**'; latest entry is F-005.",
+      "fix": "Increment FAILURE_LEDGER.md and log F-006 (Submission #1 fixes + QA-001/002/003) before marking production-ready."
+    },
+    {
+      "id": "QA-009",
+      "severity": "info",
+      "category": "doc_sync",
+      "shots": [
+        "S01",
+        "S05"
+      ],
+      "description": "Minor DIRECTOR_RATIONALE.md vs render text/color drift: S01 moving box is labeled 'LIBRO' (rationale says 'KITCHEN'); S05 gift ribbon is dark charcoal/black (rationale says 'red'). Both look sharp and readable in render.",
+      "evidence": "DIRECTOR_RATIONALE.md:41,47 vs S01_0.1s.png and S05_14.0s.png.",
+      "fix": "Informational only — update DIRECTOR_RATIONALE.md if strict 1:1 doc parity is desired."
+    }
+  ],
+  "post_fix_verdict": "PASS",
+  "post_fix_grade": "A",
+  "failure_ledger_updated": true,
+  "failure_ledger_total_after": 7,
+  "post_fix_verified_by": {
+    "qa_env_audit": "PASS | 14/14 shots passed | errors=0 | warnings=0",
+    "qa_audio_audit": "PASS | 0 failures | 0 mismatches | -14.96 LUFS | -1.20 dBTP | LRA 3.90",
+    "build_stills": "errors=0",
+    "fixed_defects": [
+      "QA-001 (boy hairStyle -> barbers_part, short male haircut across all shots & portraits)",
+      "QA-002 (drops wrapped in dropsGrp toggled strictly with sh.showWatering)",
+      "QA-003 (window curtains moved to z=+0.062 clear of mullion front face z=+0.04)",
+      "QA-004 (brighter galvanized watering can 0x9fb0c2; S08 Paul pose -> point)",
+      "QA-005 (warm afternoon brian_lawn keyLight lifted slightly)",
+      "QA-008 (F-006 & F-007 logged honestly in FAILURE_LEDGER.md, counter 5 -> 7)"
+    ]
+  }
+}

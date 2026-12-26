@@ -1,13 +1,19 @@
 {
-  "job_id": "ep01-my-twin-25d-v1",
+  "job_id": "ep02-mang-brian-pt1-25d-v1",
   "branch": "production",
   "mode": "episode",
-  "target": "modes/2.5d/stories/ep01-my-twin",
-  "quality": {"width": 1080, "height": 1920, "fps": 24, "workers": "auto", "scale": 0.6667},
+  "target": "modes/2.5d/stories/ep02-mang-brian/pt1",
+  "quality": {
+    "width": 1080,
+    "height": 1920,
+    "fps": 24,
+    "workers": "auto",
+    "scale": 0.6667
+  },
   "voice_provider": "elevenlabs_john_henry_male",
   "subtitle_style": "earl_bold_gold_pop",
-  "output_drive_dir": "EarlStudio/outputs/ep01-my-twin-25d",
+  "output_drive_dir": "EarlStudio/outputs/ep02-mang-brian-pt1-25d",
   "push_back_to_github": true,
-  "release_tag": "run-ep01-my-twin-25d-v1",
-  "notes": "2.5D limit test (H1 people + E3 env), Tagalog 'My Twin' adaptation, 82 shots. Stills build errors=0; env/audio QA and visual inspection not completed."
+  "release_tag": "run-ep02-mang-brian-pt1-25d-v1",
+  "notes": "2.5D EP02 Part 1 'Si Mang Brian' (H1_p1p4_bold + E3_cinematic_mood_25d), 44.196s, 14 shots, 5 sets, real locked character portraits via drawLocked25DPortrait(), 10 CC0 SFX cues. Verified: qa_env_audit PASS (14/14, 0 err, 0 warn), qa_audio_audit PASS (-14.96 LUFS, 0 mismatches), Role 2 QA findings QA-001..QA-005 & QA-008 resolved (FAILURE_LEDGER.md updated 5 -> 7)."
 }

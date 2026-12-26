@@ -52,3 +52,8 @@ Every 2.5D mode decision point is logged here (`DP25-XXX`) and mirrored in the r
 
 ## DP25-005 — EP01 "My Twin" limit test
 New costumes/poses/monster_split in locked cutout builder, 9 E3 sets, 82 shots, ElevenLabs John Henry VO, cue_map additions. Stills errors=0; env/audio QA + visual inspection pending.
+
+## DP25-006 — EP02 Part 1 "Si Mang Brian" (`2026-12-26`)
+- **Built:** `modes/2.5d/stories/ep02-mang-brian/pt1` (`44.196s`, 14 shots, 5 E3 sets, 5 locked `H1_p1p4_bold` PH actors, real locked cutout family portraits via new `drawLocked25DPortrait()` helper in `cutout_people_locked.js` / `paintPHCutout()` export in `cutout_people_v2_ph.js`, 10 sparse CC0 SFX cues at `0.23/s`).
+- **Accountability & QA:** Pre-build `DIRECTOR_RATIONALE.md` included full Proof of Read (`FAILURE_LEDGER.md` count `5`), complete prop inventory, and 14-shot rationalization. Role 2 Independent QA (`qa_scorecard.json`) caught 3 real bugs (`QA-001` `bata_bangs` female pigtails on male boy, `QA-002` orphan water droplets in `S04`, `QA-003` curtain/mullion z-fighting) plus earlier framing/crop fixes. All fixed, logged honestly as **`F-006`** & **`F-007`** in `FAILURE_LEDGER.md` (`5 -> 7`) + §9 in `PRE_FLIGHT_ZERO_DEFECT_MEMORY.md`.
+- **Verification:** `build_episode.py --stills-only` (`errors=0`), `qa_env_audit.py` (**PASS 14/14, 0 errors, 0 warnings**), `qa_audio_audit.py` (**PASS, -14.96 LUFS, -1.20 dBTP, 0 mismatches**), visual inspection of `contact_sheet.jpg` + `verify_S14.png` (**Grade A**). Queued in `production/manifest.json` (`ep02-mang-brian-pt1-25d-v1`).

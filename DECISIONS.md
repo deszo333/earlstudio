@@ -508,3 +508,6 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
 - **Verification / Gate:** JSON + JS syntax checks passed; all HITL v3 visual proofs verified clean (`errors=0`). **2.5D Mode Status:** **`LOCKED`** (`H1_p1p4_bold` + `E3_cinematic_mood_25d`) — ready for first 2.5D episode!
 
 ## DP-039 — 2.5D EP01 "My Twin" queued (see DP25-005). QA incomplete; render on Colab to inspect.
+
+## DP-040 — 2.5D EP02 Part 1 "Si Mang Brian" Built, Audited & Queued (`2026-12-26`, see `DP25-006`)
+- Full Part 1 (`44.196s`, 14 shots, 5 E3 sets) built with new reusable `drawLocked25DPortrait()` (kills `F-001` permanently). Role 2 QA caught real defects (`F-006`, `F-007`), all fixed and logged in `FAILURE_LEDGER.md` (`5 -> 7`). Re-verified `qa_env_audit` **PASS (14/14, 0 err, 0 warn)**, `qa_audio_audit` **PASS**, `manifest.json` queued for Colab 24fps MP4 render.

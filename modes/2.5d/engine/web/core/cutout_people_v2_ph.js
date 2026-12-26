@@ -692,7 +692,7 @@ function drawPHFrontHair(ctx, cx, headCY, rx, ry, hs, hair, ink, lw, styleTag) {
 // =========================================================================
 // UNIFIED HIGH-CRAFT PH RENDERER (P1..P5 + P1xP4 Hybrids H1..H3!)
 // =========================================================================
-function paintPHCutout(ctx, styleId, opts, state) {
+export function paintPHCutout(ctx, styleId, opts, state) {
   ctx.clearRect(0, 0, CW, CH);
   const roleDef = PH_ROLES[opts.role || 'ate'] || PH_ROLES.ate;
   const o = { ...roleDef, ...opts };

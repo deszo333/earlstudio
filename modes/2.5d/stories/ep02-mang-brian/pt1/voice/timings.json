@@ -1,0 +1,599 @@
+{
+  "episode_id": "ep02-mang-brian-pt1-25d",
+  "voice_provider": "elevenlabs_john_henry_male",
+  "sample_rate": 44100,
+  "voice_lead_s": 0.15,
+  "voice_tail_s": 2.25,
+  "duration": 44.196,
+  "word_count": 94,
+  "wps": 2.13,
+  "lines": [
+    {
+      "id": "L01",
+      "text": "Kakakalipat lang namin ng dalawa kong anak sa bagong bahay",
+      "start": 0.15,
+      "end": 3.33,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Kakakalipat",
+          "start": 0.15,
+          "end": 0.87
+        },
+        {
+          "word": "lang",
+          "start": 0.87,
+          "end": 1.01
+        },
+        {
+          "word": "namin",
+          "start": 1.01,
+          "end": 1.35
+        },
+        {
+          "word": "ng",
+          "start": 1.35,
+          "end": 1.49
+        },
+        {
+          "word": "dalawa",
+          "start": 1.49,
+          "end": 1.81
+        },
+        {
+          "word": "kong",
+          "start": 1.81,
+          "end": 2.01
+        },
+        {
+          "word": "anak",
+          "start": 2.01,
+          "end": 2.23
+        },
+        {
+          "word": "sa",
+          "start": 2.23,
+          "end": 2.45
+        },
+        {
+          "word": "bagong",
+          "start": 2.45,
+          "end": 2.79
+        },
+        {
+          "word": "bahay",
+          "start": 2.79,
+          "end": 3.33
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "text": "nang makilala namin si Brian.",
+      "start": 3.33,
+      "end": 5.19,
+      "gap_after": 0.9,
+      "words": [
+        {
+          "word": "nang",
+          "start": 3.33,
+          "end": 3.83
+        },
+        {
+          "word": "makilala",
+          "start": 3.83,
+          "end": 4.33
+        },
+        {
+          "word": "namin",
+          "start": 4.33,
+          "end": 4.71
+        },
+        {
+          "word": "si",
+          "start": 4.71,
+          "end": 4.89
+        },
+        {
+          "word": "Brian.",
+          "start": 4.89,
+          "end": 5.19
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "text": "Matanda na siya, mag-isa lang, at sobrang bait—",
+      "start": 6.09,
+      "end": 9.83,
+      "gap_after": 0.82,
+      "words": [
+        {
+          "word": "Matanda",
+          "start": 6.09,
+          "end": 6.744
+        },
+        {
+          "word": "na",
+          "start": 6.744,
+          "end": 6.931
+        },
+        {
+          "word": "siya,",
+          "start": 6.931,
+          "end": 7.399
+        },
+        {
+          "word": "mag-isa",
+          "start": 7.399,
+          "end": 8.053
+        },
+        {
+          "word": "lang,",
+          "start": 8.053,
+          "end": 8.521
+        },
+        {
+          "word": "at",
+          "start": 8.521,
+          "end": 8.708
+        },
+        {
+          "word": "sobrang",
+          "start": 8.708,
+          "end": 9.363
+        },
+        {
+          "word": "bait—",
+          "start": 9.363,
+          "end": 9.83
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "text": "laging nasa labas tuwing naglalaro 'yung anak kong lalaki.",
+      "start": 10.65,
+      "end": 13.25,
+      "gap_after": 0.78,
+      "words": [
+        {
+          "word": "laging",
+          "start": 10.65,
+          "end": 10.87
+        },
+        {
+          "word": "nasa",
+          "start": 10.87,
+          "end": 11.05
+        },
+        {
+          "word": "labas",
+          "start": 11.05,
+          "end": 11.23
+        },
+        {
+          "word": "tuwing",
+          "start": 11.23,
+          "end": 11.55
+        },
+        {
+          "word": "naglalaro",
+          "start": 11.55,
+          "end": 11.77
+        },
+        {
+          "word": "'yung",
+          "start": 11.77,
+          "end": 12.31
+        },
+        {
+          "word": "anak",
+          "start": 12.31,
+          "end": 12.47
+        },
+        {
+          "word": "kong",
+          "start": 12.47,
+          "end": 12.81
+        },
+        {
+          "word": "lalaki.",
+          "start": 12.81,
+          "end": 13.25
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "text": "Lagi pa siyang nagbibigay ng maliliit na regalo sa bata.",
+      "start": 14.03,
+      "end": 16.91,
+      "gap_after": 0.98,
+      "words": [
+        {
+          "word": "Lagi",
+          "start": 14.03,
+          "end": 14.27
+        },
+        {
+          "word": "pa",
+          "start": 14.27,
+          "end": 14.49
+        },
+        {
+          "word": "siyang",
+          "start": 14.49,
+          "end": 14.67
+        },
+        {
+          "word": "nagbibigay",
+          "start": 14.67,
+          "end": 15.25
+        },
+        {
+          "word": "ng",
+          "start": 15.25,
+          "end": 15.35
+        },
+        {
+          "word": "maliliit",
+          "start": 15.35,
+          "end": 15.87
+        },
+        {
+          "word": "na",
+          "start": 15.87,
+          "end": 15.99
+        },
+        {
+          "word": "regalo",
+          "start": 15.99,
+          "end": 16.33
+        },
+        {
+          "word": "sa",
+          "start": 16.33,
+          "end": 16.53
+        },
+        {
+          "word": "bata.",
+          "start": 16.53,
+          "end": 16.91
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "text": "Pero isang hapon,",
+      "start": 17.89,
+      "end": 19.01,
+      "gap_after": 0.64,
+      "words": [
+        {
+          "word": "Pero",
+          "start": 17.89,
+          "end": 18.19
+        },
+        {
+          "word": "isang",
+          "start": 18.19,
+          "end": 18.51
+        },
+        {
+          "word": "hapon,",
+          "start": 18.51,
+          "end": 19.01
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "text": "binalaan ako ng isa pang kapitbahay na si Paul.",
+      "start": 19.65,
+      "end": 22.33,
+      "gap_after": 0.6,
+      "words": [
+        {
+          "word": "binalaan",
+          "start": 19.65,
+          "end": 20.2
+        },
+        {
+          "word": "ako",
+          "start": 20.2,
+          "end": 20.406
+        },
+        {
+          "word": "ng",
+          "start": 20.406,
+          "end": 20.543
+        },
+        {
+          "word": "isa",
+          "start": 20.543,
+          "end": 20.749
+        },
+        {
+          "word": "pang",
+          "start": 20.749,
+          "end": 21.024
+        },
+        {
+          "word": "kapitbahay",
+          "start": 21.024,
+          "end": 21.711
+        },
+        {
+          "word": "na",
+          "start": 21.711,
+          "end": 21.848
+        },
+        {
+          "word": "si",
+          "start": 21.848,
+          "end": 21.985
+        },
+        {
+          "word": "Paul.",
+          "start": 21.985,
+          "end": 22.33
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "text": "Sabi niya, alam daw ng buong kalye na may mali kay Brian—",
+      "start": 22.93,
+      "end": 26.75,
+      "gap_after": 0.58,
+      "words": [
+        {
+          "word": "Sabi",
+          "start": 22.93,
+          "end": 23.35
+        },
+        {
+          "word": "niya,",
+          "start": 23.35,
+          "end": 23.67
+        },
+        {
+          "word": "alam",
+          "start": 24.23,
+          "end": 24.45
+        },
+        {
+          "word": "daw",
+          "start": 24.45,
+          "end": 24.63
+        },
+        {
+          "word": "ng",
+          "start": 24.63,
+          "end": 24.81
+        },
+        {
+          "word": "buong",
+          "start": 24.81,
+          "end": 25.07
+        },
+        {
+          "word": "kalye",
+          "start": 25.07,
+          "end": 25.51
+        },
+        {
+          "word": "na",
+          "start": 25.51,
+          "end": 25.67
+        },
+        {
+          "word": "may",
+          "start": 25.67,
+          "end": 25.79
+        },
+        {
+          "word": "mali",
+          "start": 25.79,
+          "end": 26.11
+        },
+        {
+          "word": "kay",
+          "start": 26.11,
+          "end": 26.25
+        },
+        {
+          "word": "Brian—",
+          "start": 26.25,
+          "end": 26.75
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "text": "walang nagpapalapit ng anak sa kanya.",
+      "start": 27.33,
+      "end": 29.17,
+      "gap_after": 1.72,
+      "words": [
+        {
+          "word": "walang",
+          "start": 27.33,
+          "end": 27.55
+        },
+        {
+          "word": "nagpapalapit",
+          "start": 27.55,
+          "end": 28.35
+        },
+        {
+          "word": "ng",
+          "start": 28.35,
+          "end": 28.47
+        },
+        {
+          "word": "anak",
+          "start": 28.47,
+          "end": 28.69
+        },
+        {
+          "word": "sa",
+          "start": 28.69,
+          "end": 28.91
+        },
+        {
+          "word": "kanya.",
+          "start": 28.91,
+          "end": 29.17
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "text": "Hindi ko muna pinansin...",
+      "start": 30.89,
+      "end": 32.63,
+      "gap_after": 0.7,
+      "words": [
+        {
+          "word": "Hindi",
+          "start": 30.89,
+          "end": 31.59
+        },
+        {
+          "word": "ko",
+          "start": 31.59,
+          "end": 31.77
+        },
+        {
+          "word": "muna",
+          "start": 31.77,
+          "end": 32.01
+        },
+        {
+          "word": "pinansin...",
+          "start": 32.01,
+          "end": 32.63
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "text": "hanggang sa nakita ko 'yung anak kong lalaki sa bakod.",
+      "start": 33.33,
+      "end": 36.65,
+      "gap_after": 0.08,
+      "words": [
+        {
+          "word": "hanggang",
+          "start": 33.33,
+          "end": 33.92
+        },
+        {
+          "word": "sa",
+          "start": 33.92,
+          "end": 34.068
+        },
+        {
+          "word": "nakita",
+          "start": 34.068,
+          "end": 34.511
+        },
+        {
+          "word": "ko",
+          "start": 34.511,
+          "end": 34.659
+        },
+        {
+          "word": "'yung",
+          "start": 34.659,
+          "end": 35.028
+        },
+        {
+          "word": "anak",
+          "start": 35.028,
+          "end": 35.323
+        },
+        {
+          "word": "kong",
+          "start": 35.323,
+          "end": 35.618
+        },
+        {
+          "word": "lalaki",
+          "start": 35.618,
+          "end": 36.061
+        },
+        {
+          "word": "sa",
+          "start": 36.061,
+          "end": 36.209
+        },
+        {
+          "word": "bakod.",
+          "start": 36.209,
+          "end": 36.65
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "text": "Nakikipag-usap siya kay Brian...",
+      "start": 36.73,
+      "end": 39.23,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Nakikipag-usap",
+          "start": 36.73,
+          "end": 37.937
+        },
+        {
+          "word": "siya",
+          "start": 37.937,
+          "end": 38.282
+        },
+        {
+          "word": "kay",
+          "start": 38.282,
+          "end": 38.541
+        },
+        {
+          "word": "Brian...",
+          "start": 38.541,
+          "end": 39.23
+        }
+      ]
+    },
+    {
+      "id": "L13",
+      "text": "nang wala akong kaalam-alam.",
+      "start": 39.23,
+      "end": 41.55,
+      "gap_after": 2.646,
+      "words": [
+        {
+          "word": "nang",
+          "start": 39.23,
+          "end": 39.601
+        },
+        {
+          "word": "wala",
+          "start": 39.601,
+          "end": 39.972
+        },
+        {
+          "word": "akong",
+          "start": 39.972,
+          "end": 40.436
+        },
+        {
+          "word": "kaalam-alam.",
+          "start": 40.436,
+          "end": 41.55
+        }
+      ]
+    }
+  ]
+}

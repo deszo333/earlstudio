@@ -53,3 +53,10 @@
 - **Every visible prop gets full detail before coding:** Before writing scene code, list every visible hero and background prop (including secondary props like calendars, uniforms, food, utensils, latches, signs) and commit its exact texture, silhouette, and motion. Nothing is skipped because it feels "minor."
 - **Active movement every shot:** No frozen mannequins — even quiet/still beats carry subtle breathing/blink/gaze/hand drift plus living set motion (`updateAmbient`).
 - **Part 1–3 one-shot discipline:** Long stories split into **Parts 1–3**, and **each part is built independently at full Grade A detail** (never compressed or rushed into one giant pass). Main Creator must aim for **0 defects / 0 polish passes** on Submission #1 so Role 2 QA is a single clean verification pass.
+
+## 9. 2.5D EP02 Pt 1 Learned Rules (`F-006`, `F-007`)
+- **Unisex hair trap:** In `cutout_people_v2_ph.js`, **`bata_bangs` renders female side pigtails with red `#ef4444` ties** — NEVER assign it to a male boy! Use `barbers_part` (or inspect `drawPHBackHair`) for boys.
+- **Exact H1 portrait crop math:** On the `1024×1536` canvas, adult `H1` `headCY` is `~664` (not top of canvas!). Always reuse `drawLocked25DPortrait()` (`srcY = isChild ? 580 : 380`).
+- **Parent FX inside toggleable prop groups:** Water droplets, sparks, or glow particles tied to a prop (e.g., watering can) MUST be children of that prop's toggleable group (`dropsGrp.visible = Boolean(sh.showWatering)`), never orphaned directly on the set root.
+- **Curtain vs mullion z-gap:** Keep window curtains `>= 0.02m` in front of mullion front faces (`z = +0.062` when `mh` half-depth is `+0.04`) to eliminate horizontal z-fighting stipple.
+- **9:16 portrait framing & fence height:** Keep hero two-shots within `x ∈ [-0.75, +0.75]` (`z >= 4.6`), hero wall props (clock/photo) within `|x| <= 1.15m`, and fences `<= 1.40m` tall whenever faces/upper bodies read behind them.

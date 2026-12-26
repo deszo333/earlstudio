@@ -12,8 +12,8 @@
 
 | Metric | Count | Notes |
 | :--- | :---: | :--- |
-| **Total Recorded Failures** | **`5`** | Seeded honestly from 2.5D EP01 "My Twin" (`DP25-005`) |
-| **2.5D Failures** | **`3`** | `F-001`, `F-002`, `F-003` |
+| **Total Recorded Failures** | **`7`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-007` (EP02 Mang Brian Pt 1) |
+| **2.5D Failures** | **`5`** | `F-001`, `F-002`, `F-003`, `F-006`, `F-007` |
 | **Pipeline / Shared Failures** | **`2`** | `F-004`, `F-005` |
 | **3D Failures (Pre-Ledger Archive)** | *see `DECISIONS.md`* | Earlier 3D `C+` lessons distilled in `design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` |
 | **Target For Next Part (Submission #1)** | **`0`** | **Every defect or polish pass = `+1` failure logged here** |
@@ -73,6 +73,22 @@ Before writing **any** scene code, set file, prop texture, or `episode.json` for
 - **Why It Was Overlooked:** `build_episode.py` exited non-zero whenever `errors` was non-empty, without distinguishing recoverable retries from fatal console/page errors.
 - **Permanent Prevention:** `build_episode.py` now treats `"screenshot retry"` entries as warnings only (non-fatal) and exits non-zero only on real errors.
 - **Rule Location:** `engine/build_episode.py` (fixed `23887ed`).
+
+### `F-006` — 9:16 Portrait Edge Cropping, Tall Fence Occlusion & Portrait Headroom Crop
+- **Date:** `2026-12-26` | **Mode:** `2.5D` | **Episode:** `ep02-mang-brian` | **Part:** `Pt 1`
+- **Exact Oversight:** Submission #1 failed `qa_env_audit.py` on 5 out-of-frustum / cropped actors (`S01.girl`, `S07.dad`, `S11.dad`, `S13.boy`, `S14.boy`) and 2 walk-speed checks (`S01.boy=0.47u/s`, `S04.boy=0.44u/s`). Visually, the backyard fence (`y=2.04–2.12`) hid Mang Brian behind wooden planks in `S12–S14`, the clock & real family portrait (`x=±2.42`) fell outside the narrow 9:16 crop in `S10`, plaque `"24"` clipped slightly in `S01–S02`, watering can floated near Brian's ear in `S03`, mug steam overlapped Paul's chin in `S08`, and `drawLocked25DPortrait` cropped `srcY=60` (empty headroom above H1 `headCY=664`).
+- **Evidence:** `qa_env_audit.py` Submission #1 (`9/14` passed, `errors=9`); `ep02_mang_brian_pt1_sets.js` (`plaque`, `waterGrp`, `fenceGrp`, `wallPhoto`); `cutout_people_locked.js` (`srcY=60`).
+- **Why It Was Overlooked:** Staged X-positions using wide 16:9 mental math instead of narrow 9:16 vertical frustum math, guessed `srcY=60` instead of computing H1 `headCY=664`, and used fence heights taller than character chest height.
+- **Permanent Prevention:** Keep hero actors within `x ∈ [-0.75, +0.75]` on 9:16 two-shots (`z >= 4.6`), keep backyard/neighbor fences `<= 1.40m` tall when showing faces behind them, keep hero wall props within `|x| <= 1.15m`, and crop H1 portraits using exact `headCY` math (`srcY = isChild ? 580 : 380`).
+- **Rule Location:** `modes/2.5d/engine/web/core/cutout_people_locked.js`; `modes/2.5d/design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` §9.
+
+### `F-007` — Gender-Mismatched Child Hair (`bata_bangs` Pigtails), Orphan FX Particles & Coplanar Curtain Z-Fighting
+- **Date:** `2026-12-26` | **Mode:** `2.5D` | **Episode:** `ep02-mang-brian` | **Part:** `Pt 1`
+- **Exact Oversight:** Independent Role 2 QA (`qa_scorecard.json`, Grade `B+`) caught 3 defects missed by Main Creator during self-check: (1) `boy` (`gender: 'male'`) used `hairStyle: 'bata_bangs'`, which renders female side pigtails with `#ef4444` red hair ties in 6 shots + both portraits; (2) animated water droplets (`drops`) were added to the set root `g` instead of `waterGrp`, leaving 3 orphan droplets falling across Brian's torso in `S04`; (3) window horizontal mullion front face (`z=+0.04`) was coplanar with curtain planes (`z=+0.04`), causing z-fighting stipple.
+- **Evidence:** `ep02_mang_brian_cast.js:65-80` (`bata_bangs` → `cutout_people_v2_ph.js:599-612`); `ep02_mang_brian_pt1_sets.js:636-642` (`drops` added to `g`); `ep02_mang_brian_pt1_sets.js:324,350,353` (`z=+0.04` coplanar).
+- **Why It Was Overlooked:** Assumed `'bata_bangs'` was unisex without reading lines 599–612 of `cutout_people_v2_ph.js`, didn't group child FX droplets inside the toggleable prop group, and skipped checking `mh` half-depth against curtain `z`.
+- **Permanent Prevention:** Always verify every `hairStyle`/`pose` branch visually before assigning it to a character (`bata_bangs` = female pigtails — use `barbers_part` for young boys!); ALWAYS parent secondary FX particles (water drops, sparks, mist) inside the exact group whose `.visible` flag is toggled per shot; keep window curtains at `z >= mullionFrontZ + 0.02`.
+- **Rule Location:** `modes/2.5d/design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` §9.
 
 ---
 
