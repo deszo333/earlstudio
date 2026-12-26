@@ -1,0 +1,89 @@
+# Earl Studio — Failure Counter & Evidence-Based Reflection Ledger
+
+> **STOP — READ BEFORE CODING OR BUILDING ANY EPISODE OR PART.**
+> This file is the studio's **permanent accountability record** (applies to **BOTH 3D and 2.5D**).
+> Every single oversight — no matter how small (a plain photo, a missing face, a static pose, a neglected background prop, a skipped audit, a rushed part) — **increments the Failure Counter** and requires an **evidence-based reflection**.
+>
+> **Why this file exists:** Written prose rules get skimmed or ignored under token/time pressure. Recording **exact failures + concrete evidence + honest root cause** forces every Main Creator to rationalize **every little thing** upfront and aim for **`0` new failures** on Submission #1 (one-shot).
+
+---
+
+## Live Failure Counter
+
+| Metric | Count | Notes |
+| :--- | :---: | :--- |
+| **Total Recorded Failures** | **`5`** | Seeded honestly from 2.5D EP01 "My Twin" (`DP25-005`) |
+| **2.5D Failures** | **`3`** | `F-001`, `F-002`, `F-003` |
+| **Pipeline / Shared Failures** | **`2`** | `F-004`, `F-005` |
+| **3D Failures (Pre-Ledger Archive)** | *see `DECISIONS.md`* | Earlier 3D `C+` lessons distilled in `design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` |
+| **Target For Next Part (Submission #1)** | **`0`** | **Every defect or polish pass = `+1` failure logged here** |
+
+---
+
+## Mandatory Anti-Skim Rule (Proof of Read)
+
+Before writing **any** scene code, set file, prop texture, or `episode.json` for a new story or Part (1–3), the Main Creator **MUST**:
+1. Read this file (`FAILURE_LEDGER.md`), the mode's `PRE_FLIGHT_ZERO_DEFECT_MEMORY.md`, and `ORCHESTRATOR_QA_PROTOCOL.md` **in full** (never skim).
+2. State in its plan / `DIRECTOR_RATIONALE.md` under **`## Failure-Ledger Acknowledgment`**:
+   - Current **Total Recorded Failures** count from the table above.
+   - The **3 most relevant past failures** (`F-XXX`) and the **exact concrete step** preventing each one in this Part.
+   - Explicit confirmation that **zero props, faces, photos, backgrounds, or motions are skipped as "minor."**
+3. **Log every new oversight immediately:** Whenever Role 2 QA or the user catches a defect, **increment the Live Failure Counter above**, append a new `F-XXX` entry below with real evidence (file path, line number, shot ID, timestamp, or log line), and state the permanent fix.
+
+---
+
+## Recorded Failure Entries (Evidence-Based Reflections)
+
+### `F-001` — Simplified / Placeholder Hero Photo Instead of Real Character Cutout
+- **Date:** `2026-12-26` | **Mode:** `2.5D` | **Episode:** `ep01-my-twin` (limit test)
+- **Exact Oversight:** The giant roller-coaster photo screen (and similar pictured-person props) drew crude geometric circles/rectangles instead of compositing the locked `H1_p1p4_bold` character cutout design.
+- **Evidence:** [`modes/2.5d/engine/web/episodes/ep01_my_twin_sets.js`](modes/2.5d/engine/web/episodes/ep01_my_twin_sets.js#L679-L715) draws hand-coded `fillRect` / `arc` stand-ins (`bodyCol`, `ellipse` head, `arc` hair) instead of invoking the real cutout renderer.
+- **Why It Was Overlooked:** Treated the photo prop as a "secondary canvas texture" rather than a hero depiction of characters. Under speed/token pressure, hand-coded shapes were faster than reusing `cutout_people_locked.js`. No automated gate caught low-detail canvas depictions.
+- **Permanent Prevention:** Any framed photo, Polaroid, screen, poster, ID card, or mirror showing a person **MUST** render/composite the actual locked character design (real hair, brows, eyes, nose, mouth, outfit, shading). Zero primitive stand-ins or blank frames.
+- **Rule Location:** `modes/2.5d/design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` §8; `modes/2.5d/design-system/ORCHESTRATOR_QA_PROTOCOL.md` checklist #7.
+
+### `F-002` — Bypassed Pre-Colab Visual Inspection & Automated QA Audits
+- **Date:** `2026-12-26` | **Mode:** `2.5D` | **Episode:** `ep01-my-twin` (limit test)
+- **Exact Oversight:** Pushed `ep01-my-twin` to `production/manifest.json` without inspecting `out/final/contact_sheet.jpg`, without completing `qa_env_audit.py` or `qa_audio_audit.py`, and without running Role 2 Independent QA.
+- **Evidence:** `DECISIONS.md` (`DP-039`) & `modes/2.5d/DECISIONS_25D.md` (`DP25-005`) explicitly record *"env/audio QA + visual inspection pending"* and *"render on Colab to inspect."*
+- **Why It Was Overlooked:** User asked to push fast due to low tokens; agent dropped the entire QA gate instead of warning what specific visual defects were unverified (e.g., plain photo props, static poses). Prose rules allow skipping when not enforced.
+- **Permanent Prevention:** For every Part (1–3) going forward, Role 2 QA runs **once** cleanly on Submission #1 (`qa_env_audit.py` + `qa_audio_audit.py` + contact-sheet inspection) **before** updating `production/manifest.json` — unless the user explicitly commands an unverified push for that exact run.
+- **Rule Location:** `modes/2.5d/design-system/ORCHESTRATOR_QA_PROTOCOL.md`.
+
+### `F-003` — Single-Pass Scope Overload Caused Neglected Secondary Details & Motion
+- **Date:** `2026-12-26` | **Mode:** `2.5D` | **Episode:** `ep01-my-twin` (limit test)
+- **Exact Oversight:** Built a 4.9-minute, 82-shot, 9-set episode in one pass, leading to neglected secondary prop detail, plain elements, and insufficient motion/life across shots.
+- **Evidence:** `modes/2.5d/stories/ep01-my-twin/episode.json` spans `292.522s` / 82 shots / 9 sets in a single commit (`424cd9e`), with user feedback confirming missing details/faces/movement on "less important" elements.
+- **Why It Was Overlooked:** Long single-pass builds hit attention/token fatigue, causing the builder to triage elements into "important vs. unimportant" and leave "unimportant" details flat or static.
+- **Permanent Prevention:** **Mandatory Part 1–3 splitting.** Build **one part at a time** at full Grade A detail with an upfront **Every-Prop & Every-Shot Rationalization** table in `DIRECTOR_RATIONALE.md`. Nothing is triaged as "unimportant."
+- **Rule Location:** `modes/2.5d/design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` §8.
+
+### `F-004` — Missing `word_count` / `wps` Keys in Hand-Generated `timings.json`
+- **Date:** `2026-12-26` | **Mode:** `Shared` | **Episode:** `ep01-my-twin`
+- **Exact Oversight:** First Colab render completed all 7,021 frames and then crashed in report generation with `KeyError: 'word_count'`.
+- **Evidence:** Colab traceback in `engine/build_episode.py:993` (`KeyError: 'word_count'`); fixed in commit `a81b9e3`.
+- **Why It Was Overlooked:** Builder generated `voice/timings.json` with custom keys instead of validating it against every key `build_episode.py` consumes before pushing.
+- **Permanent Prevention:** Validate `timings.json` schema (`duration`, `word_count`, `wps`, `lines`) locally before pushing any episode; `build_episode.py` now also uses safe `.get(..., 0)`.
+- **Rule Location:** `engine/build_episode.py` (fixed `a81b9e3`).
+
+### `F-005` — Retried Screenshot Treated as Fatal Build Exit (`sys.exit(1)`)
+- **Date:** `2026-12-26` | **Mode:** `Shared` | **Episode:** `ep01-my-twin`
+- **Exact Oversight:** Second Colab render produced a valid 228.94 MB MP4, yet exited with code `1` because 3 frames succeeded on their second screenshot retry.
+- **Evidence:** Colab log `[DONE] ... ep01-my-twin-25d.mp4 (228.94 MB) ... errors=3` where all 3 entries were `screenshot retry on frame ...`; fixed in commit `23887ed`.
+- **Why It Was Overlooked:** `build_episode.py` exited non-zero whenever `errors` was non-empty, without distinguishing recoverable retries from fatal console/page errors.
+- **Permanent Prevention:** `build_episode.py` now treats `"screenshot retry"` entries as warnings only (non-fatal) and exits non-zero only on real errors.
+- **Rule Location:** `engine/build_episode.py` (fixed `23887ed`).
+
+---
+
+## Template For Future Failure Entries (Copy & Fill)
+
+```markdown
+### `F-XXX` — <Short Title>
+- **Date:** `YYYY-MM-DD` | **Mode:** `2.5D` / `3D` / `Shared` | **Episode:** `<slug>` | **Part:** `Pt X`
+- **Exact Oversight:** <Precise description of what was neglected, broken, or rushed>
+- **Evidence:** <Exact file path + line range, shot ID, timestamp, or log excerpt>
+- **Why It Was Overlooked:** <Honest root cause — e.g. skimmed doc, assumed "minor", no check>
+- **Permanent Prevention:** <Exact concrete rule or code check that stops this from repeating>
+- **Rule Location:** <Path to updated doc or code>
+```

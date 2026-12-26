@@ -1,5 +1,12 @@
 # Earl Studio — Mandatory Agent Entry Point & Mode Router (Read First)
 
+## STOP — MANDATORY READ-FIRST & ANTI-SKIM GATE (DO NOT SKIP)
+Before writing **ANY** episode code, set, prop, or `episode.json`:
+1. **Read [`FAILURE_LEDGER.md`](./FAILURE_LEDGER.md) IN FULL first.** Never skim.
+2. **Proof of Read:** Your plan & `DIRECTOR_RATIONALE.md` MUST cite the current **Total Recorded Failures** count from `FAILURE_LEDGER.md`, list the **3 most relevant `F-XXX` failures** with concrete preventions, and include a **Complete Prop Inventory** + **Every-Shot Rationalization** (zero neglected props, zero placeholder photos/screens, zero frozen mannequins).
+3. **One-Shot Failure Counter Law:** Main Creator MUST aim for **`0` defects and `0` polish passes**. **ANY** defect found by Role 2 QA or the user **increments the Live Failure Counter** in `FAILURE_LEDGER.md` and requires an **evidence-based reflection** (exact file/line/shot/log + honest root cause + permanent fix).
+4. **Parts 1–3 Rule:** Long stories are built **one Part at a time** at full Grade A detail. Never rush or skip details because of length.
+
 STOP. Earl Studio supports **TWO strictly isolated visual modes** inside one repository.
 **ONLY read the track for the mode the user asks for** (do NOT mix 3D and 2.5D assets or rules!):
 

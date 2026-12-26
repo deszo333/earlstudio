@@ -5,6 +5,12 @@
 
 ---
 
+## 0. STOP — Mandatory Proof-of-Read & Failure Counter Gate
+Before creating or editing **ANY** 2.5D episode/part:
+1. Read root [`FAILURE_LEDGER.md`](../../FAILURE_LEDGER.md) **IN FULL** (never skim).
+2. In `DIRECTOR_RATIONALE.md`, include **`## Failure-Ledger Acknowledgment`** (current Total Recorded Failures count + 3 relevant `F-XXX` preventions), **`## Complete Prop Inventory`** (real locked character cutouts for ALL photos/screens/IDs/mirrors — zero placeholder shapes!), **`## Every-Shot Rationalization`**, and **`## Audio & Timing Verification Plan`** (`word_count`/`wps` verified).
+3. **Every defect or polish pass = `+1` failure** in `FAILURE_LEDGER.md` with exact evidence + honest root cause + permanent prevention. Build **Parts 1–3 one part at a time** at full Grade A detail.
+
 ## 1. Mandatory Reading Order (BEFORE Creating or Editing Anything in 2.5D)
 1. [`modes/2.5d/design-system/HITL_DESIGN_REVIEW_PROTOCOL.md`](./design-system/HITL_DESIGN_REVIEW_PROTOCOL.md) — **Human-in-the-Loop (HITL) Gate:** `DRAFT -> PREVIEW -> FEEDBACK -> REVISE -> LOCK -> ENCODE`. NEVER lock a People Design or Environment Design without explicit user approval (`LOCK` / `APPROVE`)!
 2. [`modes/2.5d/design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md`](./design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md) — Every hard-won lesson from `DP-001`–`DP-035` translated into exact 2.5D engineering math (depth-order occlusion, ground contact shadows, zero solid colors, zero pink tongues, `<= 14`-char captions, real locomotion, zero treadmills, audio-first shot cap `<= 5.5s`).
