@@ -12,8 +12,8 @@
 
 | Metric | Count | Notes |
 | :--- | :---: | :--- |
-| **Total Recorded Failures** | **`7`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-007` (EP02 Mang Brian Pt 1) |
-| **2.5D Failures** | **`5`** | `F-001`, `F-002`, `F-003`, `F-006`, `F-007` |
+| **Total Recorded Failures** | **`8`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Mang Brian Pt 1) |
+| **2.5D Failures** | **`6`** | `F-001`, `F-002`, `F-003`, `F-006`, `F-007`, `F-008` |
 | **Pipeline / Shared Failures** | **`2`** | `F-004`, `F-005` |
 | **3D Failures (Pre-Ledger Archive)** | *see `DECISIONS.md`* | Earlier 3D `C+` lessons distilled in `design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` |
 | **Target For Next Part (Submission #1)** | **`0`** | **Every defect or polish pass = `+1` failure logged here** |
@@ -89,6 +89,21 @@ Before writing **any** scene code, set file, prop texture, or `episode.json` for
 - **Why It Was Overlooked:** Assumed `'bata_bangs'` was unisex without reading lines 599–612 of `cutout_people_v2_ph.js`, didn't group child FX droplets inside the toggleable prop group, and skipped checking `mh` half-depth against curtain `z`.
 - **Permanent Prevention:** Always verify every `hairStyle`/`pose` branch visually before assigning it to a character (`bata_bangs` = female pigtails — use `barbers_part` for young boys!); ALWAYS parent secondary FX particles (water drops, sparks, mist) inside the exact group whose `.visible` flag is toggled per shot; keep window curtains at `z >= mullionFrontZ + 0.02`.
 - **Rule Location:** `modes/2.5d/design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` §9.
+
+### `F-008` — Hardcoded `solidCollisions: []` & `propFloating: []` in 2.5D Scene Runtime (Solid Items Passing Through Actors)
+- **Date:** `2026-12-26` | **Mode:** `2.5D` | **Episode:** `ep02-mang-brian` | **Part:** `Pt 1` | **User Grade:** **`B-`**
+- **Exact Oversight:** Solid furniture/props physically intersected or visually detached from actors in Colab render, yet `qa_env_audit.py` reported `PASS | 14/14` because `window.__qaInspectScene()` hardcoded `solidCollisions: []` and `propFloating: []` instead of running real `Box3` checks (unlike 3D mode's `engine/web/core/spatial_guard.js`).
+- **Evidence:**
+  - `modes/2.5d/engine/web/episodes/ep02_mang_brian_pt1_scene.js:468-471` (and `ep01_my_twin_scene.js:510-513`): literally returns `solidCollisions: []`, `propFloating: []`.
+  - Colab screenshot `photo-20261226-154836-sgfylj.jpg` (`S10`): `counterTop` front face at `z=-1.075` while `dad` moves `-1.05 -> -1.20` (arm/torso slices into solid wooden counter).
+  - Colab screenshot `photo-20261226-154836-v0eflw.jpg` (`S03`): `waterGrp` floats at `z=-1.62` (`0.43m` detached in front of Brian at `z=-2.05`), dark metal blends against door.
+  - Colab screenshot `photo-20261226-154836-xurpbk.jpg` (`S04`): boy (`z=-0.35`) overlaps red ball path visually & yellow road stripes distract at bottom; `photo-20261226-154836-r2np5s.jpg` (`S05`): Brian's feet peek awkwardly between table legs behind gift box.
+- **Why It Was Overlooked:** Main Creator copied the empty stub `solidCollisions: []` from `ep01_my_twin_scene.js` instead of importing/adapting `engine/web/core/spatial_guard.js` (`registerSolid` + real `Box3` overlap test). Role 2 QA trusted the `PASS` report and didn't check `solidCollisions` implementation in code.
+- **Permanent Prevention:**
+  1. Never allow hardcoded `solidCollisions: []` or `propFloating: []` in any 2.5D scene — `qa_env_audit.py` must flag scenes that lack real registered solids (`solidGuardActive: true`).
+  2. Wire a real `2.5D` `spatial_guard` (`Box3` solids for every table, counter, fence, box stack, wall, chair, pot row, door, plus `attachToHand()` helper for held props like watering cans — never world-space floating coordinates!).
+  3. Run `resolveActorCollisions()` / Z-plane clearance (`|z_actor - z_solid_edge| >= 0.25m`) every frame before rendering.
+- **Rule Location:** Pending implementation in `modes/2.5d/engine/web/core/spatial_guard_25d.js` + `engine/qa_env_audit.py`.
 
 ---
 
