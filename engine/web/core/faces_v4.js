@@ -15,7 +15,9 @@
 export const EXPRESSIONS = [
   'neutral',
   'happy',
+  'hopeful',
   'sad',
+  'heartbroken',
   'crying',
   'guilty',
   'angry',
@@ -33,6 +35,53 @@ function clamp(x, a, b) {
 
 function isCanvasContext(v) {
   return Boolean(v && typeof v === 'object' && typeof v.beginPath === 'function' && typeof v.stroke === 'function');
+}
+
+// Reusable offscreen buffers for zero-GC smooth expression crossfading
+let _blendBufA = null;
+let _blendBufB = null;
+function _getBlendBuf(which, size) {
+  if (typeof document === 'undefined') return null;
+  let c = which === 'A' ? _blendBufA : _blendBufB;
+  if (!c) {
+    c = document.createElement('canvas');
+    if (which === 'A') _blendBufA = c; else _blendBufB = c;
+  }
+  if (c.width !== size) c.width = size;
+  if (c.height !== size) c.height = size;
+  return c;
+}
+
+/**
+ * Helper for any episode scene to compute smooth gradual emotion transitions from a shot's actor spec.
+ * Supports either normalized shot progress (`faceFade: { to: 'heartbroken', start_u: 0.45, end_u: 0.90 }`)
+ * or spoken-word triggers (`faceFade: { to: 'sad', word: 'kapitbahay', dur: 0.85 }`).
+ *
+ * @returns {{ expr: string, blendTo: string|null, blendAmt: number }}
+ */
+export function evalFaceBlend(spec, rawU = 0, t = 0, words = []) {
+  const baseExpr = spec?.face || 'neutral';
+  const fade = spec?.faceFade;
+  if (!fade || !fade.to) return { expr: baseExpr, blendTo: null, blendAmt: 0 };
+
+  let amt = 0;
+  if (fade.word && Array.isArray(words) && words.length > 0) {
+    const target = String(fade.word).toUpperCase().replace(/[^A-Z0-9]/g, '');
+    const hit = words.find((w) => (w.clean || '').includes(target));
+    if (hit) {
+      const startT = (hit.start ?? 0) + (fade.offset ?? 0);
+      const fadeDur = Math.max(0.08, fade.dur ?? 0.85);
+      amt = clamp((t - startT) / fadeDur, 0, 1);
+    }
+  } else {
+    const u0 = fade.start_u ?? 0.40;
+    const u1 = Math.max(u0 + 0.05, fade.end_u ?? 0.92);
+    amt = clamp((rawU - u0) / (u1 - u0), 0, 1);
+  }
+
+  if (amt <= 0.01) return { expr: baseExpr, blendTo: null, blendAmt: 0 };
+  if (amt >= 0.99) return { expr: fade.to, blendTo: null, blendAmt: 0 };
+  return { expr: baseExpr, blendTo: fade.to, blendAmt: amt };
 }
 
 export function drawFaceV4(arg0, arg1, arg2, arg3, arg4, arg5, arg6) {
@@ -76,6 +125,39 @@ export function drawFaceV4(arg0, arg1, arg2, arg3, arg4, arg5, arg6) {
   const size = canvas ? canvas.width : 1024;
   const skin = opts.skinHex || '#dfb089';
   const transparent = Boolean(opts.transparent);
+
+  // Smooth expression crossfade (e.g., hopeful -> heartbroken over 1.2s!)
+  const blendTo = anim.blendTo || opts.blendTo || null;
+  const rawBlendAmt = clamp(anim.blendAmt ?? opts.blendAmt ?? 0, 0, 1);
+  if (blendTo && blendTo !== expression && rawBlendAmt > 0.015) {
+    if (rawBlendAmt >= 0.985) {
+      expression = blendTo;
+    } else {
+      const bufA = _getBlendBuf('A', size);
+      const bufB = _getBlendBuf('B', size);
+      if (bufA && bufB) {
+        const cleanAnim = { ...anim, blendTo: null, blendAmt: 0 };
+        drawFaceV4(expression, { ...opts, canvas: bufA, transparent: true, blendTo: null, blendAmt: 0, anim: cleanAnim });
+        drawFaceV4(blendTo, { ...opts, canvas: bufB, transparent: true, blendTo: null, blendAmt: 0, anim: cleanAnim });
+        const sAmt = rawBlendAmt * rawBlendAmt * (3 - 2 * rawBlendAmt);
+        ctx.save();
+        ctx.setTransform(1, 0, 0, 1, 0, 0);
+        if (!transparent) {
+          ctx.fillStyle = skin;
+          ctx.fillRect(0, 0, size, size);
+        } else {
+          ctx.clearRect(0, 0, size, size);
+        }
+        ctx.globalAlpha = 1 - sAmt;
+        ctx.drawImage(bufA, 0, 0);
+        ctx.globalAlpha = sAmt;
+        ctx.drawImage(bufB, 0, 0);
+        ctx.restore();
+        return canvas || ctx;
+      }
+    }
+  }
+
   const t = anim.t ?? 0;
   const blink = clamp(anim.blink ?? 0, 0, 1);
   const talk = clamp(anim.talk ?? 0, 0, 1);
@@ -609,6 +691,55 @@ export function drawFaceV4(arg0, arg1, arg2, arg3, arg4, arg5, arg6) {
       ctx.beginPath();
       ctx.arc(mouthX, mouthY - 48, 128, 0.12 * Math.PI, 0.88 * Math.PI);
       ctx.closePath();
+      ctx.stroke();
+    }
+  } else if (expression === 'hopeful') {
+    // Warm, tender, expectant soft smile (raised brows, gentle warm blush, clean closed smile — never goofy!)
+    drawBrow(-1, -16, -34, 34);
+    drawBrow(1, -16, -34, 34);
+    drawBoldEye(cxL, eyeY + 4, 56, 86);
+    drawBoldEye(cxR, eyeY + 4, 56, 86);
+    // Subtle warm cheek glow
+    ctx.save();
+    ctx.fillStyle = 'rgba(239, 128, 128, 0.20)';
+    ctx.beginPath(); ctx.ellipse(cxL - 44, eyeY + 124, 58, 30, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cxR + 44, eyeY + 124, 58, 30, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    if (!drawCleanTalkMouth(talk, 68, false)) {
+      ctx.strokeStyle = '#111216';
+      ctx.lineWidth = 34;
+      ctx.beginPath();
+      ctx.arc(mouthX, mouthY - 72, 102, 0.19 * Math.PI, 0.81 * Math.PI);
+      ctx.stroke();
+    }
+  } else if (expression === 'heartbroken') {
+    // Devastating quiet heartbreak: drooping inner-up brows, glistening glassy lower lids + single tear shimmer, quivering small downturned mouth
+    const quiver = Math.sin(t * 22) * 3.5;
+    drawBrow(-1, 24, -42, 36);
+    drawBrow(1, 24, -42, 36);
+    drawBoldEye(cxL, eyeY + 14, 54, 78, { halfLid: 0.24, lidTilt: -12, lidWidth: 20 });
+    drawBoldEye(cxR, eyeY + 14, 54, 78, { halfLid: 0.24, lidTilt: 12, lidWidth: 20 });
+    // Subtle glistening lower-lid waterline (no loud cartoon waterfalls!)
+    ctx.save();
+    ctx.strokeStyle = 'rgba(186, 230, 253, 0.82)';
+    ctx.lineWidth = 14;
+    ctx.beginPath();
+    ctx.arc(cxL + eyeOffX, eyeY + 14 + eyeOffY, 54, 0.18 * Math.PI, 0.82 * Math.PI);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cxR + eyeOffX, eyeY + 14 + eyeOffY, 54, 0.18 * Math.PI, 0.82 * Math.PI);
+    ctx.stroke();
+    // Single delicate bead glistening at inner corner
+    const shimmer = 0.72 + Math.sin(t * 5.5) * 0.22;
+    ctx.fillStyle = `rgba(186, 230, 253, ${shimmer.toFixed(2)})`;
+    ctx.beginPath(); ctx.arc(cxL + eyeOffX + 34, eyeY + 76 + eyeOffY, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.arc(cxR + eyeOffX - 34, eyeY + 76 + eyeOffY, 13, 0, Math.PI * 2); ctx.fill();
+    ctx.restore();
+    if (!drawCleanTalkMouth(talk, 64, false)) {
+      ctx.strokeStyle = '#111216';
+      ctx.lineWidth = 34;
+      ctx.beginPath();
+      ctx.arc(mouthX, mouthY + 96 + quiver, 88, 1.22 * Math.PI, 1.78 * Math.PI);
       ctx.stroke();
     }
   } else {

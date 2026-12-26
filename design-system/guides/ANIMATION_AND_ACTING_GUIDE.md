@@ -82,3 +82,27 @@ Never drive poses with raw symmetric `Math.sin(t)` loops or hard-zero frame rese
 - **Head-relative close-ups:** Compute tight close-up targets from `headPos(actor)` so moving or crouching characters are never decapitated or lost off-edge.
 - **Full actor visibility & subtitle clearance:** Every key actor inside `|NDC x| <= 0.92`, `z > 0.1`; never let chins, mouths, or focal props fall inside the **`top: 66–80%`** `earl_bold_gold_pop` subtitle safe band.
 - **No literal thought/memory bubbles:** Convey inner thoughts strictly via framing, cutaways, lighting temperature, and acting.
+
+---
+
+## Universal Story-Beat Actions & Smooth Emotion Fades (`DP-023`)
+
+Use concrete line-specific actions instead of repeating `idle_talk`:
+- `spin_twirl` (`turns`, `dir`) — joyful/proud 360° twirl with flared arms and hair follow-through.
+- `fix_hair` — both hands lift sequentially to tuck/adjust hair, glasses, hat, or collar.
+- `carry_place` (`placeAt`, `moveDist`) — walks carrying a prop and leans forward to set it gently down.
+- `open_door` (`side`) — reaches handle, pulls door open, steps back into doorway frame.
+- `sit_wait` (`seatDrop`, `handsOnTable`) — grounded seated posture with natural table/lap hands and glances.
+- `head_turn_react` (`reactAt`, `fromYaw`, `toYaw`, `fromPitch`, `toPitch`, `seated`) — quiet downcast hold → reactive head/shoulder turn on a lighting or sound cue.
+- `slump_sway` (`speed`) — heavy exhausted/drunk/defeated sway with lagging arms.
+- `kneel_reach` (`side`) — trembling kneel + careful forward hand reach.
+
+### Gradual Emotional Fades (`faces_v4.js` + `r6_v4.js`)
+- New subtle expressions: **`hopeful`** (warm closed smile) and **`heartbroken`** (drooping brows, glistening lower lid, quivering downturn).
+- Call `evalFaceBlend(spec, rawU, t, words)` and pass `blendTo` / `blendAmt` to `actor.userData.updateFace(...)` so faces melt smoothly between emotions (e.g., `hopeful → heartbroken` over `0.9s`) instead of snapping in 1 frame.
+
+### Triggered Lighting, Steam & Time-Passing Props (`story_fx.js`)
+- `buildLightSweepSystem(group, opts)` — passing vehicle headlights, flashlight, lightning, doorway light spill (`update(rawU, active)`).
+- `buildSteamSystem(group, pos, opts)` — rising translucent steam/smoke wisps for hot food, coffee, kettles, or cold breath.
+- `buildCandleFlickerLight(group, pos, opts)` — organic flickering candle/lantern/torch light + soft glow halo.
+- `buildStoryClock(group, pos, opts)` — PBR wall clock with `setTime(hours, minutes)` across cuts + live ticking second hand.

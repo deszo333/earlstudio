@@ -925,3 +925,334 @@ export function buildAmbientMotes(arg0 = 28, colorHex = 0xffe8b8, spread = { x: 
   if (parentGroup) parentGroup.add(grp);
   return grp;
 }
+
+/**
+ * Reusable Triggered Light Sweep (passing vehicle headlights through a window, flashlight beam,
+ * lightning flash, searchlight, police strobe, or door-opening light spill).
+ *
+ * Pure deterministic update(progressOrU): sweeps smoothly from `fromPos` -> `toPos` across [triggerU, triggerU + spanU].
+ */
+export function buildLightSweepSystem(parentGroup = null, opts = {}) {
+  const color = opts.color ?? 0xfff3d1;
+  const maxIntensity = opts.maxIntensity ?? 18.0;
+  const distance = opts.distance ?? 16.0;
+  const fromPos = opts.fromPos ?? [-3.6, 2.2, -3.4];
+  const toPos = opts.toPos ?? [3.2, 1.9, 1.2];
+  const targetFrom = opts.targetFrom ?? [-1.5, 1.4, -1.2];
+  const targetTo = opts.targetTo ?? [1.2, 1.5, 0.8];
+  const triggerU = opts.triggerU ?? 0.25;
+  const spanU = Math.max(0.08, opts.spanU ?? 0.34);
+  const showBeam = opts.showBeam !== false;
+
+  const grp = new THREE.Group();
+  grp.name = opts.name || 'light_sweep_fx';
+
+  const spot = new THREE.SpotLight(color, 0, distance, opts.angle ?? 0.52, 0.65, 1.2);
+  spot.position.set(fromPos[0], fromPos[1], fromPos[2]);
+  const targetObj = new THREE.Object3D();
+  targetObj.position.set(targetFrom[0], targetFrom[1], targetFrom[2]);
+  grp.add(targetObj);
+  spot.target = targetObj;
+  grp.add(spot);
+
+  // Soft facial fill flash that sweeps right alongside the beam
+  const fill = new THREE.PointLight(color, 0, distance * 0.75, 1.4);
+  fill.position.set(targetFrom[0], targetFrom[1] + 0.35, targetFrom[2] + 0.5);
+  grp.add(fill);
+
+  // Optional soft translucent volumetric light shaft
+  let beamMesh = null;
+  let beamMat = null;
+  if (showBeam) {
+    const beamGeo = new THREE.ConeGeometry(opts.beamRadius ?? 1.25, opts.beamLen ?? 5.8, 18, 1, true);
+    beamGeo.translate(0, -(opts.beamLen ?? 5.8) * 0.5, 0);
+    beamGeo.rotateX(Math.PI * 0.5);
+    beamMat = new THREE.MeshBasicMaterial({
+      color,
+      transparent: true,
+      opacity: 0.0,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+      blending: THREE.AdditiveBlending,
+    });
+    beamMesh = new THREE.Mesh(beamGeo, beamMat);
+    beamMesh.position.copy(spot.position);
+    beamMesh.userData.allowEmissiveSolid = true;
+    grp.add(beamMesh);
+  }
+
+  const update = (u = 0, active = true) => {
+    if (!active) {
+      spot.intensity = 0;
+      fill.intensity = 0;
+      if (beamMat) beamMat.opacity = 0;
+      return;
+    }
+    const p = clamp01((u - triggerU) / spanU);
+    if (p <= 0 || p >= 1) {
+      spot.intensity = 0;
+      fill.intensity = 0;
+      if (beamMat) beamMat.opacity = 0;
+      return;
+    }
+    const env = Math.sin(p * Math.PI); // smooth rise & decay
+    const e = env * env * (3 - 2 * env);
+    spot.position.set(
+      fromPos[0] + (toPos[0] - fromPos[0]) * p,
+      fromPos[1] + (toPos[1] - fromPos[1]) * p,
+      fromPos[2] + (toPos[2] - fromPos[2]) * p,
+    );
+    targetObj.position.set(
+      targetFrom[0] + (targetTo[0] - targetFrom[0]) * p,
+      targetFrom[1] + (targetTo[1] - targetFrom[1]) * p,
+      targetFrom[2] + (targetTo[2] - targetFrom[2]) * p,
+    );
+    fill.position.set(targetObj.position.x, targetObj.position.y + 0.35, targetObj.position.z + 0.45);
+    spot.intensity = maxIntensity * e;
+    fill.intensity = maxIntensity * 0.32 * e;
+    if (beamMesh && beamMat) {
+      beamMesh.position.copy(spot.position);
+      beamMesh.lookAt(targetObj.position);
+      beamMat.opacity = (opts.beamOpacity ?? 0.22) * e;
+    }
+  };
+
+  grp.userData.update = update;
+  grp.update = update;
+  grp.spot = spot;
+  grp.fill = fill;
+  if (parentGroup) parentGroup.add(grp);
+  return grp;
+}
+
+/**
+ * Reusable Rising Steam / Smoke / Cold-Breath Wisps (hot food, coffee mug, kettle, chimney, cauldron).
+ * Pure t-driven, zero solid-color violations (`allowEmissiveSolid = true`).
+ */
+export function buildSteamSystem(parentGroup = null, anchorPos = [0, 1.0, 0], opts = {}) {
+  const count = opts.count ?? 14;
+  const radius = opts.radius ?? 0.24;
+  const height = opts.height ?? 1.15;
+  const speed = opts.speed ?? 0.42;
+  const maxOpacity = opts.opacity ?? 0.30;
+  const baseScale = opts.scale ?? 0.28;
+  const color = opts.color ?? 0xfff8ef;
+
+  const grp = new THREE.Group();
+  grp.name = opts.name || 'steam_fx';
+  grp.position.set(anchorPos[0], anchorPos[1], anchorPos[2]);
+
+  const puffTex = makeSoftDiscTex(0.65, 'puff');
+  const geo = new THREE.PlaneGeometry(1, 1);
+  const wisps = [];
+  for (let i = 0; i < count; i++) {
+    const mat = new THREE.MeshBasicMaterial({
+      color,
+      map: puffTex,
+      transparent: true,
+      opacity: 0,
+      depthWrite: false,
+      side: THREE.DoubleSide,
+    });
+    const m = new THREE.Mesh(geo, mat);
+    m.userData.allowEmissiveSolid = true;
+    grp.add(m);
+    const angle = (i / count) * Math.PI * 2 + hash2(i, 3) * 1.4;
+    const rad = radius * (0.25 + 0.75 * hash2(i, 7));
+    wisps.push({
+      mesh: m,
+      mat,
+      ox: Math.cos(angle) * rad,
+      oz: Math.sin(angle) * rad,
+      phase: i / count,
+      drift: 0.08 + 0.10 * hash2(i, 11),
+      freq: 1.4 + hash2(i, 17) * 1.2,
+    });
+  }
+
+  const update = (t = 0, intensity = 1.0) => {
+    for (const w of wisps) {
+      const life = ((t * speed) + w.phase) % 1.0;
+      const env = Math.sin(life * Math.PI);
+      w.mesh.position.set(
+        w.ox + Math.sin(t * w.freq + w.phase * 9.0) * w.drift * (0.4 + life),
+        life * height,
+        w.oz + Math.cos(t * w.freq * 0.8 + w.phase * 7.0) * w.drift * 0.6,
+      );
+      const sc = baseScale * (0.55 + life * 1.25);
+      w.mesh.scale.set(sc, sc * 1.15, sc);
+      w.mat.opacity = maxOpacity * env * clamp01(intensity);
+    }
+  };
+
+  grp.userData.update = update;
+  grp.update = update;
+  if (parentGroup) parentGroup.add(grp);
+  return grp;
+}
+
+/**
+ * Reusable Warm Flickering Candle / Lantern / Fireplace / Torch Light with optional soft glow sprite.
+ */
+export function buildCandleFlickerLight(parentGroup = null, pos = [0, 1.2, 0], opts = {}) {
+  const color = opts.color ?? 0xffb35c;
+  const baseIntensity = opts.intensity ?? 2.4;
+  const distance = opts.distance ?? 6.5;
+  const flickerAmp = opts.flickerAmp ?? 0.24;
+  const seed = opts.seed ?? 0;
+
+  const grp = new THREE.Group();
+  grp.name = opts.name || 'candle_flicker_fx';
+  grp.position.set(pos[0], pos[1], pos[2]);
+
+  const light = new THREE.PointLight(color, baseIntensity, distance, 1.6);
+  grp.add(light);
+
+  let halo = null;
+  let haloMat = null;
+  if (opts.halo !== false) {
+    const tex = makeSoftDiscTex(0.85, 'puff');
+    haloMat = new THREE.MeshBasicMaterial({
+      color,
+      map: tex,
+      transparent: true,
+      opacity: 0.52,
+      depthWrite: false,
+      blending: THREE.AdditiveBlending,
+      side: THREE.DoubleSide,
+    });
+    const r = opts.haloSize ?? 0.34;
+    halo = new THREE.Mesh(new THREE.PlaneGeometry(r, r), haloMat);
+    halo.userData.allowEmissiveSolid = true;
+    grp.add(halo);
+  }
+
+  const update = (t = 0) => {
+    const wave =
+      Math.sin(t * 9.3 + seed) * 0.45 +
+      Math.sin(t * 17.1 + seed * 1.7) * 0.35 +
+      Math.cos(t * 26.4 + seed * 0.6) * 0.20;
+    const mult = 1 + wave * flickerAmp;
+    light.intensity = Math.max(0.2, baseIntensity * mult);
+    if (halo && haloMat) {
+      halo.scale.setScalar(0.92 + wave * 0.14);
+      haloMat.opacity = clamp01(0.46 + wave * 0.16);
+    }
+  };
+
+  grp.userData.update = update;
+  grp.update = update;
+  grp.light = light;
+  if (parentGroup) parentGroup.add(grp);
+  return grp;
+}
+
+/**
+ * Reusable PBR-Textured Story Wall Clock whose time can be advanced across cuts (`setTime(hours, minutes)`)
+ * to visually communicate passing hours (e.g., 8:00 -> 9:00 -> 11:30) while ticking live every frame!
+ */
+export function buildStoryClock(parentGroup = null, pos = [0, 2.7, -3.8], opts = {}) {
+  const radius = opts.radius ?? 0.30;
+  const rimHex = opts.rimHex ?? '#6b3f23';
+  const faceHex = opts.faceHex ?? '#f8f2e3';
+  const grp = new THREE.Group();
+  grp.name = opts.name || 'story_wall_clock';
+  grp.position.set(pos[0], pos[1], pos[2]);
+
+  // Procedural dial texture (12 ticks + numbers + soft warm paper grain)
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 256;
+  const g = c.getContext('2d');
+  g.fillStyle = faceHex;
+  g.fillRect(0, 0, 256, 256);
+  g.strokeStyle = '#332920';
+  g.lineWidth = 6;
+  g.beginPath(); g.arc(128, 128, 114, 0, Math.PI * 2); g.stroke();
+  g.fillStyle = '#1f1b18';
+  g.font = 'bold 24px sans-serif';
+  g.textAlign = 'center';
+  g.textBaseline = 'middle';
+  for (let h = 1; h <= 12; h++) {
+    const a = (h / 12) * Math.PI * 2 - Math.PI / 2;
+    g.fillText(String(h), 128 + Math.cos(a) * 86, 128 + Math.sin(a) * 86);
+    g.lineWidth = h % 3 === 0 ? 5 : 2.5;
+    g.beginPath();
+    g.moveTo(128 + Math.cos(a) * 102, 128 + Math.sin(a) * 102);
+    g.lineTo(128 + Math.cos(a) * 112, 128 + Math.sin(a) * 112);
+    g.stroke();
+  }
+  const dialTex = makeTexFromCanvas(c, true, 1, 1);
+
+  const cb = document.createElement('canvas');
+  cb.width = 64; cb.height = 64;
+  const gb = cb.getContext('2d');
+  gb.fillStyle = '#808080'; gb.fillRect(0, 0, 64, 64);
+  const flatBump = makeTexFromCanvas(cb, false, 1, 1);
+
+  const cr = document.createElement('canvas');
+  cr.width = 64; cr.height = 64;
+  const gr = cr.getContext('2d');
+  gr.fillStyle = '#d4d4d4'; gr.fillRect(0, 0, 64, 64);
+  const flatRough = makeTexFromCanvas(cr, false, 1, 1);
+
+  const rimMat = makeFabricMat('oxford', rimHex, '#9a6842', { role: 'body' });
+  const dialMat = new THREE.MeshStandardMaterial({
+    map: dialTex,
+    bumpMap: flatBump,
+    bumpScale: 0.004,
+    roughnessMap: flatRough,
+    roughness: 0.85,
+    metalness: 0.0,
+  });
+  const handMat = makeFabricMat('duffel', '#18181b', '#3f3f46', { role: 'strap' });
+  const secMat = makeFabricMat('knit', '#dc2626', '#ef4444', { role: 'sleeve' });
+
+  const rim = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 1.03, 0.06, 28), rimMat);
+  rim.rotation.x = Math.PI * 0.5;
+  rim.castShadow = true;
+  rim.receiveShadow = true;
+  grp.add(rim);
+
+  const face = new THREE.Mesh(new THREE.CircleGeometry(radius * 0.88, 28), dialMat);
+  face.position.z = 0.032;
+  grp.add(face);
+
+  const hourPivot = new THREE.Group(); hourPivot.position.z = 0.038; grp.add(hourPivot);
+  const hourHand = new THREE.Mesh(new THREE.BoxGeometry(0.022, radius * 0.46, 0.008), handMat);
+  hourHand.position.y = radius * 0.21;
+  hourPivot.add(hourHand);
+
+  const minPivot = new THREE.Group(); minPivot.position.z = 0.043; grp.add(minPivot);
+  const minHand = new THREE.Mesh(new THREE.BoxGeometry(0.016, radius * 0.66, 0.008), handMat);
+  minHand.position.y = radius * 0.30;
+  minPivot.add(minHand);
+
+  const secPivot = new THREE.Group(); secPivot.position.z = 0.048; grp.add(secPivot);
+  const secHand = new THREE.Mesh(new THREE.BoxGeometry(0.008, radius * 0.72, 0.006), secMat);
+  secHand.position.y = radius * 0.32;
+  secPivot.add(secHand);
+
+  let baseHours = opts.hours ?? 8;
+  let baseMinutes = opts.minutes ?? 0;
+
+  const setTime = (h, m = 0) => {
+    baseHours = h;
+    baseMinutes = m;
+    hourPivot.rotation.z = -(((h % 12) + m / 60) / 12) * Math.PI * 2;
+    minPivot.rotation.z = -(m / 60) * Math.PI * 2;
+  };
+  setTime(baseHours, baseMinutes);
+
+  const update = (t = 0) => {
+    secPivot.rotation.z = -((t % 60) / 60) * Math.PI * 2;
+    minPivot.rotation.z = -(((baseMinutes + t / 60) % 60) / 60) * Math.PI * 2;
+  };
+
+  grp.clockHandles = { hourHand: hourPivot, minuteHand: minPivot, secondHand: secPivot };
+  grp.setTime = setTime;
+  grp.update = update;
+  grp.userData.update = update;
+  if (parentGroup) parentGroup.add(grp);
+  return grp;
+}
+

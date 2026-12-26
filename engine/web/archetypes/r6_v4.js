@@ -1126,8 +1126,13 @@ export function buildR6V4(archetype, expr = 'neutral', anim = {}, styleOpts = {}
     const eyeY = a.eyeY ?? a.lookY ?? 0;
     const t = a.t ?? 0;
     const tremble = a.tremble ?? 0;
+    const blendTo = a.blendTo || '';
+    const blendAmt = a.blendAmt ?? 0;
     const animatedExpr =
       exprName === 'crying' ||
+      exprName === 'heartbroken' ||
+      blendTo === 'heartbroken' ||
+      blendTo === 'crying' ||
       exprName === 'angry' ||
       exprName === 'guilty' ||
       exprName === 'scared' ||
@@ -1141,7 +1146,8 @@ export function buildR6V4(archetype, expr = 'neutral', anim = {}, styleOpts = {}
     const qLookY = Math.round(eyeY * 40);
     const qT = animatedExpr ? Math.round(t * 24) : 0;
     const qTrem = Math.round(tremble * 20);
-    const key = `${exprName}|${qTalk}|${blink > 0.5 ? 1 : 0}|${qBlink}|${qLookX}|${qLookY}|${qT}|${qTrem}`;
+    const qBlend = blendTo ? Math.round(blendAmt * 32) : 0;
+    const key = `${exprName}|${blendTo}|${qBlend}|${qTalk}|${blink > 0.5 ? 1 : 0}|${qBlink}|${qLookX}|${qLookY}|${qT}|${qTrem}`;
     if (key === lastFaceKey) return;
     lastFaceKey = key;
 
@@ -1149,7 +1155,7 @@ export function buildR6V4(archetype, expr = 'neutral', anim = {}, styleOpts = {}
       canvas: faceCanvas,
       skinHex: style.skinHex,
       transparent: true,
-      anim: { ...a, t, talk, blink, eyeX, eyeY, tremble },
+      anim: { ...a, t, talk, blink, eyeX, eyeY, tremble, blendTo, blendAmt },
     });
     faceTex.needsUpdate = true;
   };

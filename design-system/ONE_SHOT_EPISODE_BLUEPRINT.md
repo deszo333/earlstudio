@@ -52,6 +52,33 @@ Never jump straight into Three.js geometry. Map the whole short on paper first s
 
 ---
 
+## 1.6. Universal Story-Beat Acting, Emotion & Lighting Toolkit (`DP-023`)
+
+> **Golden Storytelling Rule:** *Every shot must have a concrete visual beat tied directly to the spoken line — a physical gesture, prop interaction, gradual expression fade, outfit change, passing time cue, or triggered lighting event. Never pad a line with generic standing + talking.*
+
+1. **Story-Beat Actions (`engine/web/core/animator.js` — 26 total actions):**
+   - **`spin_twirl`** (`opts: turns, dir`): joyful/proud 360° twirl showing off an outfit, victory, or reveal.
+   - **`fix_hair`**: both hands lift smoothly to tuck/pat hair, adjust glasses/hat/collar, then lower with poise.
+   - **`carry_place`** (`opts: placeAt, moveDist`): walks carrying a prop (pot, tray, gift, briefcase, relic), leans to set it gently down, and straightens up.
+   - **`open_door`** (`opts: side`): reaches handle → pulls door open & steps back → stands framed in the open doorway.
+   - **`sit_wait`** (`opts: seatDrop, handsOnTable`): grounded seated posture (dining table, bench, desk, bus, waiting room) with natural breathing & glances.
+   - **`head_turn_react`** (`opts: reactAt, fromYaw, toYaw, fromPitch, toPitch, seated`): starts downcast/quiet, then turns head + shoulders + eyes on a cue (headlight, knock, voice, threat).
+   - **`slump_sway`** (`opts: speed`): heavy exhausted, drunk, wounded, or defeated asymmetric sway.
+   - **`kneel_reach`** (`opts: side`): drops to a trembling kneel and reaches out gently (brushing hair, picking up keepsake, checking a clue).
+   - *(Plus all existing 18 actions: `walk`, `walk_sad`, `run`, `sneak_peek`, `flirt_affair`, `caught_freeze`, `work_type`, `study_write`, `think_worry`, `pawn_handover`, `clerk_inspect`, `shop_walk`, `shop_admire`, `rage_throw`, `rage_point`, `shock_recoil`, `crouch_cry`, `idle_talk`, and additive `opts.headYaw` / `headPitch` / `bodyYaw`.)*
+2. **Gradual Expression Fades (`engine/web/core/faces_v4.js` + `r6_v4.js`):**
+   - `14` clean zero-tongue expressions, now including **`hopeful`** (warm soft closed smile) and **`heartbroken`** (drooping brows + glistening waterline + quivering downturn — devastating, zero cartoon waterfalls).
+   - **Never snap abruptly on slow emotional reveals!** Use **`evalFaceBlend(spec, rawU, t, words)`** and pass `blendTo` / `blendAmt` into `actor.userData.updateFace(...)` (e.g., `face: "hopeful", faceFade: { to: "heartbroken", word: "kapitbahay", dur: 0.9 }` or `{ to: "sad", start_u: 0.45, end_u: 0.92 }`).
+3. **Triggered Lighting, Steam & Time-Passing FX (`engine/web/core/story_fx.js`):**
+   - **`buildLightSweepSystem(group, opts)`**: sweeping vehicle headlights through a window, flashlight beam, lightning flash, searchlight, or doorway spill (`update(rawU, active)`).
+   - **`buildSteamSystem(group, pos, opts)`**: rising soft steam/smoke/cold-breath wisps (hot food, coffee, kettle, cauldron).
+   - **`buildCandleFlickerLight(group, pos, opts)`**: warm organic multi-harmonic candle/lantern/fireplace/torch flicker.
+   - **`buildStoryClock(group, pos, opts)`**: PBR-textured wall clock with **`setTime(hours, minutes)`** across cuts (`8:00 → 9:00 → 11:30`) + live ticking second hand!
+4. **Hero-Set Staging Option (`"single_location": true`):**
+   - One **ultra-detailed hero set** (packed with bespoke story props: signage, name cards, calendar, candles, steam, advancing clock, outfit swap) filmed from **5+ distinct camera setups** (establishing wide, intimate close-up, OTS, cutaway prop insert, outside doorway looking in) is a first-class A-tier pattern! Set `"single_location": true` in `episode.json` when the story intentionally unfolds inside one rich hero set.
+
+---
+
 ## 2. Genre-Agnostic Translation Matrix
 
 Apply the **exact same A-tier rigor** regardless of genre — only the set dressing, palette, camera grammar, acting energy, and audio bed change:

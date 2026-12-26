@@ -913,6 +913,343 @@ export function applyActionPose(charRoot, action = 'idle_talk', t = 0, opts = {}
       break;
     }
 
+    case 'spin_twirl': {
+      // Joyful / proud 360° (or opts.turns) twirl showing off an outfit, victory, or magical beat:
+      // anticipation dip (0..0.15) -> smooth eased full spin (0.15..0.78) -> proud bouncy settle!
+      const turns = opts.turns ?? 1.0;
+      const dir = opts.dir ?? 1;
+      const dip = pulse(u, 0.0, 0.20);
+      const spinPhase = easeInOutCubic(clamp01((u - 0.14) / 0.64));
+      const settleBounce = u > 0.72 ? dampedSpring((u - 0.72) * dur, 11, 5.5) : 0;
+      const flare = Math.sin(spinPhase * Math.PI);
+
+      rig.body.position.y = -dip * 0.06 + flare * 0.07 + settleBounce * 0.03 + breath * 0.4;
+      setRot(rig.hipPivot, 0, dir * spinPhase * Math.PI * 2 * turns, flare * 0.06 * dir);
+      rig.upperBody.rotation.x = -0.04 + dip * 0.08 - flare * 0.06;
+      setRot(rig.torsoPivot, breathLag * 0.6, dir * Math.sin(spinPhase * Math.PI) * 0.18, 0);
+
+      // Arms sweep gracefully outward during the spin, then rest lightly at hips
+      const armOut = 0.25 + flare * 0.72;
+      rig.armL.rotation.x = -0.18 - flare * 0.25;
+      rig.armR.rotation.x = -0.18 - flare * 0.25;
+      rig.armL.rotation.z = -armOut;
+      rig.armR.rotation.z = armOut;
+      setRot(rig.elbowL, -0.35 - flare * 0.35, 0, 0.15);
+      setRot(rig.elbowR, -0.35 - flare * 0.35, 0, -0.15);
+      setRot(rig.wristL, 0.15 * flare, 0, -0.18 * flare);
+      setRot(rig.wristR, 0.15 * flare, 0, 0.18 * flare);
+
+      // Playful step-pivot feet
+      rig.legL.rotation.x = -0.10 * flare;
+      rig.legR.rotation.x = 0.14 * flare;
+      setRot(rig.kneeL, dip * 0.25 + 0.12 * flare, 0, 0);
+      setRot(rig.kneeR, dip * 0.25 + 0.18 * flare, 0, 0);
+
+      rig.head.rotation.y = -dir * flare * 0.14 + Math.sin(t * 2.2 + ph) * 0.05;
+      rig.head.rotation.x = -0.06 - flare * 0.05 + talk * 0.04 * Math.sin(t * 6);
+      rig.head.rotation.z = dir * flare * 0.08;
+      addHairBounce(rig, flare * 0.16, -dir * flare * 0.32, dir * flare * 0.22);
+      break;
+    }
+
+    case 'fix_hair': {
+      // Both hands lift smoothly to tuck/pat hair, adjust glasses/hat/collar, then lower with poise!
+      // Phased: lift (0..0.24) -> pat/adjust left & right (0.24..0.76) -> lower & confident nod (0.76..1.0)
+      const liftL = smooth(clamp01(u / 0.24)) * (1 - smooth(clamp01((u - 0.74) / 0.24)));
+      const liftR = smooth(clamp01((u - 0.06) / 0.24)) * (1 - smooth(clamp01((u - 0.78) / 0.22)));
+      const patL = Math.sin(u * Math.PI * 6.0) * 0.14 * liftL;
+      const patR = Math.cos(u * Math.PI * 6.0) * 0.14 * liftR;
+      const nod = pulse(u, 0.78, 0.98);
+
+      rig.body.position.y = breath * 0.55;
+      setRot(rig.hipPivot, 0, Math.sin(t * 1.4 + ph) * 0.04, 0.025);
+      rig.upperBody.rotation.x = -0.02 + breath * 0.4 + nod * 0.05;
+      setRot(rig.torsoPivot, breathLag * 0.5, (liftR - liftL) * 0.08, 0);
+
+      // Arms lift high & bent cleanly so hands reach temples/sides of head without clipping face
+      rig.armL.rotation.x = -0.10 - liftL * 1.78 + patL * 0.4;
+      rig.armR.rotation.x = -0.10 - liftR * 1.78 + patR * 0.4;
+      rig.armL.rotation.z = -0.08 - liftL * 0.52;
+      rig.armR.rotation.z = 0.08 + liftR * 0.52;
+      setRot(rig.elbowL, -0.18 - liftL * 1.38 - patL * 0.6, 0, liftL * 0.65);
+      setRot(rig.elbowR, -0.18 - liftR * 1.38 - patR * 0.6, 0, -liftR * 0.65);
+      setRot(rig.wristL, liftL * 0.22 + patL * 0.4, 0, -liftL * 0.25);
+      setRot(rig.wristR, liftR * 0.22 + patR * 0.4, 0, liftR * 0.25);
+      setShrug(rig, liftL * 0.04, liftR * 0.04);
+
+      rig.legL.rotation.x = -0.04;
+      rig.legR.rotation.x = 0.06;
+      setRot(rig.kneeL, 0.06, 0, 0);
+      setRot(rig.kneeR, 0.04, 0, 0);
+
+      rig.head.rotation.z = Math.sin(u * Math.PI * 3.0) * 0.09 * Math.max(liftL, liftR);
+      rig.head.rotation.y = Math.sin(u * Math.PI * 2.0) * 0.14 * Math.max(liftL, liftR);
+      rig.head.rotation.x = -0.04 + nod * 0.12 + talk * 0.04 * Math.sin(t * 5.2);
+      addHairBounce(rig, patL * 0.4, -rig.head.rotation.y * 0.2, rig.head.rotation.z * 0.6);
+      break;
+    }
+
+    case 'carry_place': {
+      // Carrying a heavy/warm prop (pot, food tray, gift box, briefcase, relic) and gently setting it down!
+      // If moveDist > 0.25, couples real footsteps during carry phase (0..placeAt), then leans to set down.
+      const placeAt = opts.placeAt ?? 0.58;
+      const isMoving = (opts.moveDist ?? 0) > 0.25;
+      const moveWeight = isMoving ? (1 - smooth(clamp01((u - (placeAt - 0.12)) / 0.14))) : 0;
+      const placePulse = pulse(u, placeAt - 0.06, Math.min(0.96, placeAt + 0.30));
+      const released = smooth(clamp01((u - (placeAt + 0.16)) / 0.18));
+
+      if (moveWeight > 0.02) {
+        const { cyc, amp } = getGaitParams(t, dur, opts.moveDist, 6.2, 0.48, ph, spd);
+        const swingL = Math.sin(cyc) * moveWeight;
+        const swingR = -swingL;
+        const passWave = (0.5 - 0.5 * Math.cos(2 * cyc)) * moveWeight;
+        rig.body.position.y = passWave * 0.045 - placePulse * 0.12;
+        rig.legL.rotation.x = swingL * amp;
+        rig.legR.rotation.x = swingR * amp;
+        setRot(rig.kneeL, Math.max(0, -swingL) * 0.48 * moveWeight + placePulse * 0.18, 0, 0);
+        setRot(rig.kneeR, Math.max(0, -swingR) * 0.48 * moveWeight + placePulse * 0.18, 0, 0);
+        setRot(rig.hipPivot, 0, -swingL * 0.08, swingL * 0.035);
+      } else {
+        rig.body.position.y = breath * 0.4 - placePulse * 0.13;
+        rig.legL.rotation.x = -0.06;
+        rig.legR.rotation.x = 0.08;
+        setRot(rig.kneeL, 0.08 + placePulse * 0.20, 0, 0);
+        setRot(rig.kneeR, 0.06 + placePulse * 0.18, 0, 0);
+        setRot(rig.hipPivot, 0, 0, 0.02);
+      }
+
+      // Lean forward carefully while setting down, then straighten with a gentle breath
+      rig.upperBody.rotation.x = 0.06 + placePulse * 0.36 - released * 0.04 + breath * 0.4;
+      setRot(rig.torsoPivot, breathLag * 0.5 + placePulse * 0.10, 0, 0);
+
+      // Both arms cradle prop in front of waist/chest, extend down to table, then relax back
+      const holdAmt = 1 - released * 0.85;
+      rig.armL.rotation.x = (-0.62 - placePulse * 0.36) * holdAmt - 0.10 * (1 - holdAmt);
+      rig.armR.rotation.x = (-0.62 - placePulse * 0.36) * holdAmt - 0.10 * (1 - holdAmt);
+      rig.armL.rotation.z = -0.14 * holdAmt - 0.06 * (1 - holdAmt);
+      rig.armR.rotation.z = 0.14 * holdAmt + 0.06 * (1 - holdAmt);
+      setRot(rig.elbowL, (-0.98 + placePulse * 0.44) * holdAmt - 0.18 * (1 - holdAmt), 0, 0.22 * holdAmt);
+      setRot(rig.elbowR, (-0.98 + placePulse * 0.44) * holdAmt - 0.18 * (1 - holdAmt), 0, -0.22 * holdAmt);
+      setRot(rig.wristL, 0.18 * holdAmt, 0, 0);
+      setRot(rig.wristR, 0.18 * holdAmt, 0, 0);
+
+      // Eyes look gently down at the prop as it's set down, then lift back up
+      rig.head.rotation.x = 0.14 * holdAmt + placePulse * 0.22 - released * 0.08 + talk * 0.04 * Math.sin(t * 5);
+      rig.head.rotation.y = Math.sin(t * 1.5 + ph) * 0.06;
+      addHairBounce(rig, placePulse * 0.12 + breathLag * 0.5, 0, 0);
+      break;
+    }
+
+    case 'open_door': {
+      // Universal reveal action: reach handle (0..0.28) -> pull/swing open & step back (0.28..0.64) -> framed hopeful/tense hold (0.64..1.0)
+      const side = opts.side ?? 1; // +1 right hand, -1 left hand
+      const reach = smooth(clamp01(u / 0.26));
+      const pull = easeInOutCubic(clamp01((u - 0.26) / 0.38));
+      const hold = smooth(clamp01((u - 0.62) / 0.20));
+
+      rig.body.position.y = breath * 0.45 - pulse(u, 0.22, 0.48) * 0.03;
+      setRot(rig.hipPivot, 0, side * (reach * 0.12 - pull * 0.22), 0.02 * side);
+      rig.upperBody.rotation.x = 0.08 * reach * (1 - pull) - 0.04 * pull + breath * 0.4;
+      setRot(rig.torsoPivot, breathLag * 0.5, side * (0.14 * reach - 0.26 * pull), 0);
+
+      // Active hand reaches for knob, pulls open, then lowers gently beside torso or clasped
+      const activeArm = side > 0 ? rig.armR : rig.armL;
+      const activeElbow = side > 0 ? rig.elbowR : rig.elbowL;
+      const activeWrist = side > 0 ? rig.wristR : rig.wristL;
+      const offArm = side > 0 ? rig.armL : rig.armR;
+      const offElbow = side > 0 ? rig.elbowL : rig.elbowR;
+
+      const reachPull = reach * (1 - hold * 0.72);
+      activeArm.rotation.x = -0.14 - reachPull * (1.02 - pull * 0.34);
+      activeArm.rotation.z = side * (0.08 + pull * 0.38 * (1 - hold * 0.6));
+      setRot(activeElbow, -0.22 - reachPull * (0.35 + pull * 0.62), 0, -side * pull * 0.18);
+      setRot(activeWrist, -0.12 * reach + 0.18 * pull, 0, side * 0.22 * pull);
+
+      // Off-hand rests naturally / lightly clasped at waist during doorway hold
+      offArm.rotation.x = -0.12 - hold * 0.34;
+      offArm.rotation.z = -side * (0.07 - hold * 0.12);
+      setRot(offElbow, -0.22 - hold * 0.62, 0, side * hold * 0.28);
+
+      // Subtle step back as door swings
+      rig.legL.rotation.x = -0.05 + pull * 0.10 * side;
+      rig.legR.rotation.x = 0.06 - pull * 0.10 * side;
+      setRot(rig.kneeL, 0.08 + pulse(u, 0.25, 0.60) * 0.10, 0, 0);
+      setRot(rig.kneeR, 0.08 + pulse(u, 0.25, 0.60) * 0.10, 0, 0);
+
+      rig.head.rotation.y = Math.sin(t * 1.4 + ph) * 0.05 * hold;
+      rig.head.rotation.x = -0.03 + hold * 0.06 + talk * 0.04 * Math.sin(t * 5.0);
+      addHairBounce(rig, breathLag * 0.6, -side * pull * 0.10, 0);
+      break;
+    }
+
+    case 'sit_wait': {
+      // Grounded seated waiting posture (dining table, bench, desk, bus, hospital) with natural glances & table/lap hands!
+      const seatDrop = opts.seatDrop ?? -0.56;
+      const handsOnTable = opts.handsOnTable !== false;
+      const glance = Math.sin(t * 0.95 + ph);
+
+      rig.body.position.y = seatDrop + breath * 0.35;
+      setRot(rig.hipPivot, 0, glance * 0.03, 0.015);
+      rig.upperBody.rotation.x = 0.05 + breath * 0.45 + (handsOnTable ? 0.05 : 0);
+      setRot(rig.torsoPivot, breathLag * 0.6, glance * 0.04, 0);
+
+      // Legs bent cleanly forward at ~85 deg, shins down
+      rig.legL.rotation.x = -1.46;
+      rig.legR.rotation.x = -1.42;
+      rig.legL.rotation.z = -0.05;
+      rig.legR.rotation.z = 0.05;
+      setRot(rig.kneeL, 1.42, 0, 0);
+      setRot(rig.kneeR, 1.38, 0, 0);
+      setRot(rig.ankleL, 0.06, 0, 0);
+      setRot(rig.ankleR, 0.06, 0, 0);
+
+      if (handsOnTable) {
+        // Hands resting gently on table surface in front, subtle fidget when talking
+        rig.armL.rotation.x = -0.68 - talk * 0.12 * Math.sin(t * 5.2 + ph);
+        rig.armR.rotation.x = -0.68 - talk * 0.14 * Math.cos(t * 5.2 + ph);
+        rig.armL.rotation.z = -0.14;
+        rig.armR.rotation.z = 0.14;
+        setRot(rig.elbowL, -0.78, 0, 0.28);
+        setRot(rig.elbowR, -0.78, 0, -0.28);
+      } else {
+        // Hands folded softly in lap
+        rig.armL.rotation.x = -0.34;
+        rig.armR.rotation.x = -0.34;
+        rig.armL.rotation.z = -0.08;
+        rig.armR.rotation.z = 0.08;
+        setRot(rig.elbowL, -0.92, 0, 0.36);
+        setRot(rig.elbowR, -0.92, 0, -0.36);
+      }
+
+      rig.head.rotation.y = glance * 0.12;
+      rig.head.rotation.x = 0.08 + breathLag * 0.6 + talk * 0.045 * Math.sin(t * 4.8);
+      rig.head.rotation.z = glance * 0.04;
+      addHairBounce(rig, breathLag * 0.7, -glance * 0.05, 0);
+      break;
+    }
+
+    case 'head_turn_react': {
+      // Quiet/downcast posture -> sudden hopeful or startled head + shoulder turn on a cue (headlight, knock, voice, danger)!
+      const reactAt = opts.reactAt ?? 0.38;
+      const reactDur = opts.reactDur ?? 0.26;
+      const snap = backOut(clamp01((u - reactAt) / reactDur), 1.45);
+      const fromYaw = opts.fromYaw ?? 0.0;
+      const toYaw = opts.toYaw ?? (opts.side ?? 1) * 0.68;
+      const fromPitch = opts.fromPitch ?? 0.24;
+      const toPitch = opts.toPitch ?? -0.08;
+      const seated = Boolean(opts.seated);
+
+      rig.body.position.y = (seated ? (opts.seatDrop ?? -0.56) : 0) + breath * 0.4 + pulse(u, reactAt, reactAt + 0.20) * 0.04;
+      if (seated) {
+        rig.legL.rotation.x = -1.44;
+        rig.legR.rotation.x = -1.42;
+        setRot(rig.kneeL, 1.40, 0, 0);
+        setRot(rig.kneeR, 1.38, 0, 0);
+      } else {
+        rig.legL.rotation.x = -0.04;
+        rig.legR.rotation.x = 0.06;
+        setRot(rig.kneeL, 0.06, 0, 0);
+        setRot(rig.kneeR, 0.05, 0, 0);
+      }
+
+      setRot(rig.hipPivot, 0, snap * toYaw * 0.22, 0);
+      rig.upperBody.rotation.x = (1 - snap) * 0.08 - snap * 0.04 + breath * 0.4;
+      setRot(rig.torsoPivot, breathLag * 0.5, snap * toYaw * 0.34, 0);
+
+      // Subtle startled/hopeful hand lift on react
+      const handLift = smooth(clamp01((u - reactAt) / 0.22));
+      rig.armL.rotation.x = -0.26 - handLift * 0.32;
+      rig.armR.rotation.x = -0.26 - handLift * 0.36;
+      rig.armL.rotation.z = -0.10 - handLift * 0.08;
+      rig.armR.rotation.z = 0.10 + handLift * 0.08;
+      setRot(rig.elbowL, -0.58 - handLift * 0.32, 0, 0.20);
+      setRot(rig.elbowR, -0.58 - handLift * 0.34, 0, -0.20);
+      setShrug(rig, pulse(u, reactAt, reactAt + 0.28) * 0.05, pulse(u, reactAt, reactAt + 0.28) * 0.05);
+
+      rig.head.rotation.y = fromYaw + (toYaw - fromYaw) * snap;
+      rig.head.rotation.x = fromPitch + (toPitch - fromPitch) * snap + talk * 0.03 * Math.sin(t * 5.2);
+      rig.head.rotation.z = -snap * Math.sign(toYaw || 1) * 0.06;
+      addHairBounce(rig, -pulse(u, reactAt, reactAt + 0.24) * 0.10, -snap * toYaw * 0.28, 0);
+      break;
+    }
+
+    case 'slump_sway': {
+      // Heavy exhausted / drunk / defeated / wounded sway: hunched shoulders, dangling arms, drooping head!
+      const swaySlow = Math.sin(t * 1.65 * spd + ph);
+      const swaySub = Math.cos(t * 0.95 * spd + ph);
+      const catchJerk = Math.pow(Math.max(0, Math.sin(t * 2.1 + ph)), 6) * 0.14;
+
+      rig.body.position.y = -0.09 - Math.abs(swaySlow) * 0.03 + breath * 0.6;
+      setRot(rig.hipPivot, 0.04, swaySub * 0.10, swaySlow * 0.09);
+      rig.upperBody.rotation.x = 0.26 + swaySub * 0.06 - catchJerk * 0.5;
+      rig.upperBody.rotation.z = swaySlow * 0.10;
+      setRot(rig.torsoPivot, 0.08 + breathLag * 0.8, swaySlow * 0.08, swaySub * 0.06);
+
+      // Heavy dangling arms lagging behind torso sway
+      const lagSway = Math.sin(t * 1.65 * spd + ph - 0.55);
+      rig.armL.rotation.x = 0.14 + lagSway * 0.14;
+      rig.armR.rotation.x = -0.18 - lagSway * 0.12;
+      rig.armL.rotation.z = -0.14 - lagSway * 0.08;
+      rig.armR.rotation.z = 0.12 + lagSway * 0.08;
+      setRot(rig.elbowL, -0.34 + lagSway * 0.10, 0, 0.08);
+      setRot(rig.elbowR, -0.52 - lagSway * 0.10, 0, -0.08);
+
+      // Wide unsteady stance with soft knees
+      rig.legL.rotation.x = -0.08 + swaySlow * 0.04;
+      rig.legR.rotation.x = 0.10 - swaySlow * 0.04;
+      rig.legL.rotation.z = -0.09;
+      rig.legR.rotation.z = 0.09;
+      setRot(rig.kneeL, 0.22 + Math.max(0, swaySlow) * 0.08, 0, 0);
+      setRot(rig.kneeR, 0.22 + Math.max(0, -swaySlow) * 0.08, 0, 0);
+
+      rig.head.rotation.x = 0.30 - catchJerk + breathLag * 0.9;
+      rig.head.rotation.z = swaySlow * 0.16;
+      rig.head.rotation.y = swaySub * 0.14;
+      addHairBounce(rig, 0.14 + breathLag * 0.8, -swaySub * 0.10, swaySlow * 0.18);
+      break;
+    }
+
+    case 'kneel_reach': {
+      // Drops into a low trembling kneel and reaches out gently with one hand (brushing hair, picking up keepsake, checking clue)
+      const side = opts.side ?? 1;
+      const settle = easeOutCubic(clamp01(u / 0.28));
+      const reach = easeInOutCubic(clamp01((u - 0.24) / 0.42));
+      const tremble = Math.sin(t * 28 + ph) * 0.018 * emo;
+
+      rig.body.position.y = -0.58 * settle + breath * 0.3;
+      setRot(rig.hipPivot, 0.10 * settle, -side * 0.10 * reach, 0);
+      rig.upperBody.rotation.x = 0.34 * settle + 0.16 * reach + breath * 0.5;
+      setRot(rig.torsoPivot, 0.10 * settle, -side * 0.16 * reach, 0);
+
+      // Kneeling legs (one knee forward, one tucked back)
+      rig.legL.rotation.x = -0.92 * settle;
+      rig.legR.rotation.x = -0.22 * settle;
+      setRot(rig.kneeL, 1.38 * settle, 0, 0);
+      setRot(rig.kneeR, 1.56 * settle, 0, 0);
+
+      // Reaching hand extends carefully forward with micro-tremble; off-hand braces on knee/ground
+      const reachArm = side > 0 ? rig.armR : rig.armL;
+      const reachElbow = side > 0 ? rig.elbowR : rig.elbowL;
+      const reachWrist = side > 0 ? rig.wristR : rig.wristL;
+      const braceArm = side > 0 ? rig.armL : rig.armR;
+      const braceElbow = side > 0 ? rig.elbowL : rig.elbowR;
+
+      reachArm.rotation.x = -0.35 - reach * 0.96 + tremble;
+      reachArm.rotation.z = side * (0.12 - reach * 0.10);
+      setRot(reachElbow, -0.68 + reach * 0.36, 0, -side * 0.12);
+      setRot(reachWrist, 0.16 * reach + tremble * 2, 0, 0);
+
+      braceArm.rotation.x = -0.52 * settle;
+      braceArm.rotation.z = -side * 0.18;
+      setRot(braceElbow, -0.45 * settle, 0, side * 0.18);
+
+      rig.head.rotation.x = 0.22 * settle + 0.14 * reach + tremble;
+      rig.head.rotation.y = -side * 0.08 * reach;
+      rig.head.rotation.z = tremble * 1.4;
+      addHairBounce(rig, 0.14 * settle + breathLag * 0.6, 0, tremble * 2);
+      break;
+    }
+
     case 'idle_talk':
     default: {
       // Natural asymmetric contrapposto stance: weight on one hip, breathing chest,
@@ -956,6 +1293,7 @@ export function applyActionPose(charRoot, action = 'idle_talk', t = 0, opts = {}
   // Optional per-shot overrides (additive so acting stays alive!)
   if (opts.headYaw !== undefined) rig.head.rotation.y += opts.headYaw;
   if (opts.headPitch !== undefined) rig.head.rotation.x += opts.headPitch;
+  if (opts.bodyYaw !== undefined) rig.hipPivot.rotation.y += opts.bodyYaw;
 }
 
 // Contract alias matching PROJECT.md § Interface Contracts #3

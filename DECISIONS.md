@@ -313,3 +313,14 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
     5. `set_monotony` (no single set `>45%` of shots unless `"single_location": true`).
   - Added Section 1.5 (**Anti-C+ Craft Contract**) to `design-system/ONE_SHOT_EPISODE_BLUEPRINT.md`, updated `AGENT_RULES.md` and `design-system/USER_ITERATION_HISTORY.md` (Phase 12).
 - **Verification:** `python3 -m py_compile engine/qa_env_audit.py` OK; `qa_env_audit.py` on **EP01 Part 1** = **`PASS` (16/16, 0 errors)**; on **EP01 Part 2** = **`FAIL` (9 errors — caught every user-reported defect)**.
+
+## DP-023 — Universal Story-Beat Acting, Smooth Emotion Fades & Triggered Lighting Toolkit
+- **Date:** 2026-12-26 01:07 UTC
+- **Prompt Category:** Engine / Animation / Replicability
+- **User Expressed:** Inspired by reference frames (`1000024110_frames`, Lola waiting on Christmas Eve — spin, carrying steaming food, headlight sweep through window, fixing hair, doorway smile slowly fading into heartbreak): add universal, genre-agnostic engine primitives so **any** future story can achieve this level of beat-driven detail.
+- **Agent Interpretation & Actions:**
+  - `engine/web/core/animator.js`: Added 8 universal beat-driven actions (`spin_twirl`, `fix_hair`, `carry_place`, `open_door`, `sit_wait`, `head_turn_react`, `slump_sway`, `kneel_reach`) + additive `opts.bodyYaw`.
+  - `engine/web/core/faces_v4.js` & `engine/web/archetypes/r6_v4.js`: Added `hopeful` and `heartbroken` subtle expressions, zero-GC dual-buffer smooth expression crossfading (`blendTo` / `blendAmt`), and `evalFaceBlend(spec, rawU, t, words)` helper for `faceFade` triggers.
+  - `engine/web/core/story_fx.js`: Added 4 reusable atmospheric/storytelling primitives (`buildLightSweepSystem`, `buildSteamSystem`, `buildCandleFlickerLight`, `buildStoryClock`).
+  - Documented full toolkit + Hero-Set (`single_location: true`) rule in `design-system/ONE_SHOT_EPISODE_BLUEPRINT.md` (Section 1.6), `design-system/guides/ANIMATION_AND_ACTING_GUIDE.md`, and `AGENT_RULES.md`.
+- **Verification:** Syntax check across all edited JS modules + Playwright headless unit/regression verification on EP01 Part 1 (`--stills-only --qa-strict` + `qa_env_audit.py` PASS 16/16).

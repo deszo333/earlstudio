@@ -6,9 +6,9 @@ Any AI agent or model working inside **`earl-studio`** must follow these rules t
    - [`design-system/ONE_SHOT_EPISODE_BLUEPRINT.md`](./design-system/ONE_SHOT_EPISODE_BLUEPRINT.md) — **Read this first** before writing any episode (pre-build thinking pass, genre-agnostic matrix, visual craft checklist, relaxed CC0 audio mandate, verification pipeline).
    - [`HANDOVER.md`](./HANDOVER.md) — Live studio snapshot & active milestone status.
    - [`assets/registry.json`](./assets/registry.json) — Locked vs `in_review` asset/module inventory.
-   - [`DECISIONS.md`](./DECISIONS.md) — Latest chronological entries (newest at bottom, currently through `DP-022`).
+   - [`DECISIONS.md`](./DECISIONS.md) — Latest chronological entries (newest at bottom, currently through `DP-023`).
    - [`design-system/STYLE_BIBLE.md`](./design-system/STYLE_BIBLE.md) & [`design-system/tokens.json`](./design-system/tokens.json) — Locked **`r6_v4`** visual DNA, zero solid colors, `v4.2+` no-tongue faces, zero continuous shake, no literal bubbles.
-   - [`design-system/USER_ITERATION_HISTORY.md`](./design-system/USER_ITERATION_HISTORY.md) — Full user prompt critique history (`DP-001`–`DP-022`) so you **never** repeat rejected mistakes.
+   - [`design-system/USER_ITERATION_HISTORY.md`](./design-system/USER_ITERATION_HISTORY.md) — Full user prompt critique history (`DP-001`–`DP-023`) so you **never** repeat rejected mistakes.
 2. **Log every decision point:** After completing any meaningful change or receiving a user directive, append a structured entry (`DP-XXX`) to [`DECISIONS.md`](./DECISIONS.md) containing:
    - **Date** (ISO `YYYY-MM-DD HH:MM UTC`)
    - **Prompt Category** (e.g., `Architecture`, `Style / Asset`, `Voice / Audio`, `Workflow / Tooling`, `QA`, `Handover`)
