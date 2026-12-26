@@ -1,0 +1,430 @@
+/**
+ * Earl Studio (2.5D Mode) — Reusable PBR + Painted PH Prop Kit (E3_cinematic_mood_25d)
+ *
+ * Every prop obeys all locked studio invariants out of the box:
+ *   - ZERO solid flat colors (always map + bumpMap via makeCanvasPBR / pbr_textures.js)
+ *   - Framed portraits ALWAYS use drawLocked25DPortrait() (F-001) & tag userData.portraitProp
+ *   - Windows ALWAYS enforce curtainZ >= mullionFrontZ + 0.025 (F-007)
+ *   - Fences clamp height <= 1.40m when sightlineSafe === true (F-006)
+ *   - Tables expose userData.surfaceY for spatial_guard_25d.placeOnTop() (F-008)
+ *   - Watering can parents dropsGrp inside itself so droplets track hand-attached cans (F-007/F-008)
+ */
+import * as THREE from '../../../../../engine/web/vendor/three.module.js';
+import { RoundedBoxGeometry } from '../../../../../engine/web/vendor/RoundedBoxGeometry.js';
+import { makeFabricMat, makeMetalMat, makeWoodMat } from '../../../../../engine/web/core/pbr_textures.js';
+import { buildSteamSystem } from '../../../../../engine/web/core/story_fx.js';
+import { drawLocked25DPortrait } from './cutout_people_locked.js';
+import { makeCanvasPBR, makeConcreteMat, makeCurtainMat } from './env_25d_helpers.js';
+
+export function buildFramedPortrait({
+  w = 0.66,
+  h = 0.50,
+  tiltX = 0,
+  titleText = '',
+  frameHex = 0x4b2f1d,
+  subjects = [],
+  drawBackdrop = null,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'real_framed_portrait';
+  grp.userData.portraitProp = { usesLockedCutout: true, subjectCount: subjects.length };
+
+  const frameWood = makeWoodMat(frameHex, 1.5, 1.5);
+  const back = new THREE.Mesh(new RoundedBoxGeometry(w + 0.09, h + 0.09, 0.055, 2, 0.012), frameWood);
+  back.name = 'photo_frame_border';
+  back.castShadow = true;
+  back.receiveShadow = true;
+  grp.add(back);
+
+  const photoMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#f5f1e6';
+    ctx.fillRect(0, 0, cw, ch);
+    const pad = 26;
+    const pw = cw - pad * 2;
+    const ph = ch - pad * 2 - (titleText ? 26 : 0);
+    drawLocked25DPortrait(ctx, pad, pad, pw, ph, subjects, drawBackdrop);
+    if (titleText) {
+      ctx.fillStyle = '#473628';
+      ctx.font = 'bold 20px Georgia, serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(titleText, cw * 0.5, ch - 14);
+    }
+    ctx.strokeStyle = 'rgba(54, 34, 20, 0.35)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(pad, pad, pw, ph);
+  }, { w: 640, h: 496, roughness: 0.38, metalness: 0.02, bumpScale: 0.004 });
+
+  const print = new THREE.Mesh(new THREE.PlaneGeometry(w, h), photoMat);
+  print.name = 'photo_frame_print';
+  print.position.z = 0.030;
+  grp.add(print);
+  grp.rotation.x = tiltX;
+  return grp;
+}
+
+export function buildDetailedWindow({
+  w = 1.6,
+  h = 1.45,
+  curtainBase = '#efeae0',
+  curtainStripe = '#7fa6c4',
+  lace = false,
+  interiorGlow = false,
+  glassAlpha = 0.36,
+} = {}) {
+  const wg = new THREE.Group();
+  wg.name = 'detailed_window';
+  const wood = makeWoodMat(0x5b3b24, 1.5, 1.5);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(w + 0.16, 0.09, 0.16), wood); top.position.y = h * 0.5 + 0.04; wg.add(top);
+  const bot = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, 0.10, 0.24), wood); bot.position.set(0, -h * 0.5 - 0.04, 0.04); wg.add(bot);
+  const lx = new THREE.Mesh(new THREE.BoxGeometry(0.09, h, 0.14), wood); lx.position.x = -w * 0.5 - 0.04; wg.add(lx);
+  const rx = new THREE.Mesh(new THREE.BoxGeometry(0.09, h, 0.14), wood); rx.position.x = w * 0.5 + 0.04; wg.add(rx);
+
+  // Mullions half-depth = 0.04 -> front face at z = +0.04
+  const mullionDepth = 0.08;
+  const mullionFrontZ = mullionDepth * 0.5;
+  const mv = new THREE.Mesh(new THREE.BoxGeometry(0.045, h, mullionDepth), wood); wg.add(mv);
+  const mh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.045, mullionDepth), wood); wg.add(mh);
+
+  const glassMat = makeCanvasPBR((ctx, cw, ch) => {
+    const gg = ctx.createLinearGradient(0, 0, cw, ch);
+    if (interiorGlow) {
+      gg.addColorStop(0, '#ffd48a');
+      gg.addColorStop(0.6, '#d99a48');
+      gg.addColorStop(1, '#7a4b24');
+    } else {
+      gg.addColorStop(0, '#3a4f66');
+      gg.addColorStop(0.5, '#1e2b3c');
+      gg.addColorStop(1, '#141e2a');
+    }
+    ctx.fillStyle = gg; ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(255,255,255,0.16)';
+    ctx.beginPath(); ctx.moveTo(0, ch * 0.25); ctx.lineTo(cw * 0.35, 0); ctx.lineTo(cw * 0.55, 0); ctx.lineTo(0, ch * 0.45); ctx.fill();
+  }, { w: 256, h: 256, roughness: 0.18, emissive: interiorGlow ? 0xffa84d : 0x0a1420, emissiveIntensity: interiorGlow ? 0.65 : 0.1, transparent: true, opacity: interiorGlow ? 0.92 : glassAlpha, bumpScale: 0.002 });
+
+  const pane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), glassMat);
+  pane.name = 'window_glass_pane';
+  pane.position.z = -0.02;
+  wg.add(pane);
+
+  // RATIONALE (F-007): guarantee curtainZ >= mullionFrontZ + 0.025 (zero z-fighting!)
+  const curtainZ = mullionFrontZ + 0.025;
+  const cMat = makeCurtainMat(curtainBase, curtainStripe, lace);
+  const cLeft = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.34, h * 0.96), cMat);
+  cLeft.position.set(-w * 0.33, 0, curtainZ);
+  cLeft.name = 'window_curtain_L';
+  const cRight = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.34, h * 0.96), cMat);
+  cRight.position.set(w * 0.33, 0, curtainZ);
+  cRight.name = 'window_curtain_R';
+  wg.add(cLeft, cRight);
+  wg.userData.curtains = [cLeft, cRight];
+  wg.userData.curtainZ = curtainZ;
+  wg.userData.mullionFrontZ = mullionFrontZ;
+  return wg;
+}
+
+export function buildSwingDoor({ w = 1.36, h = 2.80, woodHex = 0x7c4a2d, knobHex = 0xd4af37 } = {}) {
+  const root = new THREE.Group();
+  root.name = 'swing_door';
+  const frameMat = makeWoodMat(0x523422, 1.2, 2);
+  const jambL = new THREE.Mesh(new THREE.BoxGeometry(0.11, h + 0.12, 0.18), frameMat); jambL.position.set(-w * 0.5 - 0.055, (h + 0.12) * 0.5, 0); root.add(jambL);
+  const jambR = new THREE.Mesh(new THREE.BoxGeometry(0.11, h + 0.12, 0.18), frameMat); jambR.position.set(w * 0.5 + 0.055, (h + 0.12) * 0.5, 0); root.add(jambR);
+  const lintel = new THREE.Mesh(new THREE.BoxGeometry(w + 0.22, 0.12, 0.18), frameMat); lintel.position.set(0, h + 0.06, 0); root.add(lintel);
+
+  const pivot = new THREE.Group();
+  pivot.position.set(-w * 0.5, 0, 0);
+  const leaf = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.10), makeWoodMat(woodHex, 1, 2));
+  leaf.position.set(w * 0.5, h * 0.5, 0);
+  leaf.castShadow = true;
+  leaf.receiveShadow = true;
+  pivot.add(leaf);
+  const knob = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), makeMetalMat(knobHex, 0.3, 0.85));
+  knob.position.set(w - 0.16, 1.18, 0.08);
+  pivot.add(knob);
+  root.add(pivot);
+
+  root.userData.pivot = pivot;
+  root.userData.setOpenAngle = (rad) => { pivot.rotation.y = rad; };
+  return root;
+}
+
+export function buildTable({ w = 1.20, h = 0.88, d = 0.78, woodHex = 0x6b442a, runner = false, apron = true } = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'table_25d';
+  const tWood = makeWoodMat(woodHex, 1.5, 1.5);
+  const topThick = 0.08;
+  const top = new THREE.Mesh(new RoundedBoxGeometry(w, topThick, d, 2, 0.02), tWood);
+  top.position.y = h;
+  top.castShadow = true;
+  top.receiveShadow = true;
+  grp.add(top);
+
+  if (apron) {
+    // RATIONALE (F-008): subtle lower apron/shelf hides awkward glimpses between table legs
+    const ap = new THREE.Mesh(new THREE.BoxGeometry(w - 0.14, 0.18, d - 0.14), makeWoodMat(woodHex - 0x0b0805, 1.5, 1));
+    ap.position.y = h - 0.12;
+    ap.castShadow = true;
+    grp.add(ap);
+  }
+  const lxOff = w * 0.5 - 0.10;
+  const lzOff = d * 0.5 - 0.09;
+  for (const [lx, lz] of [[-lxOff, -lzOff], [lxOff, -lzOff], [-lxOff, lzOff], [lxOff, lzOff]]) {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, h - 0.02, 0.08), tWood);
+    leg.position.set(lx, (h - 0.02) * 0.5, lz);
+    leg.castShadow = true;
+    grp.add(leg);
+  }
+  let topY = h + topThick * 0.5;
+  if (runner) {
+    const rMesh = new THREE.Mesh(new THREE.BoxGeometry(w * 0.82, 0.014, d * 0.58), makeFabricMat(0xdfd3be, 0xb8a388, 2, 2));
+    rMesh.position.y = topY + 0.007;
+    rMesh.receiveShadow = true;
+    grp.add(rMesh);
+    topY += 0.014;
+  }
+  grp.userData.surfaceY = topY;
+  return grp;
+}
+
+export function buildChair({ seatH = 0.52, woodHex = 0x5c3c24 } = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'chair_25d';
+  const mat = makeWoodMat(woodHex, 1.2, 1.2);
+  const seat = new THREE.Mesh(new RoundedBoxGeometry(0.56, 0.06, 0.52, 2, 0.015), mat);
+  seat.position.y = seatH;
+  seat.castShadow = true; seat.receiveShadow = true;
+  grp.add(seat);
+  for (const [lx, lz] of [[-0.22, -0.20], [0.22, -0.20], [-0.22, 0.20], [0.22, 0.20]]) {
+    const leg = new THREE.Mesh(new THREE.BoxGeometry(0.055, seatH, 0.055), mat);
+    leg.position.set(lx, seatH * 0.5, lz);
+    leg.castShadow = true;
+    grp.add(leg);
+  }
+  const back = new THREE.Mesh(new RoundedBoxGeometry(0.54, 0.52, 0.05, 2, 0.012), mat);
+  back.position.set(0, seatH + 0.30, -0.23);
+  back.castShadow = true;
+  grp.add(back);
+  grp.userData.surfaceY = seatH + 0.03;
+  return grp;
+}
+
+export function buildFence({ length = 9.0, height = 1.32, style = 'picket', sightlineSafe = true } = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'fence_25d';
+  // RATIONALE (F-006): clamp height <= 1.40m whenever character faces appear behind it
+  const effH = sightlineSafe ? Math.min(1.40, height) : height;
+  const slatMat = makeWoodMat(style === 'plank' ? 0x4a3524 : 0x7a5b3e, 1, 2);
+  if (style === 'picket') {
+    const foot = new THREE.Mesh(new THREE.BoxGeometry(length, 0.26, 0.24), makeConcreteMat('#9a9285', [5, 1]));
+    foot.position.y = 0.13; foot.castShadow = true; foot.receiveShadow = true; grp.add(foot);
+    const slatH = Math.max(0.4, effH - 0.34);
+    for (let x = -length * 0.48; x <= length * 0.48; x += 0.34) {
+      const slat = new THREE.Mesh(new THREE.BoxGeometry(0.20, slatH, 0.06), slatMat);
+      slat.position.set(x, 0.26 + slatH * 0.5, 0); slat.castShadow = true; grp.add(slat);
+    }
+    const cap = new THREE.Mesh(new RoundedBoxGeometry(length, 0.08, 0.22, 2, 0.02), makeWoodMat(0x5b3f29, 4, 1));
+    cap.position.y = 0.26 + slatH + 0.04; cap.castShadow = true; grp.add(cap);
+    grp.userData.surfaceY = cap.position.y + 0.04;
+  } else {
+    for (let x = -length * 0.48; x <= length * 0.48; x += 0.36) {
+      const p = new THREE.Mesh(new THREE.BoxGeometry(0.30, effH, 0.07), slatMat);
+      p.position.set(x, effH * 0.5, 0); p.castShadow = true; p.receiveShadow = true; grp.add(p);
+    }
+    for (const ry of [effH * 0.3, effH * 0.78]) {
+      const rail = new THREE.Mesh(new THREE.BoxGeometry(length, 0.10, 0.09), makeWoodMat(0x3a281a, 4, 1));
+      rail.position.set(0, ry, -0.05); grp.add(rail);
+    }
+    grp.userData.surfaceY = effH;
+  }
+  return grp;
+}
+
+export function buildWateringCan({ metalHex = 0xc6d4e2, roseHex = 0xd9a84e, withDrops = true } = {}) {
+  const waterGrp = new THREE.Group();
+  waterGrp.name = 'watering_can_25d';
+  const bodyMat = makeMetalMat(metalHex, 0.32, 0.68);
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.30, 14), bodyMat);
+  body.rotation.z = -0.52;
+  body.castShadow = true;
+  waterGrp.add(body);
+
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.018, 8, 16, Math.PI * 1.4), bodyMat);
+  handle.position.set(-0.14, 0.06, 0);
+  handle.rotation.z = 0.65;
+  waterGrp.add(handle);
+
+  const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.048, 0.36, 10), bodyMat);
+  spout.position.set(0.19, -0.02, 0);
+  spout.rotation.z = -1.08;
+  waterGrp.add(spout);
+
+  const rose = new THREE.Mesh(new THREE.CylinderGeometry(0.058, 0.032, 0.05, 10), makeMetalMat(roseHex, 0.35, 0.72));
+  rose.position.set(0.35, -0.10, 0);
+  rose.rotation.z = -1.08;
+  waterGrp.add(rose);
+
+  // RATIONALE (F-007/F-008): parent droplets INSIDE waterGrp so they track the hand-attached can!
+  const dropsGrp = new THREE.Group();
+  dropsGrp.name = 'watering_drops_group';
+  const drops = [];
+  if (withDrops) {
+    const dropMat = makeCanvasPBR((ctx, w, h) => {
+      const dg = ctx.createRadialGradient(w * 0.5, h * 0.5, 2, w * 0.5, h * 0.5, w * 0.45);
+      dg.addColorStop(0, 'rgba(230,248,255,0.95)');
+      dg.addColorStop(1, 'rgba(120,198,245,0.2)');
+      ctx.fillStyle = dg; ctx.fillRect(0, 0, w, h);
+    }, { w: 64, h: 64, roughness: 0.15, emissive: 0x93d5f7, emissiveIntensity: 0.45, transparent: true, opacity: 0.9 });
+    for (let i = 0; i < 12; i++) {
+      const d = new THREE.Mesh(new THREE.SphereGeometry(0.026, 6, 6), dropMat);
+      d.userData.isPracticalLight = true;
+      dropsGrp.add(d);
+      drops.push(d);
+    }
+  }
+  waterGrp.add(dropsGrp);
+  waterGrp.userData.dropsGrp = dropsGrp;
+  waterGrp.userData.updateDrops = (t) => {
+    for (let i = 0; i < drops.length; i++) {
+      const ph = (t * 2.3 + i / drops.length) % 1;
+      drops[i].position.set(
+        0.38 + ph * 0.42 - Math.sin(i) * 0.04,
+        -0.12 - ph * ph * 0.95 + 0.08 * ph,
+        Math.cos(i * 2.1) * 0.06,
+      );
+      const sc = 0.7 + ph * 0.45;
+      drops[i].scale.set(sc, sc * 1.4, sc);
+    }
+  };
+  return waterGrp;
+}
+
+export function buildSteamingMug({ bodyHex = '#ebe5d8', stripeHex = '#3e5f7c', withSteam = true } = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'steaming_mug_25d';
+  const mugMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = bodyHex; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = stripeHex; ctx.fillRect(0, h * 0.65, w, h * 0.35);
+    ctx.fillStyle = '#5c3c24'; ctx.fillRect(0, 0, w, 14);
+  }, { w: 128, h: 128, roughness: 0.32, bumpScale: 0.005 });
+  const body = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.068, 0.14, 14), mugMat);
+  body.position.y = 0.07; body.castShadow = true; grp.add(body);
+  const handle = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.011, 6, 12, Math.PI * 1.3), mugMat);
+  handle.position.set(0.075, 0.07, 0); handle.rotation.z = -Math.PI * 0.65; grp.add(handle);
+  const steam = withSteam ? buildSteamSystem(grp, [0, 0.15, 0], { count: 8, height: 0.42 }) : null;
+  grp.userData.updateSteam = (t, rawU) => { if (steam) steam.update(t, rawU); };
+  return grp;
+}
+
+export function buildWrappedGift({ w = 0.38, h = 0.34, d = 0.34, wrapHex = '#c9e0d4', ribbonHex = 0xb91c1c, tagText = "Para sa'yo :)" } = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'wrapped_gift_25d';
+  const wrapMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = wrapHex; ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(84,132,110,0.28)';
+    for (let y = 0; y < ch; y += 36) {
+      for (let x = 0; x < cw; x += 36) {
+        ctx.beginPath(); ctx.arc(x + ((y / 36) % 2) * 18, y + 18, 6, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }, { w: 256, h: 256, roughness: 0.72, bumpScale: 0.01 });
+  const ribbonMat = makeFabricMat(ribbonHex, 0x8f1212, 1, 2);
+  const box = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, 0.02), wrapMat); box.position.y = h * 0.5; box.castShadow = true; grp.add(box);
+  const lid = new THREE.Mesh(new RoundedBoxGeometry(w + 0.03, 0.075, d + 0.03, 2, 0.015), wrapMat); lid.position.y = h - 0.01; lid.castShadow = true; grp.add(lid);
+  const rA = new THREE.Mesh(new THREE.BoxGeometry(w + 0.04, h + 0.05, 0.055), ribbonMat); rA.position.y = h * 0.51; grp.add(rA);
+  const rB = new THREE.Mesh(new THREE.BoxGeometry(0.055, h + 0.05, d + 0.04), ribbonMat); rB.position.y = h * 0.51; grp.add(rB);
+  for (const s of [-1, 1]) {
+    const loop = new THREE.Mesh(new THREE.TorusGeometry(0.07, 0.02, 8, 16), ribbonMat);
+    loop.position.set(s * 0.06, h + 0.07, 0); loop.rotation.set(0.4, 0.2, s * 0.6); grp.add(loop);
+  }
+  if (tagText) {
+    const tagMat = makeCanvasPBR((ctx, cw, ch) => {
+      ctx.fillStyle = '#faf3e0'; ctx.fillRect(0, 0, cw, ch);
+      ctx.strokeStyle = '#a18666'; ctx.lineWidth = 6; ctx.strokeRect(6, 6, cw - 12, ch - 12);
+      ctx.fillStyle = '#291c14'; ctx.font = 'italic bold 32px Georgia, serif';
+      ctx.textAlign = 'center'; ctx.fillText(tagText, cw * 0.52, ch * 0.58);
+    }, { w: 256, h: 128, roughness: 0.85, bumpScale: 0.008 });
+    const tag = new THREE.Mesh(new THREE.BoxGeometry(0.24, 0.12, 0.010), tagMat);
+    tag.position.set(w * 0.45, h * 0.82, d * 0.62); tag.rotation.set(-0.32, 0.22, -0.18); grp.add(tag);
+  }
+  return grp;
+}
+
+export function buildMovingBox({ w = 0.86, h = 0.66, d = 0.70, labelTop = 'FRAGILE', labelSub = 'BAHAY', tapeCol = '#d8b778' } = {}) {
+  const mat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#b48756'; ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 420; i++) {
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(92,62,32,0.16)' : 'rgba(218,184,132,0.14)';
+      ctx.fillRect((i * 53) % cw, (i * 97) % ch, 14 + (i % 24), 2);
+    }
+    ctx.fillStyle = tapeCol; ctx.globalAlpha = 0.72;
+    ctx.fillRect(0, ch * 0.08, cw, 34); ctx.fillRect(cw * 0.44, 0, 56, ch * 0.42);
+    ctx.globalAlpha = 1;
+    ctx.fillStyle = '#2d1c10'; ctx.font = 'bold 46px Arial, sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText(labelTop, cw * 0.5, ch * 0.56);
+    ctx.fillStyle = '#991b1b'; ctx.font = 'bold 28px Arial, sans-serif';
+    ctx.fillText(labelSub, cw * 0.5, ch * 0.68);
+  }, { w: 512, h: 512, roughness: 0.90, bumpScale: 0.018 });
+  const box = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, 0.03), mat);
+  box.name = `moving_box_${labelTop.toLowerCase()}`;
+  box.castShadow = true; box.receiveShadow = true;
+  box.userData.surfaceY = h;
+  return box;
+}
+
+export function buildMailbox({ postH = 1.15, boxHex = 0x3b4856 } = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'mailbox_25d';
+  const post = new THREE.Mesh(new THREE.BoxGeometry(0.11, postH, 0.11), makeWoodMat(0x4b3526, 1, 2));
+  post.position.y = postH * 0.5; post.castShadow = true; grp.add(post);
+  const box = new THREE.Mesh(new RoundedBoxGeometry(0.32, 0.24, 0.48, 2, 0.05), makeMetalMat(boxHex, 0.48, 0.65));
+  box.position.y = postH + 0.08; box.castShadow = true; grp.add(box);
+  const flag = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.16, 0.07), makeMetalMat(0xb91c1c, 0.4, 0.4));
+  flag.position.set(0.17, postH + 0.14, 0.04); grp.add(flag);
+  return grp;
+}
+
+/**
+ * Reusable readable handheld story props: 'letter' | 'phone' | 'id_card' | 'note'.
+ */
+export function buildReadableProp({
+  kind = 'letter',
+  title = 'PAALALA',
+  body = 'Mag-ingat sa gabi.',
+  accentHex = '#991b1b',
+} = {}) {
+  const isPhone = kind === 'phone';
+  const w = isPhone ? 0.14 : (kind === 'id_card' ? 0.20 : 0.26);
+  const h = isPhone ? 0.26 : (kind === 'id_card' ? 0.13 : 0.30);
+  const d = isPhone ? 0.024 : 0.014;
+  const mat = makeCanvasPBR((ctx, cw, ch) => {
+    if (isPhone) {
+      ctx.fillStyle = '#0f172a'; ctx.fillRect(0, 0, cw, ch);
+      ctx.fillStyle = '#1e293b'; ctx.fillRect(14, 24, cw - 28, ch - 48);
+      ctx.fillStyle = '#38bdf8'; ctx.font = 'bold 28px Arial, sans-serif'; ctx.textAlign = 'center';
+      ctx.fillText(title, cw * 0.5, ch * 0.36);
+      ctx.fillStyle = '#f8fafc'; ctx.font = '22px Arial, sans-serif';
+      ctx.fillText(body, cw * 0.5, ch * 0.54);
+    } else {
+      ctx.fillStyle = kind === 'note' ? '#fef3c7' : '#f7f1e3';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.strokeStyle = accentHex; ctx.lineWidth = 8; ctx.strokeRect(8, 8, cw - 16, ch - 16);
+      ctx.fillStyle = accentHex; ctx.font = 'bold 34px Georgia, serif'; ctx.textAlign = 'center';
+      ctx.fillText(title, cw * 0.5, ch * 0.32);
+      ctx.fillStyle = '#291c14'; ctx.font = '24px Georgia, serif';
+      ctx.fillText(body, cw * 0.5, ch * 0.58);
+      ctx.fillStyle = 'rgba(41,28,20,0.28)';
+      ctx.fillRect(cw * 0.16, ch * 0.72, cw * 0.68, 6);
+      ctx.fillRect(cw * 0.16, ch * 0.80, cw * 0.50, 6);
+    }
+  }, {
+    w: 256,
+    h: isPhone ? 420 : 256,
+    roughness: isPhone ? 0.25 : 0.88,
+    emissive: isPhone ? 0x224466 : 0x000000,
+    emissiveIntensity: isPhone ? 0.55 : 0,
+    bumpScale: 0.005,
+  });
+  const mesh = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, 0.006), mat);
+  mesh.name = `readable_${kind}`;
+  mesh.castShadow = true;
+  return mesh;
+}
