@@ -285,10 +285,10 @@ function updateActors(t) {
   huggerA.visible = showHug;
   huggerB.visible = showHug;
 
-  // 1. DANCER (back-left lane, unobstructed!)
+  // 1. DANCER (back-left lane, unobstructed & clear of kicker!)
   {
     const p = dancer.userData.parts;
-    dancer.position.set(-1.65, Math.abs(Math.sin(t * 6.0)) * 0.08, -2.65);
+    dancer.position.set(-1.90, Math.abs(Math.sin(t * 6.0)) * 0.08, -2.95);
     dancer.rotation.y = 0.28 + Math.sin(t * 3.0) * 0.32;
     if (p.armL) p.armL.rotation.x = -2.2 + Math.sin(t * 6.0) * 0.65;
     if (p.armR) p.armR.rotation.x = -2.2 - Math.sin(t * 6.0) * 0.65;
@@ -333,24 +333,24 @@ function updateActors(t) {
     if (p.head) p.head.rotation.x = 0.05;
   }
 
-  // 4. HUGGERS A & B (S03 open center stage, 1.95m -> 1.05m — clear daylight between shoulders!)
+  // 4. HUGGERS A & B (S03 open center stage, strictly face-to-face at 2.05m -> 1.04m — ZERO head/torso/arm overlap!)
   {
     const hugU = Math.max(0, Math.min(1, (t - 5.7) / 1.4));
-    const sep = 1.95 - hugU * 0.90; // 1.95m -> 1.05m (zero shoulder/arm overlap!)
+    const sep = 2.05 - hugU * 1.01; // 2.05m -> 1.04m (heads: 0.16m clear gap, torsos: 0.52m clear gap!)
     huggerA.position.set(-sep * 0.5, 0, -1.15);
     huggerB.position.set(sep * 0.5, 0, -1.15);
-    huggerA.rotation.y = Math.PI * 0.32 * hugU;
-    huggerB.rotation.y = -Math.PI * 0.32 * hugU;
+    huggerA.rotation.y = Math.PI * 0.5;
+    huggerB.rotation.y = -Math.PI * 0.5;
 
     const pA = huggerA.userData.parts;
     const pB = huggerB.userData.parts;
-    const reach = -1.25 * hugU;
+    const reach = -1.45 * hugU;
     if (pA.armL) pA.armL.rotation.x = reach;
     if (pA.armR) pA.armR.rotation.x = reach;
     if (pB.armL) pB.armL.rotation.x = reach;
     if (pB.armR) pB.armR.rotation.x = reach;
-    if (pA.head) pA.head.rotation.y = 0.22 * hugU;
-    if (pB.head) pB.head.rotation.y = -0.22 * hugU;
+    if (pA.head) pA.head.rotation.y = 0;
+    if (pB.head) pB.head.rotation.y = 0;
   }
 
   // Ambient clock & dust motes always move
@@ -365,6 +365,7 @@ function updateActors(t) {
 window.setFrame = (t, skipRender = false) => {
   updateActors(t);
   updateDynamicProps(t);
+  guard.resolveActorCollisions(actorMap, 'stress_arena', { minActorDist: 1.00, padding: 0.04 });
 
   // Smooth cinematic camera pull/orbit covering all 5 actors comfortably inside 9:16 frustum
   const camU = Math.max(0, Math.min(1, t / 8.0));

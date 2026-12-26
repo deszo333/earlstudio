@@ -238,51 +238,111 @@ export function createSpatialGuard() {
   }
 
   function checkActorOverlaps(actorMap, opts = {}) {
-    const minDist = opts.minCenterDist ?? 0.85;
-    const armTol = opts.actorBoxTolerance ?? 0.08;
+    const tol = opts.actorBoxTolerance ?? 0.04;
     const list = Object.entries(actorMap).filter(([, m]) => m && isObjectVisibleInTree(m));
     const violations = [];
+    const SOLID_PARTS = ['head', 'torso', 'legL', 'legR'];
+
     for (let i = 0; i < list.length; i++) {
       for (let j = i + 1; j < list.length; j++) {
         const [idA, mA] = list[i];
         const [idB, mB] = list[j];
+        mA.updateMatrixWorld(true);
+        mB.updateMatrixWorld(true);
         mA.getWorldPosition(_tmpV);
         const ax = _tmpV.x;
         const az = _tmpV.z;
         mB.getWorldPosition(_tmpV);
         const dist = Math.hypot(ax - _tmpV.x, az - _tmpV.z);
-        if (dist < minDist) {
+
+        // Real Box3 limb-vs-limb solid collision check (head, torso, legs)
+        const pA = mA.userData?.parts || {};
+        const pB = mB.userData?.parts || {};
+        let worstDepth = 0;
+        let worstPair = '';
+        for (const kA of SOLID_PARTS) {
+          if (!pA[kA]) continue;
+          _boxA.setFromObject(pA[kA]);
+          for (const kB of SOLID_PARTS) {
+            if (!pB[kB]) continue;
+            _boxB.setFromObject(pB[kB]);
+            const d = boxOverlapDepth(_boxA, _boxB);
+            if (d > worstDepth) {
+              worstDepth = d;
+              worstPair = `${kA}<->${kB}`;
+            }
+          }
+        }
+        if (worstDepth > tol) {
           violations.push({
             actorA: idA,
             actorB: idB,
             centerDist: Number(dist.toFixed(3)),
-            minAllowed: minDist,
+            torsoOverlapDepth: Number(worstDepth.toFixed(3)),
+            partPair: worstPair,
           });
-          continue;
-        }
-        // Check actual world Box3 overlap on the torso core + shoulders (excluding outstretched arm children)
-        // so blocky r6_v4 rigs never silently overlap without false-positive 2m arm spans.
-        const tA = mA.userData?.parts?.torso || mA.userData?.parts?.torsoMesh;
-        const tB = mB.userData?.parts?.torso || mB.userData?.parts?.torsoMesh;
-        if (tA && tB) {
-          tA.updateMatrixWorld(true);
-          tB.updateMatrixWorld(true);
-          _boxA.setFromObject(tA);
-          _boxB.setFromObject(tB);
-          const depth = boxOverlapDepth(_boxA, _boxB);
-          if (depth > armTol) {
-            violations.push({
-              actorA: idA,
-              actorB: idB,
-              centerDist: Number(dist.toFixed(3)),
-              torsoOverlapDepth: Number(depth.toFixed(3)),
-              minAllowed: minDist,
-            });
-          }
         }
       }
     }
     return violations;
+  }
+
+  /**
+   * Real-time solid push-out solver: call inside setFrame(t) so actors physically
+   * CANNOT interpenetrate each other or registered solid furniture.
+   */
+  function resolveActorCollisions(actorMap, activeSet, opts = {}) {
+    const pad = opts.padding ?? 0.04;
+    const minActorDist = opts.minActorDist ?? 0.96; // safe r6_v4 face-to-face minimum
+    const list = Object.entries(actorMap).filter(([, m]) => m && isObjectVisibleInTree(m));
+    const activeSolids = solids.filter((s) => (s.set === '*' || s.set === activeSet) && isObjectVisibleInTree(s.obj));
+
+    // 1. Actor vs Actor solid separation along XZ
+    for (let pass = 0; pass < 3; pass++) {
+      for (let i = 0; i < list.length; i++) {
+        for (let j = i + 1; j < list.length; j++) {
+          const [, mA] = list[i];
+          const [, mB] = list[j];
+          const dx = mB.position.x - mA.position.x;
+          const dz = mB.position.z - mA.position.z;
+          const dist = Math.hypot(dx, dz) || 1e-4;
+          if (dist < minActorDist) {
+            const push = (minActorDist - dist) * 0.5 + pad * 0.5;
+            const nx = dx / dist;
+            const nz = dz / dist;
+            mA.position.x -= nx * push;
+            mA.position.z -= nz * push;
+            mB.position.x += nx * push;
+            mB.position.z += nz * push;
+          }
+        }
+      }
+      // 2. Actor vs Solid Furniture push-out along shallowest XZ axis
+      for (const [, m] of list) {
+        m.updateMatrixWorld(true);
+        const bodyR = 0.45 * (m.scale?.x ?? 1);
+        for (const s of activeSolids) {
+          s.obj.updateMatrixWorld(true);
+          _boxB.setFromObject(s.obj);
+          const sBox = shrinkBox(_boxB, s.margin);
+          if (m.position.y >= sBox.max.y) continue;
+          const closestX = Math.max(sBox.min.x, Math.min(m.position.x, sBox.max.x));
+          const closestZ = Math.max(sBox.min.z, Math.min(m.position.z, sBox.max.z));
+          const dx = m.position.x - closestX;
+          const dz = m.position.z - closestZ;
+          const d = Math.hypot(dx, dz);
+          if (d < bodyR + pad) {
+            if (d > 1e-4) {
+              const push = bodyR + pad - d;
+              m.position.x += (dx / d) * push;
+              m.position.z += (dz / d) * push;
+            } else {
+              m.position.z = sBox.max.z + bodyR + pad;
+            }
+          }
+        }
+      }
+    }
   }
 
   function checkFaceVisibility(actorMap, camera, opts = {}) {
@@ -366,6 +426,7 @@ export function createSpatialGuard() {
     standClearOf,
     checkCollisions,
     checkActorOverlaps,
+    resolveActorCollisions,
     checkFaceVisibility,
     checkPropGrounding,
     auditScene,

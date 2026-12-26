@@ -462,3 +462,13 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
   - `engine/web/episodes/stress_test_3d_scene.js`: Brightened ceiling (`emissiveIntensity: 0.45` + overhead `roomFill` bounce light); cleanly staged `S01` (`dancer`, `jumper`, `kicker` + red `KICK` box unobstructed), `S02` (orange `TEAR` box splitting cleanly in open center), and `S03` (`huggerA`/`huggerB` appearing unobstructed at `1.95m → 1.05m` separation).
   - `colab/runner.ipynb`: Added optional Cell 5 (`ENABLE_TUNNEL = False`) using `cloudflared` quick tunnel to serve rendered outputs over a temporary HTTPS URL alongside the existing GitHub Release/`colab-outputs` bridge (Cell 4).
 - **Verification:** `node --check`, `json.tool colab/runner.ipynb`, and `qa_env_audit.py --episode stories/stress-test-3d-spatial` passed (**`3/3 | errors=0 | warnings=0`**); visually verified `stress_test_3d_v2_sheet.jpg` with `view_file`.
+
+## DP-035 — Runtime Solid Collision Solver (`resolveActorCollisions`) + Real Limb-vs-Limb `Box3` Check + Clean Face-to-Face Hug
+- **Date:** `2026-12-26 04:12 UTC`
+- **Prompt Category:** Bugfix / Physics Solver / Spatial Truth
+- **User Evidence:** Colab stress-test screenshots (`rzuloj.jpg`, `o3h7nd.jpg`) showed huggers still overlapping shoulders/arms when angled at `1.05m`.
+- **Root Cause Found:** In `r6_v4.js`, `tw=1.02` + two `aw=0.49` arms = **`2.00m` total shoulder-to-shoulder width**, and `spatial_guard.js` was only a passive checker that skipped arms and never pushed overlapping actors apart at runtime.
+- **Agent Actions:**
+  - `engine/web/core/spatial_guard.js`: Added runtime `resolveActorCollisions()` push-out solver (separates actor-vs-actor & actor-vs-solid furniture every frame) and upgraded `checkActorOverlaps()` to test real `Box3` intersections across `head`, `torso`, `legL`, `legR`.
+  - `engine/web/episodes/stress_test_3d_scene.js`: Wired `guard.resolveActorCollisions()` into `setFrame(t)`, turned `huggerA`/`huggerB` strictly face-to-face (`rot.y = ±π/2`, `2.05m → 1.04m`), and moved `dancer` to `(-1.90, y, -2.95)` clear of `kicker` (caught by the new limb-vs-limb QA check: `0.182m` overlap at end of `S01`!).
+- **Verification:** Visually inspected `hug_verify_sheet.jpg` (`5.9s`, `6.5s`, `7.2s`, `7.9s`) — zero head/torso/leg pass-through; `qa_env_audit.py` re-verified `3/3 PASS | errors=0 | warnings=0`.
