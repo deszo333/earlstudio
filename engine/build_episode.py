@@ -18,6 +18,7 @@ Usage:
 """
 
 import argparse
+import base64
 import concurrent.futures
 import functools
 import http.server
@@ -196,15 +197,65 @@ def _probe_gpu_backend(has_gpu: bool, req_gpu: str) -> tuple[str, str, float]:
             flush=True,
         )
 
-    candidates = ["vulkan_headless_new", "angle_egl", "egl_native", "swiftshader"]
+    # Prefer angle_egl FIRST when NVIDIA EGL vendor is installed: OpenGL ES 3.2 natively
+    # handles HTMLCanvasElement/CanvasTexture uploads without ANGLE-Vulkan black-texture bugs.
+    if diag["egl_vendor"] and diag["libEGL_nvidia"]:
+        candidates = ["angle_egl", "egl_native", "vulkan_headless_new", "swiftshader"]
+    else:
+        candidates = ["vulkan_headless_new", "angle_egl", "egl_native", "swiftshader"]
+
     chrome = _find_chrome()
     last_renderer = "unknown"
     probe_js = """() => {
         const c = document.createElement('canvas');
+        c.width = 16; c.height = 16;
         const gl = c.getContext('webgl2') || c.getContext('webgl');
-        if (!gl) return 'NO_WEBGL';
+        if (!gl) return { renderer: 'NO_WEBGL', texOk: false, rgb: [0,0,0] };
         const dbg = gl.getExtension('WEBGL_debug_renderer_info');
-        return dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : String(gl.getParameter(gl.RENDERER));
+        const renderer = dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : String(gl.getParameter(gl.RENDERER));
+
+        // Real CanvasTexture (HTMLCanvasElement -> texImage2D) verification test!
+        // Catches ANGLE-Vulkan / driver bugs where CanvasTextures render solid black (0,0,0).
+        const src = document.createElement('canvas');
+        src.width = 16; src.height = 16;
+        const sctx = src.getContext('2d');
+        sctx.fillStyle = '#ff2200';
+        sctx.fillRect(0, 0, 16, 16);
+
+        const vs = gl.createShader(gl.VERTEX_SHADER);
+        gl.shaderSource(vs, 'attribute vec2 p; varying vec2 uv; void main(){ uv=p*0.5+0.5; gl_Position=vec4(p,0.0,1.0); }');
+        gl.compileShader(vs);
+        const fs = gl.createShader(gl.FRAGMENT_SHADER);
+        gl.shaderSource(fs, 'precision mediump float; varying vec2 uv; uniform sampler2D t; void main(){ gl_FragColor=texture2D(t, uv); }');
+        gl.compileShader(fs);
+        const prog = gl.createProgram();
+        gl.attachShader(prog, vs); gl.attachShader(prog, fs); gl.linkProgram(prog);
+        gl.useProgram(prog);
+
+        const buf = gl.createBuffer();
+        gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+        gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+        const loc = gl.getAttribLocation(prog, 'p');
+        gl.enableVertexAttribArray(loc);
+        gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+
+        const tex = gl.createTexture();
+        gl.bindTexture(gl.TEXTURE_2D, tex);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MAG_FILTER, gl.NEAREST);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE);
+        gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE);
+        gl.texImage2D(gl.TEXTURE_2D, 0, gl.RGBA, gl.RGBA, gl.UNSIGNED_BYTE, src);
+
+        gl.viewport(0, 0, 16, 16);
+        gl.clearColor(0, 0, 1, 1);
+        gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+
+        const px = new Uint8Array(4);
+        gl.readPixels(8, 8, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
+        const texOk = px[0] > 180 && px[1] < 90 && px[2] < 90;
+        return { renderer, texOk, rgb: [px[0], px[1], px[2]] };
     }"""
 
     for backend in candidates:
@@ -213,7 +264,6 @@ def _probe_gpu_backend(has_gpu: bool, req_gpu: str) -> tuple[str, str, float]:
                 try:
                     browser = p.chromium.launch(**_build_launch_kwargs(backend, chrome))
                 except Exception as ch_exc:
-                    # Retry without channel="chromium" if installed Playwright version lacks it.
                     kw = _build_launch_kwargs(backend, chrome)
                     if "channel" in kw:
                         kw.pop("channel", None)
@@ -221,14 +271,22 @@ def _probe_gpu_backend(has_gpu: bool, req_gpu: str) -> tuple[str, str, float]:
                     else:
                         raise ch_exc
                 page = browser.new_page(viewport={"width": 64, "height": 64})
-                renderer = str(page.evaluate(probe_js))
+                res = page.evaluate(probe_js)
                 browser.close()
+            renderer = str(res.get("renderer", "unknown"))
+            tex_ok = bool(res.get("texOk", False))
+            rgb = res.get("rgb", [0, 0, 0])
             last_renderer = renderer
-            print(f"[WEBGL-PROBE] {backend} -> {renderer}", flush=True)
+            print(f"[WEBGL-PROBE] {backend} -> {renderer} | texOk={tex_ok} rgb={rgb}", flush=True)
             if backend == "swiftshader":
                 break
             if renderer and renderer != "NO_WEBGL" and not _is_software_renderer(renderer):
-                return backend, renderer, round(time.time() - t0, 2)
+                if tex_ok:
+                    return backend, renderer, round(time.time() - t0, 2)
+                print(
+                    f"[WARN] Rejecting backend '{backend}': CanvasTexture readback failed (got rgb={rgb}, expected ~[255,34,0])!",
+                    flush=True,
+                )
         except Exception as exc:
             last_renderer = f"ERR({backend}): {str(exc)[:140]}"
             print(f"[WEBGL-PROBE] {backend} -> {last_renderer}", flush=True)
@@ -386,12 +444,12 @@ def _ffmpeg_encode_args(encoder: str, fps: int, chunk_mp4: str, capture_is_nativ
     if encoder == "h264_nvenc":
         return [
             *head,
-            "-c:v", "h264_nvenc", "-preset", "p2", "-cq", "19", "-pix_fmt", "yuv420p",
+            "-c:v", "h264_nvenc", "-preset", "p2", "-cq", "22", "-pix_fmt", "yuv420p",
             chunk_mp4,
         ]
     return [
         *head,
-        "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
+        "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
         chunk_mp4,
     ]
 
@@ -409,6 +467,7 @@ def _render_chunk(
     scale: float,
     gpu_backend: str,
     encoder: str,
+    capture_mode: str = "auto",
 ) -> tuple[int, int, float, list[str]]:
     t_start_w = time.time()
     chrome = _find_chrome()
@@ -466,19 +525,73 @@ def _render_chunk(
         else:
             capture_is_native = True
 
+        has_fast_cap = bool(page.evaluate("() => typeof window.__captureFrameJpeg === 'function'"))
+        use_canvas_cap = (capture_mode == "canvas") and has_fast_cap
+        if use_canvas_cap:
+            capture_is_native = True  # fast_capture.js always outputs 1080x1920 JPEG
+
+        gl_dims = page.evaluate("() => { const c = document.getElementById('gl'); return c ? c.width + 'x' + c.height : 'none'; }")
+        if worker_id == 0:
+            print(
+                f"[CAPTURE] mode={'canvas_2d' if use_canvas_cap else 'screenshot'} gl={gl_dims} native_out={capture_is_native}",
+                flush=True,
+            )
+
         ffmpeg_cmd = _ffmpeg_encode_args(encoder, fps, chunk_mp4, capture_is_native)
         proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
         assert proc.stdin is not None
 
         total = end_f - start_f
+        prof_sf = 0.0
+        prof_cap = 0.0
+        prof_pipe = 0.0
+        prof_n = 0
         for i, fi in enumerate(range(start_f, end_f)):
-            page.evaluate("(t) => window.setFrame(t)", fi / fps)
-            try:
-                shot = page.screenshot(type="jpeg", quality=90, animations="disabled", timeout=120000)
-            except Exception as _ss_err:
-                worker_errors.append(f"[W{worker_id}] screenshot retry on frame {fi}: {_ss_err}")
-                shot = page.screenshot(type="jpeg", quality=90, animations="disabled", timeout=120000)
+            t0_f = time.perf_counter()
+            if use_canvas_cap:
+                try:
+                    t_eval = time.perf_counter()
+                    b64 = page.evaluate("(t) => { window.setFrame(t); return window.__captureFrameJpeg(0.90); }", fi / fps)
+                    t_cap_end = time.perf_counter()
+                    shot = base64.b64decode(b64)
+                    t_sf_end = t_eval  # combined single IPC roundtrip
+                except Exception as _fc_err:
+                    worker_errors.append(f"[W{worker_id}] fast_capture fallback on frame {fi}: {_fc_err}")
+                    use_canvas_cap = False
+                    t_eval = time.perf_counter()
+                    page.evaluate("(t) => window.setFrame(t)", fi / fps)
+                    t_sf_end = time.perf_counter()
+                    shot = page.screenshot(type="jpeg", quality=90, animations="disabled", timeout=120000)
+                    t_cap_end = time.perf_counter()
+            else:
+                page.evaluate("(t) => window.setFrame(t)", fi / fps)
+                t_sf_end = time.perf_counter()
+                try:
+                    shot = page.screenshot(type="jpeg", quality=90, animations="disabled", timeout=120000)
+                except Exception as _ss_err:
+                    worker_errors.append(f"[W{worker_id}] screenshot retry on frame {fi}: {_ss_err}")
+                    shot = page.screenshot(type="jpeg", quality=90, animations="disabled", timeout=120000)
+                t_cap_end = time.perf_counter()
+
             proc.stdin.write(shot)
+            t_pipe_end = time.perf_counter()
+
+            if worker_id == 0 and i < 10:
+                prof_sf += (t_sf_end - t0_f)
+                prof_cap += (t_cap_end - t_sf_end)
+                prof_pipe += (t_pipe_end - t_cap_end)
+                prof_n += 1
+                if prof_n == 10:
+                    sf_ms = prof_sf / prof_n * 1000.0
+                    cap_ms = prof_cap / prof_n * 1000.0
+                    pipe_ms = prof_pipe / prof_n * 1000.0
+                    tot_ms = sf_ms + cap_ms + pipe_ms
+                    print(
+                        f"[PROFILE W0] mode={'canvas_2d' if use_canvas_cap else 'screenshot'} gl={gl_dims} "
+                        f"setFrame={sf_ms:.1f}ms capture={cap_ms:.1f}ms pipe={pipe_ms:.1f}ms total={tot_ms:.1f}ms/frame",
+                        flush=True,
+                    )
+
             if i % 40 == 0 or i == total - 1:
                 print(f"[W{worker_id}] {i+1}/{total} frames", flush=True)
         browser.close()
@@ -569,6 +682,7 @@ def main() -> None:
     ap.add_argument("--workers", default="auto")
     ap.add_argument("--gpu", default="auto", choices=["auto", "egl", "swiftshader"])
     ap.add_argument("--encoder", default="auto", choices=["auto", "h264_nvenc", "libx264"])
+    ap.add_argument("--capture", default="screenshot", choices=["screenshot", "canvas", "auto"])
     ap.add_argument("--fps", type=int, default=24)
     ap.add_argument("--scale", type=float, default=0.6667)
     args = ap.parse_args()
@@ -593,8 +707,11 @@ def main() -> None:
             flush=True,
         )
 
-    # 2. Prepare audio & timings.
+    # 2. Prepare audio & timings (overlap mix_audio() with rendering on full MP4 builds!).
     t_audio = time.time()
+    audio_bg_exec: concurrent.futures.ThreadPoolExecutor | None = None
+    mix_fut: concurrent.futures.Future[Any] | None = None
+    audio_s = 0.0
     timings_p = ep_dir / "out" / "audio" / "timings.json"
     mix_p = ep_dir / "out" / "audio" / "mix_final.wav"
     user_vo_wav = ep_dir / "voice" / "voiceover.wav"
@@ -606,6 +723,7 @@ def main() -> None:
     if args.skip_audio and timings_p.exists() and mix_p.exists():
         timings = json.loads(timings_p.read_text(encoding="utf-8"))
         print("[SKIP] Reusing audio & timings", flush=True)
+        audio_s = round(time.time() - t_audio, 2)
     elif (user_vo_wav.exists() or user_vo_alt is not None) and user_tm.exists():
         (ep_dir / "out" / "audio").mkdir(parents=True, exist_ok=True)
         shutil.copy2(user_tm, timings_p)
@@ -637,11 +755,17 @@ def main() -> None:
             f"[VOICE] Using committed user voiceover ({timings.get('voice_provider', 'user')}, {timings['duration']}s)",
             flush=True,
         )
-        mix_p = mix_audio(ep_dir, episode, timings)
+        if not (args.stills_only or args.qa_strict):
+            print("[AUDIO] Mixing audio in background thread while video renders...", flush=True)
+            audio_bg_exec = concurrent.futures.ThreadPoolExecutor(max_workers=1)
+            mix_fut = audio_bg_exec.submit(mix_audio, ep_dir, episode, timings)
+        else:
+            mix_p = mix_audio(ep_dir, episode, timings)
+            audio_s = round(time.time() - t_audio, 2)
     else:
         timings = build_voiceover(ep_dir, episode)
         mix_p = mix_audio(ep_dir, episode, timings)
-    audio_s = round(time.time() - t_audio, 2)
+        audio_s = round(time.time() - t_audio, 2)
 
     final_dir = ep_dir / "out" / "final"
     stills_dir = ep_dir / "out" / "stills"
@@ -796,7 +920,7 @@ def main() -> None:
                 ex.submit(
                     _render_chunk, i, bounds[i], bounds[i + 1], args.fps, port,
                     stage_html, ep_url, tm_url, str(chunk_files[i]), args.scale,
-                    webgl_backend, plan["encoder"],
+                    webgl_backend, plan["encoder"], args.capture,
                 )
                 for i in range(workers)
             ]
@@ -807,6 +931,14 @@ def main() -> None:
                     print(f"[RENDER] Worker {wid} ERRORS ({len(w_errs)}): {w_errs[:2]}", flush=True)
                 print(f"[RENDER] Worker {wid} done ({cnt} frames in {w_s}s, {cnt / max(w_s, 0.01):.1f} fps)", flush=True)
         render_s = round(time.time() - t_render, 2)
+
+        if mix_fut is not None:
+            t_wait_a = time.time()
+            mix_p = mix_fut.result()
+            wait_a_s = round(time.time() - t_wait_a, 2)
+            audio_s = round(time.time() - t_audio, 2)
+            if wait_a_s > 0.2:
+                print(f"[AUDIO] Waited {wait_a_s}s for background mix to finish", flush=True)
 
         t_concat = time.time()
         concat_txt = chunk_dir / "concat.txt"
@@ -824,6 +956,8 @@ def main() -> None:
         )
         concat_s = round(time.time() - t_concat, 2)
     finally:
+        if audio_bg_exec is not None:
+            audio_bg_exec.shutdown(wait=False)
         httpd.shutdown()
         if ramdisk_dir is not None and ramdisk_dir.exists():
             shutil.rmtree(ramdisk_dir, ignore_errors=True)

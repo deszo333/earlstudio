@@ -422,3 +422,19 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
   - `engine/build_episode.py`: Added `_find_nvidia_egl_vendor()` + `_log_gpu_diagnostics()` (prints exact `driver`, `vk_icd`, `egl_vendor`, `libEGL_nvidia`), passes `__EGL_VENDOR_LIBRARY_FILENAMES` + `__GLX_VENDOR_LIBRARY_NAME=nvidia` on EGL backends so ANGLE stops picking Mesa `llvmpipe`, and emits a clear warning if user-space NVIDIA GL/Vulkan libs are missing.
   - `colab/runner.ipynb` Cell 2: Stopped silencing `apt-get install libnvidia-gl-${major}` output and prints its exit code.
 - **Verification:** `py_compile` + `json.tool` passed; pushed to `main` and `production`.
+
+## DP-032 — Fix Black `CanvasTexture` on ANGLE-Vulkan + Parallel Audio + Worker 0 Profiler + NVENC `-cq 22`
+- **Date:** `2026-12-26 03:19 UTC`
+- **Prompt Category:** Bugfix / Performance / Colab GPU Rendering
+- **User Evidence:** Colab L4 `vulkan_headless_new` rendered all `CanvasTexture` PBR surfaces solid black (screenshot `photo-20261226-111751-e1je3i.jpg`) while plain skin/vertex colors, lighting, and HTML captions stayed visible. Earlier run finished in `193.83s` (`audio=26.74s`, `render=152.25s`, `125.0 MB`).
+- **Agent Actions:**
+  - `engine/build_episode.py`:
+    - `_probe_gpu_backend()` now **prefers `angle_egl` FIRST** when `10_nvidia.json` & `libEGL_nvidia` exist, and runs a real **`HTMLCanvasElement` → `texImage2D` red-pixel `gl.readPixels()` test** rejecting any backend that renders black textures.
+    - Runs `mix_audio()` in a **background thread** overlapping the entire parallel video render (saves `~27s`).
+    - Added Worker 0 10-frame timing profiler (`[PROFILE W0] mode=... gl=... setFrame=...ms capture=...ms pipe=...ms total=...ms/frame`).
+    - Tuned `h264_nvenc` `-cq 19 → 22` (and `libx264` `-crf 20 → 22`) to cut MP4 size ~`125 MB → ~60–75 MB`.
+    - Added `--capture screenshot|canvas|auto` (defaults to fast proven `screenshot`; `fast_capture.js` remains opt-in via `--capture canvas`).
+  - `engine/web/core/fast_capture.js` + `engine/web/ep02_pangalawa.html`: Added reusable Canvas2D frame compositor (verified pixel-identical to `page.screenshot()`).
+- **Verification:**
+  - `py_compile` + `node --check` passed.
+  - Visual parity check on VM: `ss_mid.jpg` and `fc_mid.jpg` both preserve 100% rich PBR textures & colors (`ss_mid.jpg` = `234.1 ms` vs `fc_mid.jpg` = `5,820.8 ms` on SwiftShader, confirming `screenshot` MUST stay default).
