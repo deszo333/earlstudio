@@ -122,28 +122,93 @@ export function buildDetailedWindow({
   return wg;
 }
 
-export function buildSwingDoor({ w = 1.36, h = 2.80, woodHex = 0x7c4a2d, knobHex = 0xd4af37 } = {}) {
+export function buildSwingDoor({
+  w = 1.36,
+  h = 2.80,
+  woodHex = 0x7c4a2d,
+  knobHex = 0xd4af37,
+  withRecess = true,
+  recessDepth = 0.55,
+  interiorTint = '#0b0f18',
+  swingOut = true,
+} = {}) {
   const root = new THREE.Group();
   root.name = 'swing_door';
   const frameMat = makeWoodMat(0x523422, 1.2, 2);
-  const jambL = new THREE.Mesh(new THREE.BoxGeometry(0.11, h + 0.12, 0.18), frameMat); jambL.position.set(-w * 0.5 - 0.055, (h + 0.12) * 0.5, 0); root.add(jambL);
-  const jambR = new THREE.Mesh(new THREE.BoxGeometry(0.11, h + 0.12, 0.18), frameMat); jambR.position.set(w * 0.5 + 0.055, (h + 0.12) * 0.5, 0); root.add(jambR);
-  const lintel = new THREE.Mesh(new THREE.BoxGeometry(w + 0.22, 0.12, 0.18), frameMat); lintel.position.set(0, h + 0.06, 0); root.add(lintel);
+  const jambL = new THREE.Mesh(new THREE.BoxGeometry(0.12, h + 0.14, 0.24), frameMat); jambL.position.set(-w * 0.5 - 0.06, (h + 0.14) * 0.5, 0.02); root.add(jambL);
+  const jambR = new THREE.Mesh(new THREE.BoxGeometry(0.12, h + 0.14, 0.24), frameMat); jambR.position.set(w * 0.5 + 0.06, (h + 0.14) * 0.5, 0.02); root.add(jambR);
+  const lintel = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, 0.14, 0.24), frameMat); lintel.position.set(0, h + 0.07, 0.02); root.add(lintel);
+  const sill = new THREE.Mesh(new THREE.BoxGeometry(w + 0.20, 0.05, 0.26), makeConcreteMat('#8d867a', [2, 1]));
+  sill.position.set(0, 0.025, 0.04); sill.receiveShadow = true; root.add(sill);
+
+  // RATIONALE (F-010): Real dark interior vestibule recess behind every swing door
+  // so opening the door reveals believable dark interior depth rather than flat exterior wall!
+  if (withRecess) {
+    const voidMat = makeCanvasPBR((ctx, cw, ch) => {
+      const g = ctx.createLinearGradient(0, 0, 0, ch);
+      g.addColorStop(0, '#05070c');
+      g.addColorStop(0.55, interiorTint);
+      g.addColorStop(1, '#121824');
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, cw, ch);
+      // Subtle interior floorboard / hallway depth hint at bottom
+      ctx.fillStyle = 'rgba(255, 222, 168, 0.05)';
+      ctx.fillRect(0, ch * 0.78, cw, ch * 0.22);
+      ctx.strokeStyle = 'rgba(255, 224, 178, 0.08)';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(10, 10, cw - 20, ch - 20);
+    }, { w: 256, h: 512, roughness: 0.96, bumpScale: 0.004 });
+
+    // Sit recess backing strictly at z = -0.02 (just in front of parent house wall face, never z-fighting)
+    // and surround with dark side jamb depth reveals
+    const backVoid = new THREE.Mesh(new THREE.PlaneGeometry(w, h), voidMat);
+    backVoid.name = 'door_interior_recess_void';
+    backVoid.position.set(0, h * 0.5, -0.02);
+    root.add(backVoid);
+
+    const revealMat = makeCanvasPBR((ctx, cw, ch) => {
+      ctx.fillStyle = '#181412'; ctx.fillRect(0, 0, cw, ch);
+      ctx.fillStyle = 'rgba(255,230,190,0.06)'; ctx.fillRect(0, 0, cw * 0.25, ch);
+    }, { w: 64, h: 256, roughness: 0.92, bumpScale: 0.005 });
+    const revL = new THREE.Mesh(new THREE.BoxGeometry(0.05, h, 0.16), revealMat);
+    revL.position.set(-w * 0.5 + 0.025, h * 0.5, 0.05); root.add(revL);
+    const revR = new THREE.Mesh(new THREE.BoxGeometry(0.05, h, 0.16), revealMat);
+    revR.position.set(w * 0.5 - 0.025, h * 0.5, 0.05); root.add(revR);
+    root.userData.hasInteriorRecess = true;
+    root.userData.recessDepth = recessDepth;
+  } else {
+    root.userData.hasInteriorRecess = false;
+  }
 
   const pivot = new THREE.Group();
-  pivot.position.set(-w * 0.5, 0, 0);
-  const leaf = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.10), makeWoodMat(woodHex, 1, 2));
+  pivot.position.set(-w * 0.5, 0, 0.10);
+  const leaf = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.08), makeWoodMat(woodHex, 1, 2));
   leaf.position.set(w * 0.5, h * 0.5, 0);
   leaf.castShadow = true;
   leaf.receiveShadow = true;
   pivot.add(leaf);
+  // Subtle recessed door panels for architectural craft
+  const panelMat = makeWoodMat(woodHex - 0x0c0805, 1, 1);
+  for (const py of [h * 0.28, h * 0.70]) {
+    const pan = new THREE.Mesh(new THREE.BoxGeometry(w * 0.66, h * 0.28, 0.02), panelMat);
+    pan.position.set(w * 0.5, py, 0.045);
+    pivot.add(pan);
+  }
   const knob = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), makeMetalMat(knobHex, 0.3, 0.85));
-  knob.position.set(w - 0.16, 1.18, 0.08);
+  knob.position.set(w - 0.16, 1.18, 0.075);
   pivot.add(knob);
   root.add(pivot);
 
   root.userData.pivot = pivot;
-  root.userData.setOpenAngle = (rad) => { pivot.rotation.y = rad; };
+  root.userData.doorWidth = w;
+  root.userData.doorHeight = h;
+  root.userData.openAngle = 0;
+  root.userData.setOpenAngle = (rad) => {
+    root.userData.openAngle = rad;
+    // RATIONALE (F-010): outward swing (-rad) never slices through interior recess or exterior wall,
+    // and cleanly closes IN FRONT OF a receding actor standing inside the doorway vestibule!
+    pivot.rotation.y = swingOut ? -Math.abs(rad) : rad;
+  };
   return root;
 }
 

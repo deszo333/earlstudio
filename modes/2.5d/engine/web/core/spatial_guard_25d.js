@@ -56,6 +56,8 @@ function shrinkBox(box, margin) {
 export function createSpatialGuard25D() {
   const solids = [];
   const groundedProps = [];
+  const walkableSurfaces = [];
+  const registeredDoors = [];
   const _boxA = new THREE.Box3();
   const _boxB = new THREE.Box3();
   const _tmpV = new THREE.Vector3();
@@ -65,8 +67,14 @@ export function createSpatialGuard25D() {
   const _camDir = new THREE.Vector3();
   const _quat = new THREE.Quaternion();
 
+  const smoothstep = (e0, e1, x) => {
+    const u = Math.max(0, Math.min(1, (x - e0) / Math.max(1e-5, e1 - e0)));
+    return u * u * (3 - 2 * u);
+  };
+
   /**
    * Register a solid 3D prop/furniture/wall so actors cannot slice through it.
+   * Normalizes both { set, margin } and legacy { setName, shrink } option aliases!
    * @param {THREE.Object3D} obj
    * @param {string} name
    * @param {object} [opts]
@@ -80,9 +88,9 @@ export function createSpatialGuard25D() {
     const entry = {
       obj,
       name,
-      set: opts.set || '*',
+      set: opts.set ?? opts.setName ?? '*',
       kind: opts.kind || 'furniture',
-      margin: opts.margin ?? 0.02,
+      margin: opts.margin ?? opts.shrink ?? 0.02,
       minZClearance: opts.minZClearance ?? 0.25, // RATIONALE (F-008): keep 2.5D card >= 0.25m clear of solid edges
       ignoreActors: opts.ignoreActors || null,
     };
@@ -90,9 +98,176 @@ export function createSpatialGuard25D() {
     return entry;
   }
 
+  /**
+   * Register a raised walkable surface (porch slab, step, ramp, platform, stage).
+   * RATIONALE (F-010): prevents sunken ankles/feet inside concrete porches & raised floors.
+   * Pure deterministic heightfield: smoothstep over `rampEdge` avoids vertical popping!
+   */
+  function registerWalkableSurface(obj, name, opts = {}) {
+    if (!obj) return null;
+    obj.userData = obj.userData || {};
+    obj.userData.isWalkableSurface = true;
+    obj.userData.walkableName = name;
+    const entry = {
+      obj,
+      name,
+      set: opts.set ?? opts.setName ?? '*',
+      topYOverride: opts.topY,
+      rampEdge: opts.rampEdge ?? 0.28,
+      padXZ: opts.padXZ ?? 0.02,
+    };
+    walkableSurfaces.push(entry);
+    return entry;
+  }
+
+  function registerDoor(doorObj, name, opts = {}) {
+    if (!doorObj) return null;
+    const entry = {
+      obj: doorObj,
+      name,
+      set: opts.set ?? opts.setName ?? '*',
+    };
+    registeredDoors.push(entry);
+    return entry;
+  }
+
+  /**
+   * Pure deterministic walkable elevation query at world (x, z) — ZERO mutable frame state!
+   * Inside core slab bounds returns exact topY; within `rampEdge` apron smoothly blends
+   * from defaultY -> topY so stepping onto a porch is smooth and parallel-render deterministic.
+   */
+  function getWalkableElevationAt(x, z, activeSet, defaultY = 0) {
+    let bestY = defaultY;
+    let bestCoreTopY = null;
+    let bestSurfaceName = 'ground';
+    const activeSurfs = walkableSurfaces.filter((w) => (w.set === '*' || w.set === activeSet) && isObjectVisibleInTree(w.obj));
+    for (const w of activeSurfs) {
+      w.obj.updateMatrixWorld(true);
+      _boxB.setFromObject(w.obj);
+      if (!Number.isFinite(_boxB.max.y)) continue;
+      const topY = w.topYOverride !== undefined ? w.topYOverride : _boxB.max.y;
+      const minX = _boxB.min.x - w.padXZ;
+      const maxX = _boxB.max.x + w.padXZ;
+      const minZ = _boxB.min.z - w.padXZ;
+      const maxZ = _boxB.max.z + w.padXZ;
+      const dx = Math.max(minX - x, 0, x - maxX);
+      const dz = Math.max(minZ - z, 0, z - maxZ);
+      const distOut = Math.hypot(dx, dz);
+      if (distOut <= 1e-4) {
+        if (topY > bestY) {
+          bestY = topY;
+          bestSurfaceName = w.name;
+        }
+        if (bestCoreTopY === null || topY > bestCoreTopY) bestCoreTopY = topY;
+      } else if (w.rampEdge > 0 && distOut < w.rampEdge) {
+        const blend = 1 - smoothstep(0, w.rampEdge, distOut);
+        const rampY = defaultY + (topY - defaultY) * blend;
+        if (rampY > bestY) {
+          bestY = rampY;
+          bestSurfaceName = `${w.name}_step`;
+        }
+      }
+    }
+    return { y: bestY, coreTopY: bestCoreTopY, surfaceName: bestSurfaceName };
+  }
+
+  /**
+   * Automatically snap a 2.5D actor's feet flush onto the highest walkable surface under (x, z).
+   */
+  function snapActorToSupport(actor, activeSet, { defaultY = 0, swayY = 0 } = {}) {
+    if (!actor) return defaultY;
+    const res = getWalkableElevationAt(actor.position.x, actor.position.z, activeSet, defaultY);
+    actor.position.y = res.y + swayY;
+    actor.updateMatrixWorld(true);
+    return res.y;
+  }
+
+  /**
+   * Automatically snap a 3D prop (e.g. porch table, flowerpot) onto the highest walkable surface under (x, z).
+   */
+  function snapPropToSupport(prop, activeSet, { defaultY = 0 } = {}) {
+    if (!prop) return defaultY;
+    const res = getWalkableElevationAt(prop.position.x, prop.position.z, activeSet, defaultY);
+    snapToFloor(prop, res.y);
+    return res.y;
+  }
+
+  /**
+   * Pure deterministic doorway exit choreographer (100% function of u in [0, 1]).
+   * Guides actor cleanly to threshold, pivots open/closed door leaf, clips cutout cleanly
+   * inside the exact doorway jamb width via Three.js clippingPlanes, and fades into dark recess.
+   */
+  function applyDoorwayExit(actor, door, u, opts = {}) {
+    if (!actor || !door) return;
+    const tU = Math.max(0, Math.min(1, u));
+    door.updateMatrixWorld(true);
+    const doorW = door.userData?.doorWidth ?? 1.40;
+    const doorPos = new THREE.Vector3();
+    door.getWorldPosition(doorPos);
+
+    const startPos = opts.startPos || [actor.position.x, actor.position.y, actor.position.z];
+    const thresholdZ = doorPos.z + (opts.thresholdOffsetZ ?? 0.55);
+    // Sit actor at doorPos.z + 0.03: strictly in front of dark interior recess (-0.02)
+    // and strictly behind closed door leaf (+0.10) so the door physically shuts in front of them!
+    const insideZ = doorPos.z + (opts.insideOffsetZ ?? 0.03);
+    const openMax = opts.openAngle ?? 0.78;
+    const enterStart = opts.enterStart ?? 0.52;
+    const closeStart = opts.closeStart ?? 0.76;
+
+    // 1. Two-phase path: walk cleanly to doorway threshold X, then step straight inside recess
+    let px;
+    let pz;
+    if (tU < enterStart) {
+      const k = smoothstep(0, enterStart, tU);
+      px = startPos[0] + (doorPos.x - startPos[0]) * k;
+      pz = startPos[2] + (thresholdZ - startPos[2]) * k;
+    } else {
+      const k = smoothstep(enterStart, 0.90, tU);
+      px = doorPos.x;
+      pz = thresholdZ + (insideZ - thresholdZ) * k;
+    }
+    actor.position.x = px;
+    actor.position.z = pz;
+
+    // 2. Door leaf smoothly opens to receive actor, then shuts silently behind them
+    if (typeof door.userData?.setOpenAngle === 'function') {
+      let angle;
+      if (tU < enterStart) {
+        angle = (opts.initialAngle ?? openMax) + (openMax - (opts.initialAngle ?? openMax)) * smoothstep(0, enterStart, tU);
+      } else if (tU < closeStart) {
+        angle = openMax;
+      } else {
+        angle = openMax * (1 - smoothstep(closeStart, 0.98, tU));
+      }
+      door.userData.setOpenAngle(angle);
+    }
+
+    // 3. Hardware aperture clipping + darkening inside interior void (zero exterior wall bleed!)
+    const cardMat = actor.userData?.card?.material;
+    if (cardMat) {
+      if (tU >= enterStart) {
+        const halfAp = doorW * 0.49;
+        cardMat.clippingPlanes = [
+          new THREE.Plane(new THREE.Vector3(1, 0, 0), -(doorPos.x - halfAp)),
+          new THREE.Plane(new THREE.Vector3(-1, 0, 0), doorPos.x + halfAp),
+        ];
+        const fade = 1 - smoothstep(enterStart + 0.08, 0.88, tU);
+        const shade = Math.max(0.08, fade);
+        cardMat.color.setRGB(shade, shade, shade * 1.05);
+        actor.visible = tU < 0.88;
+      } else {
+        cardMat.clippingPlanes = [];
+      }
+    }
+    actor.updateMatrixWorld(true);
+  }
+
   function clearSolidsForSet(setName) {
     for (let i = solids.length - 1; i >= 0; i--) {
       if (solids[i].set === setName) solids.splice(i, 1);
+    }
+    for (let i = walkableSurfaces.length - 1; i >= 0; i--) {
+      if (walkableSurfaces[i].set === setName) walkableSurfaces.splice(i, 1);
     }
   }
 
@@ -101,7 +276,7 @@ export function createSpatialGuard25D() {
     const entry = {
       obj,
       name,
-      set: opts.set || '*',
+      set: opts.set ?? opts.setName ?? '*',
       supportObj,
       floorY: opts.floorY ?? 0,
       tolerance: opts.tolerance ?? 0.06,
@@ -417,35 +592,144 @@ export function createSpatialGuard25D() {
     return mismatches;
   }
 
+  /**
+   * Hard F-010 check: detects any visible actor whose feet sink > maxSink below a walkable surface.
+   */
+  function checkActorSunken(actorMap, activeSet, opts = {}) {
+    const maxSink = opts.maxSink ?? 0.04;
+    const violations = [];
+    for (const [aid, actor] of Object.entries(actorMap)) {
+      if (!actor || !isObjectVisibleInTree(actor)) continue;
+      actor.updateMatrixWorld(true);
+      const footPos = typeof actor.userData?.getFootWorldPos === 'function'
+        ? actor.userData.getFootWorldPos(_worldPos)
+        : actor.getWorldPosition(_worldPos);
+      const res = getWalkableElevationAt(footPos.x, footPos.z, activeSet, 0);
+      if (res.coreTopY !== null) {
+        const sink = res.coreTopY - footPos.y;
+        if (sink > maxSink) {
+          violations.push({
+            actorId: aid,
+            surfaceName: res.surfaceName,
+            footY: Number(footPos.y.toFixed(3)),
+            surfaceTopY: Number(res.coreTopY.toFixed(3)),
+            sinkDepthM: Number(sink.toFixed(3)),
+          });
+        }
+      }
+    }
+    return violations;
+  }
+
+  /**
+   * Camera-space NDC head-box occlusion check (prevents false positives from world-space proximity!).
+   * Flags when a moving/walking actor passes directly behind another visible actor's head box.
+   */
+  function checkCameraSpaceWalkerOcclusions(actorMap, camera, opts = {}) {
+    const movingSet = new Set(opts.movingActorIds || []);
+    if (!movingSet.size || !camera) return [];
+    const list = Object.entries(actorMap).filter(([, m]) => m && isObjectVisibleInTree(m));
+    const heads = list.map(([id, a]) => {
+      const dims = typeof a.userData?.getActorDimensions === 'function'
+        ? a.userData.getActorDimensions()
+        : { height: 2.75 };
+      const headW = new THREE.Vector3(
+        a.position.x,
+        a.position.y + dims.height * 0.72 * Math.abs(a.scale?.y ?? 1),
+        a.position.z,
+      );
+      const camDist = camera.position.distanceTo(headW);
+      headW.project(camera);
+      return { id, ndcX: headW.x, ndcY: headW.y, ndcZ: headW.z, camDist };
+    });
+    const warnings = [];
+    for (const w of heads) {
+      if (!movingSet.has(w.id)) continue;
+      for (const fg of heads) {
+        if (fg.id === w.id) continue;
+        // Walker is behind foreground actor in camera depth AND head boxes overlap in screen space
+        if (w.camDist > fg.camDist + 0.25) {
+          const dx = Math.abs(w.ndcX - fg.ndcX);
+          const dy = Math.abs(w.ndcY - fg.ndcY);
+          if (dx < 0.22 && dy < 0.26) {
+            warnings.push({
+              walkerId: w.id,
+              occluderId: fg.id,
+              ndcDx: Number(dx.toFixed(3)),
+              ndcDy: Number(dy.toFixed(3)),
+            });
+          }
+        }
+      }
+    }
+    return warnings;
+  }
+
+  /**
+   * Verify every registered swing door that is currently open has a real dark interior recess!
+   */
+  function checkDoorRecesses(activeSet) {
+    const violations = [];
+    const activeDoors = registeredDoors.filter((d) => (d.set === '*' || d.set === activeSet) && isObjectVisibleInTree(d.obj));
+    for (const d of activeDoors) {
+      const openAngle = Math.abs(d.obj.userData?.openAngle ?? d.obj.userData?.pivot?.rotation?.y ?? 0);
+      if (openAngle > 0.05 && !d.obj.userData?.hasInteriorRecess) {
+        violations.push({
+          doorName: d.name,
+          openAngleRad: Number(openAngle.toFixed(2)),
+          reason: 'missing_interior_recess',
+        });
+      }
+    }
+    return violations;
+  }
+
   function auditScene(actorMap, camera, activeSet, opts = {}) {
     const activeSolidsCount = solids.filter((s) => (s.set === '*' || s.set === activeSet) && isObjectVisibleInTree(s.obj)).length;
+    const activeWalkablesCount = walkableSurfaces.filter((w) => (w.set === '*' || w.set === activeSet) && isObjectVisibleInTree(w.obj)).length;
     const solidCollisions = checkCollisions(actorMap, activeSet, opts);
     const actorOverlaps = checkActorOverlaps(actorMap, opts);
     const faceHidden = checkFaceVisibility(actorMap, camera, opts);
     const propFloating = checkPropGrounding(activeSet, opts.t ?? 0);
     const hairGenderMismatches = checkHairGenderSanity(actorMap);
+    const actorSunken = checkActorSunken(actorMap, activeSet, opts);
+    const walkerOcclusions = checkCameraSpaceWalkerOcclusions(actorMap, camera, opts);
+    const doorNoRecess = checkDoorRecesses(activeSet);
     return {
       solidGuardActive: true,
       registeredSolidsCount: solids.length,
       activeSolidsCount,
+      registeredWalkablesCount: walkableSurfaces.length,
+      activeWalkablesCount,
       solidCollisions,
       actorOverlaps,
       faceHidden,
       propFloating,
       hairGenderMismatches,
+      actorSunken,
+      walkerOcclusions,
+      doorNoRecess,
       ok:
         solidCollisions.length === 0 &&
         actorOverlaps.length === 0 &&
         faceHidden.length === 0 &&
         propFloating.length === 0 &&
-        hairGenderMismatches.length === 0,
+        hairGenderMismatches.length === 0 &&
+        actorSunken.length === 0 &&
+        doorNoRecess.length === 0,
     };
   }
 
   return {
     registerSolid,
+    registerWalkableSurface,
+    registerDoor,
     clearSolidsForSet,
     registerGroundedProp,
+    getWalkableElevationAt,
+    snapActorToSupport,
+    snapPropToSupport,
+    applyDoorwayExit,
     snapToFloor,
     placeOnTop,
     attachToActorHand,
@@ -456,7 +740,11 @@ export function createSpatialGuard25D() {
     checkFaceVisibility,
     checkPropGrounding,
     checkHairGenderSanity,
+    checkActorSunken,
+    checkCameraSpaceWalkerOcclusions,
+    checkDoorRecesses,
     auditScene,
     getSolidsCount: () => solids.length,
+    getWalkablesCount: () => walkableSurfaces.length,
   };
 }

@@ -274,6 +274,31 @@ def audit_report(report: dict[str, Any], episode_data: dict[str, Any] | None = N
                     f"HAIR_GENDER_MISMATCH[{ph}]: {hm.get('actorId')} uses '{hm.get('hairStyle')}' "
                     f"(expected={hm.get('expectedGender')}, actual={hm.get('actualGender')})"
                 )
+            for sk in sa.get("actorSunken", []):
+                shot_errs.append(
+                    f"ACTOR_SUNKEN[{ph}]: {sk.get('actorId')} feet at y={sk.get('footY')}m sink "
+                    f"{sk.get('sinkDepthM')}m inside {sk.get('surfaceName')} (topY={sk.get('surfaceTopY')}m)"
+                )
+            for dr in sa.get("doorNoRecess", []):
+                shot_errs.append(
+                    f"DOOR_NO_RECESS[{ph}]: open door '{dr.get('doorName')}' "
+                    f"(angle={dr.get('openAngleRad')}rad) lacks dark interior recess"
+                )
+            for wo in sa.get("walkerOcclusions", []):
+                warnings.append(
+                    f"{sid} ({sset}): ACTOR_OCCLUDING_WALKER[{ph}]: moving '{wo.get('walkerId')}' "
+                    f"passes behind '{wo.get('occluderId')}' head box (ndcDx={wo.get('ndcDx')}, ndcDy={wo.get('ndcDy')})"
+                )
+
+        # Optional dusk/night luminance & contrast floor-and-ceiling check (F-010)
+        luma = mid.get("luminanceCheck")
+        if isinstance(luma, dict) and luma.get("checked"):
+            mean_l = float(luma.get("meanLuma", 50))
+            std_l = float(luma.get("stdLuma", 30))
+            if mean_l < 12.0:
+                shot_errs.append(f"CRUSHED_BLACK_FRAME: meanLuma={mean_l:.1f}<12.0 (add E3 bounce fill)")
+            elif std_l < 10.0:
+                warnings.append(f"{sid} ({sset}): LOW_CONTRAST_WASH: stdLuma={std_l:.1f}<10.0")
 
         # 2.5D portrait/prop detail gate (F-001: forbid primitive stand-ins for pictured people)
         for pp in mid.get("portraitPropAudit", []) or []:
