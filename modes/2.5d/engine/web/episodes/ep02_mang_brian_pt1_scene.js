@@ -14,6 +14,8 @@
  */
 import * as THREE from '../../../../../engine/web/vendor/three.module.js';
 import { buildLocked25DPerson } from '../core/cutout_people_locked.js';
+import { createSpatialGuard25D } from '../core/spatial_guard_25d.js';
+import { applyCameraMotion, checkHeadClearance } from '../core/camera_25d.js';
 import { MANG_BRIAN_CAST } from './ep02_mang_brian_cast.js';
 import {
   buildBackyardFenceSet,
@@ -95,6 +97,29 @@ const sets = {
 for (const s of Object.values(sets)) {
   s.visible = false;
   scene.add(s);
+}
+
+// ============================================================================
+// REAL 2.5D SPATIAL COLLISION & GROUNDING GUARD (F-008 PERMANENT FIX!)
+// ============================================================================
+const spatialGuard = createSpatialGuard25D();
+for (const [setName, setObj] of Object.entries(sets)) {
+  for (const s of setObj.userData.solids || []) {
+    spatialGuard.registerSolid(s.obj, s.name, {
+      set: setName,
+      kind: s.kind || 'furniture',
+      margin: s.margin ?? 0.02,
+      minZClearance: s.minZClearance ?? 0.25,
+      surfaceY: s.surfaceY,
+    });
+  }
+  for (const gp of setObj.userData.groundedProps || []) {
+    spatialGuard.registerGroundedProp(gp.obj, gp.name, gp.supportObj || null, {
+      set: setName,
+      floorY: gp.floorY ?? 0,
+      tolerance: gp.tolerance ?? 0.06,
+    });
+  }
 }
 
 // ============================================================================
@@ -268,17 +293,13 @@ window.setFrame = (t, skipRender = false) => {
   const activeSet = sets[sh.set];
   applySetLighting(sh.set, sh.moodShift || 0);
 
-  // Set-specific animated hero props
+  // Set-specific animated hero props (ball roll & live drops updated before actor attach)
   if (sh.set === 'brian_lawn') {
-    if (activeSet.userData.waterGrp) {
-      activeSet.userData.waterGrp.visible = Boolean(sh.showWatering);
-    }
-    if (activeSet.userData.dropsGrp) {
-      activeSet.userData.dropsGrp.visible = Boolean(sh.showWatering);
-    }
     if (activeSet.userData.ball) {
       const [bx0, bx1] = sh.ballX || [1.85, 1.85];
+      const bz = sh.ballZ ?? -0.82;
       activeSet.userData.ball.position.x = lerp(bx0, bx1, u);
+      activeSet.userData.ball.position.z = bz;
       activeSet.userData.ball.rotation.z = -(lerp(bx0, bx1, u) - bx0) * 5.2;
     }
   }
@@ -286,21 +307,8 @@ window.setFrame = (t, skipRender = false) => {
     activeSet.userData.updateAmbient(t, rawU);
   }
 
-  // Camera smooth parallax interpolation (supports canonical cam_from/cam_to!)
-  const cf = sh.cam_from?.pos || [0, 1.85, 5.2];
-  const ct = sh.cam_to?.pos || cf;
-  const lf = sh.cam_from?.look || [0, 1.55, -1.8];
-  const lt = sh.cam_to?.look || lf;
-  camera.fov = sh.cam_from?.fov || 48;
-  camera.position.set(lerp(cf[0], ct[0], u), lerp(cf[1], ct[1], u), lerp(cf[2], ct[2], u));
-  camera.lookAt(lerp(lf[0], lt[0], u), lerp(lf[1], lt[1], u), lerp(lf[2], lt[2], u));
-  // Impact punch shake strictly <= 0.30s (DP-013)
-  if (sh.impactPunch && rawU < 0.12) {
-    const k = (1 - rawU / 0.12) * 0.065;
-    camera.position.x += Math.sin(t * 70) * k;
-    camera.position.y += Math.cos(t * 62) * k * 0.7;
-  }
-  camera.updateProjectionMatrix();
+  // Camera smooth parallax interpolation via reusable camera_25d helper (maxYaw <= 28deg, impact <= 0.35s)
+  applyCameraMotion(camera, sh, rawU, u, t, { maxYawDeg: 28 });
 
   // Hide all actors, then position & animate only active actors
   for (const a of Object.values(actors)) a.visible = false;
@@ -337,6 +345,8 @@ window.setFrame = (t, skipRender = false) => {
     const poseState = {
       expr,
       pose: poseName,
+      handL: cfg.handL,
+      handR: cfg.handR,
       talk,
       blink,
       lookX,
@@ -352,6 +362,16 @@ window.setFrame = (t, skipRender = false) => {
       lookX: +lookX.toFixed(2),
       t: +(t % 10).toFixed(2),
     };
+  }
+
+  // Attach watering can directly to Brian's animated right hand (NEVER floating world coords — F-008!)
+  if (sh.set === 'brian_lawn' && activeSet.userData.waterGrp) {
+    const showW = Boolean(sh.showWatering);
+    activeSet.userData.waterGrp.visible = showW;
+    if (activeSet.userData.dropsGrp) activeSet.userData.dropsGrp.visible = showW;
+    if (showW && actors.brian?.visible) {
+      spatialGuard.attachToActorHand(actors.brian, 'right', activeSet.userData.waterGrp, [0.10, -0.02, 0.12], [0, 0, -0.14]);
+    }
   }
 
   // Overlays: Part 1 title pill (opening 3.2s) + Part 2 cliffhanger card (S14)
@@ -402,51 +422,26 @@ window.__qaInspectScene = (t) => {
     });
   }
 
-  // Project visible 2.5D actors into NDC using exact qa_env_audit.py contract
+  // Project visible 2.5D actors into NDC using reusable camera_25d helper
   const actorNdc = [];
-  const visibleActors = [];
-  const tmpBox = new THREE.Box3();
-  for (const [k, a] of Object.entries(actors)) {
-    if (!a.visible) continue;
-    visibleActors.push([k, a]);
-    const card = a.userData.card;
-    if (card?.material?.roughness < 0.85) rigRoughnessViolations.push(`${k}:${card.material.roughness}`);
-    const headPos = new THREE.Vector3(a.position.x, a.position.y + 1.85 * a.scale.y, a.position.z);
-    headPos.project(camera);
-    tmpBox.setFromObject(a);
-    const minP = tmpBox.min.clone().project(camera);
-    const maxP = tmpBox.max.clone().project(camera);
-    const minX = Math.min(minP.x, maxP.x);
-    const maxX = Math.max(minP.x, maxP.x);
-    const headScreenYPct = Math.round(((1 - headPos.y) * 0.5) * 100);
-    // Count actor card shadows too so cast stats are accurate
-    if (card?.castShadow) meshesCasting++;
-    actorNdc.push({
-      id: k,
-      headX: +headPos.x.toFixed(3),
-      headZ: +headPos.z.toFixed(3),
-      minX: +minX.toFixed(3),
-      maxX: +maxX.toFixed(3),
-      headScreenYPct,
-      inFrustum: Math.abs(headPos.x) <= 0.96 && headPos.z > 0 && headPos.z <= 1.0,
-      overlapsSubtitleBand: headScreenYPct >= 66 && headScreenYPct <= 80 && !sh.finalCard,
+  const portraitPropAudit = [];
+  if (activeSet) {
+    activeSet.traverse((obj) => {
+      if (obj.userData?.portraitProp) {
+        portraitPropAudit.push({ name: obj.name || 'portrait', ...obj.userData.portraitProp });
+      }
     });
   }
-
-  // 2.5D Z-plane & spacing audit (no slicing / z-fighting!)
-  const actorOverlaps = [];
-  for (let i = 0; i < visibleActors.length; i++) {
-    for (let j = i + 1; j < visibleActors.length; j++) {
-      const [na, a] = visibleActors[i];
-      const [nb, b] = visibleActors[j];
-      const dx = Math.abs(a.position.x - b.position.x);
-      const dz = Math.abs(a.position.z - b.position.z);
-      const dist = Math.hypot(dx, dz);
-      if (dx < 0.75 && dz < 0.20) {
-        actorOverlaps.push({ actorA: na, actorB: nb, centerDist: +dist.toFixed(2), minAllowed: 0.75 });
-      }
-    }
+  for (const [k, a] of Object.entries(actors)) {
+    if (!a.visible) continue;
+    const card = a.userData.card;
+    if (card?.material?.roughness < 0.85) rigRoughnessViolations.push(`${k}:${card.material.roughness}`);
+    if (card?.castShadow) meshesCasting++;
+    actorNdc.push({ id: k, ...checkHeadClearance(a, camera, { finalCard: Boolean(sh.finalCard) }) });
   }
+
+  // Real 2.5D Spatial Guard Audit (NO hardcoded empty stubs — F-008!)
+  const spatialAudit = spatialGuard.auditScene(actors, camera, sh.set, { t });
 
   return {
     shotId: sh.id,
@@ -464,12 +459,8 @@ window.__qaInspectScene = (t) => {
       meshesReceiving,
     },
     actorNdc,
-    spatialAudit: {
-      solidCollisions: [],
-      actorOverlaps,
-      faceHidden: [],
-      propFloating: [],
-    },
+    portraitPropAudit,
+    spatialAudit,
     motionFingerprint: {
       background: {
         tBucket: +t.toFixed(2),

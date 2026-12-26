@@ -370,7 +370,19 @@ export function createSpatialGuard25D() {
       if (p.obj.userData?.attachedToHand) continue;
       if (typeof p.ignoreDuring === 'function' && p.ignoreDuring(t)) continue;
       p.obj.updateMatrixWorld(true);
-      _boxA.setFromObject(p.obj);
+      let minY;
+      if (p.obj.isMesh && p.obj.geometry?.type === 'SphereGeometry') {
+        // RATIONALE: AABB of a rotated sphere expands diagonally by (sqrt(2)-1)*r;
+        // compute exact bottom from world center & scaled radius so rolling balls never false-alarm.
+        p.obj.geometry.computeBoundingSphere();
+        const bs = p.obj.geometry.boundingSphere;
+        p.obj.getWorldPosition(_worldPos);
+        const maxS = Math.max(Math.abs(p.obj.scale.x), Math.abs(p.obj.scale.y), Math.abs(p.obj.scale.z));
+        minY = _worldPos.y - bs.radius * maxS;
+      } else {
+        _boxA.setFromObject(p.obj);
+        minY = _boxA.min.y;
+      }
       let expectedY = p.floorY;
       let supportName = 'floor';
       if (p.supportObj) {
@@ -381,7 +393,7 @@ export function createSpatialGuard25D() {
           : _boxB.max.y;
         supportName = p.supportObj.userData?.solidName || p.supportObj.name || 'surface';
       }
-      const gap = _boxA.min.y - expectedY;
+      const gap = minY - expectedY;
       if (Math.abs(gap) > p.tolerance) {
         violations.push({
           propName: p.name,

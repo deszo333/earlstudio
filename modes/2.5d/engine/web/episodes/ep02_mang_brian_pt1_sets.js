@@ -17,7 +17,6 @@ import { RoundedBoxGeometry } from '../../../../../engine/web/vendor/RoundedBoxG
 import {
   enableSetShadows,
   makeAcousticCeilingMat,
-  makeAsphaltMat,
   makeFabricMat,
   makeMetalMat,
   makePlasterMat,
@@ -27,6 +26,8 @@ import {
 } from '../../../../../engine/web/core/pbr_textures.js';
 import { buildAmbientMotes, buildSteamSystem, buildStoryClock } from '../../../../../engine/web/core/story_fx.js';
 import { drawLocked25DPortrait } from '../core/cutout_people_locked.js';
+import { makeSubtleAsphaltMat } from '../core/env_25d_helpers.js';
+import { buildWateringCan } from '../core/props_25d_kit.js';
 import { MANG_BRIAN_CAST } from './ep02_mang_brian_cast.js';
 
 // Shared guaranteed-PBR CanvasTexture builder (always attaches both map AND bumpMap!)
@@ -63,6 +64,7 @@ function makeCanvasPBR(drawFn, {
 function buildRealFamilyPhotoFrame(w = 0.62, h = 0.48, tiltX = 0, titleText = '') {
   const grp = new THREE.Group();
   grp.name = 'real_family_photo_frame';
+  grp.userData.portraitProp = { usesLockedCutout: true, subjectCount: 3 };
   const frameWood = makeWoodMat(0x4b2f1d, 1.5, 1.5);
   const back = new THREE.Mesh(new RoundedBoxGeometry(w + 0.09, h + 0.09, 0.055, 2, 0.012), frameWood);
   back.name = 'photo_frame_border';
@@ -429,8 +431,8 @@ export function buildSunnyStreetSet() {
     birds.push(b);
   }
 
-  // Ground: Asphalt street + curb + grass lawn + walkway
-  const street = new THREE.Mesh(new THREE.PlaneGeometry(24, 4.2), makeAsphaltMat(3, 1));
+  // Ground: Subtle muted neighborhood asphalt street (no garish yellow stripes — F-008!) + curb + grass lawn + walkway
+  const street = new THREE.Mesh(new THREE.PlaneGeometry(24, 4.2), makeSubtleAsphaltMat(3, 1));
   street.rotation.x = -Math.PI / 2; street.position.set(0, 0, 2.65); street.receiveShadow = true; street.name = 'asphalt_street'; g.add(street);
 
   const curb = new THREE.Mesh(new THREE.BoxGeometry(24, 0.16, 0.34), makeConcreteMat('#c4beb2', [8, 1]));
@@ -522,6 +524,16 @@ export function buildSunnyStreetSet() {
   g.add(motes);
 
   enableSetShadows(g);
+  g.userData.solids = [
+    { obj: houseBody, name: 'new_house_wall', kind: 'wall_backdrop', minZClearance: 0.25 },
+    { obj: box1, name: 'moving_box_fragile', kind: 'furniture', minZClearance: 0.25 },
+    { obj: box2, name: 'moving_box_toys', kind: 'furniture', minZClearance: 0.25 },
+    { obj: box3, name: 'moving_box_libro', kind: 'furniture', minZClearance: 0.25 },
+    { obj: sideFence, name: 'side_fence', kind: 'fence', minZClearance: 0.25 },
+  ];
+  g.userData.groundedProps = [
+    { obj: porchPhoto, name: 'porch_family_photo', supportObj: box3, tolerance: 0.08 },
+  ];
   g.userData.updateAmbient = (t, rawU) => {
     sky.position.x = Math.sin(t * 0.08) * 0.35;
     birds.forEach((b, i) => {
@@ -551,7 +563,7 @@ export function buildBrianLawnSet() {
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(34, 18), makeSkyMat('#5c96cc', '#b8cde0', '#f7dfb8', { clouds: true, sunPos: [0.22, 0.36], emissive: 0x554433, ei: 0.38 }));
   sky.position.set(0, 6.2, -10.5); sky.userData.isPracticalLight = true; g.add(sky);
 
-  const street = new THREE.Mesh(new THREE.PlaneGeometry(24, 5.0), makeAsphaltMat(6, 2));
+  const street = new THREE.Mesh(new THREE.PlaneGeometry(24, 5.0), makeSubtleAsphaltMat(6, 2));
   street.rotation.x = -Math.PI / 2; street.position.set(0, 0, 2.3); street.receiveShadow = true; g.add(street);
   const curb = new THREE.Mesh(new THREE.BoxGeometry(24, 0.16, 0.34), makeConcreteMat('#c2bbb0', [8, 1]));
   curb.position.set(0, 0.08, -0.20); g.add(curb);
@@ -602,9 +614,11 @@ export function buildBrianLawnSet() {
     }
   }, { w: 128, h: 128, roughness: 0.96, bumpScale: 0.03 });
 
+  const pots = [];
   for (const [px, pz, fc] of [[-1.75, -1.65, '#f59e0b'], [-1.10, -1.72, '#e11d48'], [-0.52, -1.62, '#fbbf24']]) {
     const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.17, 0.34, 12), potMat);
     pot.position.set(px, 0.17, pz); pot.castShadow = true; g.add(pot);
+    pots.push(pot);
     const soil = new THREE.Mesh(new THREE.CircleGeometry(0.22, 12), soilMat);
     soil.rotation.x = -Math.PI / 2; soil.position.set(px, 0.342, pz); g.add(soil);
     const fl = makeShrubOrPlant(0.45, fc); fl.position.set(px, 0.32, pz); g.add(fl);
@@ -618,42 +632,27 @@ export function buildBrianLawnSet() {
   const hoseCoil = new THREE.Mesh(new THREE.TorusGeometry(0.28, 0.045, 8, 24), hoseMat);
   hoseCoil.rotation.x = Math.PI / 2; hoseCoil.position.set(-2.15, 0.055, -2.05); g.add(hoseCoil);
 
-  // Live galvanized watering can + arcing animated water droplets!
-  const waterGrp = new THREE.Group();
-  const canBody = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.16, 0.30, 14), makeMetalMat(0x9fb0c2, 0.35, 0.78));
-  canBody.rotation.z = -0.58; canBody.castShadow = true; waterGrp.add(canBody);
-  const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.045, 0.34, 10), makeMetalMat(0x9fb0c2, 0.35, 0.78));
-  spout.position.set(0.18, -0.02, 0); spout.rotation.z = -1.1; waterGrp.add(spout);
+  // Live galvanized watering can w/ brass rose + drops parented INSIDE waterGrp (F-007/F-008!)
+  const waterGrp = buildWateringCan({ metalHex: 0xc6d4e2, roseHex: 0xd9a84e, withDrops: true });
   waterGrp.position.set(-1.12, 0.96, -1.62);
   g.add(waterGrp);
+  const dropsGrp = waterGrp.userData.dropsGrp;
 
-  const dropMat = makeCanvasPBR((ctx, w, h) => {
-    const dg = ctx.createRadialGradient(w * 0.5, h * 0.5, 2, w * 0.5, h * 0.5, w * 0.45);
-    dg.addColorStop(0, 'rgba(230,248,255,0.95)');
-    dg.addColorStop(1, 'rgba(120,198,245,0.2)');
-    ctx.fillStyle = dg; ctx.fillRect(0, 0, w, h);
-  }, { w: 64, h: 64, roughness: 0.15, emissive: 0x93d5f7, emissiveIntensity: 0.45, transparent: true, opacity: 0.9 });
-  const dropsGrp = new THREE.Group();
-  dropsGrp.name = 'watering_drops_group';
-  const drops = [];
-  for (let i = 0; i < 12; i++) {
-    const d = new THREE.Mesh(new THREE.SphereGeometry(0.028, 6, 6), dropMat);
-    d.userData.isPracticalLight = true;
-    dropsGrp.add(d);
-    drops.push(d);
-  }
-  g.add(dropsGrp);
-
-  // HERO PROP (S05): Porch wooden table + woven runner + CAREFULLY WRAPPED GIFT BOX!
+  // HERO PROP (S05): Porch wooden table + subtle wooden apron (prevents peeking feet F-008!) + woven runner + WRAPPED GIFT BOX!
   const giftTableGrp = new THREE.Group();
   giftTableGrp.position.set(1.08, 0, -1.22);
   const tWood = makeWoodMat(0x6b442a, 1.5, 1.5);
   const tTop = new THREE.Mesh(new RoundedBoxGeometry(1.18, 0.08, 0.78, 2, 0.02), tWood);
   tTop.position.y = 0.88; tTop.castShadow = true; tTop.receiveShadow = true; giftTableGrp.add(tTop);
+  const apron = new THREE.Mesh(new THREE.BoxGeometry(1.02, 0.30, 0.62), makeWoodMat(0x563520, 1.5, 1));
+  apron.position.y = 0.69; apron.castShadow = true; apron.receiveShadow = true; giftTableGrp.add(apron);
+  const lowShelf = new THREE.Mesh(new THREE.BoxGeometry(0.98, 0.05, 0.58), makeWoodMat(0x5b3822, 1.5, 1));
+  lowShelf.position.y = 0.24; lowShelf.castShadow = true; lowShelf.receiveShadow = true; giftTableGrp.add(lowShelf);
   for (const [lx, lz] of [[-0.48, -0.30], [0.48, -0.30], [-0.48, 0.30], [0.48, 0.30]]) {
     const leg = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.86, 0.08), tWood);
     leg.position.set(lx, 0.43, lz); leg.castShadow = true; giftTableGrp.add(leg);
   }
+  giftTableGrp.userData.surfaceY = 0.935;
   const runnerMat = makeFabricMat(0xdfd3be, 0xb8a388, 2, 2);
   const runner = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.014, 0.46), runnerMat);
   runner.position.y = 0.928; runner.receiveShadow = true; giftTableGrp.add(runner);
@@ -710,17 +709,20 @@ export function buildBrianLawnSet() {
   g.userData.dropsGrp = dropsGrp;
   g.userData.giftTableGrp = giftTableGrp;
   g.userData.ball = ball;
+  g.userData.solids = [
+    { obj: brianWall, name: 'brian_house_wall', kind: 'wall_backdrop', minZClearance: 0.25 },
+    { obj: giftTableGrp, name: 'gift_table', kind: 'furniture', minZClearance: 0.25, surfaceY: 0.935 },
+    { obj: mailboxPost, name: 'mailbox_post', kind: 'prop', minZClearance: 0.25 },
+    { obj: ball, name: 'kids_ball', kind: 'prop', minZClearance: 0.20 },
+    ...pots.map((p, idx) => ({ obj: p, name: `flowerpot_${idx + 1}`, kind: 'prop', minZClearance: 0.14 })),
+  ];
+  g.userData.groundedProps = [
+    { obj: giftGrp, name: 'wrapped_gift_box', supportObj: giftTableGrp, tolerance: 0.08 },
+    { obj: ball, name: 'kids_ball', floorY: 0, tolerance: 0.04 },
+  ];
   g.userData.updateAmbient = (t, rawU) => {
     sky.position.x = Math.sin(t * 0.07) * 0.30;
-    waterGrp.rotation.z = Math.sin(t * 3.1) * 0.05;
-    drops.forEach((d, i) => {
-      const ph = (t * 2.2 + i / drops.length) % 1;
-      const sx = waterGrp.position.x + 0.32;
-      const sy = waterGrp.position.y - 0.05;
-      d.position.set(sx + ph * 0.42 - Math.sin(i) * 0.04, sy - ph * ph * 1.12 + 0.10 * ph, waterGrp.position.z + Math.cos(i * 2.1) * 0.07);
-      const sc = 0.7 + ph * 0.5;
-      d.scale.set(sc, sc * 1.4, sc);
-    });
+    waterGrp.userData.updateDrops(t);
     tag.rotation.z = -0.18 + Math.sin(t * 2.3) * 0.06;
     laceWin.userData.curtains[0].rotation.z = Math.sin(t * 1.15) * 0.028;
     laceWin.userData.curtains[1].rotation.z = Math.sin(t * 1.35 + 1.0) * 0.028;
@@ -741,7 +743,7 @@ export function buildPaulFenceSet() {
   const sky = new THREE.Mesh(new THREE.PlaneGeometry(34, 18), makeSkyMat('#182442', '#5b3f58', '#d97f45', { clouds: true, stars: true, sunPos: [0.16, 0.72], emissive: 0x3b2638, ei: 0.45 }));
   sky.position.set(0, 6.2, -10.5); sky.userData.isPracticalLight = true; g.add(sky);
 
-  const street = new THREE.Mesh(new THREE.PlaneGeometry(24, 5.2), makeAsphaltMat(6, 2));
+  const street = new THREE.Mesh(new THREE.PlaneGeometry(24, 5.2), makeSubtleAsphaltMat(6, 2, '#34363c'));
   street.rotation.x = -Math.PI / 2; street.position.set(0, 0, 2.2); street.receiveShadow = true; g.add(street);
   const lawn = new THREE.Mesh(new THREE.PlaneGeometry(24, 10.5), makeGrassMat('#39562e', '#24381c', '#527340', [6, 4]));
   lawn.rotation.x = -Math.PI / 2; lawn.position.set(0, 0.005, -5.2); lawn.receiveShadow = true; g.add(lawn);
@@ -813,6 +815,14 @@ export function buildPaulFenceSet() {
   g.add(motes);
 
   enableSetShadows(g);
+  g.userData.solids = [
+    { obj: paulHouse, name: 'paul_house_wall', kind: 'wall_backdrop', minZClearance: 0.25 },
+    { obj: capRail, name: 'paul_picket_fence', kind: 'fence', minZClearance: 0.25 },
+    { obj: lampPost, name: 'streetlamp_post', kind: 'prop', minZClearance: 0.20 },
+  ];
+  g.userData.groundedProps = [
+    { obj: mug, name: 'fence_coffee_mug', supportObj: capRail, tolerance: 0.06 },
+  ];
   g.userData.updateAmbient = (t, rawU) => {
     sky.position.x = Math.sin(t * 0.06) * 0.25;
     lampLight.intensity = 4.6 + Math.sin(t * 8.3) * 0.28;
@@ -901,6 +911,14 @@ export function buildKitchenWindowSet() {
   g.add(motes);
 
   enableSetShadows(g);
+  g.userData.solids = [
+    { obj: counterTop, name: 'kitchen_counter', kind: 'furniture', minZClearance: 0.25 },
+    { obj: wBottom, name: 'kitchen_back_wall', kind: 'wall_backdrop', minZClearance: 0.25 },
+    { obj: extFence, name: 'kitchen_ext_fence', kind: 'fence', minZClearance: 0.25 },
+  ];
+  g.userData.groundedProps = [
+    { obj: mug, name: 'kitchen_mug', supportObj: counterTop, tolerance: 0.06 },
+  ];
   g.userData.updateAmbient = (t, rawU) => {
     clockObj.setTime(6, 15);
     clockObj.update(t);
@@ -979,6 +997,13 @@ export function buildBackyardFenceSet() {
   g.add(motes);
 
   enableSetShadows(g);
+  g.userData.solids = [
+    { obj: fenceGrp, name: 'backyard_plank_fence', kind: 'fence', minZClearance: 0.25 },
+    { obj: giftBag, name: 'backyard_gift_bag', kind: 'prop', minZClearance: 0.20 },
+  ];
+  g.userData.groundedProps = [
+    { obj: giftBag, name: 'backyard_gift_bag', floorY: 0, tolerance: 0.04 },
+  ];
   g.userData.updateAmbient = (t, rawU) => {
     sky.position.x = Math.sin(t * 0.05) * 0.20;
     fgBranch.rotation.z = Math.sin(t * 1.15) * 0.05;
