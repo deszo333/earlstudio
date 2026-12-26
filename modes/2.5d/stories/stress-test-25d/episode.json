@@ -1,6 +1,6 @@
 {
   "id": "stress-test-25d",
-  "title": "Earl Studio 2.5D Engine v2 — Reusable Regression Stress Test",
+  "title": "Earl Studio 2.5D Engine v3 — Reusable Regression Stress Test",
   "mode": "2.5d",
   "style_people": "H1_p1p4_bold",
   "style_environment": "E3_cinematic_mood_25d",
@@ -12,7 +12,10 @@
     { "id": "L03", "text": "Two-segment IK walk and run." },
     { "id": "L04", "text": "Sit, kneel, lean, peek, hand-off." },
     { "id": "L05", "text": "Interior enclosure and curtain gap." },
-    { "id": "L06", "text": "Collision push-out and night lighting." }
+    { "id": "L06", "text": "Collision push-out and night lighting." },
+    { "id": "L07", "text": "Suburban theme porch step-up and doorway exit." },
+    { "id": "L08", "text": "Barrio dusk theme rain, sneak and tremble." },
+    { "id": "L09", "text": "Barrio dusk door knock, sit sad and glance." }
   ],
   "shots": [
     {
@@ -43,8 +46,8 @@
       "cam_from": { "pos": [-0.45, 1.90, 6.2], "look": [0.0, 1.48, -0.8], "fov": 54 },
       "cam_to": { "pos": [0.35, 1.88, 5.8], "look": [0.05, 1.48, -0.8], "fov": 54 },
       "actors": {
-        "kuya": { "action": "run", "pos": [-2.15, 0, -1.2], "to": [2.15, 0, -1.2], "pose": "run", "expr": "shocked", "speed": 1.35 },
-        "boy": { "action": "walk", "pos": [1.20, 0, -0.25], "to": [-0.85, 0, -0.25], "pose": "walk", "expr": "happy", "flipX": true, "speed": 1.0 }
+        "kuya": { "action": "run", "pos": [-1.45, 0, -1.2], "to": [-0.25, 0, -1.2], "pose": "run", "expr": "shocked", "speed": 1.35 },
+        "boy": { "action": "walk", "pos": [1.35, 0, -0.25], "to": [0.45, 0, -0.25], "pose": "walk", "expr": "happy", "flipX": true, "speed": 1.0 }
       }
     },
     {
@@ -76,6 +79,39 @@
       "actors": {
         "ate": { "action": "hold_face_scared", "pos": [-0.62, 0, -0.62], "to": [-0.58, 0, -0.62], "pose": "hold_face", "expr": "heartbroken" },
         "tatay": { "action": "angry_stance", "pos": [0.62, 0, -0.92], "to": [0.58, 0, -0.92], "pose": "arms_out", "expr": "angry" }
+      }
+    },
+    {
+      "id": "T07", "start_line": "L07", "end_line": "L07", "start": 18.0, "end": 21.5,
+      "set": "theme_suburban_porch", "lighting": "dusk_amber_indigo",
+      "doorwayExit": { "actor": "ate", "openAngle": 0.68, "entryStartU": 0.45, "shutStartU": 0.74 },
+      "cam_from": { "pos": [-0.15, 1.96, 5.45], "look": [0.0, 1.65, -2.5], "fov": 50 },
+      "cam_to": { "pos": [0.12, 1.92, 5.05], "look": [0.0, 1.65, -2.8], "fov": 49 },
+      "actors": {
+        "tatay": { "action": "step_up_carry", "pos": [-1.25, 0, -1.55], "to": [-1.05, 0, -2.95], "pose": "walk_carry", "expr": "happy" },
+        "ate": { "action": "doorway_exit_demo", "pos": [0.85, 0, -2.95], "to": [-0.35, 0, -4.35], "pose": "walk", "expr": "sad", "flipX": true }
+      }
+    },
+    {
+      "id": "T08", "start_line": "L08", "end_line": "L08", "start": 21.5, "end": 25.0,
+      "set": "theme_barrio_dusk", "lighting": "dusk_amber_indigo", "rain": true,
+      "cam_from": { "pos": [-0.12, 1.94, 5.65], "look": [0.0, 1.62, -2.2], "fov": 50 },
+      "cam_to": { "pos": [0.15, 1.92, 5.15], "look": [0.0, 1.62, -2.4], "fov": 49 },
+      "actors": {
+        "kuya": { "action": "sneak_road", "pos": [-1.25, 0, 0.35], "to": [0.15, 0, 0.35], "pose": "walk_sneak", "expr": "worried" },
+        "boy": { "action": "tremble_barrio", "pos": [1.05, 0, -0.15], "to": [1.05, 0, -0.15], "pose": "tremble_fear", "expr": "shocked" },
+        "girl": { "action": "barrio_door_open", "pos": [0.35, 0, -2.95], "to": [0.30, 0, -2.95], "pose": "door_open", "expr": "worried" }
+      }
+    },
+    {
+      "id": "T09", "start_line": "L09", "end_line": "L09", "start": 25.0, "end": 28.5,
+      "set": "theme_barrio_dusk", "lighting": "moonlit_night", "rain": false,
+      "cam_from": { "pos": [0.15, 1.92, 5.35], "look": [0.05, 1.62, -2.4], "fov": 50 },
+      "cam_to": { "pos": [-0.15, 1.90, 4.95], "look": [0.05, 1.62, -2.5], "fov": 49 },
+      "actors": {
+        "ate": { "action": "barrio_knock", "pos": [-0.65, 0, -3.25], "to": [-0.60, 0, -3.25], "pose": "door_knock", "expr": "worried" },
+        "tatay": { "action": "sit_sad_porch", "pos": [0.95, 0, -2.75], "to": [0.95, 0, -2.75], "pose": "sit_sad", "expr": "sad" },
+        "kuya": { "action": "glance_look", "pos": [0.05, 0, -0.25], "to": [0.12, 0, -0.25], "pose": "head_turn_look", "expr": "shocked", "lookX": 0.9 }
       }
     }
   ]

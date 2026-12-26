@@ -17,13 +17,16 @@ import {
   makeWoodMat,
 } from '../../../../../engine/web/core/pbr_textures.js';
 import { buildAmbientMotes } from '../../../../../engine/web/core/story_fx.js';
-import { buildLocked25DPerson } from '../core/cutout_people_locked.js';
+import { buildLocked25DPerson, computeWalkState } from '../core/cutout_people_locked.js';
 import { createSpatialGuard25D } from '../core/spatial_guard_25d.js';
 import { applyCameraMotion, checkHeadClearance } from '../core/camera_25d.js';
 import {
   applyE3LightingPreset,
+  buildDriftingClouds,
   buildPracticalBulb,
+  buildRainStreaks,
   buildSkyBackdrop,
+  computeCanvasLuminanceStats,
   makeGrassMat,
   makeSubtleAsphaltMat,
   setup25DSet,
@@ -33,12 +36,14 @@ import {
   buildDetailedWindow,
   buildFence,
   buildFramedPortrait,
+  buildMovingBox,
   buildReadableProp,
   buildSteamingMug,
   buildSwingDoor,
   buildTable,
   buildWateringCan,
 } from '../core/props_25d_kit.js';
+import { loadThemePack } from '../../../themes/_schema/theme_loader.js';
 
 const W = 1080;
 const H = 1920;
@@ -51,6 +56,7 @@ renderer.setPixelRatio(1);
 renderer.setSize(Math.round(W * renderScale), Math.round(H * renderScale), false);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.localClippingEnabled = true;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.10;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -203,6 +209,95 @@ spatialGuard.registerSolid(nFence, 'night_fence', { set: 'night_yard', kind: 'fe
 sNight.userData.updateAmbient = (t, rawU) => { nBulb.userData.update(t); nMotes.update(t, rawU); };
 sets.night_yard = sNight;
 
+// --- Set 6: theme_suburban_porch (T07: ph_suburban_home Theme Pack + raised porch step-up + doorway exit!) ---
+const sSub = new THREE.Group();
+sSub.name = 'theme_suburban_porch';
+sSub.add(buildSkyBackdrop('dusk_amber_indigo'));
+const subTheme = loadThemePack('ph_suburban_home');
+sSub.add(subTheme.architecture.buildSuburbanYard({ set: 'theme_suburban_porch', walkwayX: -0.25 }));
+const subHouse = subTheme.architecture.buildSuburbanHouse(spatialGuard, {
+  set: 'theme_suburban_porch',
+  textures: subTheme.textures,
+  wallZ: -4.4,
+  porchDepth: 2.2,
+  porchHeight: 0.22,
+  doorOffsetX: -0.35,
+  windowOffsetX: 1.75,
+  houseNumber: '12',
+  plaqueOffsetX: 0.65,
+  railingGapX: [-1.15, 0.95],
+});
+sSub.add(subHouse);
+const subBox = buildMovingBox({ w: 0.44, h: 0.34, d: 0.36, label: 'GAMIT' });
+sSub.add(subBox);
+const subLamp = subTheme.props.buildStreetLamp({ height: 4.5 });
+subLamp.position.set(-3.2, 0, 0.2);
+sSub.add(subLamp);
+const subMotes = buildAmbientMotes(22, 0xffe0aa, { x: 8, y: 4.5, z: 6 });
+sSub.add(subMotes);
+setup25DSet(sSub, { isInterior: false });
+sSub.userData.frontDoor = subHouse.userData.door;
+sSub.userData.carryBox = subBox;
+sSub.userData.updateAmbient = (t, rawU) => {
+  subHouse.userData.bulb?.userData?.update?.(t);
+  subLamp.userData.update?.(t);
+  subMotes.update(t, rawU);
+};
+sets.theme_suburban_porch = sSub;
+
+// --- Set 7: theme_barrio_dusk (T08-T09: ph_barrio_dusk Theme Pack + bamboo fence + rain FX + v3 poses!) ---
+const sBarrio = new THREE.Group();
+sBarrio.name = 'theme_barrio_dusk';
+sBarrio.add(buildSkyBackdrop('dusk_amber_indigo'));
+const bClouds = buildDriftingClouds(5, { y: 6.4, z: -9.5, opacity: 0.18 });
+sBarrio.add(bClouds);
+const barrioTheme = loadThemePack('ph_barrio_dusk');
+sBarrio.add(barrioTheme.architecture.buildBarrioGround({ set: 'theme_barrio_dusk', walkwayX: -0.30 }));
+const barrioHouse = barrioTheme.architecture.buildBarrioHouse(spatialGuard, {
+  set: 'theme_barrio_dusk',
+  textures: barrioTheme.textures,
+  wallZ: -4.4,
+  porchDepth: 2.1,
+  porchHeight: 0.24,
+  doorOffsetX: -0.35,
+  windowOffsetX: 1.72,
+  railingGapX: [-1.15, 0.95],
+});
+sBarrio.add(barrioHouse);
+const bFence = barrioTheme.architecture.buildBambooFence(spatialGuard, {
+  set: 'theme_barrio_dusk',
+  textures: barrioTheme.textures,
+  z: -0.65,
+  length: 8.8,
+  height: 1.15,
+  gapRange: [-1.1, 0.9],
+});
+sBarrio.add(bFence);
+const bangko = barrioTheme.props.buildWoodenBangko();
+bangko.position.set(1.85, 0, -2.95);
+sBarrio.add(bangko);
+spatialGuard.snapPropToSupport(bangko, 'theme_barrio_dusk', { defaultY: 0 });
+spatialGuard.registerSolid(bangko, 'barrio_bangko', { set: 'theme_barrio_dusk', margin: 0.04 });
+const banga = barrioTheme.props.buildClayBangaPot();
+banga.position.set(-2.35, 0, -2.90);
+sBarrio.add(banga);
+spatialGuard.snapPropToSupport(banga, 'theme_barrio_dusk', { defaultY: 0 });
+const bLamp = barrioTheme.props.buildBarrioLampPost({ height: 3.9 });
+bLamp.position.set(-2.95, 0, 0.35);
+sBarrio.add(bLamp);
+const bRain = buildRainStreaks(140, { opacity: 0.30 });
+sBarrio.add(bRain);
+setup25DSet(sBarrio, { isInterior: false });
+sBarrio.userData.frontDoor = barrioHouse.userData.door;
+sBarrio.userData.rain = bRain;
+sBarrio.userData.updateAmbient = (t, rawU) => {
+  bClouds.userData.update(t);
+  barrioHouse.userData.bulb?.userData?.update?.(t);
+  bLamp.userData.update?.(t);
+  bRain.userData.update(t);
+};
+sets.theme_barrio_dusk = sBarrio;
+
 for (const s of Object.values(sets)) { s.visible = false; scene.add(s); }
 
 let epData = null;
@@ -244,8 +339,13 @@ window.setFrame = (t, skipRender = false) => {
   if (activeSet?.userData?.updateAmbient) activeSet.userData.updateAmbient(t, rawU);
   applyCameraMotion(camera, sh, rawU, u, t, { maxYawDeg: 28 });
 
-  for (const a of Object.values(actors)) a.visible = false;
+  for (const a of Object.values(actors)) {
+    a.visible = false;
+    if (a.userData.card?.material) a.userData.card.material.clippingPlanes = [];
+  }
   lastPoseState = {};
+  const dur = Math.max(0.05, win.end - win.start);
+  const movingActorIds = [];
   for (const [aid, cfg] of Object.entries(sh.actors || {})) {
     const a = actors[aid];
     if (!a) continue;
@@ -253,21 +353,43 @@ window.setFrame = (t, skipRender = false) => {
     const pf = cfg.pos || [0, 0, -1.2];
     const pt = cfg.to || pf;
     const px = lerp(pf[0], pt[0], rawU);
-    const py = lerp(pf[1], pt[1], rawU) + Math.sin(t * 2.1 + aid.length) * 0.01;
+    const py = lerp(pf[1], pt[1], rawU);
     const pz = lerp(pf[2], pt[2], rawU);
-    a.position.set(px, py, pz);
+    const swayY = Math.sin(t * 2.1 + aid.length) * 0.01;
+    a.position.set(px, py + swayY, pz);
+    spatialGuard.snapActorToSupport(a, sh.set, { defaultY: py, swayY });
     const sc = cfg.scale || 1.0;
-    a.scale.set(cfg.flipX ? -sc : sc, sc, sc);
+
+    const poseName = cfg.pose || 'idle';
+    if (Math.hypot(pt[0] - pf[0], pt[2] - pf[2]) > 0.15) movingActorIds.push(aid);
+    const walkState = (poseName === 'walk' || poseName === 'run' || poseName === 'walk_carry' || poseName === 'walk_sneak')
+      ? computeWalkState(pf, pt, rawU, dur, { isRun: poseName === 'run', flipX: cfg.flipX, t })
+      : null;
+    const effectiveFlipX = walkState ? walkState.flipX : Boolean(cfg.flipX);
+    a.scale.set(effectiveFlipX ? -sc : sc, sc, sc);
+
     a.userData.setPose({
-      pose: cfg.pose || 'idle',
+      pose: poseName,
       expr: cfg.expr || 'happy',
       talk: cfg.talk ? (0.3 + 0.5 * Math.abs(Math.sin(t * 12))) : 0,
       blink: ((t + aid.length) % 3.5 > 3.35) ? 0.9 : 0,
-      lookX: Math.sin(t * 1.1 + aid.length) * 0.35,
-      speed: cfg.speed || 1.0,
+      lookX: cfg.lookX ?? Math.sin(t * 1.1 + aid.length) * 0.35,
+      walkDir: walkState ? walkState.walkDir : 0,
+      walkPhase: walkState ? walkState.walkPhase : undefined,
+      speed: walkState ? walkState.speed : (cfg.speed || 1.0),
       t,
     });
-    lastPoseState[aid] = { x: +px.toFixed(3), y: +py.toFixed(3), z: +pz.toFixed(3), pose: cfg.pose, t: +(t % 10).toFixed(2) };
+    if (sh.doorwayExit && sh.doorwayExit.actor === aid && activeSet.userData.frontDoor) {
+      spatialGuard.applyDoorwayExit(a, activeSet.userData.frontDoor, rawU, {
+        startPos: pf,
+        set: sh.set,
+        openAngle: sh.doorwayExit.openAngle ?? 0.65,
+        entryStartU: sh.doorwayExit.entryStartU ?? 0.45,
+        shutStartU: sh.doorwayExit.shutStartU ?? 0.75,
+        swayY,
+      });
+    }
+    lastPoseState[aid] = { x: +a.position.x.toFixed(3), y: +a.position.y.toFixed(3), z: +a.position.z.toFixed(3), pose: poseName, t: +(t % 10).toFixed(2) };
   }
 
   // Live resolveActorCollisions demo on T06
@@ -275,7 +397,7 @@ window.setFrame = (t, skipRender = false) => {
     spatialGuard.resolveActorCollisions(actors, sh.set);
   }
 
-  // Live attachToActorHand demo on T02 & T05
+  // Live attachToActorHand demo on T02, T05 & T07
   oCan.visible = oMug.visible = oPhone.visible = Boolean(sh.attachDemo);
   if (sh.attachDemo) {
     spatialGuard.attachToActorHand(actors.tatay, 'right', oCan, [0.10, -0.02, 0.12], [0, 0, -0.14]);
@@ -286,12 +408,22 @@ window.setFrame = (t, skipRender = false) => {
   if (iLetter.visible && actors.kuya?.visible) {
     spatialGuard.attachToActorHand(actors.kuya, 'right', iLetter, [0.06, 0.02, 0.10]);
   }
+  if (sSub.userData.carryBox) {
+    sSub.userData.carryBox.visible = (sh.set === 'theme_suburban_porch' && actors.tatay?.visible);
+    if (sSub.userData.carryBox.visible) {
+      spatialGuard.attachToActorHand(actors.tatay, 'right', sSub.userData.carryBox, [-0.14, 0.08, 0.18]);
+    }
+  }
+  if (sBarrio.userData.rain) {
+    sBarrio.userData.rain.visible = Boolean(sh.rain);
+  }
 
   if (!skipRender) renderer.render(scene, camera);
+  return movingActorIds;
 };
 
 window.__qaInspectScene = (t) => {
-  window.setFrame(t, true);
+  const movingActorIds = window.setFrame(t, false) || [];
   scene.updateMatrixWorld(true);
   camera.updateMatrixWorld(true);
   const win = shotWindows.find((w, i) => t >= w.start && (t < w.end || i === shotWindows.length - 1)) || shotWindows[0];
@@ -344,7 +476,8 @@ window.__qaInspectScene = (t) => {
     shadowStats: { keyCastShadow: Boolean(keyLight.castShadow), mapSizeW: keyLight.shadow.mapSize.x, meshesCasting, meshesReceiving },
     actorNdc,
     portraitPropAudit,
-    spatialAudit: spatialGuard.auditScene(actors, camera, sh.set, { t }),
+    spatialAudit: spatialGuard.auditScene(actors, camera, sh.set, { t, movingActorIds }),
+    luminanceCheck: computeCanvasLuminanceStats(renderer),
     motionFingerprint: {
       background: { tBucket: +t.toFixed(2), camX: +camera.position.x.toFixed(3), camY: +camera.position.y.toFixed(3), camZ: +camera.position.z.toFixed(3) },
       actors: lastPoseState,

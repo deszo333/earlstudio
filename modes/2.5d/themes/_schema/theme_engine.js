@@ -9,7 +9,7 @@
  *   3. Zero door-recess bugs: swing doors auto-build with interior recess & guard.registerDoor().
  *   4. Zero flat solid colors: every mesh uses guaranteed PBR map + bumpMap textures.
  */
-import * as THREE from '../../../../../engine/web/vendor/three.module.js';
+import * as THREE from '../../../../engine/web/vendor/three.module.js';
 import {
   makeCanvasPBR,
   buildPracticalBulb,
@@ -157,16 +157,11 @@ export function buildThemeHouseFacade(textures, guard, {
     });
   }
 
-  // 5. Porch Columns & Railings (leaving clear sightlines & doorway path!)
+  // 5. Porch Columns & Railings (outer corners only by default to keep center sightlines & plaque 100% clear!)
   const colPositions = [
     houseX - porchWidth * 0.5 + 0.24,
     houseX + porchWidth * 0.5 - 0.24,
   ];
-  // Add mid-column right of steps if wide porch
-  const midColX = houseX + railingGapX[1] + 0.16;
-  if (withColumns && midColX < colPositions[1] - 0.8) {
-    colPositions.push(midColX);
-  }
   const colH = wallHeight - 0.38 - porchHeight;
   if (withColumns) {
     for (const cx of colPositions) {
@@ -235,14 +230,13 @@ export function buildThemeHouseFacade(textures, guard, {
 
   // 7. Detailed Window with Sill, Mullions, Guaranteed Curtain Z-Gap & Optional Shutters
   const win = buildDetailedWindow({
-    width: windowWidth,
-    height: windowHeight,
-    withCurtains: windowCurvedCurtain && !windowMissingCurtain,
-    curtainColor: isBarrio ? '#e8d9be' : '#f1ede4',
+    w: windowWidth,
+    h: windowHeight,
+    curtainBase: isBarrio ? '#e8d9be' : '#ece6da',
     curtainStripe: isBarrio ? '#a8764c' : '#8aaac4',
-    glowColor: windowMissingCurtain ? '#1a2030' : windowGlowHex,
-    glowIntensity: windowMissingCurtain ? 0.06 : windowGlowIntensity,
-    trimHex: isBarrio ? '#4d321d' : '#ded6c6',
+    lace: !isBarrio && windowCurvedCurtain && !windowMissingCurtain,
+    glassAlpha: windowMissingCurtain ? 0.15 : 0.58,
+    frameHex: isBarrio ? 0x4d321d : 0xd8d0c0,
   });
   win.position.set(houseX + windowOffsetX, porchHeight + 1.65, frontWallZ + 0.05);
   win.name = `${set}_front_window`;

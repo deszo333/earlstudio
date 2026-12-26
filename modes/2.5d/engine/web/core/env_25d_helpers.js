@@ -218,15 +218,15 @@ export const SKY_PRESETS = {
   },
   dusk_amber_indigo: {
     // RATIONALE (F-010): Calibrated sky-indigo + warm-amber front bounce prevents roof-shadowed
-    // exterior stucco walls from crushing to flat black while preserving deep E3 moody contrast!
+    // exterior stucco walls from crushing to flat black while preserving deep E3 moody dusk contrast!
     topHex: '#182442', midHex: '#5b3f58', botHex: '#d97f45',
     clouds: true, stars: true, sunPos: [0.16, 0.72],
-    emissive: 0x3b2638, ei: 0.48,
-    bgHex: 0x282942, hemiSky: 0xb7a4ca, hemiGround: 0x443934, hemiInt: 0.88,
-    keyColor: 0xffb870, keyInt: 1.98, keyPos: [-3.4, 5.4, 4.2],
-    bounceColor: 0x99add9, bounceInt: 0.62, bouncePos: [3.2, 2.2, 6.2],
-    halationOpacity: 0.22,
-    gradeCss: 'linear-gradient(180deg, rgba(28,36,68,0.22), rgba(62,32,26,0.16))',
+    emissive: 0x3b2638, ei: 0.46,
+    bgHex: 0x24263e, hemiSky: 0x9b8bb5, hemiGround: 0x352c28, hemiInt: 0.76,
+    keyColor: 0xffb366, keyInt: 1.88, keyPos: [-3.4, 5.4, 4.2],
+    bounceColor: 0x7c92c4, bounceInt: 0.36, bouncePos: [3.2, 2.2, 6.2],
+    halationOpacity: 0.24,
+    gradeCss: 'linear-gradient(180deg, rgba(24,32,64,0.26), rgba(54,28,22,0.18))',
   },
   moonlit_night: {
     topHex: '#131d3d', midHex: '#2b3860', botHex: '#70586e',

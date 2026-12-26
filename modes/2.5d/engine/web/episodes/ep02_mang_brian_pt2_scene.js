@@ -8,10 +8,14 @@
  *   - 100% anti-stub `window.__qaInspectScene(t)` returning real `spatialGuard.auditScene()`
  */
 import * as THREE from '../../../../../engine/web/vendor/three.module.js';
-import { buildLocked25DPerson } from '../core/cutout_people_locked.js';
+import { buildLocked25DPerson, computeWalkState } from '../core/cutout_people_locked.js';
 import { createSpatialGuard25D } from '../core/spatial_guard_25d.js';
 import { applyCameraMotion, checkHeadClearance } from '../core/camera_25d.js';
-import { applyE3LightingPreset } from '../core/env_25d_helpers.js';
+import {
+  applyE3LightingPreset,
+  applyEndCardScrim,
+  computeCanvasLuminanceStats,
+} from '../core/env_25d_helpers.js';
 import { MANG_BRIAN_CAST } from './ep02_mang_brian_cast.js';
 import {
   buildBackyardConfrontSet,
@@ -32,6 +36,7 @@ renderer.setPixelRatio(1);
 renderer.setSize(Math.round(W * renderScale), Math.round(H * renderScale), false);
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.localClippingEnabled = true; // Enables clean hardware doorway aperture clipping (F-010!)
 renderer.toneMapping = THREE.ACESFilmicToneMapping;
 renderer.toneMappingExposure = 1.12;
 renderer.outputColorSpace = THREE.SRGBColorSpace;
@@ -211,8 +216,8 @@ window.setFrame = (t, skipRender = false) => {
     halationEl, gradeEl, moodShift: sh.moodShift || 0,
   });
 
-  // Animated swing door closing in S08 (Brian retreats inside without a word!)
-  if (sh.set === 'brian_porch' && activeSet.userData.frontDoor) {
+  // Animated swing door on brian_porch (S08 uses applyDoorwayExit below for synchronized open/clip/shut!)
+  if (sh.set === 'brian_porch' && activeSet.userData.frontDoor && !sh.doorwayExit) {
     const [a0, a1] = sh.doorAngle || [0.55, 0.55];
     activeSet.userData.frontDoor.userData.setOpenAngle(lerp(a0, a1, u));
   }
@@ -223,9 +228,13 @@ window.setFrame = (t, skipRender = false) => {
 
   applyCameraMotion(camera, sh, rawU, u, t, { maxYawDeg: 28 });
 
-  // Reset & position actors
-  for (const a of Object.values(actors)) a.visible = false;
+  // Reset & position actors (with deterministic walkable-surface support snapping & directional 3/4 walk!)
+  for (const a of Object.values(actors)) {
+    a.visible = false;
+    if (a.userData.card?.material) a.userData.card.material.clippingPlanes = [];
+  }
   lastPoseState = {};
+  const movingActorIds = [];
   for (const [aId, cfg] of Object.entries(sh.actors || {})) {
     const a = actors[aId];
     if (!a) continue;
@@ -237,9 +246,19 @@ window.setFrame = (t, skipRender = false) => {
     const pz = lerp(pf[2], pt[2], rawU);
     const swayY = Math.sin(t * 2.1 + aId.length) * 0.010;
     a.position.set(px, py + swayY, pz);
+    // Automatic deterministic walkable-surface elevation snapping (fixes sunken porch feet — F-010!)
+    spatialGuard.snapActorToSupport(a, sh.set, { defaultY: py, swayY });
     a.rotation.y = cfg.yaw !== undefined ? cfg.yaw : 0;
     const sc = cfg.scale || 1.0;
-    a.scale.set(cfg.flipX ? -sc : sc, sc, sc);
+
+    const poseName = cfg.pose || 'idle';
+    const isMoving = Math.hypot(pt[0] - pf[0], pt[2] - pf[2]) > 0.15;
+    if (isMoving) movingActorIds.push(aId);
+    const walkState = (poseName === 'walk' || poseName === 'run' || poseName === 'walk_carry' || poseName === 'walk_sneak')
+      ? computeWalkState(pf, pt, rawU, dur, { isRun: poseName === 'run', flipX: cfg.flipX, t })
+      : null;
+    const effectiveFlipX = walkState ? walkState.flipX : Boolean(cfg.flipX);
+    a.scale.set(effectiveFlipX ? -sc : sc, sc, sc);
 
     const cardMat = a.userData.card?.material;
     if (cardMat) {
@@ -252,7 +271,6 @@ window.setFrame = (t, skipRender = false) => {
     const expr = (cfg.exprTo && rawU > 0.50) ? cfg.exprTo : (cfg.expr || 'worried');
     const talk = cfg.talk ? (0.28 + 0.48 * Math.abs(Math.sin(t * 13.5))) : 0;
     const lookX = cfg.lookX ?? Math.sin(t * 1.15 + aId.length) * 0.30;
-    const poseName = cfg.pose || 'idle';
     a.userData.setPose({
       expr,
       pose: poseName,
@@ -261,12 +279,29 @@ window.setFrame = (t, skipRender = false) => {
       talk,
       blink,
       lookX,
+      walkDir: walkState ? walkState.walkDir : 0,
+      walkPhase: walkState ? walkState.walkPhase : undefined,
+      speed: walkState ? walkState.speed : 1.0,
       t,
     });
+
+    // S08 Doorway Exit Physics: unobstructed walk into recessed interior + hardware aperture clip + silent shut!
+    if (sh.doorwayExit && sh.doorwayExit.actor === aId && activeSet.userData.frontDoor) {
+      spatialGuard.applyDoorwayExit(a, activeSet.userData.frontDoor, rawU, {
+        startPos: pf,
+        set: sh.set,
+        openAngle: sh.doorwayExit.openAngle ?? 0.68,
+        entryStartU: sh.doorwayExit.entryStartU ?? 0.46,
+        shutStartU: sh.doorwayExit.shutStartU ?? 0.74,
+        swayY,
+        baseShade: cfg.shade ?? 1.0,
+      });
+    }
+
     lastPoseState[aId] = {
-      x: +px.toFixed(3),
-      y: +(py + swayY).toFixed(3),
-      z: +pz.toFixed(3),
+      x: +a.position.x.toFixed(3),
+      y: +a.position.y.toFixed(3),
+      z: +a.position.z.toFixed(3),
       pose: poseName,
       expr,
       lookX: +lookX.toFixed(2),
@@ -274,11 +309,11 @@ window.setFrame = (t, skipRender = false) => {
     };
   }
 
-  // Attach Mang Brian's letter directly to Dad's right hand in S21–S22 (zero floating prop — F-008!)
+  // Attach Mang Brian's letter directly to Dad's right hand in S21–S22 (elevated cleanly above gate rail — QA-PT2-002!)
   if (sh.set === 'front_gate_note' && activeSet.userData.brianNote) {
     const note = activeSet.userData.brianNote;
     if (sh.holdNote && actors.dad?.visible) {
-      spatialGuard.attachToActorHand(actors.dad, 'right', note, [-0.04, 0.12, 0.18], [0, 0, Math.sin(t * 12) * 0.04]);
+      spatialGuard.attachToActorHand(actors.dad, 'right', note, [-0.04, 0.28, 0.24], [0, 0, Math.sin(t * 12) * 0.04]);
     } else {
       const rp = activeSet.userData.noteRestPos;
       const rr = activeSet.userData.noteRestRot;
@@ -288,7 +323,11 @@ window.setFrame = (t, skipRender = false) => {
   }
 
   partPillEl.style.opacity = sh.partPill ? String(smooth(clamp01(1 - Math.max(0, rawU - 0.72) / 0.28))) : '0';
-  finalCardEl.style.opacity = sh.finalCard ? String(smooth(clamp01((rawU - 0.38) / 0.35))) : '0';
+  if (sh.finalCard) {
+    applyEndCardScrim(finalCardEl, rawU, { scrimStart: 0.20, scrimEnd: 0.44, textStart: 0.40, textEnd: 0.64, maxScrimOpacity: 0.82 });
+  } else {
+    finalCardEl.style.opacity = '0';
+  }
 
   renderCaptions(t, Boolean(sh.finalCard && rawU > 0.45));
   grainCtx.putImageData(GRAIN_FRAMES[Math.floor(t * 24) % GRAIN_FRAMES.length], 0, 0);
@@ -296,13 +335,14 @@ window.setFrame = (t, skipRender = false) => {
   if (!skipRender) {
     renderer.render(scene, camera);
   }
+  return movingActorIds;
 };
 
 // ============================================================================
 // AUTOMATED ZERO-DEFECT QA HOOK (Real 2.5D spatialGuard — ZERO stubs!)
 // ============================================================================
 window.__qaInspectScene = (t) => {
-  window.setFrame(t, true);
+  const movingActorIds = window.setFrame(t, false) || [];
   scene.updateMatrixWorld(true);
   camera.updateMatrixWorld(true);
   const win = shotWindows.find((w, idx) => t >= w.start && (t < w.end || idx === shotWindows.length - 1)) || shotWindows[0];
@@ -347,7 +387,8 @@ window.__qaInspectScene = (t) => {
     actorNdc.push({ id: k, ...checkHeadClearance(a, camera, { finalCard: Boolean(sh.finalCard) }) });
   }
 
-  const spatialAudit = spatialGuard.auditScene(actors, camera, sh.set, { t });
+  const spatialAudit = spatialGuard.auditScene(actors, camera, sh.set, { t, movingActorIds });
+  const luminanceCheck = computeCanvasLuminanceStats(renderer);
 
   return {
     shotId: sh.id,
@@ -367,6 +408,7 @@ window.__qaInspectScene = (t) => {
     actorNdc,
     portraitPropAudit,
     spatialAudit,
+    luminanceCheck,
     motionFingerprint: {
       background: {
         tBucket: +t.toFixed(2),

@@ -20,6 +20,7 @@ import {
 } from '../../../../../engine/web/core/pbr_textures.js';
 import { buildAmbientMotes, buildStoryClock } from '../../../../../engine/web/core/story_fx.js';
 import {
+  buildLightPoolDecal,
   buildPracticalBulb,
   buildSkyBackdrop,
   makeCanvasPBR,
@@ -41,6 +42,7 @@ import {
   buildSwingDoor,
   buildTable,
 } from '../core/props_25d_kit.js';
+import { loadThemePack } from '../../../themes/_schema/theme_loader.js';
 import { MANG_BRIAN_CAST } from './ep02_mang_brian_cast.js';
 
 function makePlaque(numStr, bg = '#1e293b', fg = '#f8e6a0') {
@@ -181,7 +183,7 @@ export function buildBackyardConfrontSet(guard) {
   const fence = buildFence({ length: 9.8, height: 1.32, style: 'plank', sightlineSafe: true });
   fence.position.set(0, 0, -1.45);
   g.add(fence);
-  guard.registerSolid(fence, 'backyard_fence', { setName: 'backyard_confront', shrink: 0.04 });
+  guard.registerSolid(fence, 'backyard_fence', { set: 'backyard_confront', margin: 0.04 });
 
   // Small kraft gift bag continuity prop by fence post
   const bagMat = makeCanvasPBR((ctx, w, h) => {
@@ -193,7 +195,7 @@ export function buildBackyardConfrontSet(guard) {
   const giftBag = new THREE.Mesh(new RoundedBoxGeometry(0.28, 0.34, 0.16, 2, 0.02), bagMat);
   giftBag.position.set(-1.35, 0.17, -1.18); giftBag.rotation.y = 0.22; giftBag.castShadow = true;
   g.add(giftBag);
-  guard.registerSolid(giftBag, 'gift_bag', { setName: 'backyard_confront', shrink: 0.02 });
+  guard.registerSolid(giftBag, 'gift_bag', { set: 'backyard_confront', margin: 0.02 });
 
   const fgBranch = new THREE.Group();
   fgBranch.position.set(-2.3, 3.75, 0.95);
@@ -216,7 +218,9 @@ export function buildBackyardConfrontSet(guard) {
 }
 
 // ============================================================================
-// SET 2: brian_porch (S04–S08) — Confrontation & silent swing door closing!
+// SET 2: brian_porch (S04–S08) — Upgraded on ph_suburban_home Theme Pack (F-010!)
+// Features: raised walkable porch slab, architectural columns/railings/wainscot/gutter,
+// recessed dark-interior swing doorway, warm porch spill light pool, snapped porch table.
 // ============================================================================
 export function buildBrianPorchSet(guard) {
   const g = new THREE.Group();
@@ -224,49 +228,72 @@ export function buildBrianPorchSet(guard) {
   const sky = buildSkyBackdrop('dusk_amber_indigo');
   g.add(sky);
 
-  const street = new THREE.Mesh(new THREE.PlaneGeometry(24, 4.4), makeSubtleAsphaltMat(4, 1.5, '#3b3e44'));
-  street.rotation.x = -Math.PI / 2; street.position.set(0, 0, 2.6); street.receiveShadow = true; g.add(street);
-  const curb = new THREE.Mesh(new THREE.BoxGeometry(24, 0.16, 0.34), makeConcreteMat('#a8a298', [8, 1]));
-  curb.position.set(0, 0.08, 0.35); g.add(curb);
-  const lawn = new THREE.Mesh(new THREE.PlaneGeometry(24, 10.5), makeGrassMat('#3e5a2c', '#263a1b', '#56743c', [6, 4]));
-  lawn.rotation.x = -Math.PI / 2; lawn.position.set(0, 0.005, -4.8); lawn.receiveShadow = true; g.add(lawn);
+  const theme = loadThemePack('ph_suburban_home', {
+    wallHex: '#7d8e82',
+    wainscotHex: '#5f6a63',
+    roofHex: '#564139',
+    porchHex: '#aba497',
+  });
 
-  // Mang Brian's sage house "26"
-  const wall = new THREE.Mesh(new THREE.BoxGeometry(9.0, 4.8, 3.2), makePlasterMat(0xb4bfb0, 2, 2));
-  wall.position.set(0, 2.4, -6.2); wall.castShadow = true; wall.receiveShadow = true; g.add(wall);
-  guard.registerSolid(wall, 'brian_house_wall', { setName: 'brian_porch', shrink: 0.05 });
+  // Cohesive street, curb, lawn & walkway from Theme Pack
+  const yard = theme.architecture.buildSuburbanYard({
+    set: 'brian_porch',
+    roadZ: 2.6,
+    roadDepth: 4.4,
+    lawnZ: -4.8,
+    lawnDepth: 10.5,
+    walkwayX: -0.20,
+    walkwayWidth: 1.55,
+    walkwayZStart: -2.35,
+    walkwayZEnd: 0.45,
+  });
+  g.add(yard);
 
-  const roof = new THREE.Mesh(new THREE.BoxGeometry(9.8, 0.28, 4.4), makeRoofTileMat('#58443c', '#3b2d28', '#735b50', [6, 2]));
-  roof.position.set(0, 5.02, -5.6); roof.rotation.x = 0.25; roof.castShadow = true; g.add(roof);
+  // Mang Brian's house "26" via ph_suburban_home Theme Pack:
+  // Auto-registers raised porch slab (topY=0.22m) as walkable surface & recessed swing door!
+  const facade = theme.architecture.buildSuburbanHouse(guard, {
+    set: 'brian_porch',
+    textures: theme.textures,
+    houseX: 0,
+    wallZ: -4.55,
+    wallWidth: 9.2,
+    wallHeight: 4.95,
+    porchDepth: 2.25,
+    porchHeight: 0.22,
+    porchWidth: 7.4,
+    doorOffsetX: -0.15,
+    doorWidth: 1.32,
+    doorHeight: 2.78,
+    windowOffsetX: 1.82,
+    windowWidth: 1.72,
+    windowHeight: 1.44,
+    houseNumber: '26',
+    plaqueOffsetX: 0.72,
+    withColumns: true,
+    withRailings: true,
+    railingGapX: [-1.10, 0.95], // wide unobstructed porch step & sightline gap!
+    withPorchBulb: true,
+    bulbIntensity: 5.2,
+  });
+  g.add(facade);
+  const frontDoor = facade.userData.door;
 
-  const porch = new THREE.Mesh(new THREE.BoxGeometry(6.0, 0.22, 2.4), makeConcreteMat('#afa89b', [3, 1]));
-  porch.position.set(0, 0.11, -3.5); porch.receiveShadow = true; g.add(porch);
-
-  // Animated Swing Front Door (shuts silently in S08!)
-  const frontDoor = buildSwingDoor({ w: 1.42, h: 2.86, woodHex: 0x4b3224, knobHex: 0xc9a84c });
-  frontDoor.position.set(-0.85, 0.22, -4.55);
-  g.add(frontDoor);
-
-  const plaque = makePlaque('26', '#26261f', '#e8d79e');
-  plaque.position.set(0.32, 2.55, -4.55); g.add(plaque);
-
-  // Intact lace-curtain window (continuity with Pt 1 -> missing in S18!)
-  const laceWin = buildDetailedWindow({ w: 1.72, h: 1.44, curtainBase: '#e8e2d6', lace: true, glassAlpha: 0.56 });
-  laceWin.position.set(1.55, 2.38, -4.55);
-  g.add(laceWin);
-
-  // Porch table (far right) + mailbox (far left)
+  // Porch table (far right) snapped cleanly onto raised porch topY=0.22m (zero sunken legs!)
   const pTable = buildTable({ w: 0.96, h: 0.84, d: 0.64, woodHex: 0x5c3c24, runner: true, apron: true });
-  pTable.position.set(2.15, 0, -2.55); g.add(pTable);
-  guard.registerSolid(pTable, 'brian_porch_table', { setName: 'brian_porch', shrink: 0.04 });
+  pTable.position.set(2.55, 0, -3.15);
+  g.add(pTable);
+  guard.snapPropToSupport(pTable, 'brian_porch', { defaultY: 0 });
+  guard.registerSolid(pTable, 'brian_porch_table', { set: 'brian_porch', margin: 0.04 });
+
+  // Theme potted plant on left porch corner (also snapped to porch!)
+  const plant = theme.props.buildPottedPlant({ height: 0.78 });
+  plant.position.set(-2.35, 0, -2.90);
+  g.add(plant);
+  guard.snapPropToSupport(plant, 'brian_porch', { defaultY: 0 });
 
   const mailbox = buildMailbox({ postH: 1.15, boxHex: 0x3b4856 });
-  mailbox.position.set(-2.35, 0, -1.65); g.add(mailbox);
-  guard.registerSolid(mailbox, 'brian_mailbox', { setName: 'brian_porch', shrink: 0.04 });
-
-  // Warm porch bulb halation
-  const porchBulb = buildPracticalBulb([-0.85, 3.65, -3.75], { radius: 0.11, color: 0xffc675, intensity: 4.6, distance: 10.0, cordHeight: 0.65 });
-  g.add(porchBulb);
+  mailbox.position.set(-2.45, 0, -1.45); g.add(mailbox);
+  guard.registerSolid(mailbox, 'brian_mailbox', { set: 'brian_porch', margin: 0.04 });
 
   const motes = buildAmbientMotes(24, 0xffe0aa, { x: 8, y: 4.5, z: 6 });
   g.add(motes);
@@ -275,9 +302,12 @@ export function buildBrianPorchSet(guard) {
   g.userData.frontDoor = frontDoor;
   g.userData.updateAmbient = (t, rawU) => {
     sky.position.x = Math.sin(t * 0.06) * 0.25;
-    laceWin.userData.curtains[0].rotation.z = Math.sin(t * 1.1) * 0.024;
-    laceWin.userData.curtains[1].rotation.z = Math.sin(t * 1.25 + 0.8) * 0.024;
-    porchBulb.userData.update(t);
+    const curtains = facade.userData.window?.userData?.curtains;
+    if (curtains && curtains.length >= 2) {
+      curtains[0].rotation.z = Math.sin(t * 1.1) * 0.024;
+      curtains[1].rotation.z = Math.sin(t * 1.25 + 0.8) * 0.024;
+    }
+    facade.userData.bulb?.userData?.update?.(t);
     motes.update(t, rawU);
   };
   return g;
@@ -303,12 +333,12 @@ export function buildKitchenNightSet(guard) {
   const wTop = new THREE.Mesh(new THREE.BoxGeometry(10, 1.60, 0.22), wallMat); wTop.position.set(0, 4.40, backZ); g.add(wTop);
   const wLeft = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.50, 0.22), wallMat); wLeft.position.set(-3.3, 2.37, backZ); g.add(wLeft);
   const wRight = new THREE.Mesh(new THREE.BoxGeometry(3.4, 2.50, 0.22), wallMat); wRight.position.set(3.3, 2.37, backZ); g.add(wRight);
-  guard.registerSolid(wBot, 'kitchen_back_wall', { setName: 'kitchen_night', shrink: 0.04 });
+  guard.registerSolid(wBot, 'kitchen_back_wall', { set: 'kitchen_night', margin: 0.04 });
 
   for (const sx of [-4.8, 4.8]) {
     const sw = new THREE.Mesh(new THREE.BoxGeometry(0.24, 5.2, 10), wallMat);
     sw.position.set(sx, 2.6, 0); sw.receiveShadow = true; g.add(sw);
-    guard.registerSolid(sw, `kitchen_side_${sx > 0 ? 'R' : 'L'}`, { setName: 'kitchen_night', shrink: 0.04 });
+    guard.registerSolid(sw, `kitchen_side_${sx > 0 ? 'R' : 'L'}`, { set: 'kitchen_night', margin: 0.04 });
   }
   const revWall = new THREE.Mesh(new THREE.BoxGeometry(10, 5.2, 0.22), wallMat);
   revWall.position.set(0, 2.6, 4.8); revWall.name = 'kitchen_plus_z_wall'; g.add(revWall);
@@ -344,12 +374,12 @@ export function buildKitchenNightSet(guard) {
   const table = buildTable({ w: 1.48, h: 0.86, d: 0.86, woodHex: 0x5c3c24, runner: true, apron: true });
   table.position.set(-0.98, 0, -0.35);
   g.add(table);
-  guard.registerSolid(table, 'kitchen_dining_table', { setName: 'kitchen_night', shrink: 0.04 });
+  guard.registerSolid(table, 'kitchen_dining_table', { set: 'kitchen_night', margin: 0.04 });
 
   const chair = buildChair({ seatH: 0.50, woodHex: 0x4b311e });
   chair.position.set(-0.98, 0, -1.08);
   g.add(chair);
-  guard.registerSolid(chair, 'kitchen_chair', { setName: 'kitchen_night', shrink: 0.04 });
+  guard.registerSolid(chair, 'kitchen_chair', { set: 'kitchen_night', margin: 0.04 });
 
   const mug = buildSteamingMug({ bodyHex: '#ebe5d8', stripeHex: '#3e5f7c', withSteam: true });
   mug.position.set(-0.66, 0, -0.25);
@@ -408,19 +438,24 @@ export function buildBrianNightStreetSet(guard) {
   const lawn = new THREE.Mesh(new THREE.PlaneGeometry(24, 10.5), makeGrassMat('#1e2c22', '#121b15', '#2a3d2e', [6, 4]));
   lawn.rotation.x = -Math.PI / 2; lawn.position.set(0, 0.005, -4.8); lawn.receiveShadow = true; g.add(lawn);
 
-  // Mang Brian's pitch-black house "26"
-  const wall = new THREE.Mesh(new THREE.BoxGeometry(9.0, 4.8, 3.2), makePlasterMat(0x46504b, 2, 2));
+  // Mang Brian's pitch-black house "26" (with architectural wainscot & trim for moonlit texture readability!)
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(9.0, 4.8, 3.2), makePlasterMat(0x525e58, 2, 2));
   wall.position.set(0.35, 2.4, -6.2); wall.castShadow = true; wall.receiveShadow = true; g.add(wall);
-  guard.registerSolid(wall, 'dark_brian_house', { setName: 'brian_night_street', shrink: 0.05 });
+  guard.registerSolid(wall, 'dark_brian_house', { set: 'brian_night_street', margin: 0.05 });
+
+  const nightWain = new THREE.Mesh(new THREE.BoxGeometry(9.04, 0.92, 0.06), makeConcreteMat('#3d4440', [4, 1]));
+  nightWain.position.set(0.35, 0.46, -4.58); g.add(nightWain);
 
   const roof = new THREE.Mesh(new THREE.BoxGeometry(9.8, 0.28, 4.4), makeRoofTileMat('#2a2526', '#181516', '#3a3334', [6, 2]));
   roof.position.set(0.35, 5.02, -5.6); roof.rotation.x = 0.25; g.add(roof);
 
-  const darkDoor = buildSwingDoor({ w: 1.40, h: 2.84, woodHex: 0x261d17, knobHex: 0x6b5d3b });
+  const darkDoor = buildSwingDoor({ w: 1.40, h: 2.84, woodHex: 0x261d17, knobHex: 0x6b5d3b, withRecess: true });
   darkDoor.position.set(-1.05, 0.14, -4.55); g.add(darkDoor);
+  guard.registerDoor(darkDoor, 'dark_brian_door', { set: 'brian_night_street' });
 
-  const plaque = makePlaque('26', '#181a1c', '#9ca3af');
-  plaque.position.set(-0.08, 2.52, -4.55); g.add(plaque);
+  // Positioned cleanly outside S18's tight window zoom while visible in S15-S17 (fixes QA-PT2-004!)
+  const plaque = makePlaque('26', '#181a1c', '#b4bcc8');
+  plaque.position.set(-0.48, 2.52, -4.55); g.add(plaque);
 
   // HERO PROP (S18): Brian's front window with MISSING RIGHT CURTAIN revealing black interior!
   const missWin = buildMissingCurtainWindow(2.02, 1.62);
@@ -429,7 +464,7 @@ export function buildBrianNightStreetSet(guard) {
 
   const mailbox = buildMailbox({ postH: 1.15, boxHex: 0x27313d });
   mailbox.position.set(-2.55, 0, -0.55); g.add(mailbox);
-  guard.registerSolid(mailbox, 'dark_mailbox', { setName: 'brian_night_street', shrink: 0.04 });
+  guard.registerSolid(mailbox, 'dark_mailbox', { set: 'brian_night_street', margin: 0.04 });
 
   // Distant dim amber streetlamp on far left leaving Brian's house cold & dark
   const post = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 4.0, 8), makeMetalMat(0x1f242d, 0.55, 0.65));
@@ -473,21 +508,26 @@ export function buildFrontGateNoteSet(guard) {
   const lawn = new THREE.Mesh(new THREE.PlaneGeometry(24, 10.5), makeGrassMat('#223322', '#141f14', '#314830', [6, 4]));
   lawn.rotation.x = -Math.PI / 2; lawn.position.set(0, 0.005, -4.8); lawn.receiveShadow = true; g.add(lawn);
 
-  // Dad's house porch "24" with ajar front door
+  // Dad's house porch "24" with ajar recessed front door + warm porch spill pool
   const wall = new THREE.Mesh(new THREE.BoxGeometry(8.8, 4.8, 3.2), makePlasterMat(0x8e8679, 2, 2));
   wall.position.set(0, 2.4, -6.2); wall.castShadow = true; wall.receiveShadow = true; g.add(wall);
-  guard.registerSolid(wall, 'dad_house_wall', { setName: 'front_gate_note', shrink: 0.05 });
+  guard.registerSolid(wall, 'dad_house_wall', { set: 'front_gate_note', margin: 0.05 });
 
-  const frontDoor = buildSwingDoor({ w: 1.40, h: 2.84, woodHex: 0x6b3e26, knobHex: 0xd4af37 });
+  const dadWain = new THREE.Mesh(new THREE.BoxGeometry(8.84, 0.90, 0.06), makeConcreteMat('#6e685f', [4, 1]));
+  dadWain.position.set(0, 0.45, -4.58); g.add(dadWain);
+
+  const frontDoor = buildSwingDoor({ w: 1.40, h: 2.84, woodHex: 0x6b3e26, knobHex: 0xd4af37, withRecess: true, swingOut: true });
   frontDoor.position.set(-0.20, 0.14, -4.55);
   frontDoor.userData.setOpenAngle(0.32);
   g.add(frontDoor);
+  guard.registerDoor(frontDoor, 'dad_front_door', { set: 'front_gate_note' });
 
   const plaque = makePlaque('24', '#1d3246', '#f7e5a8');
   plaque.position.set(1.02, 2.52, -4.55); g.add(plaque);
 
   const porchBulb = buildPracticalBulb([-0.20, 3.68, -3.75], { radius: 0.11, color: 0xffc97a, intensity: 5.0, distance: 10.5, cordHeight: 0.68 });
   g.add(porchBulb);
+  g.add(buildLightPoolDecal([-0.15, 0.07, -3.45], { radius: 2.2, colorHex: '#ffc97a', opacity: 0.24 }));
 
   // Foreground iron gate & concrete brick pillars (sightline-safe height!)
   const ironMat = makeMetalMat(0x20262e, 0.45, 0.72);
@@ -496,8 +536,8 @@ export function buildFrontGateNoteSet(guard) {
   pillarL.position.set(-1.32, 0.71, -0.35); pillarL.castShadow = true; pillarL.receiveShadow = true; g.add(pillarL);
   const pillarR = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.42, 0.42), pillarMat);
   pillarR.position.set(1.32, 0.71, -0.35); pillarR.castShadow = true; pillarR.receiveShadow = true; g.add(pillarR);
-  guard.registerSolid(pillarL, 'gate_pillar_L', { setName: 'front_gate_note', shrink: 0.03 });
-  guard.registerSolid(pillarR, 'gate_pillar_R', { setName: 'front_gate_note', shrink: 0.03 });
+  guard.registerSolid(pillarL, 'gate_pillar_L', { set: 'front_gate_note', margin: 0.03 });
+  guard.registerSolid(pillarR, 'gate_pillar_R', { set: 'front_gate_note', margin: 0.03 });
 
   const capR = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.08, 0.50), makeConcreteMat('#857e73', [1, 1]));
   capR.position.set(1.32, 1.46, -0.35); capR.userData.surfaceY = 1.50; g.add(capR);

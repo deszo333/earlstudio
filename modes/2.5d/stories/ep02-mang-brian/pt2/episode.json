@@ -696,32 +696,38 @@
       "music_mood": "suspense_dark",
       "ambience": "street_night",
       "doorAngle": [
-        0.62,
+        0.68,
         0.0
       ],
+      "doorwayExit": {
+        "actor": "brian",
+        "openAngle": 0.68,
+        "entryStartU": 0.48,
+        "shutStartU": 0.74
+      },
       "cam_from": {
         "pos": [
-          -0.15,
-          1.88,
-          5.25
+          -0.12,
+          1.92,
+          5.35
         ],
         "look": [
-          -0.08,
-          1.66,
+          -0.06,
+          1.68,
           -2.65
         ],
         "fov": 50
       },
       "cam_to": {
         "pos": [
-          -0.28,
-          1.94,
+          -0.20,
+          1.96,
           5.85
         ],
         "look": [
-          -0.18,
-          1.66,
-          -2.95
+          -0.12,
+          1.68,
+          -3.05
         ],
         "fov": 51
       },
@@ -729,35 +735,35 @@
         "dad": {
           "action": "watch_retreat",
           "pos": [
-            -0.72,
+            -1.15,
             0,
-            -1.62
+            -1.58
           ],
           "to": [
-            -0.75,
+            -1.18,
             0,
-            -1.62
+            -1.58
           ],
           "pose": "idle",
           "expr": "worried",
-          "lookX": 0.35
+          "lookX": 0.45
         },
         "brian": {
           "action": "walk_sad",
           "pos": [
-            0.68,
+            0.82,
             0,
             -2.85
           ],
           "to": [
-            -0.62,
+            -0.15,
             0,
-            -3.72
+            -4.48
           ],
           "pose": "walk",
           "expr": "sad",
           "flipX": true,
-          "lookX": -0.3
+          "lookX": -0.35
         }
       }
     },

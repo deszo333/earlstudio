@@ -2,7 +2,7 @@
  * Earl Studio (2.5D Theme Pack) — PH Rural Barrio Props Kit
  * Authentic Philippine province props: wooden bangko bench, clay banga jar, bamboo lamp post.
  */
-import * as THREE from '../../../../../engine/web/vendor/three.module.js';
+import * as THREE from '../../../../engine/web/vendor/three.module.js';
 import { makeCanvasPBR, buildPracticalBulb, buildLightPoolDecal } from '../../engine/web/core/env_25d_helpers.js';
 
 export function buildWoodenBangko({ width = 1.45, height = 0.46, depth = 0.36, woodHex = '#6c492c' } = {}) {

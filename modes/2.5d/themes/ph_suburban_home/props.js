@@ -2,24 +2,24 @@
  * Earl Studio (2.5D Theme Pack) — PH Suburban Props Kit
  * Reuses props_25d_kit.js + adds cohesive subdivision exterior props (streetlamp, outdoor faucet, porch plants).
  */
-import * as THREE from '../../../../../engine/web/vendor/three.module.js';
+import * as THREE from '../../../../engine/web/vendor/three.module.js';
 import { makeCanvasPBR, buildPracticalBulb, buildLightPoolDecal } from '../../engine/web/core/env_25d_helpers.js';
 import {
   buildTable,
   buildMailbox,
   buildMovingBox,
-  buildGiftBox,
+  buildWrappedGift,
   buildWateringCan,
-  buildReadableNote,
+  buildReadableProp,
 } from '../../engine/web/core/props_25d_kit.js';
 
 export {
   buildTable,
   buildMailbox,
   buildMovingBox,
-  buildGiftBox,
+  buildWrappedGift,
   buildWateringCan,
-  buildReadableNote,
+  buildReadableProp,
 };
 
 export function buildPottedPlant({ potHex = '#9c5234', leafHex = '#3f6e34', height = 0.72 } = {}) {
