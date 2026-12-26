@@ -147,10 +147,8 @@ def _compute_optimal_plan(
     else:
         encoder = req_encoder
 
-    # Auto-upgrade to native 1080x1920 when strong GPU + high RAM available (zero upscale blur!)
+    # Strictly respect manifest/CLI scale (0.6667 = ~2x faster 720p->1080p Lanczos; set 1.0 in manifest for native)
     scale = req_scale
-    if has_gpu and res["vram_total_gb"] >= 14.0 and res["mem_total_gb"] >= 24.0 and req_scale < 1.0:
-        scale = 1.0
 
     # Estimate safe proportional worker count from CPU, RAM, and GPU VRAM
     cpu_cnt = res["cpu_cnt"]

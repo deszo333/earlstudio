@@ -369,3 +369,10 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
   - `engine/build_episode.py`: Replaced per-frame `page.screenshot()` with direct CDP `Page.captureScreenshot` (`optimizeForSpeed: true`, JPEG quality 92) with automatic fallback to `page.screenshot()` (timeout 120s + 1 retry).
   - `engine/web/episodes/ep02_pangalawa_scene.js`: Pre-baked 6 film grain `ImageData` frames once at startup and cycled them in `renderGrain(seed)` instead of generating 500k+ random bytes per frame on CPU.
 - **Verification:** `py_compile` + `node --check` passed; pushed to `main` and `production`.
+
+## DP-028 — Honor `quality.scale` from `manifest.json` (`0.6667` Fast Lanczos Render)
+- **Date:** 2026-12-26 02:42 UTC
+- **Prompt Category:** Performance / Colab Render Speed
+- **User Expressed:** Requested speedup #3 (`scale: 0.6667`, 720×1280 → Lanczos 1080×1920) on top of CDP fast capture + pre-baked film grain (`DP-027`).
+- **Agent Actions:** Removed the forced `scale = 1.0` override in `engine/build_episode.py` so `production/manifest.json`'s `quality.scale` (`0.6667`) is strictly honored (~2.25× fewer pixels per frame). Set `"scale": 1.0` in `manifest.json` anytime native sharpness is desired.
+- **Verification:** `py_compile` passed; pushed to `main` and `production`.
