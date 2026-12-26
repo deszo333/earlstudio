@@ -47,6 +47,7 @@ import { RoundedBoxGeometry } from '../vendor/RoundedBoxGeometry.js';
 import { buildR6V4 } from '../archetypes/r6_v4.js';
 import { applyActionPose } from '../core/animator.js';
 import { evalFaceBlend } from '../core/faces_v4.js';
+import { createSpatialGuard } from '../core/spatial_guard.js';
 import {
   buildAmbientMotes,
   buildCandleFlickerLight,
@@ -106,6 +107,8 @@ renderer.outputColorSpace = THREE.SRGBColorSpace;
 const scene = new THREE.Scene();
 scene.background = new THREE.Color(0x0c111d);
 scene.fog = new THREE.FogExp2(0x101828, 0.016);
+
+const spatialGuard = createSpatialGuard();
 
 const camera = new THREE.PerspectiveCamera(54, W / H, 0.1, 140);
 
@@ -673,17 +676,19 @@ const balmCap = new THREE.Mesh(new THREE.CylinderGeometry(0.057, 0.057, 0.025, 1
 balmCap.position.set(0.48, 1.025, -0.52);
 grpWorkDesk.add(balmCap);
 
-// Cool Gooseneck Desk Lamp
+// Cool Gooseneck Desk Lamp (positioned at far desk edge so lampHead never clips seated shoulders!)
 const lampStem = new THREE.Mesh(new THREE.CylinderGeometry(0.025, 0.03, 0.72, 10), makeMetalMat('#1e293b'));
-lampStem.position.set(-0.98, 1.28, -0.82);
+lampStem.position.set(-1.26, 1.28, -0.62);
 grpWorkDesk.add(lampStem);
 const lampHead = new THREE.Mesh(new THREE.ConeGeometry(0.16, 0.22, 14), makeMetalMat('#334155'));
-lampHead.position.set(-0.84, 1.62, -0.74);
+lampHead.position.set(-1.12, 1.68, -0.62);
 lampHead.rotation.z = -0.55;
 grpWorkDesk.add(lampHead);
 const deskLampGlow = new THREE.PointLight(0xbae6fd, 3.8, 7.5, 1.4);
-deskLampGlow.position.set(-0.75, 1.54, -0.68);
+deskLampGlow.position.set(-1.02, 1.56, -0.62);
 grpWorkDesk.add(deskLampGlow);
+spatialGuard.registerSolid(lampStem, 'work_desk_lamp_stem', { set: 'work_desk', margin: 0.01 });
+spatialGuard.registerSolid(lampHead, 'work_desk_lamp_head', { set: 'work_desk', margin: 0.01 });
 
 // Wall Calendar with Red Payday Circles + Clock
 const calMesh = new THREE.Mesh(new THREE.PlaneGeometry(0.95, 1.18), makePBRCanvasMat(texPaydayCalendar));
@@ -798,20 +803,24 @@ heroNotebook.rotation.set(0.32, -0.12, 0.0);
 rmDeskGrp.add(heroNotebook);
 grpRainMirror.add(rmDeskGrp);
 
-// Hero Vanity Mirror Frame on back-mid alcove (z = -1.42) framing `narrator_mirror` inside!
+// Hero Vanity Mirror Frame on back-mid alcove (z = -1.42), widened so narrator_mirror's head & raised arms fit cleanly inside!
 const mirrorGrp = new THREE.Group();
-mirrorGrp.position.set(0.05, 1.62, -1.42);
+mirrorGrp.position.set(0.05, 1.68, -1.42);
 const mFrameMat = makeWoodMat('#5b3d28');
-const mTop = new THREE.Mesh(new RoundedBoxGeometry(1.72, 0.12, 0.14, 2, 0.02), mFrameMat); mTop.position.y = 1.02; mirrorGrp.add(mTop);
-const mBot = new THREE.Mesh(new RoundedBoxGeometry(1.72, 0.12, 0.14, 2, 0.02), mFrameMat); mBot.position.y = -0.92; mirrorGrp.add(mBot);
-const mLeft = new THREE.Mesh(new RoundedBoxGeometry(0.12, 2.04, 0.14, 2, 0.02), mFrameMat); mLeft.position.x = -0.80; mirrorGrp.add(mLeft);
-const mRight = new THREE.Mesh(new RoundedBoxGeometry(0.12, 2.04, 0.14, 2, 0.02), mFrameMat); mRight.position.x = 0.80; mirrorGrp.add(mRight);
+const mTop = new THREE.Mesh(new RoundedBoxGeometry(2.36, 0.12, 0.14, 2, 0.02), mFrameMat); mTop.position.y = 1.24; mirrorGrp.add(mTop);
+const mBot = new THREE.Mesh(new RoundedBoxGeometry(2.36, 0.12, 0.14, 2, 0.02), mFrameMat); mBot.position.y = -1.18; mirrorGrp.add(mBot);
+const mLeft = new THREE.Mesh(new RoundedBoxGeometry(0.12, 2.48, 0.14, 2, 0.02), mFrameMat); mLeft.position.x = -1.12; mirrorGrp.add(mLeft);
+const mRight = new THREE.Mesh(new RoundedBoxGeometry(0.12, 2.48, 0.14, 2, 0.02), mFrameMat); mRight.position.x = 1.12; mirrorGrp.add(mRight);
 // Subtle translucent dusty mirror glass sheen
-const mSheen = new THREE.Mesh(new THREE.PlaneGeometry(1.50, 1.84), makeGlassMat({ color: '#cfd6de', opacity: 0.14 }));
+const mSheen = new THREE.Mesh(new THREE.PlaneGeometry(2.12, 2.30), makeGlassMat({ color: '#cfd6de', opacity: 0.12 }));
 mSheen.position.z = 0.05;
 mirrorGrp.add(mSheen);
-const mirrorBulb = buildCandleFlickerLight(mirrorGrp, [0, 1.15, 0.22], { color: 0xffd59e, intensity: 2.8, distance: 6.5, flickerAmp: 0.06, haloSize: 0.30 });
+const mirrorBulb = buildCandleFlickerLight(mirrorGrp, [0, 1.38, 0.22], { color: 0xffd59e, intensity: 2.8, distance: 6.5, flickerAmp: 0.06, haloSize: 0.30 });
 grpRainMirror.add(mirrorGrp);
+spatialGuard.registerSolid(mTop, 'mirror_frame_top', { set: 'bedroom_rain_mirror', margin: 0.01 });
+spatialGuard.registerSolid(mBot, 'mirror_frame_bottom', { set: 'bedroom_rain_mirror', margin: 0.01 });
+spatialGuard.registerSolid(mLeft, 'mirror_frame_left', { set: 'bedroom_rain_mirror', margin: 0.01 });
+spatialGuard.registerSolid(mRight, 'mirror_frame_right', { set: 'bedroom_rain_mirror', margin: 0.01 });
 
 const rmClock = buildStoryClock(grpRainMirror, [2.15, 2.55, -5.32], { hours: 11, minutes: 45, radius: 0.30 });
 const rmMotes = buildAmbientMotes(grpRainMirror, { count: 22, color: 0x93c5fd, spread: { x: 6, y: 3.5, z: 5 } });
@@ -1577,6 +1586,7 @@ window.__qaInspectScene = function __qaInspectScene(t = 0) {
     },
     setHasCeiling: hasCeiling,
     rigRoughnessViolations,
+    spatialAudit: spatialGuard.auditScene(actorMap, camera, active.set, { t, tolerance: 0.08 }),
     motionFingerprint: { background: bg, actors: actorsFp },
   };
 };

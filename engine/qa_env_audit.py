@@ -87,6 +87,8 @@ def _run_live_inspect(ep_dir: Path) -> dict[str, Any]:
                 insp_t0 = page.evaluate("(t) => window.__qaInspectScene(t)", t0_m)
                 insp_t1 = page.evaluate("(t) => window.__qaInspectScene(t)", t1_m)
                 insp_mid = page.evaluate("(t) => window.__qaInspectScene(t)", t_mid)
+                t_end_m = max(s + 0.06, e - 0.08)
+                insp_end = page.evaluate("(t) => window.__qaInspectScene(t)", t_end_m)
                 qa_shots.append({
                     "shotIndex": i + 1,
                     "id": sh["id"],
@@ -97,6 +99,11 @@ def _run_live_inspect(ep_dir: Path) -> dict[str, Any]:
                     "motionT0": round(t0_m, 3),
                     "motionT1": round(t1_m, 3),
                     "inspectMid": insp_mid,
+                    "spatialSamples": [
+                        {"phase": "start", "t": round(t0_m, 3), "audit": insp_t0.get("spatialAudit")},
+                        {"phase": "mid", "t": round(t_mid, 3), "audit": insp_mid.get("spatialAudit")},
+                        {"phase": "end", "t": round(t_end_m, 3), "audit": insp_end.get("spatialAudit")},
+                    ],
                     "motionFpT0": insp_t0.get("motionFingerprint", {}),
                     "motionFpT1": insp_t1.get("motionFingerprint", {}),
                 })
@@ -206,6 +213,36 @@ def audit_report(report: dict[str, Any], episode_data: dict[str, Any] | None = N
             shot_errs.append(f"actor_bbox_cropped={cropped_actors}")
         if sub_overlaps:
             shot_errs.append(f"actor_head_in_subtitle_band={sub_overlaps}")
+
+        # Hard 3D Spatial / Collision / Grounding / Face-Visibility Gates (DP-033)
+        spatial_samples = sh.get("spatialSamples") or []
+        if not spatial_samples and mid.get("spatialAudit"):
+            spatial_samples = [{"phase": "mid", "t": sh.get("midTime", 0), "audit": mid.get("spatialAudit")}]
+        for sp in spatial_samples:
+            sa = sp.get("audit")
+            if not sa:
+                continue
+            ph = sp.get("phase", "?")
+            for col in sa.get("solidCollisions", []):
+                shot_errs.append(
+                    f"SOLID_COLLISION[{ph}]: {col.get('actorId')}.{col.get('part')} clips "
+                    f"{col.get('solidName')} (depth={col.get('depth')}m)"
+                )
+            for ov in sa.get("actorOverlaps", []):
+                shot_errs.append(
+                    f"ACTOR_OVERLAP[{ph}]: {ov.get('actorA')} <-> {ov.get('actorB')} "
+                    f"(dist={ov.get('centerDist')}m < {ov.get('minAllowed')}m)"
+                )
+            for fh in sa.get("faceHidden", []):
+                shot_errs.append(
+                    f"FACE_HIDDEN[{ph}]: {fh.get('actorId')} ({fh.get('reason')}, "
+                    f"pitchDown={fh.get('pitchDownDeg')}deg)"
+                )
+            for pf in sa.get("propFloating", []):
+                shot_errs.append(
+                    f"PROP_FLOATING[{ph}]: {pf.get('propName')} on {pf.get('support')} "
+                    f"(gap={pf.get('gapM')}m)"
+                )
 
         for e in shot_errs:
             failures.append(f"{sid} ({sset}): {e}")

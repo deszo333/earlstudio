@@ -438,3 +438,17 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
 - **Verification:**
   - `py_compile` + `node --check` passed.
   - Visual parity check on VM: `ss_mid.jpg` and `fc_mid.jpg` both preserve 100% rich PBR textures & colors (`ss_mid.jpg` = `234.1 ms` vs `fc_mid.jpg` = `5,820.8 ms` on SwiftShader, confirming `screenshot` MUST stay default).
+
+## DP-033 — Deterministic 3D Spatial Guard (`spatial_guard.js`), Hard Collision/Face/Grounding QA Gates, EP02 Clipping Fixes & 8s Stress Test
+- **Date:** `2026-12-26 03:56 UTC`
+- **Prompt Category:** Architecture / Physics & Collision Prevention / Replicability
+- **User Evidence:** 4 Colab EP02 screenshots confirmed textures/colors are restored (`DP-032`), **but** exposed 4 spatial clipping bugs (`n7gxg8`: red-hoodie actor walking through coffee table, `kjbm54`: desk lamp clipping into shoulder, `w8dk7j`: head pitched straight down / knees under desk, `kgqome`: mirror frame clipping arms/head). Requested real reusable code helpers (not just prompting), an 8s complex stress test (dancing, jumping, kicking, tearing apart, hugging), and keeping 3D perfected first before adding a separate 2.5D mode later.
+- **Agent Actions:**
+  - Created `engine/web/core/spatial_guard.js` (0 external deps, built on Three.js native `Box3` + `Vector3`): `registerSolid`, `registerGroundedProp`, `snapToFloor`, `placeOnTop`, `standClearOf`, stateless parallel-safe `evalKickArc` (gravity + bounce + floor contact), and `auditScene` (`solidCollisions`, `actorOverlaps`, `faceHidden`, `propFloating`).
+  - Updated `engine/qa_env_audit.py`: Samples `spatialAudit` at `start`, `mid`, and `end` of every shot (catching mid-walk table clips!) and enforces hard FAIL gates for `SOLID_COLLISION`, `ACTOR_OVERLAP`, `FACE_HIDDEN`, and `PROP_FLOATING`.
+  - Fixed all 4 EP02 clipping bugs & wired `spatialGuard` into `ep02_pangalawa_scene.js` + `stories/ep02-pangalawa-pero-panganay/episode.json` (`work_desk` lamp shifted clear, `mirrorGrp` widened to `2.36×2.48`, `S16` walk lane moved to open floor `z=-1.35`, `S23` seated at `z=-1.38` with readable `sad` face).
+  - Created 8s complex stress test: `engine/web/stress_test_3d.html`, `engine/web/episodes/stress_test_3d_scene.js`, `stories/stress-test-3d-spatial/episode.json`, and `timings.json` (5 actors: dance, jump, kick w/ `evalKickArc` bounce, tear-apart box splitting into 2 tumbling halves, safe hug with `0.95m` separation & `minCenterDist: 0.85m`, grounded tabletop props).
+- **Verification:**
+  - `py_compile`, `node --check`, and `json.tool` passed across all new & edited files.
+  - `qa_env_audit.py --episode stories/stress-test-3d-spatial`: **`PASS | 3/3 shots passed | errors=0 | warnings=0`**.
+  - Visually inspected 6-frame contact sheet (`stress_test_3d_sheet.jpg`) with `view_file`; caught and widened hug separation `0.58m → 0.95m` (`minCenterDist: 0.85m`).
