@@ -1,11 +1,15 @@
 # Doubtful QA Video-Frames & Architecture Report — `<episode_id / version>`
 
 - **Date (UTC):** `YYYY-MM-DD HH:MM UTC`
-- **Reviewer Role:** Doubtful QA Video-Frames & Architecture Checker *(assumes C-tier until proven A-tier)*
+- **Main Creator / Orchestrator Model:** `<e.g., Neon / primary model>`
+- **Independent QA & Polish Agent Model:** `<e.g., Helium / fresh subagent>` *(assumes C-tier until proven A-tier)*
 - **Episode / Manifest:** `<stories/.../episode.json>` · `job_id: <...>`
 - **Commit / Branch:** `<hash>` (`main` / `production`)
-- **Final Grade:** **`<A+ | A | B | C | D | F>`** *(MUST be `A` or `A+` to ship / queue Colab)*
-- **Gate Decision:** **`<PASS | BLOCK — FIX LOOP | HARD REJECT>`**
+- **First-Pass Verdict (`DP-025`):** **`<PASS (0 findings, 0 iterations) | FAIL>`** *(ANY finding or polish iteration = Main Creator FAILURE!)*
+- **Main Creator Failures Count:** `<0 = perfect | N defects found>` · **Polish Iterations Required:** `<0 = perfect | K>`
+- **New Failure Patterns Added to `PRE_FLIGHT_ZERO_DEFECT_MEMORY.md`:** `<yes / n/a>`
+- **Final Ship Grade:** **`<A+ | A | B | C | D | F>`** *(MUST be `A` or `A+` to ship / queue Colab)*
+- **Gate Decision:** **`<APPROVE | BLOCK — FIX LOOP | HARD REJECT>`**
 
 ---
 

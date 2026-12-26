@@ -2,13 +2,16 @@
 
 Any AI agent or model working inside **`earl-studio`** must follow these rules to prevent context loss, drift, regressions, or hallucination across compactions and model switches:
 
-1. **Read state AND Masterpiece standards before acting:** Always read these files **before** creating or editing assets, scenes, audio, or episodes:
-   - [`design-system/ONE_SHOT_EPISODE_BLUEPRINT.md`](./design-system/ONE_SHOT_EPISODE_BLUEPRINT.md) — **Read this first** before writing any episode (pre-build thinking pass, genre-agnostic matrix, visual craft checklist, relaxed CC0 audio mandate, verification pipeline).
+1. **Read state, Pre-Flight Zero-Defect Memory & Golden Base BEFORE acting:** Always read these files **before** creating or editing assets, scenes, audio, or episodes:
+   - [`design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md`](./design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md) — **READ FIRST!** Distilled cheat sheet of EVERY past QA/visual failure (EP01 Pt1, Pt2, EP02) turned into exact upfront rules so the Main Creator builds **zero-defect episodes on Attempt #1**.
+   - [`design-system/ORCHESTRATOR_QA_PROTOCOL.md`](./design-system/ORCHESTRATOR_QA_PROTOCOL.md) — **Mandatory Two-Role Architecture (`DP-025`):** Main Creator / Orchestrator one-shots the full episode from the voice MP3; Independent Adversarial QA & Polish Agent tries to break it; **every QA finding or polish iteration counts as a Main Creator FAILURE** and gets fed back into `PRE_FLIGHT_ZERO_DEFECT_MEMORY.md`.
+   - [`design-system/ONE_SHOT_EPISODE_BLUEPRINT.md`](./design-system/ONE_SHOT_EPISODE_BLUEPRINT.md) — Master playbook (pre-build thinking pass, anti-C+ craft contract, `DP-023` Story-Beat Toolkit, genre-agnostic matrix, relaxed CC0 audio mandate).
+   - [`stories/ep02-pangalawa-pero-panganay/DIRECTOR_RATIONALE.md`](./stories/ep02-pangalawa-pero-panganay/DIRECTOR_RATIONALE.md) & [`engine/web/episodes/ep02_pangalawa_scene.js`](./engine/web/episodes/ep02_pangalawa_scene.js) — **Golden Base Reference** with inline `// RATIONALE:` comments per scene and code block.
    - [`HANDOVER.md`](./HANDOVER.md) — Live studio snapshot & active milestone status.
    - [`assets/registry.json`](./assets/registry.json) — Locked vs `in_review` asset/module inventory.
-   - [`DECISIONS.md`](./DECISIONS.md) — Latest chronological entries (newest at bottom, currently through `DP-023`).
+   - [`DECISIONS.md`](./DECISIONS.md) — Latest chronological entries (newest at bottom, currently through `DP-025`).
    - [`design-system/STYLE_BIBLE.md`](./design-system/STYLE_BIBLE.md) & [`design-system/tokens.json`](./design-system/tokens.json) — Locked **`r6_v4`** visual DNA, zero solid colors, `v4.2+` no-tongue faces, zero continuous shake, no literal bubbles.
-   - [`design-system/USER_ITERATION_HISTORY.md`](./design-system/USER_ITERATION_HISTORY.md) — Full user prompt critique history (`DP-001`–`DP-023`) so you **never** repeat rejected mistakes.
+   - [`design-system/USER_ITERATION_HISTORY.md`](./design-system/USER_ITERATION_HISTORY.md) — Full user prompt critique history (`DP-001`–`DP-025`) so you **never** repeat rejected mistakes.
 2. **Log every decision point:** After completing any meaningful change or receiving a user directive, append a structured entry (`DP-XXX`) to [`DECISIONS.md`](./DECISIONS.md) containing:
    - **Date** (ISO `YYYY-MM-DD HH:MM UTC`)
    - **Prompt Category** (e.g., `Architecture`, `Style / Asset`, `Voice / Audio`, `Workflow / Tooling`, `QA`, `Handover`)
@@ -17,10 +20,12 @@ Any AI agent or model working inside **`earl-studio`** must follow these rules t
    - **Agent Interpretation & Actions** (exact files created/edited + why)
    - **Verification / Status** (command/visual check performed + current gate)
 3. **Keep `HANDOVER.md` current:** Update the live snapshot table in `HANDOVER.md` whenever an asset moves between `draft`, `in_review`, and `locked`, or when a new episode version is built.
-4. **Never skip the HITL gate OR the Doubtful QA Gate:**
+4. **Never skip the Two-Role First-Pass QA Gate OR the HITL Gate:**
    - Never mark any asset `"status": "locked"` in `assets/registry.json` without explicit human approval (e.g., `LOCK` / `APPROVE`).
-   - **Mandatory Doubtful QA & Anti-C+ Craft Gate (`DP-015`, `DP-022`):** Before claiming completion, encoding a final MP4, or updating `production/manifest.json` for Colab, run `engine/qa_env_audit.py` (which now **automatically FAILS** treadmill walks/runs, `>5.5s` shot holds, `>32%` `idle_talk`/`caught_freeze` spam, `<8` unique actions, static actors, and `>45%` set monotony), `engine/qa_audio_audit.py`, `engine/build_episode.py --stills-only --qa-strict`, **and** visually inspect the contact sheet **plus** full-res `start`/`mid`/`end` individual stills following [`design-system/guides/QA_ARCHITECTURE_CHECKER_PROTOCOL.md`](./design-system/guides/QA_ARCHITECTURE_CHECKER_PROTOCOL.md). Anything below grade **`A`** blocks completion/Colab!
-   - **Fish Audio / User Voice (`DP-021`):** When an episode has committed `voice/voiceover.wav` + `voice/timings.json`, `build_episode.py` automatically reuses them (zero pause crushing). Always size your shot count to the **real voiceover duration** (`~1 shot per 2.2–3.0s`, no shot `>5.5s`).
+   - **Mandatory Two-Role First-Pass Zero-Defect Gate (`DP-015`, `DP-022`, `DP-025`):**
+     - **Role 1 (Main Creator / Orchestrator):** Expands the story/scenes from the real voice MP3, applies `PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` upfront, self-checks `qa_env_audit.py` + `qa_audio_audit.py` + stills, and aims for **ZERO findings (`0` failures, `0` polish iterations)** when reviewed.
+     - **Role 2 (Independent Adversarial QA & Polish Agent):** Independently audits (`qa_env_audit.py`, `qa_audio_audit.py`, visual inspection of every frame), logs **`stories/<ep>/qa_scorecard.json`** (where **every defect found or polish pass required counts as a Main Creator FAILURE**!), polishes any defects to Grade **`A`**, and **appends every newly caught defect pattern into `PRE_FLIGHT_ZERO_DEFECT_MEMORY.md`**.
+   - **User Voiceover Reuse (`DP-021`, `DP-024`):** When an episode has committed `voice/voiceover.{mp3,wav,ogg}` + `voice/timings.json`, `build_episode.py` automatically decodes/reuses them (zero pause crushing). Always size your shot count to the **real voiceover duration** (`~1 shot per 2.5–3.3s`, zero shots `> 5.5s`).
    - Never ask the user to edit cells in static [`colab/runner.ipynb`](./colab/runner.ipynb) — control runs strictly via `production/manifest.json` (`quality.workers: "auto"`, `DP-016` hardware auto-scaling for CPU/RAM/VRAM/NVENC) and pushed `production` branch.
 5. **Respect the Universal Masterpiece Style System & Relaxed CC0 Audio Standard:** Every character, room, exterior, prop, VFX, boss/monster, vehicle, animation, and audio mix must follow these permanent locked guides:
    - [`design-system/ONE_SHOT_EPISODE_BLUEPRINT.md`](./design-system/ONE_SHOT_EPISODE_BLUEPRINT.md) — Master one-shot playbook across all genres.

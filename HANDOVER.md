@@ -1,9 +1,9 @@
 # Earl Studio — Live Agent Handover State
 
 > **Purpose:** Single-page briefing so any compacted session or new AI model understands the exact current state of **Earl Studio** without re-reading chat history or hallucinating.
-> **Last Updated:** `2026-12-25 15:52 UTC` (`DP-016`–`DP-018` — Hardware auto-scaling, 55-pack CC0 audio library, M7 Replicability Lock + Sound Director relaxed-audio pass active)
-> **Active Branch(es):** `main` (stable) · `production` (target branch read by static Google Colab runner)
-> **Baseline Commit:** `147876f` (`ep01-pov-ng-anak-pt1-v3`, rated C-tier by user → upgraded to **`v4-masterpiece`**, currently in **M7/M8/M9** replicability lock & relaxed CC0 audio integration — **NOT yet final A-tier signed off**)
+> **Last Updated:** `2026-12-26 02:18 UTC` (`DP-025` — Two-Role Orchestrator + Independent Adversarial QA Protocol, Pre-Flight Zero-Defect Memory, EP02 Golden Base annotated & queued for Colab!)
+> **Active Branch(es):** `main` (stable) · `production` (target branch read by static Google Colab runner — queued for **`ep02-pangalawa-pero-panganay-elevenlabs`**)
+> **Golden Base References:** **EP01 Part 1** (`stories/ep01-pov-ng-anak/pt1`) + **EP02** (`stories/ep02-pangalawa-pero-panganay`, `33/33` Env & Craft QA PASS, `103.27s` ElevenLabs female VO, annotated with inline `// RATIONALE:` comments & `DIRECTOR_RATIONALE.md`)
 > **Local Path:** `/home/antigravity/earl-studio`
 > **GitHub Remote:** `https://github.com/deszo333/earlstudio`
 

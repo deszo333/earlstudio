@@ -341,3 +341,15 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
   - `qa_audio_audit.py`: **`PASS`** (`103.27s`, `31` cues, `29` CC0 + `2` fallback, `license_verified: true`, `0` failures).
   - `qa_env_audit.py` (with DP-022 Anti-C+ Craft Gates): **`PASS 33/33 | errors=0 | warnings=0`** (`max_shot 3.96s`, `avg 3.13s`, `16` unique actions, `0.0%` generic poses, `0` treadmills, `6` sets).
   - `build_episode.py --stills-only`: **`errors=0`**.
+
+## DP-025 — 100% Replicability Architecture: Two-Role Orchestrator + Adversarial QA Scorecard + Pre-Flight Memory + EP02 Rationale
+- **Date:** 2026-12-26 02:19 UTC
+- **Prompt Category:** Architecture / Replicability / Governance
+- **User Expressed:** Ensure 100% replicability of EP02 for any future model: embed per-scene/per-code rationale directly into EP02, feed all prior QA & audit lessons upfront to the **Main Creator / Orchestrator** (e.g., Neon) so it expands any new story from the voice MP3 and **one-shots a first-pass QA-clean episode**, and run a separate **Independent Adversarial QA & Polish Agent** (e.g., Helium) where **every defect caught or polish iteration required counts as a Main Creator FAILURE** and gets fed back into pre-flight memory.
+- **Agent Interpretation & Actions:**
+  - Annotated `engine/web/episodes/ep02_pangalawa_scene.js` with full top-level + per-set + cast + prop + QA `// RATIONALE:` comments.
+  - Created `stories/ep02-pangalawa-pero-panganay/DIRECTOR_RATIONALE.md` documenting complete per-scene & per-shot (`S01`–`S33`) director's reasoning and every v1→v2 fix.
+  - Created `design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` distilling every past QA/visual defect (EP01 Pt1, Pt2, EP02) into exact upfront engineering math & code rules (audio-first shot count, 9:16 frustum distances, `buildHouseInterior` `z=+0.52` doorway trap, desk toggling, `r6_v4` hair/outfit lock, `<=14`-char captions, zero treadmills, PBR cache deduplication, `skipRender` QA hook, relaxed CC0 audio).
+  - Created `design-system/ORCHESTRATOR_QA_PROTOCOL.md` codifying the Two-Role system, `qa_scorecard.json` First-Pass Failure Accountability rule, self-improving Pre-Flight Memory loop, and copy-paste QA subagent handoff prompt.
+  - Updated `AGENT_RULES.md`, `design-system/ONE_SHOT_EPISODE_BLUEPRINT.md`, `templates/qa_report_template.md`, and `HANDOVER.md`.
+- **Verification:** `node --check` on `ep02_pangalawa_scene.js`, JSON validation across governance/manifest/episode files, and relative markdown link audit across all new/updated docs (`0` broken links).

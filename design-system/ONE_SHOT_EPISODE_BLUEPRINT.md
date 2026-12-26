@@ -1,9 +1,9 @@
 # Earl Studio — One-Shot Episode Blueprint (Read First Before Building ANY Episode)
 
-> **Purpose:** Single master playbook so a **brand-new, blind AI agent with ZERO chat history** reading only this repo can immediately think, plan, build, mix, and verify an **A-tier** Earl Studio episode on the very first shot — in **any genre** (family drama, horror/mystery, fantasy/action, comedy, sci-fi, or city-scale titan shorts).
+> **Purpose:** Single master playbook so **ANY AI model** (Main Creator / Orchestrator such as Neon, or a fresh model with zero chat history) can read this repo, expand a story from its real voiceover MP3, and **one-shot an A-tier episode that passes Independent Adversarial QA on Attempt #1 (`0` findings, `0` polish iterations)** — in **any genre**.
 >
-> **Companion Lock Files (read right after this):**
-> [`AGENT_RULES.md`](../AGENT_RULES.md) · [`HANDOVER.md`](../HANDOVER.md) · [`STYLE_BIBLE.md`](./STYLE_BIBLE.md) · [`tokens.json`](./tokens.json) · [`USER_ITERATION_HISTORY.md`](./USER_ITERATION_HISTORY.md) · [`assets/audio/README.md`](../assets/audio/README.md)
+> **Mandatory Companion Files (READ BEFORE CODING):**
+> [`PRE_FLIGHT_ZERO_DEFECT_MEMORY.md`](./PRE_FLIGHT_ZERO_DEFECT_MEMORY.md) · [`ORCHESTRATOR_QA_PROTOCOL.md`](./ORCHESTRATOR_QA_PROTOCOL.md) · [`AGENT_RULES.md`](../AGENT_RULES.md) · [`HANDOVER.md`](../HANDOVER.md) · [`EP02 Director Rationale`](../stories/ep02-pangalawa-pero-panganay/DIRECTOR_RATIONALE.md) · [`EP02 Annotated Scene`](../engine/web/episodes/ep02_pangalawa_scene.js) · [`STYLE_BIBLE.md`](./STYLE_BIBLE.md) · [`assets/audio/README.md`](../assets/audio/README.md)
 
 ---
 

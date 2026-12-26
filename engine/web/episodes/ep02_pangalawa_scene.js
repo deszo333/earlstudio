@@ -1,3 +1,47 @@
+/**
+ * =========================================================================
+ * EARL STUDIO — GOLDEN BASE REFERENCE SCENE: EP02 ("Pangalawa Pero Panganay")
+ * =========================================================================
+ * RATIONALE FOR FUTURE AGENTS (READ EVERY COMMENT BEFORE WRITING A NEW SCENE):
+ *
+ * 1. AUDIO-FIRST ARCHITECTURE:
+ *    - Real ElevenLabs female voiceover (`99.55s` speech + `0.12s` lead + `3.60s` Final Card = `103.27s`).
+ *    - Sized to 33 shots (`avg 3.13s`, `max 3.96s` <= hard `5.5s` QA cap) so ZERO shots feel like dead holds.
+ *
+ * 2. WHY 6 DISTINCT SETS (INSTEAD OF 1 OR 2):
+ *    - Giving each lighting/emotional chapter its own tailored shell (`bedroom_night`, `dining_flashback`,
+ *      `work_desk`, `living_room`, `bedroom_rain_mirror`, `bedroom_dawn`) prevents set monotony (max set = 24%
+ *      vs 45% QA cap) and lets every emotional shift carry a completely distinct palette, lighting rig, & prop layout.
+ *
+ * 3. PBR CACHE DEDUPLICATION (3x FASTER VM & COLAB STARTUP):
+ *    - `pbr_textures.js` caches textures by `(type, hex)`. Reusing 3 shared wood hexes (`#4a3324`, `#5b3d28`,
+ *      `#68462f`) and 4 plaster hexes across all 6 rooms gives rich visual variety while slashing CPU load time ~3x.
+ *
+ * 4. ZERO SOLID COLORS & MANDATORY ENCLOSED SHELLS:
+ *    - Every custom room uses `buildRoomShell()` with mandatory textured ceiling (`y = 4.95`, `11x11` >= 8x8)
+ *      and enclosed `+Z` reverse wall (`z = +5.5`) so reverse camera angles NEVER hit empty void.
+ *    - Only genuine glowing screens/emissives/dust/rain/sunbeams carry `allowEmissiveSolid = true`.
+ *
+ * 5. DESK & DOORWAY OCCLUSION PREVENTION (LESSONS LEARNED FROM EP02 v1 -> v2):
+ *    - `buildHouseInterior()` has a hallway partition wall + door at `z = +0.52`! Any `living_room` camera MUST
+ *      sit inside the open sala (`z <= +0.35` looking toward `z = -3..-4.5`), never behind `z = +0.52`.
+ *    - Bedroom desks (`rmDeskGrp`, `dawnDeskGrp`) are toggled visible ONLY on desk-focused shots (`S23-S24`, `S30`)
+ *      so walking/standing/mirror shots NEVER clip actor legs through furniture!
+ *
+ * 6. GENDER-ACCURATE `r6_v4` CASTING:
+ *    - Always specify explicit `hairStyle` (`'long_hair'`, `'bun'`, `'pigtails'`, `'parted'`) AND `outfit`
+ *      (`'hoodie'`, `'office_polo'`, `'dress_glam'`, `'school_girl'`, `'school_boy'`) — omitting them falls back
+ *      to the default male baseball cap + varsity jacket!
+ *
+ * 7. 9:16 VERTICAL FRUSTUM & CAPTION SAFETY:
+ *    - At 9:16 portrait aspect (`0.5625`), horizontal FOV is narrow! Give multi-actor shots `fov 60-68` and pull
+ *      cameras back cleanly so full actor bboxes stay inside `[-1.70, +1.70]` NDC.
+ *    - `renderCaptions()` enforces a strict `<= 14`-char line budget so 78px bold words NEVER clip off 1080px edges.
+ *
+ * 8. `skipRender` FAST QA HOOK:
+ *    - `window.__qaInspectScene(t)` calls `window.setFrame(t, true)` (updating all Three.js world matrices without
+ *      burning redundant SwiftShader pixels), cutting 33-shot QA audits from 10 minutes down to ~45 seconds!
+ */
 import * as THREE from '../vendor/three.module.js';
 import { RoundedBoxGeometry } from '../vendor/RoundedBoxGeometry.js';
 import { buildR6V4 } from '../archetypes/r6_v4.js';
@@ -164,7 +208,13 @@ function makePBRCanvasMat(tex, opts = {}) {
   });
 }
 
-// Custom Canvas2D textures for EVERY bespoke story beat!
+// RATIONALE (Bespoke Story Props): Never drop actors into generic empty stock rooms!
+// Every key story beat gets a crisp procedural Canvas2D PBR texture readable even on mute:
+//   - texPhoneBalance: ₱243.50 + red INSUFFICIENT alert + Messenger ping (Scene 1 Hook)
+//   - texFloralOilcloth: warm nostalgic Filipino dining table surface (Scene 2 Flashback)
+//   - texPaydayCalendar: red-circled 15 & 30 paydays (Scene 3 Work Desk)
+//   - texCrossedNotebook: IPON / CHECK-UP / BAGONG SAPATOS / PAHINGA crossed out w/ tear smudge (Scene 4)
+//   - makeTransferCardTex: arcing MERALCO / TUBIG / GROCERIES / ALLOWANCE cards (Scene 3 Montage)
 const texPhoneBalance = makeCanvasTex(512, 896, (g, w, h) => {
   g.fillStyle = '#091124';
   g.fillRect(0, 0, w, h);
@@ -400,6 +450,8 @@ function buildWoodenChair(parent, x, z, rotY = 0) {
 
 // =========================================================================
 // SET 1: bedroom_night (1:30 AM Hook — Fan Shadow, Slatted Blinds, Phone Glow)
+// RATIONALE: Cold blue phone PointLight + slatted blinds + spinning ceiling fan shadow + 1:30 AM clock
+// immediately communicate sleepless 1:30 AM financial exhaustion on frame 0 without a single title card.
 // =========================================================================
 const grpBedNight = new THREE.Group();
 scene.add(grpBedNight);
@@ -482,6 +534,9 @@ enableSetShadows(grpBedNight);
 
 // =========================================================================
 // SET 2: dining_flashback (Warm Hazy Dining Table, Floral Oilcloth, Rice+Egg, Sliding Envelope)
+// RATIONALE: Warm amber key + swaying pendant bulb creates instant flashback contrast vs cold blue Scene 1.
+// Steaming plain rice + burnt-edge fried egg anchors foreground sacrifice; sliding white envelope in S12
+// visualizes money leaving her hands without literal UI bubbles.
 // =========================================================================
 const grpDining = new THREE.Group();
 scene.add(grpDining);
@@ -558,6 +613,8 @@ enableSetShadows(grpDining);
 
 // =========================================================================
 // SET 3: work_desk (Cool Gooseneck Lamp, Steaming 3-in-1 Mug, Balm, Calendar, Transfer Cards)
+// RATIONALE: Cool cyan gooseneck lamp + steaming chipped 3-in-1 mug + green balm jar + red-circled PAYDAY
+// calendar + arcing translucent bank transfer cards sell the exhausting breadwinner loop instantly.
 // =========================================================================
 const grpWorkDesk = new THREE.Group();
 scene.add(grpWorkDesk);
@@ -647,6 +704,9 @@ enableSetShadows(grpWorkDesk);
 
 // =========================================================================
 // SET 4: living_room (Idle Siblings, Unboxed Sneakers & Shopping Paper Bags!)
+// RATIONALE: Bright warm daylight contrasts brutally with her dark work desk. IMPORTANT: buildHouseInterior()
+// places a hallway door partition at z=+0.52, so all loot & actors live in the open sala (z=-1.8..-4.6)
+// and cameras stay at z <= +0.35 to guarantee zero door occlusion!
 // =========================================================================
 const grpLiving = new THREE.Group();
 scene.add(grpLiving);
@@ -674,6 +734,9 @@ enableSetShadows(grpLiving);
 
 // =========================================================================
 // SET 5: bedroom_rain_mirror (Rainy Jalousie Window, Headlights, Crossed-Out Notebook, Dim Mirror)
+// RATIONALE: Combines 3 emotional beats cleanly by toggling rmDeskGrp (only S23-S24) vs mirrorGrp (S26-S28):
+// rain + buildLightSweepSystem car headlights (S22), crossed-out goals notebook (S23-S24), clear floor walk
+// (S25), and narrator_mirror framed dead-center inside the dim vanity mirror (S26-S28) with heartbroken fade!
 // =========================================================================
 const grpRainMirror = new THREE.Group();
 scene.add(grpRainMirror);
@@ -746,6 +809,9 @@ enableSetShadows(grpRainMirror);
 
 // =========================================================================
 // SET 6: bedroom_dawn (Golden-Hour Sunbeams, Rippling Curtains, Face-Down Phone, Opening Sash Window)
+// RATIONALE: Visual emotional release — clock jumps to 6:15 AM, golden sunbeam + drifting dust motes warm
+// the room, phone goes face-down on wood (S30, dawnDeskGrp visible only here so S31 walk has clear floor!),
+// animated sash window swings open (S32) with rippling curtains + neutral->hopeful faceFade, then Final Card.
 // =========================================================================
 const grpDawn = new THREE.Group();
 scene.add(grpDawn);
@@ -821,6 +887,8 @@ const sets = {
 // =========================================================================
 // Cast (All matte curved r6_v4, roughness >= 0.88, metalness 0, zero tongues)
 // FEMALE PROTAGONIST (narrator_home, narrator_work, narrator_mirror)!
+// RATIONALE: Explicit hairStyle ('long_hair', 'bun', 'pigtails', 'parted') + outfit ('hoodie', 'office_polo',
+// 'dress_glam', 'school_boy', 'school_girl') prevents r6_v4 from falling back to default male cap + varsity jacket!
 // =========================================================================
 const narratorHome = buildR6V4('human', 'exhausted', {}, {
   outfit: 'hoodie',
