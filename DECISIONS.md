@@ -353,3 +353,10 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
   - Created `design-system/ORCHESTRATOR_QA_PROTOCOL.md` codifying the Two-Role system, `qa_scorecard.json` First-Pass Failure Accountability rule, self-improving Pre-Flight Memory loop, and copy-paste QA subagent handoff prompt.
   - Updated `AGENT_RULES.md`, `design-system/ONE_SHOT_EPISODE_BLUEPRINT.md`, `templates/qa_report_template.md`, and `HANDOVER.md`.
 - **Verification:** `node --check` on `ep02_pangalawa_scene.js`, JSON validation across governance/manifest/episode files, and relative markdown link audit across all new/updated docs (`0` broken links).
+
+## DP-026 — Auto-Loaded Root Agent Entry Files (`AGENTS.md`, `GEMINI.md`, `CLAUDE.md`)
+- **Date:** 2026-12-26 02:24 UTC
+- **Prompt Category:** Replicability / Agent Discovery
+- **User Expressed:** Ensure future AI agents/models actually read the rules, Pre-Flight Zero-Defect Memory, Orchestrator+QA protocol, and EP02 rationale before executing.
+- **Agent Interpretation & Actions:** Added concise auto-discovered entry-point files at repo root (`AGENTS.md`, `GEMINI.md`, `CLAUDE.md`) enforcing the exact read-first order, Two-Role First-Pass Zero-Defect QA scorecard, and non-negotiable studio locks.
+- **Verification:** Relative markdown links verified (`0` broken); committed and pushed to `main` and `production`.
