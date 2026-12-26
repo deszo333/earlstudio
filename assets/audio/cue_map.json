@@ -75,6 +75,16 @@
       "file": "assets/audio/music/tense_courtroom/courtroom_0.ogg",
       "gain": 0.85,
       "lp_hz": 4500
+    },
+    "horror_drone": {
+      "file": "assets/audio/music/horror_ambient/ambient_horror_track01.ogg",
+      "gain": 0.88,
+      "lp_hz": 4200
+    },
+    "suspense_dark": {
+      "file": "assets/audio/music/suspense_darkest_hour/darkest_20hour_0.mp3",
+      "gain": 0.88,
+      "lp_hz": 4400
     }
   },
   "ambience": {
@@ -92,6 +102,16 @@
       "file": "assets/audio/ambience/morning/amb_morning_0.ogg",
       "gain": 0.42,
       "lp_hz": 5400
+    },
+    "dark_town": {
+      "file": "assets/audio/ambience/dark_ambiences/ambience_1.ogg",
+      "gain": 0.40,
+      "lp_hz": 3600
+    },
+    "fair_crowd": {
+      "file": "assets/audio/ambience/crowd/crowd_shouting_0.ogg",
+      "gain": 0.32,
+      "lp_hz": 3400
     }
   },
   "sfx": {
@@ -289,6 +309,41 @@
       ],
       "max_dur": 0.55,
       "gain": 0.46,
+      "lp_hz": 3600,
+      "trim_silence": true
+    },
+    "clock_tick": {
+      "file": "assets/audio/sfx/clock_tick/342299_clock_128_bpm_half_speed_wav.ogg",
+      "max_dur": 1.4,
+      "gain": 0.52,
+      "lp_hz": 4000,
+      "trim_silence": true
+    },
+    "wind_gust": {
+      "file": "assets/audio/sfx/riser_whoosh/275478_r_panned_wind_4bar_wav.ogg",
+      "max_dur": 1.8,
+      "gain": 0.48,
+      "lp_hz": 2800,
+      "trim_silence": true
+    },
+    "horror_riser": {
+      "file": "assets/audio/sfx/riser_whoosh/511876_riser_hit_sfx_024_wav.ogg",
+      "max_dur": 1.4,
+      "gain": 0.58,
+      "lp_hz": 3200,
+      "trim_silence": true
+    },
+    "school_bell": {
+      "file": "assets/audio/sfx/metal_impacts/bong1.wav",
+      "max_dur": 1.0,
+      "gain": 0.48,
+      "lp_hz": 4800,
+      "trim_silence": true
+    },
+    "horror_gasp": {
+      "file": "assets/audio/people/gasp/736663_skeleton_gasp_final_breath_death_breath.ogg",
+      "max_dur": 1.1,
+      "gain": 0.58,
       "lp_hz": 3600,
       "trim_silence": true
     }

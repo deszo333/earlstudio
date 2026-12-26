@@ -1,19 +1,13 @@
 {
-  "job_id": "stress-test-3d-spatial-v1",
+  "job_id": "ep01-my-twin-25d-v1",
   "branch": "production",
   "mode": "episode",
-  "target": "stories/stress-test-3d-spatial",
-  "quality": {
-    "width": 1080,
-    "height": 1920,
-    "fps": 24,
-    "workers": "auto",
-    "scale": 0.6667
-  },
-  "voice_provider": "silent_stress_test",
+  "target": "modes/2.5d/stories/ep01-my-twin",
+  "quality": {"width": 1080, "height": 1920, "fps": 24, "workers": "auto", "scale": 0.6667},
+  "voice_provider": "elevenlabs_john_henry_male",
   "subtitle_style": "earl_bold_gold_pop",
-  "output_drive_dir": "EarlStudio/outputs/stress-test-3d-spatial",
+  "output_drive_dir": "EarlStudio/outputs/ep01-my-twin-25d",
   "push_back_to_github": true,
-  "release_tag": "run-stress-test-3d-v1",
-  "notes": "8s complex 3D spatial & physics stress test (5 r6_v4 actors: dance, jump, kick bouncing red box via evalKickArc(), tear-apart box splitting into 2 tumbling halves, safe hug with 0.95m separation & minCenterDist=0.85m, grounded tabletop props) verified by spatial_guard.js + qa_env_audit.py (PASS 3/3, 0 err, 0 warn)."
+  "release_tag": "run-ep01-my-twin-25d-v1",
+  "notes": "2.5D limit test (H1 people + E3 env), Tagalog 'My Twin' adaptation, 82 shots. Stills build errors=0; env/audio QA and visual inspection not completed."
 }

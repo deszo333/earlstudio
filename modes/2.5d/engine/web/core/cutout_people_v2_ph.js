@@ -396,6 +396,133 @@ function drawPHOutfitDetails(ctx, cx, bodyTopY, bodyW, bodyH, opts, ink, lw) {
     for (let y = bodyTopY + 60; y < bodyTopY + bodyH - 35; y += 52) {
       ctx.fillRect(cx - bodyW * 0.44, y, bodyW * 0.88, 18);
     }
+  } else if (outfit === 'school_uniform') {
+    // Philippine school polo w/ crisp navy collar, red/navy tie & school patch
+    ctx.beginPath();
+    ctx.moveTo(cx - 58, bodyTopY + 10);
+    ctx.lineTo(cx, bodyTopY + 86);
+    ctx.lineTo(cx + 58, bodyTopY + 10);
+    ctx.closePath();
+    ctx.fillStyle = '#1e3a5f';
+    ctx.fill();
+    ctx.lineWidth = Math.max(4, lw * 0.65);
+    ctx.strokeStyle = ink;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - 12, bodyTopY + 68);
+    ctx.lineTo(cx + 12, bodyTopY + 68);
+    ctx.lineTo(cx + 16, bodyTopY + 215);
+    ctx.lineTo(cx, bodyTopY + 245);
+    ctx.lineTo(cx - 16, bodyTopY + 215);
+    ctx.closePath();
+    ctx.fillStyle = opts.accentHex || '#991b1b';
+    ctx.fill();
+    ctx.stroke();
+    roundRect(ctx, cx + 44, bodyTopY + 110, 48, 52, 8);
+    ctx.fillStyle = 'rgba(30, 58, 95, 0.25)';
+    ctx.fill();
+    ctx.stroke();
+  } else if (outfit === 'hunter_coat') {
+    // Long dark hunter trenchcoat lapels, brass buttons, silver hunter crest & rifle sling
+    ctx.beginPath();
+    ctx.moveTo(cx - 72, bodyTopY + 12);
+    ctx.lineTo(cx - 10, bodyTopY + 110);
+    ctx.lineTo(cx - 95, bodyTopY + 145);
+    ctx.closePath();
+    ctx.moveTo(cx + 72, bodyTopY + 12);
+    ctx.lineTo(cx + 10, bodyTopY + 110);
+    ctx.lineTo(cx + 95, bodyTopY + 145);
+    ctx.closePath();
+    ctx.fillStyle = '#111827';
+    ctx.fill();
+    ctx.lineWidth = Math.max(4, lw * 0.65);
+    ctx.strokeStyle = ink;
+    ctx.stroke();
+    // Diagonal leather rifle sling
+    ctx.beginPath();
+    ctx.moveTo(cx - bodyW * 0.42, bodyTopY + 16);
+    ctx.lineTo(cx + bodyW * 0.40, bodyTopY + bodyH - 24);
+    ctx.lineWidth = 22;
+    ctx.strokeStyle = '#5c3a21';
+    ctx.stroke();
+    // Silver hunter emblem on chest
+    ctx.beginPath();
+    ctx.arc(cx + 64, bodyTopY + 135, 18, 0, Math.PI * 2);
+    ctx.fillStyle = '#cbd5e1';
+    ctx.fill();
+    ctx.lineWidth = 4;
+    ctx.strokeStyle = ink;
+    ctx.stroke();
+    // Coat center seam + brass buttons
+    ctx.beginPath();
+    ctx.moveTo(cx, bodyTopY + 110);
+    ctx.lineTo(cx, bodyTopY + bodyH);
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = '#0f172a';
+    ctx.stroke();
+    for (const by of [160, 225, 290]) {
+      ctx.beginPath();
+      ctx.arc(cx - 24, bodyTopY + by, 8, 0, Math.PI * 2);
+      ctx.fillStyle = '#d97706';
+      ctx.fill();
+    }
+  } else if (outfit === 'mailman') {
+    // Postal uniform w/ dark collar, leather mailbag strap & postal badge
+    ctx.beginPath();
+    ctx.moveTo(cx - 54, bodyTopY + 12);
+    ctx.lineTo(cx, bodyTopY + 84);
+    ctx.lineTo(cx + 54, bodyTopY + 12);
+    ctx.closePath();
+    ctx.fillStyle = '#1e3a8a';
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(cx - bodyW * 0.36, bodyTopY + 16);
+    ctx.lineTo(cx + bodyW * 0.44, bodyTopY + bodyH - 18);
+    ctx.lineWidth = 26;
+    ctx.strokeStyle = '#78350f';
+    ctx.stroke();
+    roundRect(ctx, cx + 44, bodyTopY + 98, 50, 32, 6);
+    ctx.fillStyle = '#fbbf24';
+    ctx.fill();
+  } else if (outfit === 'skeleton_costume') {
+    // Halloween skeleton jumpsuit w/ bold white spine & curved ribcage!
+    ctx.strokeStyle = '#f8fafc';
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 14;
+    ctx.beginPath();
+    ctx.moveTo(cx, bodyTopY + 42);
+    ctx.lineTo(cx, bodyTopY + bodyH - 42);
+    ctx.stroke();
+    for (let r = 0; r < 4; r++) {
+      const ry = bodyTopY + 78 + r * 48;
+      const rw = 82 - r * 8;
+      ctx.beginPath();
+      ctx.moveTo(cx - rw, ry + 8);
+      ctx.quadraticCurveTo(cx, ry - 18, cx + rw, ry + 8);
+      ctx.lineWidth = 15;
+      ctx.stroke();
+    }
+    // Pelvis bone at bottom
+    ctx.beginPath();
+    ctx.ellipse(cx, bodyTopY + bodyH - 48, 66, 22, 0, 0, Math.PI * 2);
+    ctx.lineWidth = 12;
+    ctx.stroke();
+  } else if (outfit === 'chicken_costume') {
+    // Giant 6-foot fluffy yellow-cream chicken mascot suit w/ scalloped feather tufts!
+    ctx.fillStyle = '#fef3c7';
+    ctx.beginPath();
+    ctx.ellipse(cx, bodyTopY + bodyH * 0.54, bodyW * 0.42, bodyH * 0.38, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = '#d97706';
+    ctx.lineWidth = 7;
+    for (let row = 0; row < 3; row++) {
+      const fy = bodyTopY + 115 + row * 72;
+      for (const fx of [-58, 0, 58]) {
+        ctx.beginPath();
+        ctx.arc(cx + fx, fy, 24, 0.1 * Math.PI, 0.9 * Math.PI);
+        ctx.stroke();
+      }
+    }
   }
 }
 
@@ -630,10 +757,14 @@ function paintPHCutout(ctx, styleId, opts, state) {
     },
   };
   const cfg = cfgMap[styleId] || cfgMap.H2_p1p4_dualweight;
+  const isKneel = pose === 'kneel' || pose === 'cry_crouch';
+  const isRun = pose === 'run';
   const sChild = isChild ? 0.76 : 1.0;
-  const hop = pose === 'walk' ? Math.abs(Math.sin(t * 7)) * 22 : Math.sin(t * 2.2) * 4;
+  const hop = isRun
+    ? Math.abs(Math.sin(t * 11.5)) * 34
+    : (pose === 'walk' ? Math.abs(Math.sin(t * 7)) * 22 : Math.sin(t * 2.2) * 4);
   const footY = CH - 24;
-  const legLen = cfg.legLen * sChild;
+  const legLen = cfg.legLen * sChild * (isKneel ? 0.48 : 1.0);
   const bodyH = cfg.bodyH * sChild;
   const bodyW = cfg.bodyW * sChild * (cfg.richTraits ? (o.shoulderScale || 1.0) : 1.0);
   const headRX = cfg.headRX * (isChild ? 0.88 : 1.0);
@@ -650,11 +781,12 @@ function paintPHCutout(ctx, styleId, opts, state) {
   // 1. Back hair layer
   drawPHBackHair(ctx, cx, headCY, headRX, headRY, o.hairStyle, o.hairHex, cfg.ink, cfg.lw);
 
-  // 2. Legs & Footwear (with tsinelas or sneakers!)
-  const stride = pose === 'walk' ? Math.sin(t * 7) * 52 : 0;
+  // 2. Legs & Footwear (supporting stand, walk, run, climb, and kneel!)
+  const stride = isRun ? Math.sin(t * 11.5) * 92 : (pose === 'walk' ? Math.sin(t * 7) * 52 : (pose === 'climb' ? Math.sin(t * 6) * 42 : 0));
   for (const s of [-1, 1]) {
-    const lx = cx + s * (bodyW * 0.24) + (s === -1 ? -stride * 0.35 : stride * 0.35);
-    const lyBot = footY - 12 - (pose === 'walk' ? Math.max(0, s * Math.sin(t * 7)) * 22 : 0);
+    const lx = cx + s * (bodyW * (isKneel ? 0.28 : 0.24)) + (s === -1 ? -stride * 0.40 : stride * 0.40);
+    const lift = isRun ? Math.max(0, s * Math.sin(t * 11.5)) * 42 : (pose === 'walk' ? Math.max(0, s * Math.sin(t * 7)) * 22 : (pose === 'climb' ? Math.max(0, s * Math.sin(t * 6)) * 34 : 0));
+    const lyBot = footY - 12 - lift;
     const lwTop = cfg.tag === 'P3' ? 38 : 34;
     const lwBot = cfg.tag === 'P3' ? 28 : 28;
     ctx.beginPath();
@@ -666,7 +798,6 @@ function paintPHCutout(ctx, styleId, opts, state) {
     ctx.fillStyle = (isDress || isShorts) ? o.skinHex : o.pantsHex;
     ctx.fill();
     if (isShorts) {
-      // Pambahay shorts upper leg
       ctx.save();
       ctx.clip();
       ctx.fillStyle = o.pantsHex;
@@ -678,12 +809,26 @@ function paintPHCutout(ctx, styleId, opts, state) {
       ctx.strokeStyle = cfg.ink;
       ctx.stroke();
     }
-    drawPHFootwear(ctx, lx, lyBot, s, o.footwear, cfg.ink, cfg.lw);
+    if (!isKneel) {
+      drawPHFootwear(ctx, lx, lyBot, s, o.footwear, cfg.ink, cfg.lw);
+    } else {
+      // Tucked kneeling shins/shoes behind knees
+      ctx.beginPath();
+      ctx.ellipse(lx + s * 18, lyBot - 4, 34, 18, 0, 0, Math.PI * 2);
+      ctx.fillStyle = o.pantsHex || '#1e293b';
+      ctx.fill();
+      if (cfg.lw > 0) {
+        ctx.lineWidth = cfg.lw;
+        ctx.strokeStyle = cfg.ink;
+        ctx.stroke();
+      }
+    }
   }
 
-  // 3. Articulated Arms (Sleeves + Warm Kayumanggi Forearms/Hands)
+  // 3. Articulated Arms (hold_face hands are drawn OVER cheeks in Step 11!)
   let lEnd = [cx - bodyW * 0.74, bodyTopY + bodyH * 0.68];
   let rEnd = [cx + bodyW * 0.74, bodyTopY + bodyH * 0.68];
+  const drawArmsOverHead = pose === 'hold_face';
   if (pose === 'arms_out') {
     lEnd = [cx - bodyW * 1.15, bodyTopY + bodyH * 0.32];
     rEnd = [cx + bodyW * 1.15, bodyTopY + bodyH * 0.32];
@@ -694,30 +839,53 @@ function paintPHCutout(ctx, styleId, opts, state) {
   } else if (pose === 'walk') {
     lEnd = [cx - bodyW * 0.76 - stride * 0.5, bodyTopY + bodyH * 0.66];
     rEnd = [cx + bodyW * 0.76 + stride * 0.5, bodyTopY + bodyH * 0.66];
+  } else if (pose === 'run') {
+    lEnd = [cx - bodyW * 0.96 - stride * 0.65, bodyTopY + bodyH * 0.36 - Math.abs(stride) * 0.25];
+    rEnd = [cx + bodyW * 0.96 + stride * 0.65, bodyTopY + bodyH * 0.36 - Math.abs(stride) * 0.25];
+  } else if (pose === 'climb') {
+    lEnd = [cx - bodyW * 0.68, bodyTopY - 68 + Math.sin(t * 6) * 28];
+    rEnd = [cx + bodyW * 0.68, bodyTopY - 40 - Math.sin(t * 6) * 28];
+  } else if (pose === 'hold_hands') {
+    lEnd = [cx - bodyW * 0.92, bodyTopY + bodyH * 0.52];
+    rEnd = [cx + bodyW * 1.12, bodyTopY + bodyH * 0.48];
+  } else if (pose === 'reach_cheeks') {
+    lEnd = [cx + bodyW * 0.72, bodyTopY - 22];
+    rEnd = [cx + bodyW * 1.12, bodyTopY - 32];
+  } else if (pose === 'aim_rifle') {
+    lEnd = [cx + bodyW * 0.62, bodyTopY + bodyH * 0.36];
+    rEnd = [cx + bodyW * 1.06, bodyTopY + bodyH * 0.26];
+  } else if (pose === 'kneel') {
+    lEnd = [cx - bodyW * 0.66, bodyTopY + bodyH * 0.72];
+    rEnd = [cx + bodyW * 0.66, bodyTopY + bodyH * 0.72];
+  } else if (pose === 'cry_crouch') {
+    lEnd = [cx - bodyW * 0.42, bodyTopY + bodyH * 0.35];
+    rEnd = [cx + bodyW * 0.42, bodyTopY + bodyH * 0.35];
   }
   const armW = (cfg.tag === 'P1' || cfg.tag.startsWith('H')) ? 65 : (cfg.tag === 'P3' ? 54 : 60);
   const shortSleeve = o.outfit === 'pambahay_tee' || o.outfit === 'floral_daster' || o.outfit === 'sando_shorts';
-  for (const [sx, end] of [[cx - bodyW * 0.46, lEnd], [cx + bodyW * 0.46, rEnd]]) {
-    const sy = bodyTopY + 56;
-    if (shortSleeve) {
-      drawLimb(ctx, sx, sy, end[0], end[1], armW * 0.86, o.skinHex, cfg.ink, cfg.lw);
-      if (o.outfit !== 'sando_shorts') {
-        const mx = sx + (end[0] - sx) * 0.42;
-        const my = sy + (end[1] - sy) * 0.42;
-        drawLimb(ctx, sx, sy, mx, my, armW * 1.02, o.topHex, cfg.ink, cfg.lw);
+  if (!drawArmsOverHead) {
+    for (const [sx, end] of [[cx - bodyW * 0.46, lEnd], [cx + bodyW * 0.46, rEnd]]) {
+      const sy = bodyTopY + 56;
+      if (shortSleeve) {
+        drawLimb(ctx, sx, sy, end[0], end[1], armW * 0.86, o.skinHex, cfg.ink, cfg.lw);
+        if (o.outfit !== 'sando_shorts') {
+          const mx = sx + (end[0] - sx) * 0.42;
+          const my = sy + (end[1] - sy) * 0.42;
+          drawLimb(ctx, sx, sy, mx, my, armW * 1.02, o.topHex, cfg.ink, cfg.lw);
+        }
+      } else {
+        drawLimb(ctx, sx, sy, end[0], end[1], armW, o.topHex, cfg.ink, cfg.lw);
       }
-    } else {
-      drawLimb(ctx, sx, sy, end[0], end[1], armW, o.topHex, cfg.ink, cfg.lw);
-    }
-    // Hand
-    ctx.beginPath();
-    ctx.arc(end[0], end[1], armW * 0.52, 0, Math.PI * 2);
-    ctx.fillStyle = o.skinHex;
-    ctx.fill();
-    if (cfg.lw > 0) {
-      ctx.lineWidth = cfg.lw;
-      ctx.strokeStyle = cfg.ink;
-      ctx.stroke();
+      // Hand
+      ctx.beginPath();
+      ctx.arc(end[0], end[1], armW * 0.52, 0, Math.PI * 2);
+      ctx.fillStyle = o.outfit === 'chicken_costume' ? '#f59e0b' : (o.outfit === 'skeleton_costume' ? '#f8fafc' : o.skinHex);
+      ctx.fill();
+      if (cfg.lw > 0) {
+        ctx.lineWidth = cfg.lw;
+        ctx.strokeStyle = cfg.ink;
+        ctx.stroke();
+      }
     }
   }
 
@@ -1252,8 +1420,270 @@ function paintPHCutout(ctx, styleId, opts, state) {
     ctx.restore();
   }
 
-  // 10. Front Hair Crown, Curtain Bangs & Wispy Strands
-  drawPHFrontHair(ctx, cx, headCY, headRX, headRY, o.hairStyle, o.hairHex, cfg.ink, cfg.lw, cfg.tag);
+  // 10. Front Hair Crown, Curtain Bangs & Wispy Strands (skip if full shadow_child)
+  if (o.outfit !== 'shadow_child') {
+    drawPHFrontHair(ctx, cx, headCY, headRX, headRY, o.hairStyle, o.hairHex, cfg.ink, cfg.lw, cfg.tag);
+  } else {
+    // Eerie shadowy monster-child overlay with glowing wide white eyes!
+    ctx.save();
+    traceHeadPath();
+    ctx.fillStyle = '#0e1118';
+    ctx.fill();
+    ctx.lineWidth = cfg.lw;
+    ctx.strokeStyle = '#05060a';
+    ctx.stroke();
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.ellipse(cx + s * (headRX * 0.36), headCY + 6, 28, 34, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#f8fafc';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(cx + s * (headRX * 0.36), headCY + 8, 9, 0, Math.PI * 2);
+      ctx.fillStyle = '#0b0e14';
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // 11A. Hunter Coat Draped Over Shoulders (Scene 9 aftermath)
+  if (state.coatDrape) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx - bodyW * 0.62, bodyTopY + 6);
+    ctx.quadraticCurveTo(cx, bodyTopY - 22, cx + bodyW * 0.62, bodyTopY + 6);
+    ctx.lineTo(cx + bodyW * 0.72, bodyTopY + bodyH * 0.92);
+    ctx.lineTo(cx + bodyW * 0.24, bodyTopY + bodyH * 0.96);
+    ctx.lineTo(cx + bodyW * 0.14, bodyTopY + 86);
+    ctx.lineTo(cx - bodyW * 0.14, bodyTopY + 86);
+    ctx.lineTo(cx - bodyW * 0.24, bodyTopY + bodyH * 0.96);
+    ctx.lineTo(cx - bodyW * 0.72, bodyTopY + bodyH * 0.92);
+    ctx.closePath();
+    ctx.fillStyle = '#1f2937';
+    ctx.fill();
+    ctx.lineWidth = cfg.lw;
+    ctx.strokeStyle = cfg.ink;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 11B. Hunter Aimed Rifle Prop
+  if (pose === 'aim_rifle') {
+    ctx.save();
+    // Wooden stock + dark steel barrel
+    ctx.beginPath();
+    ctx.moveTo(cx - 25, bodyTopY + bodyH * 0.42);
+    ctx.lineTo(cx + bodyW * 1.48, bodyTopY + bodyH * 0.16);
+    ctx.lineWidth = 22;
+    ctx.strokeStyle = '#1f2937';
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.moveTo(cx - 48, bodyTopY + bodyH * 0.48);
+    ctx.lineTo(cx + bodyW * 0.62, bodyTopY + bodyH * 0.31);
+    ctx.lineWidth = 34;
+    ctx.strokeStyle = '#5c3a21';
+    ctx.stroke();
+    ctx.lineWidth = 8;
+    ctx.strokeStyle = cfg.ink;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 11C. SIGNATURE HORROR EFFECT: Vertical Monster Face-Split (Forehead to Neck, jagged white teeth, 0 pink tongue!)
+  const splitAmt = Math.max(0, Math.min(1, state.splitAmt ?? (expr === 'monster_split' ? 1.0 : 0)));
+  if (splitAmt > 0.02) {
+    ctx.save();
+    const topY = headCY - headRY * 0.86;
+    const botY = headCY + headRY * 1.08;
+    const mawW = headRX * 0.62 * splitAmt;
+    ctx.beginPath();
+    ctx.moveTo(cx, topY);
+    ctx.bezierCurveTo(cx + mawW * 1.35, headCY - headRY * 0.25, cx + mawW * 1.25, headCY + headRY * 0.52, cx, botY);
+    ctx.bezierCurveTo(cx - mawW * 1.25, headCY + headRY * 0.52, cx - mawW * 1.35, headCY - headRY * 0.25, cx, topY);
+    ctx.closePath();
+    ctx.fillStyle = '#0d0b12';
+    ctx.fill();
+    ctx.clip();
+
+    // Jagged crisp white teeth lining BOTH left and right split jaws!
+    const numTeeth = 8;
+    for (let i = 0; i < numTeeth; i++) {
+      const f0 = (i + 0.35) / (numTeeth + 0.4);
+      const ty = topY + (botY - topY) * f0;
+      const sinEnv = Math.sin(f0 * Math.PI);
+      const edgeX = mawW * 1.02 * sinEnv;
+      const toothLen = (24 + (i % 2) * 14) * splitAmt * sinEnv;
+      for (const s of [-1, 1]) {
+        ctx.beginPath();
+        ctx.moveTo(cx + s * (edgeX + 10), ty - 14);
+        ctx.lineTo(cx + s * Math.max(4, edgeX - toothLen), ty);
+        ctx.lineTo(cx + s * (edgeX + 10), ty + 14);
+        ctx.closePath();
+        ctx.fillStyle = '#f8fafc';
+        ctx.fill();
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#18181f';
+        ctx.stroke();
+      }
+    }
+    ctx.restore();
+
+    // Bold jagged seam outline around the vertical split
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx, topY);
+    ctx.bezierCurveTo(cx + mawW * 1.35, headCY - headRY * 0.25, cx + mawW * 1.25, headCY + headRY * 0.52, cx, botY);
+    ctx.bezierCurveTo(cx - mawW * 1.25, headCY + headRY * 0.52, cx - mawW * 1.35, headCY - headRY * 0.25, cx, topY);
+    ctx.closePath();
+    ctx.lineWidth = Math.max(9, cfg.lw * 0.85);
+    ctx.strokeStyle = cfg.ink;
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 11D. Hats & Removable Halloween Masks (postal_cap, hunter_hat, skull_mask, chicken_head!)
+  const maskType = state.mask !== undefined ? state.mask : o.mask;
+  const maskFly = Math.max(0, Math.min(1, state.maskFly || 0));
+  if (maskType === 'skull' && maskFly < 0.98) {
+    ctx.save();
+    ctx.translate(maskFly * 210, -maskFly * 260);
+    ctx.rotate(maskFly * 0.65);
+    ctx.beginPath();
+    ctx.ellipse(cx, headCY + 14, headRX * 0.92, headRY * 0.88, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#f1f5f9';
+    ctx.fill();
+    ctx.lineWidth = cfg.lw;
+    ctx.strokeStyle = cfg.ink;
+    ctx.stroke();
+    // Hollow skull eye sockets + nasal triangle + stitched skull grin
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.ellipse(cx + s * 56, headCY + 4, 34, 38, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#14141b';
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.moveTo(cx, headCY + 44);
+    ctx.lineTo(cx - 16, headCY + 72);
+    ctx.lineTo(cx + 16, headCY + 72);
+    ctx.closePath();
+    ctx.fill();
+    ctx.beginPath();
+    ctx.moveTo(cx - 58, headCY + 108);
+    ctx.quadraticCurveTo(cx, headCY + 122, cx + 58, headCY + 108);
+    ctx.lineWidth = 10;
+    ctx.strokeStyle = '#14141b';
+    ctx.stroke();
+    for (let k = -40; k <= 40; k += 20) {
+      ctx.beginPath();
+      ctx.moveTo(cx + k, headCY + 96);
+      ctx.lineTo(cx + k, headCY + 124);
+      ctx.lineWidth = 7;
+      ctx.stroke();
+    }
+    ctx.restore();
+  } else if (maskType === 'chicken_head' && maskFly < 0.98) {
+    ctx.save();
+    ctx.translate(maskFly * 220, -maskFly * 340);
+    ctx.rotate(maskFly * 0.85);
+    // Red comb on top!
+    ctx.fillStyle = '#dc2626';
+    ctx.strokeStyle = cfg.ink;
+    ctx.lineWidth = cfg.lw;
+    for (const [dx, dy, r] of [[-42, -headRY - 26, 34], [0, -headRY - 44, 40], [44, -headRY - 22, 32]]) {
+      ctx.beginPath();
+      ctx.arc(cx + dx, headCY + dy, r, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+    }
+    // Fluffy giant cream-yellow mascot chicken head!
+    ctx.beginPath();
+    ctx.ellipse(cx, headCY, headRX * 1.18, headRY * 1.12, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#fde68a';
+    ctx.fill();
+    ctx.stroke();
+    // Big goofy mascot eyes + orange beak + red wattle
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.arc(cx + s * 64, headCY - 18, 30, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+      ctx.lineWidth = 9;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx + s * 64, headCY - 16, 13, 0, Math.PI * 2);
+      ctx.fillStyle = '#18181f';
+      ctx.fill();
+    }
+    // Red wattle under beak
+    ctx.beginPath();
+    ctx.ellipse(cx, headCY + 72, 26, 34, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#dc2626';
+    ctx.fill();
+    ctx.lineWidth = 9;
+    ctx.stroke();
+    // Yellow-orange beak
+    ctx.beginPath();
+    ctx.moveTo(cx - 48, headCY + 28);
+    ctx.lineTo(cx, headCY + 72);
+    ctx.lineTo(cx + 48, headCY + 28);
+    ctx.quadraticCurveTo(cx, headCY + 8, cx - 48, headCY + 28);
+    ctx.closePath();
+    ctx.fillStyle = '#f59e0b';
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  if (o.hat === 'postal_cap') {
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(cx, headCY - headRY * 0.72, headRX * 1.05, 58, 0, Math.PI, Math.PI * 2);
+    ctx.fillStyle = '#1d4ed8';
+    ctx.fill();
+    ctx.lineWidth = cfg.lw;
+    ctx.strokeStyle = cfg.ink;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.ellipse(cx + 20, headCY - headRY * 0.70, headRX * 1.12, 22, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#1e3a8a';
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  } else if (o.hat === 'hunter_hat') {
+    ctx.save();
+    ctx.beginPath();
+    ctx.ellipse(cx, headCY - headRY * 0.76, headRX * 1.38, 28, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#1f2937';
+    ctx.fill();
+    ctx.lineWidth = cfg.lw;
+    ctx.strokeStyle = cfg.ink;
+    ctx.stroke();
+    roundRect(ctx, cx - headRX * 0.76, headCY - headRY * 1.34, headRX * 1.52, headRY * 0.62, 26);
+    ctx.fillStyle = '#111827';
+    ctx.fill();
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 11E. Hold-Face Pose (Scene 10: Both hands pressed tightly over own cheeks to stop face from splitting!)
+  if (drawArmsOverHead) {
+    const tremor = Math.sin(t * 28) * 4;
+    for (const s of [-1, 1]) {
+      const sx = cx + s * (bodyW * 0.46);
+      const sy = bodyTopY + 56;
+      const hx = cx + s * (headRX * 0.76) + tremor;
+      const hy = headCY + headRY * 0.24;
+      drawLimb(ctx, sx, sy, hx, hy, armW * 0.92, o.topHex, cfg.ink, cfg.lw);
+      ctx.beginPath();
+      ctx.ellipse(hx, hy, armW * 0.56, armW * 0.68, s * -0.22, 0, Math.PI * 2);
+      ctx.fillStyle = o.skinHex;
+      ctx.fill();
+      ctx.lineWidth = cfg.lw;
+      ctx.strokeStyle = cfg.ink;
+      ctx.stroke();
+    }
+  }
+
   ctx.restore();
 }
 

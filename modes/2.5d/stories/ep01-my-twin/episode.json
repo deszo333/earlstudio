@@ -1,0 +1,5634 @@
+{
+  "id": "ep01-my-twin-25d",
+  "title": "My Twin (2.5D Limit Test)",
+  "mode": "2.5d",
+  "people_style": "H1_p1p4_bold",
+  "environment_style": "E3_cinematic_mood_25d",
+  "stage_html": "modes/2.5d/engine/web/ep01_my_twin.html",
+  "credit": "Adapted to Tagalog from 'My Twin' (youtube.com/watch/zWeRxqxbcEQ)",
+  "voice": {
+    "provider": "elevenlabs_john_henry_male",
+    "committed_audio": "modes/2.5d/stories/ep01-my-twin/voice/voiceover.mp3"
+  },
+  "shots": [
+    {
+      "id": "S01_town_arch_hook",
+      "set": "town_arch",
+      "start_line": "L01",
+      "end_line": "L01",
+      "creditPill": true,
+      "cam": {
+        "from": [
+          0.0,
+          2.25,
+          5.2
+        ],
+        "to": [
+          0.0,
+          2.05,
+          4.1
+        ],
+        "lookFrom": [
+          0.0,
+          1.75,
+          -2.5
+        ],
+        "lookTo": [
+          0.0,
+          1.7,
+          -2.5
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "hunterA": {
+          "from": [
+            -1.85,
+            0,
+            -2.2
+          ],
+          "to": [
+            -0.15,
+            0,
+            -2.2
+          ],
+          "pose": "walk",
+          "expr": "neutral"
+        },
+        "hunterB": {
+          "from": [
+            1.85,
+            0,
+            -3.1
+          ],
+          "to": [
+            0.55,
+            0,
+            -3.1
+          ],
+          "pose": "walk",
+          "expr": "neutral",
+          "flipX": true
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S02_monster_warning",
+      "set": "town_arch",
+      "start_line": "L02",
+      "end_line": "L02",
+      "creditPill": true,
+      "cam": {
+        "from": [
+          -0.25,
+          1.95,
+          2.85
+        ],
+        "to": [
+          0.1,
+          1.9,
+          2.35
+        ],
+        "lookFrom": [
+          0.0,
+          1.65,
+          -2.4
+        ],
+        "lookTo": [
+          0.0,
+          1.65,
+          -2.4
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "hunterA": {
+          "from": [
+            -0.9,
+            0,
+            -2.2
+          ],
+          "to": [
+            -0.9,
+            0,
+            -2.2
+          ],
+          "pose": "aim_rifle",
+          "expr": "angry"
+        },
+        "hunterB": {
+          "from": [
+            0.95,
+            0,
+            -2.6
+          ],
+          "to": [
+            0.95,
+            0,
+            -2.6
+          ],
+          "pose": "point",
+          "expr": "angry",
+          "flipX": true
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S03_hunters_aim",
+      "set": "town_arch",
+      "start_line": "L03",
+      "end_line": "L03",
+      "creditPill": true,
+      "cam": {
+        "from": [
+          0.35,
+          1.95,
+          3.1
+        ],
+        "to": [
+          -0.15,
+          1.88,
+          2.45
+        ],
+        "lookFrom": [
+          0.0,
+          1.65,
+          -2.4
+        ],
+        "lookTo": [
+          0.0,
+          1.65,
+          -2.4
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "hunterA": {
+          "from": [
+            -1.05,
+            0,
+            -2.1
+          ],
+          "to": [
+            -0.85,
+            0,
+            -2.1
+          ],
+          "pose": "aim_rifle",
+          "expr": "angry"
+        },
+        "hunterB": {
+          "from": [
+            1.1,
+            0,
+            -2.5
+          ],
+          "to": [
+            0.9,
+            0,
+            -2.5
+          ],
+          "pose": "aim_rifle",
+          "expr": "angry",
+          "flipX": true
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S04_why_we_hide",
+      "set": "town_arch",
+      "start_line": "L04",
+      "end_line": "L04",
+      "creditPill": true,
+      "cam": {
+        "from": [
+          0.0,
+          1.85,
+          3.3
+        ],
+        "to": [
+          0.0,
+          1.78,
+          2.65
+        ],
+        "lookFrom": [
+          0.0,
+          1.55,
+          -2.2
+        ],
+        "lookTo": [
+          0.0,
+          1.55,
+          -2.2
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "ben": {
+          "from": [
+            -0.65,
+            0,
+            -2.0
+          ],
+          "to": [
+            -0.65,
+            0,
+            -2.0
+          ],
+          "pose": "cry_crouch",
+          "expr": "worried"
+        },
+        "twin": {
+          "from": [
+            0.65,
+            0,
+            -2.3
+          ],
+          "to": [
+            0.65,
+            0,
+            -2.3
+          ],
+          "pose": "cry_crouch",
+          "expr": "worried",
+          "flipX": true
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S05_twins_reveal",
+      "set": "twin_bedroom",
+      "start_line": "L05",
+      "end_line": "L05",
+      "aparadorOpen": [
+        0.15,
+        0.25
+      ],
+      "cam": {
+        "from": [
+          -0.35,
+          1.88,
+          3.35
+        ],
+        "to": [
+          0.15,
+          1.85,
+          2.75
+        ],
+        "lookFrom": [
+          0.0,
+          1.55,
+          -1.6
+        ],
+        "lookTo": [
+          0.0,
+          1.55,
+          -1.6
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "ben": {
+          "from": [
+            -0.72,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.72,
+            0,
+            -1.55
+          ],
+          "pose": "wave",
+          "expr": "hopeful"
+        },
+        "twin": {
+          "from": [
+            0.72,
+            0,
+            -1.85
+          ],
+          "to": [
+            0.72,
+            0,
+            -1.85
+          ],
+          "pose": "arms_out",
+          "expr": "happy"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S06_twelve_years_ben",
+      "set": "twin_bedroom",
+      "start_line": "L06",
+      "end_line": "L06",
+      "aparadorOpen": [
+        0.2,
+        0.4
+      ],
+      "cam": {
+        "from": [
+          0.15,
+          2.05,
+          3.65
+        ],
+        "to": [
+          -0.15,
+          2.0,
+          2.95
+        ],
+        "lookFrom": [
+          0.0,
+          1.65,
+          -2.0
+        ],
+        "lookTo": [
+          0.0,
+          1.75,
+          -2.2
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "ben": {
+          "from": [
+            -1.45,
+            0,
+            -1.65
+          ],
+          "to": [
+            0.45,
+            0,
+            -1.65
+          ],
+          "pose": "walk",
+          "expr": "neutral"
+        },
+        "twin": {
+          "from": [
+            1.45,
+            0,
+            -2.15
+          ],
+          "to": [
+            -0.45,
+            0,
+            -2.15
+          ],
+          "pose": "walk",
+          "expr": "neutral",
+          "flipX": true
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S07_mon_wed_fri",
+      "set": "twin_bedroom",
+      "start_line": "L07",
+      "end_line": "L07",
+      "aparadorOpen": [
+        0.15,
+        0.25
+      ],
+      "cam": {
+        "from": [
+          -0.3,
+          2.15,
+          2.95
+        ],
+        "to": [
+          -0.2,
+          2.25,
+          2.15
+        ],
+        "lookFrom": [
+          -0.25,
+          2.05,
+          -2.8
+        ],
+        "lookTo": [
+          -0.25,
+          2.2,
+          -3.5
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "ben": {
+          "from": [
+            -0.2,
+            0,
+            -1.65
+          ],
+          "to": [
+            -0.2,
+            0,
+            -1.65
+          ],
+          "pose": "point",
+          "expr": "hopeful"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S08_tue_thu_sat",
+      "set": "twin_bedroom",
+      "start_line": "L08",
+      "end_line": "L08",
+      "aparadorOpen": [
+        0.25,
+        0.45
+      ],
+      "cam": {
+        "from": [
+          0.3,
+          2.15,
+          2.95
+        ],
+        "to": [
+          0.15,
+          2.2,
+          2.15
+        ],
+        "lookFrom": [
+          0.15,
+          2.0,
+          -2.8
+        ],
+        "lookTo": [
+          0.15,
+          2.15,
+          -3.5
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "twin": {
+          "from": [
+            0.25,
+            0,
+            -1.75
+          ],
+          "to": [
+            0.25,
+            0,
+            -1.75
+          ],
+          "pose": "arms_out",
+          "expr": "happy"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S09_sunday_laugh_mama",
+      "set": "twin_bedroom",
+      "start_line": "L09",
+      "end_line": "L09",
+      "hideChair": true,
+      "cam": {
+        "from": [
+          -0.35,
+          1.92,
+          3.6
+        ],
+        "to": [
+          0.15,
+          1.88,
+          3.1
+        ],
+        "lookFrom": [
+          0.0,
+          1.6,
+          -1.5
+        ],
+        "lookTo": [
+          0.0,
+          1.6,
+          -1.5
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "mama": {
+          "from": [
+            0.0,
+            0,
+            -1.95
+          ],
+          "to": [
+            0.0,
+            0,
+            -1.95
+          ],
+          "pose": "arms_out",
+          "expr": "happy",
+          "talk": true
+        },
+        "twin": {
+          "from": [
+            1.18,
+            0,
+            -1.5
+          ],
+          "to": [
+            1.18,
+            0,
+            -1.5
+          ],
+          "pose": "wave",
+          "expr": "happy"
+        },
+        "ben": {
+          "from": [
+            -1.18,
+            0,
+            -1.5
+          ],
+          "to": [
+            -1.18,
+            0,
+            -1.5
+          ],
+          "pose": "wave",
+          "expr": "hopeful"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S10_who_goes_out",
+      "set": "twin_bedroom",
+      "start_line": "L10",
+      "end_line": "L10",
+      "hideChair": true,
+      "cam": {
+        "from": [
+          0.25,
+          1.88,
+          3.1
+        ],
+        "to": [
+          0.55,
+          1.85,
+          2.55
+        ],
+        "lookFrom": [
+          0.35,
+          1.58,
+          -1.5
+        ],
+        "lookTo": [
+          0.45,
+          1.58,
+          -1.5
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "mama": {
+          "from": [
+            -0.35,
+            0,
+            -1.95
+          ],
+          "to": [
+            -0.35,
+            0,
+            -1.95
+          ],
+          "pose": "point",
+          "expr": "happy"
+        },
+        "twin": {
+          "from": [
+            0.95,
+            0,
+            -1.55
+          ],
+          "to": [
+            0.95,
+            0,
+            -1.55
+          ],
+          "pose": "wave",
+          "expr": "happy"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S11_only_three_sundays",
+      "set": "twin_bedroom",
+      "start_line": "L11",
+      "end_line": "L11",
+      "aparadorOpen": [
+        0.2,
+        0.3
+      ],
+      "cam": {
+        "from": [
+          -0.2,
+          1.88,
+          2.75
+        ],
+        "to": [
+          -0.2,
+          1.82,
+          2.05
+        ],
+        "lookFrom": [
+          -0.2,
+          1.58,
+          -1.55
+        ],
+        "lookTo": [
+          -0.2,
+          1.55,
+          -1.55
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "ben": {
+          "from": [
+            -0.2,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.2,
+            0,
+            -1.55
+          ],
+          "pose": "idle",
+          "expr": "hopeful",
+          "exprTo": "sad"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S12_behind_aparador",
+      "set": "twin_bedroom",
+      "start_line": "L12",
+      "end_line": "L12",
+      "aparadorOpen": [
+        1.15,
+        0.2
+      ],
+      "hideChair": true,
+      "cam": {
+        "from": [
+          1.45,
+          1.92,
+          2.65
+        ],
+        "to": [
+          1.65,
+          1.86,
+          1.75
+        ],
+        "lookFrom": [
+          1.95,
+          1.62,
+          -2.9
+        ],
+        "lookTo": [
+          2.15,
+          1.62,
+          -3.3
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "ben": {
+          "from": [
+            1.45,
+            0,
+            -2.75
+          ],
+          "to": [
+            1.85,
+            0,
+            -3.15
+          ],
+          "pose": "cry_crouch",
+          "expr": "worried"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S13_other_goes_school",
+      "set": "twin_bedroom",
+      "start_line": "L13",
+      "end_line": "L13",
+      "aparadorOpen": [
+        0.15,
+        0.15
+      ],
+      "cam": {
+        "from": [
+          -0.35,
+          1.9,
+          3.25
+        ],
+        "to": [
+          0.25,
+          1.88,
+          2.85
+        ],
+        "lookFrom": [
+          0.0,
+          1.55,
+          -1.4
+        ],
+        "lookTo": [
+          0.2,
+          1.55,
+          -1.4
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "twin": {
+          "from": [
+            -1.25,
+            0,
+            -1.5
+          ],
+          "to": [
+            1.25,
+            0,
+            -1.5
+          ],
+          "pose": "walk",
+          "expr": "happy"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S14_tell_everything_home",
+      "set": "twin_bedroom",
+      "start_line": "L14",
+      "end_line": "L14",
+      "aparadorOpen": [
+        0.85,
+        1.1
+      ],
+      "hideChair": true,
+      "cam": {
+        "from": [
+          0.0,
+          1.85,
+          3.15
+        ],
+        "to": [
+          0.0,
+          1.8,
+          2.5
+        ],
+        "lookFrom": [
+          0.0,
+          1.55,
+          -1.6
+        ],
+        "lookTo": [
+          0.0,
+          1.55,
+          -1.6
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "twin": {
+          "from": [
+            -0.72,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.72,
+            0,
+            -1.55
+          ],
+          "pose": "arms_out",
+          "expr": "neutral",
+          "talk": true
+        },
+        "ben": {
+          "from": [
+            0.72,
+            0,
+            -1.85
+          ],
+          "to": [
+            0.72,
+            0,
+            -1.85
+          ],
+          "pose": "idle",
+          "expr": "worried"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S15_literally_everything",
+      "set": "twin_bedroom",
+      "start_line": "L15",
+      "end_line": "L15",
+      "aparadorOpen": [
+        1.05,
+        1.05
+      ],
+      "hideChair": true,
+      "cam": {
+        "from": [
+          0.45,
+          1.85,
+          2.35
+        ],
+        "to": [
+          0.6,
+          1.82,
+          1.8
+        ],
+        "lookFrom": [
+          0.65,
+          1.62,
+          -1.8
+        ],
+        "lookTo": [
+          0.7,
+          1.62,
+          -1.8
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "ben": {
+          "from": [
+            0.65,
+            0,
+            -1.8
+          ],
+          "to": [
+            0.65,
+            0,
+            -1.8
+          ],
+          "pose": "point",
+          "expr": "worried"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S16_tuesday_forgot_gf",
+      "set": "school_corridor",
+      "start_line": "L16",
+      "end_line": "L16",
+      "cam": {
+        "from": [
+          -0.35,
+          1.95,
+          3.45
+        ],
+        "to": [
+          0.15,
+          1.92,
+          2.75
+        ],
+        "lookFrom": [
+          0.0,
+          1.75,
+          -1.8
+        ],
+        "lookTo": [
+          0.0,
+          1.75,
+          -1.8
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "gf": {
+          "from": [
+            -0.78,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.78,
+            0,
+            -1.55
+          ],
+          "pose": "wave",
+          "expr": "happy"
+        },
+        "twin": {
+          "from": [
+            0.78,
+            0,
+            -1.85
+          ],
+          "to": [
+            0.78,
+            0,
+            -1.85
+          ],
+          "pose": "arms_out",
+          "expr": "happy"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S17_wed_asked_name",
+      "set": "school_corridor",
+      "start_line": "L17",
+      "end_line": "L17",
+      "cam": {
+        "from": [
+          0.25,
+          1.92,
+          2.95
+        ],
+        "to": [
+          -0.15,
+          1.88,
+          2.35
+        ],
+        "lookFrom": [
+          0.0,
+          1.65,
+          -1.65
+        ],
+        "lookTo": [
+          0.0,
+          1.65,
+          -1.65
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "gf": {
+          "from": [
+            -0.75,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.75,
+            0,
+            -1.55
+          ],
+          "pose": "arms_out",
+          "expr": "shocked"
+        },
+        "ben": {
+          "from": [
+            0.75,
+            0,
+            -1.85
+          ],
+          "to": [
+            0.75,
+            0,
+            -1.85
+          ],
+          "pose": "point",
+          "expr": "worried",
+          "talk": true
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S18_thu_no_more_gf",
+      "set": "school_corridor",
+      "start_line": "L18",
+      "end_line": "L18",
+      "cam": {
+        "from": [
+          0.0,
+          1.9,
+          3.35
+        ],
+        "to": [
+          0.0,
+          1.86,
+          2.75
+        ],
+        "lookFrom": [
+          0.0,
+          1.6,
+          -1.65
+        ],
+        "lookTo": [
+          0.0,
+          1.6,
+          -1.65
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "gf": {
+          "from": [
+            -0.65,
+            0,
+            -1.55
+          ],
+          "to": [
+            -2.65,
+            0,
+            -1.55
+          ],
+          "pose": "walk",
+          "expr": "angry",
+          "flipX": true
+        },
+        "mama": {
+          "from": [
+            0.95,
+            0,
+            -1.95
+          ],
+          "to": [
+            0.95,
+            0,
+            -1.95
+          ],
+          "pose": "idle",
+          "expr": "sad"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S19_how_hunters_catch",
+      "set": "town_arch",
+      "start_line": "L19",
+      "end_line": "L19",
+      "cam": {
+        "from": [
+          -0.3,
+          1.95,
+          3.35
+        ],
+        "to": [
+          0.15,
+          1.9,
+          2.55
+        ],
+        "lookFrom": [
+          0.0,
+          1.65,
+          -2.3
+        ],
+        "lookTo": [
+          0.0,
+          1.65,
+          -2.3
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "hunterA": {
+          "from": [
+            -0.85,
+            0,
+            -2.1
+          ],
+          "to": [
+            -0.85,
+            0,
+            -2.1
+          ],
+          "pose": "aim_rifle",
+          "expr": "angry"
+        },
+        "hunterB": {
+          "from": [
+            0.95,
+            0,
+            -2.5
+          ],
+          "to": [
+            0.95,
+            0,
+            -2.5
+          ],
+          "pose": "point",
+          "expr": "neutral",
+          "flipX": true
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S20_steals_face_photo",
+      "set": "school_corridor",
+      "start_line": "L20",
+      "end_line": "L20",
+      "cam": {
+        "from": [
+          0.0,
+          2.25,
+          2.65
+        ],
+        "to": [
+          0.0,
+          2.55,
+          1.85
+        ],
+        "lookFrom": [
+          0.0,
+          2.35,
+          -2.4
+        ],
+        "lookTo": [
+          0.0,
+          2.65,
+          -2.5
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "ben": {
+          "from": [
+            -0.85,
+            0,
+            -1.65
+          ],
+          "to": [
+            -0.85,
+            0,
+            -1.65
+          ],
+          "pose": "idle",
+          "expr": "worried"
+        },
+        "twin": {
+          "from": [
+            0.85,
+            0,
+            -1.95
+          ],
+          "to": [
+            0.85,
+            0,
+            -1.95
+          ],
+          "pose": "idle",
+          "expr": "worried"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S21_not_the_memory",
+      "set": "school_corridor",
+      "start_line": "L21",
+      "end_line": "L21",
+      "cam": {
+        "from": [
+          -0.25,
+          1.86,
+          2.4
+        ],
+        "to": [
+          -0.45,
+          1.82,
+          1.85
+        ],
+        "lookFrom": [
+          -0.45,
+          1.62,
+          -1.65
+        ],
+        "lookTo": [
+          -0.45,
+          1.62,
+          -1.65
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "ben": {
+          "from": [
+            -0.45,
+            0,
+            -1.65
+          ],
+          "to": [
+            -0.45,
+            0,
+            -1.65
+          ],
+          "pose": "cry_crouch",
+          "expr": "sad"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S22_mailman_chase_1",
+      "set": "mailman_street",
+      "start_line": "L22",
+      "end_line": "L22",
+      "cam": {
+        "from": [
+          -0.45,
+          1.9,
+          4.1
+        ],
+        "to": [
+          0.35,
+          1.85,
+          3.7
+        ],
+        "lookFrom": [
+          0.0,
+          1.55,
+          -1.8
+        ],
+        "lookTo": [
+          0.35,
+          1.55,
+          -1.8
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "mailmanA": {
+          "from": [
+            -2.95,
+            0,
+            -1.55
+          ],
+          "to": [
+            1.15,
+            0,
+            -1.55
+          ],
+          "pose": "run",
+          "expr": "angry"
+        },
+        "mailmanB": {
+          "from": [
+            -1.25,
+            0,
+            -2.05
+          ],
+          "to": [
+            2.85,
+            0,
+            -2.05
+          ],
+          "pose": "run",
+          "expr": "shocked"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S23_mailman_chase_2",
+      "set": "mailman_street",
+      "start_line": "L23",
+      "end_line": "L23",
+      "cam": {
+        "from": [
+          0.45,
+          1.88,
+          3.85
+        ],
+        "to": [
+          -0.35,
+          1.84,
+          3.45
+        ],
+        "lookFrom": [
+          0.0,
+          1.55,
+          -1.8
+        ],
+        "lookTo": [
+          -0.35,
+          1.55,
+          -1.8
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "mailmanA": {
+          "from": [
+            2.65,
+            0,
+            -1.55
+          ],
+          "to": [
+            -1.35,
+            0,
+            -1.55
+          ],
+          "pose": "run",
+          "expr": "angry",
+          "flipX": true
+        },
+        "mailmanB": {
+          "from": [
+            0.95,
+            0,
+            -2.05
+          ],
+          "to": [
+            -2.95,
+            0,
+            -2.05
+          ],
+          "pose": "run",
+          "expr": "shocked",
+          "flipX": true
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S24_shoot_him_both",
+      "set": "mailman_street",
+      "start_line": "L24",
+      "end_line": "L24",
+      "cam": {
+        "from": [
+          0.0,
+          1.85,
+          3.3
+        ],
+        "to": [
+          0.0,
+          1.82,
+          2.7
+        ],
+        "lookFrom": [
+          0.0,
+          1.55,
+          -1.7
+        ],
+        "lookTo": [
+          0.0,
+          1.55,
+          -1.7
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "mailmanA": {
+          "from": [
+            -0.85,
+            0,
+            -1.6
+          ],
+          "to": [
+            -0.85,
+            0,
+            -1.6
+          ],
+          "pose": "point",
+          "expr": "angry",
+          "talk": true
+        },
+        "mailmanB": {
+          "from": [
+            0.85,
+            0,
+            -1.9
+          ],
+          "to": [
+            0.85,
+            0,
+            -1.9
+          ],
+          "pose": "point",
+          "expr": "angry",
+          "talk": true,
+          "flipX": true
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S25_hunters_kneel_count",
+      "set": "mailman_street",
+      "start_line": "L25",
+      "end_line": "L25",
+      "countdown": "1... 2... 3...",
+      "cam": {
+        "from": [
+          0.0,
+          1.92,
+          4.25
+        ],
+        "to": [
+          0.0,
+          1.85,
+          3.55
+        ],
+        "lookFrom": [
+          0.0,
+          1.45,
+          -1.9
+        ],
+        "lookTo": [
+          0.0,
+          1.45,
+          -1.9
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "mailmanA": {
+          "from": [
+            -0.72,
+            0,
+            -1.6
+          ],
+          "to": [
+            -0.72,
+            0,
+            -1.6
+          ],
+          "pose": "kneel",
+          "expr": "shocked"
+        },
+        "mailmanB": {
+          "from": [
+            0.72,
+            0,
+            -1.95
+          ],
+          "to": [
+            0.72,
+            0,
+            -1.95
+          ],
+          "pose": "kneel",
+          "expr": "worried"
+        },
+        "hunterA": {
+          "from": [
+            -2.05,
+            0,
+            -2.45
+          ],
+          "to": [
+            -2.05,
+            0,
+            -2.45
+          ],
+          "pose": "aim_rifle",
+          "expr": "angry"
+        },
+        "hunterB": {
+          "from": [
+            2.05,
+            0,
+            -2.45
+          ],
+          "to": [
+            2.05,
+            0,
+            -2.45
+          ],
+          "pose": "aim_rifle",
+          "expr": "angry",
+          "flipX": true
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S26_ten_seconds_monster",
+      "set": "mailman_street",
+      "start_line": "L26",
+      "end_line": "L26",
+      "countdown": "6... 7... 8...",
+      "cam": {
+        "from": [
+          0.0,
+          1.75,
+          3.25
+        ],
+        "to": [
+          0.0,
+          1.65,
+          2.55
+        ],
+        "lookFrom": [
+          0.0,
+          1.38,
+          -1.75
+        ],
+        "lookTo": [
+          0.0,
+          1.38,
+          -1.75
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "mailmanA": {
+          "from": [
+            -0.75,
+            0,
+            -1.6
+          ],
+          "to": [
+            -0.75,
+            0,
+            -1.6
+          ],
+          "pose": "kneel",
+          "expr": "shocked"
+        },
+        "mailmanB": {
+          "from": [
+            0.75,
+            0,
+            -1.95
+          ],
+          "to": [
+            0.75,
+            0,
+            -1.95
+          ],
+          "pose": "kneel",
+          "expr": "worried",
+          "splitRamp": [
+            0.0,
+            0.18
+          ]
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S27_at_nine_face_splits",
+      "set": "mailman_street",
+      "start_line": "L27",
+      "end_line": "L27",
+      "countdown": "9",
+      "impactPunch": true,
+      "cam": {
+        "from": [
+          0.35,
+          1.65,
+          2.55
+        ],
+        "to": [
+          0.55,
+          1.58,
+          1.75
+        ],
+        "lookFrom": [
+          0.65,
+          1.42,
+          -1.9
+        ],
+        "lookTo": [
+          0.72,
+          1.42,
+          -1.9
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "mailmanA": {
+          "from": [
+            -0.85,
+            0,
+            -1.6
+          ],
+          "to": [
+            -0.85,
+            0,
+            -1.6
+          ],
+          "pose": "kneel",
+          "expr": "shocked"
+        },
+        "mailmanB": {
+          "from": [
+            0.72,
+            0,
+            -1.9
+          ],
+          "to": [
+            0.72,
+            0,
+            -1.9
+          ],
+          "pose": "kneel",
+          "expr": "monster_split",
+          "splitRamp": [
+            0.22,
+            0.85
+          ]
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S28_giant_mouth_teeth",
+      "set": "mailman_street",
+      "start_line": "L28",
+      "end_line": "L28",
+      "countdown": "9",
+      "impactPunch": true,
+      "cam": {
+        "from": [
+          0.65,
+          1.56,
+          1.7
+        ],
+        "to": [
+          0.72,
+          1.54,
+          1.28
+        ],
+        "lookFrom": [
+          0.72,
+          1.44,
+          -1.9
+        ],
+        "lookTo": [
+          0.72,
+          1.44,
+          -1.9
+        ],
+        "fov": 38
+      },
+      "actors": {
+        "mailmanB": {
+          "from": [
+            0.72,
+            0,
+            -1.9
+          ],
+          "to": [
+            0.72,
+            0,
+            -1.9
+          ],
+          "pose": "kneel",
+          "expr": "monster_split",
+          "splitRamp": [
+            0.85,
+            1.0
+          ]
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S29_next_day_shaking",
+      "set": "mailman_street",
+      "start_line": "L29",
+      "end_line": "L29",
+      "showLetters": true,
+      "cam": {
+        "from": [
+          -0.55,
+          1.86,
+          3.05
+        ],
+        "to": [
+          -0.45,
+          1.8,
+          2.35
+        ],
+        "lookFrom": [
+          -0.45,
+          1.55,
+          -1.55
+        ],
+        "lookTo": [
+          -0.45,
+          1.55,
+          -1.55
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "mailmanA": {
+          "from": [
+            -0.35,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.35,
+            0,
+            -1.55
+          ],
+          "pose": "cry_crouch",
+          "expr": "shocked"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S30_dropping_letters",
+      "set": "mailman_street",
+      "start_line": "L30",
+      "end_line": "L30",
+      "showLetters": true,
+      "cam": {
+        "from": [
+          -0.75,
+          1.72,
+          2.55
+        ],
+        "to": [
+          -0.95,
+          1.62,
+          1.95
+        ],
+        "lookFrom": [
+          -0.85,
+          1.35,
+          -0.45
+        ],
+        "lookTo": [
+          -0.85,
+          1.25,
+          -0.45
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "mailmanA": {
+          "from": [
+            -0.35,
+            0,
+            -1.45
+          ],
+          "to": [
+            -0.35,
+            0,
+            -1.45
+          ],
+          "pose": "arms_out",
+          "expr": "worried"
+        }
+      },
+      "music_mood": "horror_drone",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S31_mamas_one_rule",
+      "set": "twin_bedroom",
+      "start_line": "L31",
+      "end_line": "L31",
+      "hideChair": true,
+      "cam": {
+        "from": [
+          0.0,
+          1.92,
+          3.45
+        ],
+        "to": [
+          0.0,
+          1.88,
+          2.85
+        ],
+        "lookFrom": [
+          0.0,
+          1.58,
+          -1.6
+        ],
+        "lookTo": [
+          0.0,
+          1.58,
+          -1.6
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "mama": {
+          "from": [
+            0.0,
+            0,
+            -1.95
+          ],
+          "to": [
+            0.0,
+            0,
+            -1.95
+          ],
+          "pose": "point",
+          "expr": "worried",
+          "talk": true
+        },
+        "ben": {
+          "from": [
+            -1.25,
+            0,
+            -1.5
+          ],
+          "to": [
+            -1.25,
+            0,
+            -1.5
+          ],
+          "pose": "idle",
+          "expr": "sad"
+        },
+        "twin": {
+          "from": [
+            1.25,
+            0,
+            -1.5
+          ],
+          "to": [
+            1.25,
+            0,
+            -1.5
+          ],
+          "pose": "idle",
+          "expr": "sad"
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S32_never_played_catch",
+      "set": "twin_bedroom",
+      "start_line": "L32",
+      "end_line": "L32",
+      "aparadorOpen": [
+        0.4,
+        0.55
+      ],
+      "cam": {
+        "from": [
+          -0.25,
+          1.88,
+          3.25
+        ],
+        "to": [
+          0.15,
+          1.85,
+          2.65
+        ],
+        "lookFrom": [
+          0.0,
+          1.55,
+          -1.6
+        ],
+        "lookTo": [
+          0.0,
+          1.55,
+          -1.6
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "ben": {
+          "from": [
+            -0.78,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.78,
+            0,
+            -1.55
+          ],
+          "pose": "arms_out",
+          "expr": "sad"
+        },
+        "twin": {
+          "from": [
+            0.78,
+            0,
+            -1.85
+          ],
+          "to": [
+            0.78,
+            0,
+            -1.85
+          ],
+          "pose": "arms_out",
+          "expr": "sad",
+          "flipX": true
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S33_two_fair_tickets",
+      "set": "twin_bedroom",
+      "start_line": "L33",
+      "end_line": "L33",
+      "hideChair": true,
+      "cam": {
+        "from": [
+          0.25,
+          1.88,
+          3.05
+        ],
+        "to": [
+          0.0,
+          1.85,
+          2.35
+        ],
+        "lookFrom": [
+          0.0,
+          1.58,
+          -1.6
+        ],
+        "lookTo": [
+          0.0,
+          1.58,
+          -1.6
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "twin": {
+          "from": [
+            0.68,
+            0,
+            -1.55
+          ],
+          "to": [
+            0.68,
+            0,
+            -1.55
+          ],
+          "pose": "wave",
+          "expr": "happy"
+        },
+        "ben": {
+          "from": [
+            -0.78,
+            0,
+            -1.85
+          ],
+          "to": [
+            -0.78,
+            0,
+            -1.85
+          ],
+          "pose": "idle",
+          "expr": "hopeful"
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S34_who_will_you_bring",
+      "set": "twin_bedroom",
+      "start_line": "L34",
+      "end_line": "L34",
+      "hideChair": true,
+      "cam": {
+        "from": [
+          -0.35,
+          1.86,
+          2.65
+        ],
+        "to": [
+          0.25,
+          1.84,
+          2.15
+        ],
+        "lookFrom": [
+          0.0,
+          1.6,
+          -1.65
+        ],
+        "lookTo": [
+          0.25,
+          1.6,
+          -1.65
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "ben": {
+          "from": [
+            -0.75,
+            0,
+            -1.65
+          ],
+          "to": [
+            -0.75,
+            0,
+            -1.65
+          ],
+          "pose": "point",
+          "expr": "hopeful",
+          "talk": true
+        },
+        "twin": {
+          "from": [
+            0.75,
+            0,
+            -1.85
+          ],
+          "to": [
+            0.75,
+            0,
+            -1.85
+          ],
+          "pose": "arms_out",
+          "expr": "happy"
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S35_cover_your_face_night",
+      "set": "twin_bedroom",
+      "start_line": "L35",
+      "end_line": "L35",
+      "hideChair": true,
+      "cam": {
+        "from": [
+          0.45,
+          1.86,
+          2.35
+        ],
+        "to": [
+          0.65,
+          1.82,
+          1.75
+        ],
+        "lookFrom": [
+          0.68,
+          1.62,
+          -1.75
+        ],
+        "lookTo": [
+          0.68,
+          1.62,
+          -1.75
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "twin": {
+          "from": [
+            0.68,
+            0,
+            -1.75
+          ],
+          "to": [
+            0.68,
+            0,
+            -1.75
+          ],
+          "pose": "point",
+          "expr": "happy",
+          "talk": true
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S36_sneak_out_skeleton",
+      "set": "twin_bedroom",
+      "start_line": "L36",
+      "end_line": "L36",
+      "hideChair": true,
+      "cam": {
+        "from": [
+          -1.35,
+          1.98,
+          3.05
+        ],
+        "to": [
+          -1.85,
+          2.12,
+          2.35
+        ],
+        "lookFrom": [
+          -1.95,
+          1.85,
+          -2.8
+        ],
+        "lookTo": [
+          -2.25,
+          1.95,
+          -3.2
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -1.65,
+            0,
+            -2.55
+          ],
+          "to": [
+            -2.25,
+            0.35,
+            -3.05
+          ],
+          "pose": "climb",
+          "expr": "happy",
+          "mask": "skull"
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S37_six_foot_chicken",
+      "set": "twin_bedroom",
+      "start_line": "L37",
+      "end_line": "L37",
+      "hideChair": true,
+      "cam": {
+        "from": [
+          -0.85,
+          2.05,
+          3.55
+        ],
+        "to": [
+          -1.45,
+          2.1,
+          2.85
+        ],
+        "lookFrom": [
+          -1.45,
+          1.85,
+          -2.5
+        ],
+        "lookTo": [
+          -1.65,
+          1.85,
+          -2.8
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -2.05,
+            0.2,
+            -2.85
+          ],
+          "to": [
+            -2.05,
+            0.2,
+            -2.85
+          ],
+          "pose": "wave",
+          "expr": "happy",
+          "mask": "skull"
+        },
+        "twinChick": {
+          "from": [
+            -0.35,
+            0,
+            -2.15
+          ],
+          "to": [
+            -1.05,
+            0.25,
+            -2.55
+          ],
+          "pose": "climb",
+          "expr": "happy",
+          "mask": "chicken_head"
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "dark_town"
+    },
+    {
+      "id": "S38_bumper_cars_six_times",
+      "set": "halloween_fair",
+      "start_line": "L38",
+      "end_line": "L38",
+      "cam": {
+        "from": [
+          -0.55,
+          2.15,
+          4.15
+        ],
+        "to": [
+          0.45,
+          2.05,
+          3.35
+        ],
+        "lookFrom": [
+          -0.15,
+          1.55,
+          -2.2
+        ],
+        "lookTo": [
+          0.15,
+          1.55,
+          -2.2
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -1.25,
+            0,
+            -1.7
+          ],
+          "to": [
+            0.15,
+            0,
+            -1.7
+          ],
+          "pose": "walk",
+          "expr": "happy",
+          "mask": "skull"
+        },
+        "twinChick": {
+          "from": [
+            0.25,
+            0,
+            -2.15
+          ],
+          "to": [
+            1.55,
+            0,
+            -2.15
+          ],
+          "pose": "walk",
+          "expr": "happy",
+          "mask": "chicken_head"
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "fair_crowd"
+    },
+    {
+      "id": "S39_stared_at_drumstick",
+      "set": "halloween_fair",
+      "start_line": "L39",
+      "end_line": "L39",
+      "cam": {
+        "from": [
+          0.45,
+          1.92,
+          3.15
+        ],
+        "to": [
+          0.85,
+          1.85,
+          2.35
+        ],
+        "lookFrom": [
+          0.85,
+          1.65,
+          -0.95
+        ],
+        "lookTo": [
+          1.05,
+          1.6,
+          -0.65
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "twinChick": {
+          "from": [
+            0.15,
+            0,
+            -1.35
+          ],
+          "to": [
+            0.15,
+            0,
+            -1.35
+          ],
+          "pose": "point",
+          "expr": "shocked",
+          "mask": "chicken_head"
+        },
+        "benSkel": {
+          "from": [
+            -1.2,
+            0,
+            -1.65
+          ],
+          "to": [
+            -1.2,
+            0,
+            -1.65
+          ],
+          "pose": "idle",
+          "expr": "happy",
+          "mask": "skull"
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "fair_crowd"
+    },
+    {
+      "id": "S40_shouted_papa_kid_cried",
+      "set": "halloween_fair",
+      "start_line": "L40",
+      "end_line": "L40",
+      "impactPunch": true,
+      "cam": {
+        "from": [
+          0.2,
+          1.88,
+          3.35
+        ],
+        "to": [
+          -0.15,
+          1.82,
+          2.75
+        ],
+        "lookFrom": [
+          0.0,
+          1.55,
+          -1.45
+        ],
+        "lookTo": [
+          -0.1,
+          1.55,
+          -1.45
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "twinChick": {
+          "from": [
+            0.35,
+            0,
+            -1.45
+          ],
+          "to": [
+            0.35,
+            0,
+            -1.45
+          ],
+          "pose": "arms_out",
+          "expr": "shocked",
+          "mask": "chicken_head"
+        },
+        "fairKid": {
+          "from": [
+            -1.15,
+            0,
+            -1.15
+          ],
+          "to": [
+            -1.15,
+            0,
+            -1.15
+          ],
+          "pose": "cry_crouch",
+          "expr": "heartbroken"
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "fair_crowd"
+    },
+    {
+      "id": "S41_every_funny_moment",
+      "set": "halloween_fair",
+      "start_line": "L41",
+      "end_line": "L41",
+      "cam": {
+        "from": [
+          -0.35,
+          1.92,
+          3.35
+        ],
+        "to": [
+          0.15,
+          1.88,
+          2.75
+        ],
+        "lookFrom": [
+          0.0,
+          1.6,
+          -1.65
+        ],
+        "lookTo": [
+          0.0,
+          1.6,
+          -1.65
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -1.15,
+            0,
+            -1.55
+          ],
+          "to": [
+            0.15,
+            0,
+            -1.55
+          ],
+          "pose": "walk",
+          "expr": "happy",
+          "mask": "skull"
+        },
+        "twinChick": {
+          "from": [
+            0.35,
+            0,
+            -2.05
+          ],
+          "to": [
+            1.45,
+            0,
+            -2.05
+          ],
+          "pose": "walk",
+          "expr": "happy",
+          "mask": "chicken_head"
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "fair_crowd"
+    },
+    {
+      "id": "S42_thinking_how_to_tell",
+      "set": "halloween_fair",
+      "start_line": "L42",
+      "end_line": "L42",
+      "cam": {
+        "from": [
+          -0.25,
+          1.88,
+          2.85
+        ],
+        "to": [
+          -0.25,
+          1.84,
+          2.25
+        ],
+        "lookFrom": [
+          -0.25,
+          1.62,
+          -1.6
+        ],
+        "lookTo": [
+          -0.25,
+          1.62,
+          -1.6
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.35,
+            0,
+            -1.6
+          ],
+          "to": [
+            -0.35,
+            0,
+            -1.6
+          ],
+          "pose": "wave",
+          "expr": "hopeful",
+          "mask": "skull"
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "fair_crowd"
+    },
+    {
+      "id": "S43_already_laughing_too",
+      "set": "halloween_fair",
+      "start_line": "L43",
+      "end_line": "L43",
+      "cam": {
+        "from": [
+          0.0,
+          1.92,
+          3.25
+        ],
+        "to": [
+          0.15,
+          1.88,
+          2.55
+        ],
+        "lookFrom": [
+          0.0,
+          1.62,
+          -1.65
+        ],
+        "lookTo": [
+          0.1,
+          1.62,
+          -1.65
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.75,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.75,
+            0,
+            -1.55
+          ],
+          "pose": "arms_out",
+          "expr": "happy",
+          "mask": "skull"
+        },
+        "twinChick": {
+          "from": [
+            0.75,
+            0,
+            -1.85
+          ],
+          "to": [
+            0.75,
+            0,
+            -1.85
+          ],
+          "pose": "wave",
+          "expr": "happy",
+          "mask": "chicken_head"
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "fair_crowd"
+    },
+    {
+      "id": "S44_coaster_top_hold_hands",
+      "set": "roller_coaster",
+      "start_line": "L44",
+      "end_line": "L44",
+      "cam": {
+        "from": [
+          0.0,
+          2.1,
+          3.25
+        ],
+        "to": [
+          0.0,
+          2.02,
+          2.55
+        ],
+        "lookFrom": [
+          0.0,
+          1.7,
+          -0.45
+        ],
+        "lookTo": [
+          0.0,
+          1.7,
+          -0.45
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.62,
+            0.35,
+            -0.35
+          ],
+          "to": [
+            -0.62,
+            0.35,
+            -0.35
+          ],
+          "pose": "hold_hands",
+          "expr": "happy",
+          "mask": "skull"
+        },
+        "twinChick": {
+          "from": [
+            0.68,
+            0.25,
+            -0.58
+          ],
+          "to": [
+            0.68,
+            0.25,
+            -0.58
+          ],
+          "pose": "hold_hands",
+          "expr": "happy",
+          "mask": "chicken_head",
+          "flipX": true
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "fair_crowd"
+    },
+    {
+      "id": "S45_best_tuesday_ever",
+      "set": "roller_coaster",
+      "start_line": "L45",
+      "end_line": "L45",
+      "cam": {
+        "from": [
+          0.15,
+          2.02,
+          2.55
+        ],
+        "to": [
+          0.35,
+          1.98,
+          2.05
+        ],
+        "lookFrom": [
+          0.25,
+          1.72,
+          -0.45
+        ],
+        "lookTo": [
+          0.35,
+          1.72,
+          -0.45
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.62,
+            0.35,
+            -0.35
+          ],
+          "to": [
+            -0.62,
+            0.35,
+            -0.35
+          ],
+          "pose": "hold_hands",
+          "expr": "happy",
+          "mask": "skull"
+        },
+        "twinChick": {
+          "from": [
+            0.68,
+            0.25,
+            -0.58
+          ],
+          "to": [
+            0.68,
+            0.25,
+            -0.58
+          ],
+          "pose": "wave",
+          "expr": "happy",
+          "mask": "chicken_head",
+          "talk": true
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "fair_crowd"
+    },
+    {
+      "id": "S46_drop_chicken_head_flies",
+      "set": "roller_coaster",
+      "start_line": "L46",
+      "end_line": "L46",
+      "impactPunch": true,
+      "cam": {
+        "from": [
+          0.1,
+          2.05,
+          2.85
+        ],
+        "to": [
+          0.25,
+          2.18,
+          2.25
+        ],
+        "lookFrom": [
+          0.25,
+          1.82,
+          -0.5
+        ],
+        "lookTo": [
+          0.35,
+          1.9,
+          -0.5
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.62,
+            0.35,
+            -0.35
+          ],
+          "to": [
+            -0.62,
+            0.35,
+            -0.35
+          ],
+          "pose": "arms_out",
+          "expr": "shocked",
+          "mask": "skull"
+        },
+        "twinChick": {
+          "from": [
+            0.68,
+            0.25,
+            -0.58
+          ],
+          "to": [
+            0.68,
+            0.25,
+            -0.58
+          ],
+          "pose": "arms_out",
+          "expr": "shocked",
+          "mask": "chicken_head",
+          "maskFlyRamp": [
+            0.0,
+            1.0
+          ]
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "fair_crowd"
+    },
+    {
+      "id": "S47_mask_flies_flash",
+      "set": "roller_coaster",
+      "start_line": "L47",
+      "end_line": "L47",
+      "cameraFlash": true,
+      "impactPunch": true,
+      "cam": {
+        "from": [
+          -0.15,
+          2.02,
+          2.75
+        ],
+        "to": [
+          -0.05,
+          1.98,
+          2.15
+        ],
+        "lookFrom": [
+          0.0,
+          1.75,
+          -0.45
+        ],
+        "lookTo": [
+          0.0,
+          1.75,
+          -0.45
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.62,
+            0.35,
+            -0.35
+          ],
+          "to": [
+            -0.62,
+            0.35,
+            -0.35
+          ],
+          "pose": "arms_out",
+          "expr": "shocked",
+          "mask": "skull",
+          "maskFlyRamp": [
+            0.0,
+            1.0
+          ]
+        },
+        "twinChick": {
+          "from": [
+            0.68,
+            0.25,
+            -0.58
+          ],
+          "to": [
+            0.68,
+            0.25,
+            -0.58
+          ],
+          "pose": "hold_hands",
+          "expr": "shocked",
+          "mask": null
+        }
+      },
+      "music_mood": "music_box",
+      "ambience": "fair_crowd"
+    },
+    {
+      "id": "S48_giant_screen_below",
+      "set": "roller_coaster",
+      "start_line": "L48",
+      "end_line": "L48",
+      "showScreen": true,
+      "cam": {
+        "from": [
+          0.0,
+          2.15,
+          3.65
+        ],
+        "to": [
+          0.0,
+          2.25,
+          2.45
+        ],
+        "lookFrom": [
+          0.0,
+          2.2,
+          -2.4
+        ],
+        "lookTo": [
+          0.0,
+          2.3,
+          -2.4
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -1.25,
+            0,
+            -0.85
+          ],
+          "to": [
+            -1.25,
+            0,
+            -0.85
+          ],
+          "pose": "idle",
+          "expr": "shocked",
+          "mask": null
+        },
+        "twinChick": {
+          "from": [
+            1.25,
+            0,
+            -1.05
+          ],
+          "to": [
+            1.25,
+            0,
+            -1.05
+          ],
+          "pose": "idle",
+          "expr": "shocked",
+          "mask": null
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "fair_crowd"
+    },
+    {
+      "id": "S49_identical_faces_screen",
+      "set": "roller_coaster",
+      "start_line": "L49",
+      "end_line": "L49",
+      "showScreen": true,
+      "cam": {
+        "from": [
+          0.0,
+          2.32,
+          2.15
+        ],
+        "to": [
+          0.0,
+          2.35,
+          1.55
+        ],
+        "lookFrom": [
+          0.0,
+          2.35,
+          -2.4
+        ],
+        "lookTo": [
+          0.0,
+          2.35,
+          -2.4
+        ],
+        "fov": 44
+      },
+      "actors": {},
+      "music_mood": "suspense_dark",
+      "ambience": "fair_crowd"
+    },
+    {
+      "id": "S50_first_photo_whistle",
+      "set": "roller_coaster",
+      "start_line": "L50",
+      "end_line": "L50",
+      "showScreen": true,
+      "impactPunch": true,
+      "cam": {
+        "from": [
+          0.0,
+          2.05,
+          3.2
+        ],
+        "to": [
+          0.25,
+          1.95,
+          2.65
+        ],
+        "lookFrom": [
+          0.0,
+          1.8,
+          -1.5
+        ],
+        "lookTo": [
+          0.15,
+          1.75,
+          -1.5
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.85,
+            0,
+            -0.95
+          ],
+          "to": [
+            -0.85,
+            0,
+            -0.95
+          ],
+          "pose": "arms_out",
+          "expr": "shocked",
+          "mask": null
+        },
+        "twinChick": {
+          "from": [
+            0.85,
+            0,
+            -1.15
+          ],
+          "to": [
+            0.85,
+            0,
+            -1.15
+          ],
+          "pose": "arms_out",
+          "expr": "shocked",
+          "mask": null
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "fair_crowd"
+    },
+    {
+      "id": "S51_run_past_bumper_fence",
+      "set": "halloween_fair",
+      "start_line": "L51",
+      "end_line": "L51",
+      "cam": {
+        "from": [
+          -0.55,
+          1.95,
+          4.1
+        ],
+        "to": [
+          0.55,
+          1.88,
+          3.6
+        ],
+        "lookFrom": [
+          -0.2,
+          1.6,
+          -1.8
+        ],
+        "lookTo": [
+          0.4,
+          1.6,
+          -1.8
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -2.75,
+            0,
+            -1.55
+          ],
+          "to": [
+            1.55,
+            0,
+            -1.55
+          ],
+          "pose": "run",
+          "expr": "shocked",
+          "mask": null
+        },
+        "twinChick": {
+          "from": [
+            -1.35,
+            0,
+            -2.05
+          ],
+          "to": [
+            2.75,
+            0,
+            -2.05
+          ],
+          "pose": "run",
+          "expr": "shocked",
+          "mask": null
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "fair_crowd"
+    },
+    {
+      "id": "S52_hunters_behind_ferris",
+      "set": "ferris_alley",
+      "start_line": "L52",
+      "end_line": "L52",
+      "impactPunch": true,
+      "cam": {
+        "from": [
+          0.0,
+          1.98,
+          4.25
+        ],
+        "to": [
+          0.0,
+          1.9,
+          3.45
+        ],
+        "lookFrom": [
+          0.0,
+          1.55,
+          -1.9
+        ],
+        "lookTo": [
+          0.0,
+          1.55,
+          -1.9
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.72,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.72,
+            0,
+            -1.55
+          ],
+          "pose": "kneel",
+          "expr": "shocked",
+          "mask": null
+        },
+        "twinChick": {
+          "from": [
+            0.72,
+            0,
+            -1.85
+          ],
+          "to": [
+            0.72,
+            0,
+            -1.85
+          ],
+          "pose": "kneel",
+          "expr": "worried",
+          "mask": null
+        },
+        "hunterA": {
+          "from": [
+            -2.1,
+            0,
+            -2.45
+          ],
+          "to": [
+            -2.1,
+            0,
+            -2.45
+          ],
+          "pose": "aim_rifle",
+          "expr": "angry"
+        },
+        "hunterB": {
+          "from": [
+            2.1,
+            0,
+            -2.45
+          ],
+          "to": [
+            2.1,
+            0,
+            -2.45
+          ],
+          "pose": "aim_rifle",
+          "expr": "angry",
+          "flipX": true
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S53_uno_dos_kambal_kami",
+      "set": "ferris_alley",
+      "start_line": "L53",
+      "end_line": "L53",
+      "countdown": "1 ... 2",
+      "cam": {
+        "from": [
+          -0.15,
+          1.68,
+          3.05
+        ],
+        "to": [
+          0.0,
+          1.62,
+          2.45
+        ],
+        "lookFrom": [
+          0.0,
+          1.38,
+          -1.65
+        ],
+        "lookTo": [
+          0.0,
+          1.38,
+          -1.65
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.68,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.68,
+            0,
+            -1.55
+          ],
+          "pose": "hold_hands",
+          "expr": "shocked",
+          "talk": true,
+          "mask": null
+        },
+        "twinChick": {
+          "from": [
+            0.68,
+            0,
+            -1.85
+          ],
+          "to": [
+            0.68,
+            0,
+            -1.85
+          ],
+          "pose": "kneel",
+          "expr": "worried",
+          "mask": null
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S54_ask_mama_shout",
+      "set": "ferris_alley",
+      "start_line": "L54",
+      "end_line": "L54",
+      "countdown": "2",
+      "cam": {
+        "from": [
+          -0.35,
+          1.62,
+          2.45
+        ],
+        "to": [
+          -0.45,
+          1.58,
+          1.85
+        ],
+        "lookFrom": [
+          -0.58,
+          1.4,
+          -1.55
+        ],
+        "lookTo": [
+          -0.62,
+          1.4,
+          -1.55
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.65,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.65,
+            0,
+            -1.55
+          ],
+          "pose": "arms_out",
+          "expr": "heartbroken",
+          "talk": true,
+          "mask": null
+        },
+        "twinChick": {
+          "from": [
+            0.75,
+            0,
+            -1.85
+          ],
+          "to": [
+            0.75,
+            0,
+            -1.85
+          ],
+          "pose": "kneel",
+          "expr": "worried",
+          "mask": null
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S55_tres_kwatro",
+      "set": "ferris_alley",
+      "start_line": "L55",
+      "end_line": "L55",
+      "countdown": "3 ... 4",
+      "cam": {
+        "from": [
+          0.25,
+          1.88,
+          3.65
+        ],
+        "to": [
+          -0.15,
+          1.82,
+          3.15
+        ],
+        "lookFrom": [
+          0.0,
+          1.55,
+          -2.1
+        ],
+        "lookTo": [
+          0.0,
+          1.55,
+          -2.1
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "hunterA": {
+          "from": [
+            -1.55,
+            0,
+            -2.25
+          ],
+          "to": [
+            -1.25,
+            0,
+            -2.25
+          ],
+          "pose": "aim_rifle",
+          "expr": "angry"
+        },
+        "hunterB": {
+          "from": [
+            1.55,
+            0,
+            -2.25
+          ],
+          "to": [
+            1.25,
+            0,
+            -2.25
+          ],
+          "pose": "aim_rifle",
+          "expr": "angry",
+          "flipX": true
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S56_crowd_pulling_kids",
+      "set": "ferris_alley",
+      "start_line": "L56",
+      "end_line": "L56",
+      "countdown": "4",
+      "cam": {
+        "from": [
+          -0.3,
+          1.88,
+          3.75
+        ],
+        "to": [
+          0.3,
+          1.84,
+          3.25
+        ],
+        "lookFrom": [
+          0.0,
+          1.5,
+          -1.7
+        ],
+        "lookTo": [
+          0.2,
+          1.5,
+          -1.7
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "mama": {
+          "from": [
+            -0.85,
+            0,
+            -1.95
+          ],
+          "to": [
+            -2.45,
+            0,
+            -1.95
+          ],
+          "pose": "walk",
+          "expr": "shocked",
+          "flipX": true
+        },
+        "fairKid": {
+          "from": [
+            0.25,
+            0,
+            -1.55
+          ],
+          "to": [
+            -1.45,
+            0,
+            -1.55
+          ],
+          "pose": "walk",
+          "expr": "heartbroken",
+          "flipX": true
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S57_singko_face_hunters",
+      "set": "ferris_alley",
+      "start_line": "L57",
+      "end_line": "L57",
+      "countdown": "5",
+      "cam": {
+        "from": [
+          0.0,
+          1.72,
+          3.15
+        ],
+        "to": [
+          -0.15,
+          1.65,
+          2.55
+        ],
+        "lookFrom": [
+          -0.2,
+          1.42,
+          -1.6
+        ],
+        "lookTo": [
+          -0.2,
+          1.42,
+          -1.6
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.65,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.65,
+            0,
+            -1.55
+          ],
+          "pose": "kneel",
+          "expr": "shocked",
+          "mask": null
+        },
+        "twinChick": {
+          "from": [
+            0.68,
+            0,
+            -1.85
+          ],
+          "to": [
+            0.68,
+            0,
+            -1.85
+          ],
+          "pose": "kneel",
+          "expr": "sad",
+          "mask": null
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S58_held_my_cheeks",
+      "set": "ferris_alley",
+      "start_line": "L58",
+      "end_line": "L58",
+      "countdown": "5",
+      "cam": {
+        "from": [
+          0.0,
+          1.64,
+          2.55
+        ],
+        "to": [
+          0.0,
+          1.58,
+          1.95
+        ],
+        "lookFrom": [
+          0.0,
+          1.42,
+          -1.65
+        ],
+        "lookTo": [
+          0.0,
+          1.42,
+          -1.65
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.58,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.58,
+            0,
+            -1.55
+          ],
+          "pose": "kneel",
+          "expr": "heartbroken",
+          "mask": null
+        },
+        "twinChick": {
+          "from": [
+            0.58,
+            0,
+            -1.82
+          ],
+          "to": [
+            0.58,
+            0,
+            -1.82
+          ],
+          "pose": "reach_cheeks",
+          "expr": "hopeful",
+          "flipX": true,
+          "mask": null
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S59a_sais_tell_mama",
+      "set": "ferris_alley",
+      "start_line": "L59a",
+      "end_line": "L59a",
+      "countdown": "6",
+      "cam": {
+        "from": [
+          0.15,
+          1.62,
+          2.15
+        ],
+        "to": [
+          0.22,
+          1.58,
+          1.72
+        ],
+        "lookFrom": [
+          0.15,
+          1.44,
+          -1.72
+        ],
+        "lookTo": [
+          0.2,
+          1.44,
+          -1.72
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.58,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.58,
+            0,
+            -1.55
+          ],
+          "pose": "kneel",
+          "expr": "heartbroken",
+          "mask": null
+        },
+        "twinChick": {
+          "from": [
+            0.58,
+            0,
+            -1.82
+          ],
+          "to": [
+            0.58,
+            0,
+            -1.82
+          ],
+          "pose": "reach_cheeks",
+          "expr": "hopeful",
+          "talk": true,
+          "flipX": true,
+          "mask": null
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S59b_about_the_chicken",
+      "set": "ferris_alley",
+      "start_line": "L59b",
+      "end_line": "L59b",
+      "countdown": "6",
+      "cam": {
+        "from": [
+          0.22,
+          1.58,
+          1.85
+        ],
+        "to": [
+          0.28,
+          1.56,
+          1.48
+        ],
+        "lookFrom": [
+          0.28,
+          1.44,
+          -1.78
+        ],
+        "lookTo": [
+          0.35,
+          1.44,
+          -1.78
+        ],
+        "fov": 40
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.62,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.62,
+            0,
+            -1.55
+          ],
+          "pose": "kneel",
+          "expr": "heartbroken",
+          "mask": null
+        },
+        "twinChick": {
+          "from": [
+            0.58,
+            0,
+            -1.82
+          ],
+          "to": [
+            0.58,
+            0,
+            -1.82
+          ],
+          "pose": "reach_cheeks",
+          "expr": "sad",
+          "talk": true,
+          "flipX": true,
+          "mask": null
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S60_siyete_grip_hurts",
+      "set": "ferris_alley",
+      "start_line": "L60",
+      "end_line": "L60",
+      "countdown": "7",
+      "cam": {
+        "from": [
+          -0.15,
+          1.6,
+          2.1
+        ],
+        "to": [
+          -0.3,
+          1.56,
+          1.62
+        ],
+        "lookFrom": [
+          -0.35,
+          1.42,
+          -1.58
+        ],
+        "lookTo": [
+          -0.42,
+          1.42,
+          -1.58
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.58,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.58,
+            0,
+            -1.55
+          ],
+          "pose": "kneel",
+          "expr": "heartbroken",
+          "mask": null
+        },
+        "twinChick": {
+          "from": [
+            0.58,
+            0,
+            -1.82
+          ],
+          "to": [
+            0.58,
+            0,
+            -1.82
+          ],
+          "pose": "reach_cheeks",
+          "expr": "worried",
+          "splitRamp": [
+            0.0,
+            0.22
+          ],
+          "flipX": true,
+          "mask": null
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S61_otso_face_splits",
+      "set": "ferris_alley",
+      "start_line": "L61",
+      "end_line": "L61",
+      "countdown": "8",
+      "impactPunch": true,
+      "cam": {
+        "from": [
+          0.35,
+          1.62,
+          2.25
+        ],
+        "to": [
+          0.52,
+          1.56,
+          1.55
+        ],
+        "lookFrom": [
+          0.58,
+          1.46,
+          -1.82
+        ],
+        "lookTo": [
+          0.58,
+          1.46,
+          -1.82
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.72,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.72,
+            0,
+            -1.55
+          ],
+          "pose": "kneel",
+          "expr": "shocked",
+          "mask": null
+        },
+        "twinChick": {
+          "from": [
+            0.58,
+            0,
+            -1.82
+          ],
+          "to": [
+            0.58,
+            0,
+            -1.82
+          ],
+          "pose": "kneel",
+          "expr": "monster_split",
+          "splitRamp": [
+            0.25,
+            0.9
+          ],
+          "mask": null
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S62_forehead_to_neck",
+      "set": "ferris_alley",
+      "start_line": "L62",
+      "end_line": "L62",
+      "countdown": "8",
+      "impactPunch": true,
+      "cam": {
+        "from": [
+          0.52,
+          1.56,
+          1.55
+        ],
+        "to": [
+          0.58,
+          1.54,
+          1.18
+        ],
+        "lookFrom": [
+          0.58,
+          1.48,
+          -1.82
+        ],
+        "lookTo": [
+          0.58,
+          1.48,
+          -1.82
+        ],
+        "fov": 38
+      },
+      "actors": {
+        "twinChick": {
+          "from": [
+            0.58,
+            0,
+            -1.82
+          ],
+          "to": [
+            0.58,
+            0,
+            -1.82
+          ],
+          "pose": "kneel",
+          "expr": "monster_split",
+          "splitRamp": [
+            0.9,
+            1.0
+          ],
+          "mask": null
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S63_dragged_coat_draped",
+      "set": "ferris_alley",
+      "start_line": "L63",
+      "end_line": "L63",
+      "cam": {
+        "from": [
+          0.0,
+          1.82,
+          3.65
+        ],
+        "to": [
+          -0.25,
+          1.76,
+          2.95
+        ],
+        "lookFrom": [
+          0.0,
+          1.48,
+          -1.7
+        ],
+        "lookTo": [
+          -0.35,
+          1.48,
+          -1.7
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.85,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.85,
+            0,
+            -1.55
+          ],
+          "pose": "kneel",
+          "expr": "heartbroken",
+          "coatDrape": true,
+          "mask": null
+        },
+        "twinChick": {
+          "from": [
+            0.65,
+            0,
+            -2.05
+          ],
+          "to": [
+            2.45,
+            0,
+            -2.05
+          ],
+          "pose": "walk",
+          "expr": "monster_split",
+          "splitAmt": 0.95,
+          "mask": null
+        },
+        "hunterB": {
+          "from": [
+            1.55,
+            0,
+            -2.35
+          ],
+          "to": [
+            3.15,
+            0,
+            -2.35
+          ],
+          "pose": "walk",
+          "expr": "angry"
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S64_hunter_comforts_ben",
+      "set": "ferris_alley",
+      "start_line": "L64",
+      "end_line": "L64",
+      "cam": {
+        "from": [
+          -0.35,
+          1.75,
+          2.95
+        ],
+        "to": [
+          -0.55,
+          1.7,
+          2.35
+        ],
+        "lookFrom": [
+          -0.55,
+          1.48,
+          -1.65
+        ],
+        "lookTo": [
+          -0.65,
+          1.48,
+          -1.65
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.75,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.75,
+            0,
+            -1.55
+          ],
+          "pose": "kneel",
+          "expr": "heartbroken",
+          "coatDrape": true,
+          "mask": null
+        },
+        "hunterA": {
+          "from": [
+            0.55,
+            0,
+            -1.95
+          ],
+          "to": [
+            0.55,
+            0,
+            -1.95
+          ],
+          "pose": "point",
+          "expr": "hopeful",
+          "talk": true,
+          "flipX": true
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S65_could_not_answer",
+      "set": "ferris_alley",
+      "start_line": "L65",
+      "end_line": "L65",
+      "cam": {
+        "from": [
+          -0.65,
+          1.62,
+          2.15
+        ],
+        "to": [
+          -0.72,
+          1.56,
+          1.58
+        ],
+        "lookFrom": [
+          -0.75,
+          1.42,
+          -1.55
+        ],
+        "lookTo": [
+          -0.75,
+          1.42,
+          -1.55
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.75,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.75,
+            0,
+            -1.55
+          ],
+          "pose": "kneel",
+          "expr": "heartbroken",
+          "coatDrape": true,
+          "mask": null
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S66_holding_own_face_shut",
+      "set": "ferris_alley",
+      "start_line": "L66",
+      "end_line": "L66",
+      "cam": {
+        "from": [
+          -0.72,
+          1.56,
+          1.62
+        ],
+        "to": [
+          -0.75,
+          1.54,
+          1.18
+        ],
+        "lookFrom": [
+          -0.75,
+          1.45,
+          -1.55
+        ],
+        "lookTo": [
+          -0.75,
+          1.45,
+          -1.55
+        ],
+        "fov": 38
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.75,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.75,
+            0,
+            -1.55
+          ],
+          "pose": "hold_face",
+          "expr": "heartbroken",
+          "coatDrape": true,
+          "mask": null
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S67_thats_what_he_was_doing",
+      "set": "ferris_alley",
+      "start_line": "L67",
+      "end_line": "L67",
+      "cam": {
+        "from": [
+          -0.75,
+          1.54,
+          1.25
+        ],
+        "to": [
+          -0.75,
+          1.56,
+          1.45
+        ],
+        "lookFrom": [
+          -0.75,
+          1.46,
+          -1.55
+        ],
+        "lookTo": [
+          -0.75,
+          1.46,
+          -1.55
+        ],
+        "fov": 38
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.75,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.75,
+            0,
+            -1.55
+          ],
+          "pose": "hold_face",
+          "expr": "shocked",
+          "coatDrape": true,
+          "mask": null
+        }
+      },
+      "music_mood": "suspense_dark",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S68_knew_id_open_first",
+      "set": "ferris_alley",
+      "start_line": "L68",
+      "end_line": "L68",
+      "cam": {
+        "from": [
+          -0.75,
+          1.56,
+          1.45
+        ],
+        "to": [
+          -0.75,
+          1.52,
+          1.12
+        ],
+        "lookFrom": [
+          -0.75,
+          1.46,
+          -1.55
+        ],
+        "lookTo": [
+          -0.75,
+          1.46,
+          -1.55
+        ],
+        "fov": 36
+      },
+      "actors": {
+        "benSkel": {
+          "from": [
+            -0.75,
+            0,
+            -1.55
+          ],
+          "to": [
+            -0.75,
+            0,
+            -1.55
+          ],
+          "pose": "hold_face",
+          "expr": "heartbroken",
+          "splitRamp": [
+            0.0,
+            0.14
+          ],
+          "coatDrape": true,
+          "mask": null
+        }
+      },
+      "music_mood": "melancholy",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S69_twelve_years_ago_crib",
+      "set": "crib_flashback",
+      "start_line": "L69",
+      "end_line": "L69",
+      "sepia": true,
+      "cam": {
+        "from": [
+          -0.55,
+          2.05,
+          3.65
+        ],
+        "to": [
+          0.15,
+          1.95,
+          2.95
+        ],
+        "lookFrom": [
+          0.25,
+          1.75,
+          -1.4
+        ],
+        "lookTo": [
+          0.35,
+          1.75,
+          -1.4
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "mama": {
+          "from": [
+            -1.45,
+            0,
+            -1.35
+          ],
+          "to": [
+            -1.45,
+            0,
+            -1.35
+          ],
+          "pose": "cry_crouch",
+          "expr": "heartbroken"
+        }
+      },
+      "music_mood": "melancholy",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S70_mama_lost_baby_ben",
+      "set": "crib_flashback",
+      "start_line": "L70",
+      "end_line": "L70",
+      "sepia": true,
+      "cam": {
+        "from": [
+          -0.45,
+          1.95,
+          2.95
+        ],
+        "to": [
+          -0.85,
+          1.88,
+          2.25
+        ],
+        "lookFrom": [
+          -1.15,
+          1.62,
+          -1.35
+        ],
+        "lookTo": [
+          -1.35,
+          1.62,
+          -1.35
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "mama": {
+          "from": [
+            -1.45,
+            0,
+            -1.35
+          ],
+          "to": [
+            -1.45,
+            0,
+            -1.35
+          ],
+          "pose": "cry_crouch",
+          "expr": "heartbroken"
+        }
+      },
+      "music_mood": "melancholy",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S71_portrait_above_crib",
+      "set": "crib_flashback",
+      "start_line": "L71",
+      "end_line": "L71",
+      "sepia": true,
+      "cam": {
+        "from": [
+          0.35,
+          2.25,
+          2.75
+        ],
+        "to": [
+          0.35,
+          2.85,
+          1.65
+        ],
+        "lookFrom": [
+          0.35,
+          2.55,
+          -2.5
+        ],
+        "lookTo": [
+          0.35,
+          3.15,
+          -3.6
+        ],
+        "fov": 46
+      },
+      "actors": {},
+      "music_mood": "melancholy",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S72_two_monster_kids_window",
+      "set": "crib_flashback",
+      "start_line": "L72",
+      "end_line": "L72",
+      "sepia": true,
+      "cam": {
+        "from": [
+          -1.35,
+          2.2,
+          3.25
+        ],
+        "to": [
+          -1.75,
+          2.25,
+          2.35
+        ],
+        "lookFrom": [
+          -2.15,
+          2.15,
+          -3.1
+        ],
+        "lookTo": [
+          -2.35,
+          2.15,
+          -3.4
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "shadowA": {
+          "from": [
+            -2.85,
+            1.25,
+            -3.35
+          ],
+          "to": [
+            -2.05,
+            0.35,
+            -2.55
+          ],
+          "pose": "climb",
+          "expr": "neutral"
+        },
+        "shadowB": {
+          "from": [
+            -2.15,
+            1.45,
+            -3.55
+          ],
+          "to": [
+            -1.25,
+            0.45,
+            -2.85
+          ],
+          "pose": "climb",
+          "expr": "neutral"
+        }
+      },
+      "music_mood": "melancholy",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S73_both_chose_portrait",
+      "set": "crib_flashback",
+      "start_line": "L73",
+      "end_line": "L73",
+      "sepia": true,
+      "cam": {
+        "from": [
+          0.15,
+          2.25,
+          3.15
+        ],
+        "to": [
+          0.35,
+          2.45,
+          2.35
+        ],
+        "lookFrom": [
+          0.35,
+          2.35,
+          -2.2
+        ],
+        "lookTo": [
+          0.35,
+          2.55,
+          -2.8
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "shadowA": {
+          "from": [
+            -0.35,
+            0.68,
+            -1.15
+          ],
+          "to": [
+            -0.35,
+            0.68,
+            -1.15
+          ],
+          "pose": "point",
+          "expr": "neutral"
+        },
+        "shadowB": {
+          "from": [
+            0.95,
+            0.68,
+            -1.35
+          ],
+          "to": [
+            0.95,
+            0.68,
+            -1.35
+          ],
+          "pose": "point",
+          "expr": "neutral",
+          "flipX": true
+        }
+      },
+      "music_mood": "melancholy",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S74_two_baby_bens_in_crib",
+      "set": "crib_flashback",
+      "start_line": "L74",
+      "end_line": "L74",
+      "sepia": true,
+      "cam": {
+        "from": [
+          -0.15,
+          1.98,
+          2.85
+        ],
+        "to": [
+          0.35,
+          1.9,
+          2.05
+        ],
+        "lookFrom": [
+          0.35,
+          1.5,
+          -1.15
+        ],
+        "lookTo": [
+          0.35,
+          1.48,
+          -1.15
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "babyBenA": {
+          "from": [
+            -0.15,
+            0.68,
+            -1.15
+          ],
+          "to": [
+            -0.15,
+            0.68,
+            -1.15
+          ],
+          "pose": "hold_hands",
+          "expr": "hopeful"
+        },
+        "babyBenB": {
+          "from": [
+            0.85,
+            0.68,
+            -1.38
+          ],
+          "to": [
+            0.85,
+            0.68,
+            -1.38
+          ],
+          "pose": "hold_hands",
+          "expr": "hopeful",
+          "flipX": true
+        },
+        "mama": {
+          "from": [
+            -1.85,
+            0,
+            -1.45
+          ],
+          "to": [
+            -1.45,
+            0,
+            -1.45
+          ],
+          "pose": "arms_out",
+          "expr": "hopeful"
+        }
+      },
+      "music_mood": "melancholy",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S75_made_two_bottles",
+      "set": "crib_flashback",
+      "start_line": "L75",
+      "end_line": "L75",
+      "sepia": true,
+      "cam": {
+        "from": [
+          0.85,
+          1.85,
+          2.65
+        ],
+        "to": [
+          1.45,
+          1.75,
+          1.75
+        ],
+        "lookFrom": [
+          1.45,
+          1.42,
+          -1.2
+        ],
+        "lookTo": [
+          1.85,
+          1.35,
+          -1.25
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "mama": {
+          "from": [
+            0.65,
+            0,
+            -1.65
+          ],
+          "to": [
+            1.85,
+            0,
+            -1.65
+          ],
+          "pose": "walk",
+          "expr": "happy"
+        }
+      },
+      "music_mood": "melancholy",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S76_mama_went_to_fair",
+      "set": "fair_finale",
+      "start_line": "L76",
+      "end_line": "L76",
+      "cam": {
+        "from": [
+          -0.25,
+          1.98,
+          3.05
+        ],
+        "to": [
+          0.15,
+          1.92,
+          2.45
+        ],
+        "lookFrom": [
+          0.0,
+          1.65,
+          -0.45
+        ],
+        "lookTo": [
+          0.0,
+          1.65,
+          -0.45
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "mama": {
+          "from": [
+            -0.65,
+            0,
+            -1.45
+          ],
+          "to": [
+            0.0,
+            0,
+            -1.45
+          ],
+          "pose": "walk",
+          "expr": "sad"
+        }
+      },
+      "music_mood": "melancholy",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S77_can_crop_monster_out",
+      "set": "fair_finale",
+      "start_line": "L77",
+      "end_line": "L77",
+      "cam": {
+        "from": [
+          0.15,
+          1.92,
+          2.45
+        ],
+        "to": [
+          0.0,
+          1.82,
+          1.85
+        ],
+        "lookFrom": [
+          0.0,
+          1.72,
+          0.15
+        ],
+        "lookTo": [
+          0.0,
+          1.72,
+          0.15
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "mama": {
+          "from": [
+            0.0,
+            0,
+            -1.45
+          ],
+          "to": [
+            0.0,
+            0,
+            -1.45
+          ],
+          "pose": "idle",
+          "expr": "sad"
+        }
+      },
+      "music_mood": "melancholy",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S78_mama_shook_her_head",
+      "set": "fair_finale",
+      "start_line": "L78",
+      "end_line": "L78",
+      "cam": {
+        "from": [
+          0.0,
+          1.88,
+          2.35
+        ],
+        "to": [
+          0.0,
+          1.84,
+          1.8
+        ],
+        "lookFrom": [
+          0.0,
+          1.68,
+          -1.45
+        ],
+        "lookTo": [
+          0.0,
+          1.68,
+          -1.45
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "mama": {
+          "from": [
+            0.0,
+            0,
+            -1.45
+          ],
+          "to": [
+            0.0,
+            0,
+            -1.45
+          ],
+          "pose": "arms_out",
+          "expr": "heartbroken",
+          "lookX": -0.45
+        }
+      },
+      "music_mood": "melancholy",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S79_only_photo_she_has",
+      "set": "fair_finale",
+      "start_line": "L79",
+      "end_line": "L79",
+      "cam": {
+        "from": [
+          0.0,
+          1.78,
+          1.65
+        ],
+        "to": [
+          0.0,
+          1.84,
+          2.25
+        ],
+        "lookFrom": [
+          0.0,
+          1.74,
+          0.18
+        ],
+        "lookTo": [
+          0.0,
+          1.74,
+          0.18
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "mama": {
+          "from": [
+            0.0,
+            0,
+            -1.65
+          ],
+          "to": [
+            0.0,
+            0,
+            -1.65
+          ],
+          "pose": "idle",
+          "expr": "hopeful"
+        }
+      },
+      "music_mood": "melancholy",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S80_two_sons_together",
+      "set": "fair_finale",
+      "start_line": "L80",
+      "end_line": "L80",
+      "end_offset": -3.85,
+      "cam": {
+        "from": [
+          0.0,
+          1.84,
+          2.25
+        ],
+        "to": [
+          0.0,
+          1.94,
+          2.95
+        ],
+        "lookFrom": [
+          0.0,
+          1.74,
+          0.18
+        ],
+        "lookTo": [
+          0.0,
+          1.74,
+          0.18
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "mama": {
+          "from": [
+            0.0,
+            0,
+            -1.65
+          ],
+          "to": [
+            0.0,
+            0,
+            -1.65
+          ],
+          "pose": "idle",
+          "expr": "hopeful"
+        }
+      },
+      "music_mood": "melancholy",
+      "ambience": "street_night"
+    },
+    {
+      "id": "S81_final_card",
+      "set": "fair_finale",
+      "start_line": "L80",
+      "end_line": "L80",
+      "start_offset": 2.05,
+      "finalCard": true,
+      "cam": {
+        "from": [
+          0.0,
+          1.94,
+          2.95
+        ],
+        "to": [
+          0.0,
+          2.02,
+          3.45
+        ],
+        "lookFrom": [
+          0.0,
+          1.74,
+          0.18
+        ],
+        "lookTo": [
+          0.0,
+          1.74,
+          0.18
+        ],
+        "fov": 46
+      },
+      "actors": {},
+      "music_mood": "melancholy",
+      "ambience": "street_night"
+    }
+  ],
+  "audio": {
+    "music_db_speech": -23.0,
+    "music_db_gap": -18.5,
+    "ambience_db": -28.0
+  },
+  "sfx_cues": [
+    {
+      "type": "wind_gust",
+      "time": 0.25,
+      "gain": 0.35
+    },
+    {
+      "type": "footstep_pavement",
+      "time": 7.37,
+      "gain": 0.42
+    },
+    {
+      "type": "clock_tick",
+      "time": 14.97,
+      "gain": 0.32
+    },
+    {
+      "type": "cloth_rustle",
+      "time": 22.59,
+      "gain": 0.36
+    },
+    {
+      "type": "sigh",
+      "time": 34.41,
+      "gain": 0.38
+    },
+    {
+      "type": "door_creak",
+      "time": 38.39,
+      "gain": 0.48
+    },
+    {
+      "type": "door_latch",
+      "time": 39.89,
+      "gain": 0.42
+    },
+    {
+      "type": "footstep_wood",
+      "time": 42.99,
+      "gain": 0.38
+    },
+    {
+      "type": "school_bell",
+      "time": 51.39,
+      "gain": 0.42
+    },
+    {
+      "type": "spoon_clink",
+      "time": 59.93,
+      "gain": 0.34
+    },
+    {
+      "type": "heartbeat",
+      "time": 67.77,
+      "gain": 0.45
+    },
+    {
+      "type": "footstep_pavement",
+      "time": 72.97,
+      "gain": 0.5
+    },
+    {
+      "type": "footstep_pavement",
+      "time": 73.77,
+      "gain": 0.48
+    },
+    {
+      "type": "footstep_pavement",
+      "time": 76.93,
+      "gain": 0.48
+    },
+    {
+      "type": "slam",
+      "time": 83.15,
+      "gain": 0.46
+    },
+    {
+      "type": "clock_tick",
+      "time": 85.95,
+      "gain": 0.45
+    },
+    {
+      "type": "heartbeat",
+      "time": 87.05,
+      "gain": 0.52
+    },
+    {
+      "type": "horror_riser",
+      "time": 88.93,
+      "gain": 0.55
+    },
+    {
+      "type": "shock_stinger",
+      "time": 91.81,
+      "gain": 0.58
+    },
+    {
+      "type": "bag_crinkle",
+      "time": 95.75,
+      "gain": 0.38
+    },
+    {
+      "type": "bag_crinkle",
+      "time": 110.07,
+      "gain": 0.36
+    },
+    {
+      "type": "door_creak",
+      "time": 122.83,
+      "gain": 0.42
+    },
+    {
+      "type": "cloth_rustle",
+      "time": 126.41,
+      "gain": 0.4
+    },
+    {
+      "type": "transfer_whoosh",
+      "time": 129.55,
+      "gain": 0.35
+    },
+    {
+      "type": "horror_gasp",
+      "time": 135.97,
+      "gain": 0.42
+    },
+    {
+      "type": "wind_gust",
+      "time": 149.77,
+      "gain": 0.42
+    },
+    {
+      "type": "transfer_whoosh",
+      "time": 156.81,
+      "gain": 0.52
+    },
+    {
+      "type": "transfer_whoosh",
+      "time": 159.81,
+      "gain": 0.5
+    },
+    {
+      "type": "shock_stinger",
+      "time": 161.71,
+      "gain": 0.6
+    },
+    {
+      "type": "phone_chime",
+      "time": 174.37,
+      "gain": 0.52
+    },
+    {
+      "type": "footstep_pavement",
+      "time": 177.21,
+      "gain": 0.52
+    },
+    {
+      "type": "footstep_pavement",
+      "time": 178.01,
+      "gain": 0.5
+    },
+    {
+      "type": "slam",
+      "time": 180.43,
+      "gain": 0.52
+    },
+    {
+      "type": "heartbeat",
+      "time": 184.97,
+      "gain": 0.56
+    },
+    {
+      "type": "clock_tick",
+      "time": 192.01,
+      "gain": 0.48
+    },
+    {
+      "type": "heartbeat",
+      "time": 199.41,
+      "gain": 0.58
+    },
+    {
+      "type": "horror_riser",
+      "time": 212.95,
+      "gain": 0.56
+    },
+    {
+      "type": "shock_stinger",
+      "time": 216.97,
+      "gain": 0.62
+    },
+    {
+      "type": "horror_gasp",
+      "time": 220.17,
+      "gain": 0.54
+    },
+    {
+      "type": "cloth_rustle",
+      "time": 222.79,
+      "gain": 0.45
+    },
+    {
+      "type": "sigh",
+      "time": 231.03,
+      "gain": 0.42
+    },
+    {
+      "type": "heartbeat",
+      "time": 243.45,
+      "gain": 0.46
+    },
+    {
+      "type": "door_creak",
+      "time": 256.49,
+      "gain": 0.4
+    },
+    {
+      "type": "cloth_rustle",
+      "time": 264.49,
+      "gain": 0.34
+    },
+    {
+      "type": "sigh",
+      "time": 282.27,
+      "gain": 0.38
+    },
+    {
+      "type": "shop_bell",
+      "time": 286.55,
+      "gain": 0.32
+    }
+  ],
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "narrator",
+      "text": "Sa bayang ito, kapag dalawang tao ang magkamukha,",
+      "display_text": "Sa bayang ito, kapag dalawang tao ang magkamukha,"
+    },
+    {
+      "id": "L02",
+      "speaker": "narrator",
+      "text": "isa sa kanila halimaw.",
+      "display_text": "isa sa kanila halimaw."
+    },
+    {
+      "id": "L03",
+      "speaker": "narrator",
+      "text": "Kapag hindi matukoy ng mga hunter kung sino,",
+      "display_text": "Kapag hindi matukoy ng mga hunter kung sino,"
+    },
+    {
+      "id": "L04",
+      "speaker": "narrator",
+      "text": "pareho silang babarilin. Kaya kami nagtatago.",
+      "display_text": "pareho silang babarilin. Kaya kami nagtatago."
+    },
+    {
+      "id": "L05",
+      "speaker": "narrator",
+      "text": "Magkakambal kami ng kuya ko.",
+      "display_text": "Magkakambal kami ng kuya ko."
+    },
+    {
+      "id": "L06",
+      "speaker": "narrator",
+      "text": "Labindalawang taon na kaming nagpapalitan para maging isang bata—si Ben.",
+      "display_text": "Labindalawang taon na kaming nagpapalitan para maging isang bata—si Ben."
+    },
+    {
+      "id": "L07",
+      "speaker": "narrator",
+      "text": "Lunes, Miyerkules, Biyernes ako.",
+      "display_text": "Lunes, Miyerkules, Biyernes ako."
+    },
+    {
+      "id": "L08",
+      "speaker": "narrator",
+      "text": "Martes, Huwebes, Sabado siya.",
+      "display_text": "Martes, Huwebes, Sabado siya."
+    },
+    {
+      "id": "L09",
+      "speaker": "narrator",
+      "text": "Tuwing Linggo, kung sino ang unang makapagpatawa kay Mama,",
+      "display_text": "Tuwing Linggo, kung sino ang unang makapagpatawa kay Mama,"
+    },
+    {
+      "id": "L10",
+      "speaker": "narrator",
+      "text": "siya ang lalabas.",
+      "display_text": "siya ang lalabas."
+    },
+    {
+      "id": "L11",
+      "speaker": "narrator",
+      "text": "Tatlong Linggo pa lang ang nararanasan ko sa buong buhay ko.",
+      "display_text": "Tatlong Linggo pa lang ang nararanasan ko sa buong buhay ko."
+    },
+    {
+      "id": "L12",
+      "speaker": "narrator",
+      "text": "Isa sa amin ang nagtatago sa maliit na kwarto sa likod ng aparador.",
+      "display_text": "Isa sa amin ang nagtatago sa maliit na kwarto sa likod ng aparador."
+    },
+    {
+      "id": "L13",
+      "speaker": "narrator",
+      "text": "Ang isa, pumapasok sa eskwela.",
+      "display_text": "Ang isa, pumapasok sa eskwela."
+    },
+    {
+      "id": "L14",
+      "speaker": "narrator",
+      "text": "Pag-uwi, kailangan mong ikwento ang lahat—",
+      "display_text": "Pag-uwi, kailangan mong ikwento ang lahat—"
+    },
+    {
+      "id": "L15",
+      "speaker": "narrator",
+      "text": "literal na lahat.",
+      "display_text": "literal na lahat."
+    },
+    {
+      "id": "L16",
+      "speaker": "narrator",
+      "text": "Isang Martes, nakalimutan ng kapatid ko na may girlfriend pala kami.",
+      "display_text": "Isang Martes, nakalimutan ng kapatid ko na may girlfriend pala kami."
+    },
+    {
+      "id": "L17",
+      "speaker": "narrator",
+      "text": "Miyerkules, tinanong ko kung ano ang pangalan niya.",
+      "display_text": "Miyerkules, tinanong ko kung ano ang pangalan niya."
+    },
+    {
+      "id": "L18",
+      "speaker": "narrator",
+      "text": "Huwebes, wala na kaming girlfriend. Hindi tumawa si Mama.",
+      "display_text": "Huwebes, wala na kaming girlfriend. Hindi tumawa si Mama."
+    },
+    {
+      "id": "L19",
+      "speaker": "narrator",
+      "text": "Ganyan nahuhuli ng mga hunter ang kopya—",
+      "display_text": "Ganyan nahuhuli ng mga hunter ang kopya—"
+    },
+    {
+      "id": "L20",
+      "speaker": "narrator",
+      "text": "nananakaw ng halimaw ang mukha sa litrato,",
+      "display_text": "nananakaw ng halimaw ang mukha sa litrato,"
+    },
+    {
+      "id": "L21",
+      "speaker": "narrator",
+      "text": "pero hindi ang alaala.",
+      "display_text": "pero hindi ang alaala."
+    },
+    {
+      "id": "L22",
+      "speaker": "narrator",
+      "text": "Noong nakaraang tag-init, nakita kong hinahabol ng kartero",
+      "display_text": "Noong nakaraang tag-init, nakita kong hinahabol ng kartero"
+    },
+    {
+      "id": "L23",
+      "speaker": "narrator",
+      "text": "ang sarili niyang kopya pababa sa kalsada.",
+      "display_text": "ang sarili niyang kopya pababa sa kalsada."
+    },
+    {
+      "id": "L24",
+      "speaker": "narrator",
+      "text": "Pareho silang sumisigaw ng, 'Barilin mo siya!'",
+      "display_text": "Pareho silang sumisigaw ng, 'Barilin mo siya!'"
+    },
+    {
+      "id": "L25",
+      "speaker": "narrator",
+      "text": "Pinapaluhod sila ng mga hunter at nagbilang.",
+      "display_text": "Pinapaluhod sila ng mga hunter at nagbilang."
+    },
+    {
+      "id": "L26",
+      "speaker": "narrator",
+      "text": "Sampung segundo para lumabas ang halimaw.",
+      "display_text": "Sampung segundo para lumabas ang halimaw."
+    },
+    {
+      "id": "L27",
+      "speaker": "narrator",
+      "text": "Sa nuebe, bumiyak ang mukha ng isa",
+      "display_text": "Sa nuebe, bumiyak ang mukha ng isa"
+    },
+    {
+      "id": "L28",
+      "speaker": "narrator",
+      "text": "hanggang maging isang higanteng bibig na puno ng ngipin.",
+      "display_text": "hanggang maging isang higanteng bibig na puno ng ngipin."
+    },
+    {
+      "id": "L29",
+      "speaker": "narrator",
+      "text": "Kinabukasan, nanginginig pa ang kamay ng totoong kartero",
+      "display_text": "Kinabukasan, nanginginig pa ang kamay ng totoong kartero"
+    },
+    {
+      "id": "L30",
+      "speaker": "narrator",
+      "text": "habang naghuhulog ng sulat.",
+      "display_text": "habang naghuhulog ng sulat."
+    },
+    {
+      "id": "L31",
+      "speaker": "narrator",
+      "text": "Kaya may isang patakaran si Mama: hindi kami kailanman lalabas nang magkasabay.",
+      "display_text": "Kaya may isang patakaran si Mama: hindi kami kailanman lalabas nang magkasabay."
+    },
+    {
+      "id": "L32",
+      "speaker": "narrator",
+      "text": "Kahit mag-catch man lang, hindi pa namin nagawa.",
+      "display_text": "Kahit mag-catch man lang, hindi pa namin nagawa."
+    },
+    {
+      "id": "L33",
+      "speaker": "narrator",
+      "text": "Pero noong nakaraang Martes, nanalo siya ng dalawang ticket sa Halloween fair.",
+      "display_text": "Pero noong nakaraang Martes, nanalo siya ng dalawang ticket sa Halloween fair."
+    },
+    {
+      "id": "L34",
+      "speaker": "narrator",
+      "text": "'Sino ang isasama mo?' tanong ko. Tiningnan niya ako na parang tanga.",
+      "display_text": "'Sino ang isasama mo?' tanong ko. Tiningnan niya ako na parang tanga."
+    },
+    {
+      "id": "L35",
+      "speaker": "narrator",
+      "text": "'Ito lang ang gabing pwede mong takpan ang mukha mo.'",
+      "display_text": "'Ito lang ang gabing pwede mong takpan ang mukha mo.'"
+    },
+    {
+      "id": "L36",
+      "speaker": "narrator",
+      "text": "Pagkatulog ni Mama, lumabas ako naka-skeleton.",
+      "display_text": "Pagkatulog ni Mama, lumabas ako naka-skeleton."
+    },
+    {
+      "id": "L37",
+      "speaker": "narrator",
+      "text": "Sa likod ko, anim na talampakang manok.",
+      "display_text": "Sa likod ko, anim na talampakang manok."
+    },
+    {
+      "id": "L38",
+      "speaker": "narrator",
+      "text": "Anim na beses kaming sumakay sa bumper cars.",
+      "display_text": "Anim na beses kaming sumakay sa bumper cars."
+    },
+    {
+      "id": "L39",
+      "speaker": "narrator",
+      "text": "Sa fried chicken stand, matagal niyang tinitigan ang drumstick",
+      "display_text": "Sa fried chicken stand, matagal niyang tinitigan ang drumstick"
+    },
+    {
+      "id": "L40",
+      "speaker": "narrator",
+      "text": "at sumigaw ng, 'Papa!' Umiyak yung batang katabi namin.",
+      "display_text": "at sumigaw ng, 'Papa!' Umiyak yung batang katabi namin."
+    },
+    {
+      "id": "L41",
+      "speaker": "narrator",
+      "text": "Sa bawat nakakatawang nangyayari,",
+      "display_text": "Sa bawat nakakatawang nangyayari,"
+    },
+    {
+      "id": "L42",
+      "speaker": "narrator",
+      "text": "iniisip ko kung paano ko siya ikukwento pag-uwi—",
+      "display_text": "iniisip ko kung paano ko siya ikukwento pag-uwi—"
+    },
+    {
+      "id": "L43",
+      "speaker": "narrator",
+      "text": "pero paglingon ko, tumatawa na rin siya.",
+      "display_text": "pero paglingon ko, tumatawa na rin siya."
+    },
+    {
+      "id": "L44",
+      "speaker": "narrator",
+      "text": "Sa tuktok ng roller coaster, hinawakan niya ang kamay ko.",
+      "display_text": "Sa tuktok ng roller coaster, hinawakan niya ang kamay ko."
+    },
+    {
+      "id": "L45",
+      "speaker": "narrator",
+      "text": "'Best Tuesday ever,' sabi niya.",
+      "display_text": "'Best Tuesday ever,' sabi niya."
+    },
+    {
+      "id": "L46",
+      "speaker": "narrator",
+      "text": "Pagbagsak namin, lumipad ang ulo ng manok niya.",
+      "display_text": "Pagbagsak namin, lumipad ang ulo ng manok niya."
+    },
+    {
+      "id": "L47",
+      "speaker": "narrator",
+      "text": "Paglingon ko, tinangay ng hangin ang maskara ko. Flash.",
+      "display_text": "Paglingon ko, tinangay ng hangin ang maskara ko. Flash."
+    },
+    {
+      "id": "L48",
+      "speaker": "narrator",
+      "text": "Sa baba, nakatingin ang lahat sa higanteng screen—",
+      "display_text": "Sa baba, nakatingin ang lahat sa higanteng screen—"
+    },
+    {
+      "id": "L49",
+      "speaker": "narrator",
+      "text": "magkatabi kami, magkahawak-kamay, parehong mukha.",
+      "display_text": "magkatabi kami, magkahawak-kamay, parehong mukha."
+    },
+    {
+      "id": "L50",
+      "speaker": "narrator",
+      "text": "Unang litrato naming magkasama. Tapos may pumito.",
+      "display_text": "Unang litrato naming magkasama. Tapos may pumito."
+    },
+    {
+      "id": "L51",
+      "speaker": "narrator",
+      "text": "Tumakbo kami sa mga bumper cars, umakyat sa bakod,",
+      "display_text": "Tumakbo kami sa mga bumper cars, umakyat sa bakod,"
+    },
+    {
+      "id": "L52",
+      "speaker": "narrator",
+      "text": "at dumiretso sa mga hunter sa likod ng ferris wheel. 'Lumuhod!'",
+      "display_text": "at dumiretso sa mga hunter sa likod ng ferris wheel. 'Lumuhod!'"
+    },
+    {
+      "id": "L53",
+      "speaker": "narrator",
+      "text": "Uno, hinawakan ko siya. Dos, 'Kambal kami!'",
+      "display_text": "Uno, hinawakan ko siya. Dos, 'Kambal kami!'"
+    },
+    {
+      "id": "L54",
+      "speaker": "narrator",
+      "text": "sigaw ko. 'Tanungin niyo si Mama.'",
+      "display_text": "sigaw ko. 'Tanungin niyo si Mama.'"
+    },
+    {
+      "id": "L55",
+      "speaker": "narrator",
+      "text": "Tres. Kwatro.",
+      "display_text": "Tres. Kwatro."
+    },
+    {
+      "id": "L56",
+      "speaker": "narrator",
+      "text": "Sa paligid namin, hinihila na ng mga tao ang mga anak nila palayo.",
+      "display_text": "Sa paligid namin, hinihila na ng mga tao ang mga anak nila palayo."
+    },
+    {
+      "id": "L57",
+      "speaker": "narrator",
+      "text": "Singko. Humarap ako sa mga hunter,",
+      "display_text": "Singko. Humarap ako sa mga hunter,"
+    },
+    {
+      "id": "L58",
+      "speaker": "narrator",
+      "text": "pero hinawakan niya ang pisngi ko gamit ang dalawang kamay.",
+      "display_text": "pero hinawakan niya ang pisngi ko gamit ang dalawang kamay."
+    },
+    {
+      "id": "L59a",
+      "speaker": "narrator",
+      "text": "Sais—'Siguraduhin mong ikwento mo kay",
+      "display_text": "Sais—'Siguraduhin mong ikwento mo kay"
+    },
+    {
+      "id": "L59b",
+      "speaker": "narrator",
+      "text": "Mama yung manok,' bulong niya.",
+      "display_text": "Mama yung manok,' bulong niya."
+    },
+    {
+      "id": "L60",
+      "speaker": "narrator",
+      "text": "Siyete. Mahigpit ang hawak niya, masakit na.",
+      "display_text": "Siyete. Mahigpit ang hawak niya, masakit na."
+    },
+    {
+      "id": "L61",
+      "speaker": "narrator",
+      "text": "Otso. Bumuka ang mukha niya",
+      "display_text": "Otso. Bumuka ang mukha niya"
+    },
+    {
+      "id": "L62",
+      "speaker": "narrator",
+      "text": "mula noo hanggang leeg.",
+      "display_text": "mula noo hanggang leeg."
+    },
+    {
+      "id": "L63",
+      "speaker": "narrator",
+      "text": "Kinaladkad siya ng mga hunter, at nilagyan ako ng coat ng isa.",
+      "display_text": "Kinaladkad siya ng mga hunter, at nilagyan ako ng coat ng isa."
+    },
+    {
+      "id": "L64",
+      "speaker": "narrator",
+      "text": "'Ayos lang, anak. Hindi ka na niya masasaktan.'",
+      "display_text": "'Ayos lang, anak. Hindi ka na niya masasaktan.'"
+    },
+    {
+      "id": "L65",
+      "speaker": "narrator",
+      "text": "Hindi ako makasagot. Sa sobrang iyak ko,",
+      "display_text": "Hindi ako makasagot. Sa sobrang iyak ko,"
+    },
+    {
+      "id": "L66",
+      "speaker": "narrator",
+      "text": "kinailangan kong hawakan nang mariin ang sariling mukha para hindi ito bumuka.",
+      "display_text": "kinailangan kong hawakan nang mariin ang sariling mukha para hindi ito bumuka."
+    },
+    {
+      "id": "L67",
+      "speaker": "narrator",
+      "text": "'Yon pala ang ginagawa niya kanina.",
+      "display_text": "'Yon pala ang ginagawa niya kanina."
+    },
+    {
+      "id": "L68",
+      "speaker": "narrator",
+      "text": "Alam niyang ako ang unang magbubukas.",
+      "display_text": "Alam niyang ako ang unang magbubukas."
+    },
+    {
+      "id": "L69",
+      "speaker": "narrator",
+      "text": "Labindalawang taon na ang nakalipas",
+      "display_text": "Labindalawang taon na ang nakalipas"
+    },
+    {
+      "id": "L70",
+      "speaker": "narrator",
+      "text": "nang mawala kay Mama ang batang si Ben.",
+      "display_text": "nang mawala kay Mama ang batang si Ben."
+    },
+    {
+      "id": "L71",
+      "speaker": "narrator",
+      "text": "Nakasabit ang litrato niya sa ibabaw ng bakanteng kuna.",
+      "display_text": "Nakasabit ang litrato niya sa ibabaw ng bakanteng kuna."
+    },
+    {
+      "id": "L72",
+      "speaker": "narrator",
+      "text": "Isang gabi, umakyat sa bintana ang dalawang batang halimaw.",
+      "display_text": "Isang gabi, umakyat sa bintana ang dalawang batang halimaw."
+    },
+    {
+      "id": "L73",
+      "speaker": "narrator",
+      "text": "Pareho naming pinili ang bata sa litrato.",
+      "display_text": "Pareho naming pinili ang bata sa litrato."
+    },
+    {
+      "id": "L74",
+      "speaker": "narrator",
+      "text": "Pag-akyat ni Mama, dalawang batang Ben na ang magkahawak-kamay sa kuna.",
+      "display_text": "Pag-akyat ni Mama, dalawang batang Ben na ang magkahawak-kamay sa kuna."
+    },
+    {
+      "id": "L75",
+      "speaker": "narrator",
+      "text": "Bumaba siya at nagtimpla ng dalawang bote.",
+      "display_text": "Bumaba siya at nagtimpla ng dalawang bote."
+    },
+    {
+      "id": "L76",
+      "speaker": "narrator",
+      "text": "Kaninang umaga, pumunta si Mama sa perya para sa litrato namin.",
+      "display_text": "Kaninang umaga, pumunta si Mama sa perya para sa litrato namin."
+    },
+    {
+      "id": "L77",
+      "speaker": "narrator",
+      "text": "'Pwede kong gupitin yung halimaw para sa'yo,' sabi ng lalaki.",
+      "display_text": "'Pwede kong gupitin yung halimaw para sa'yo,' sabi ng lalaki."
+    },
+    {
+      "id": "L78",
+      "speaker": "narrator",
+      "text": "Umiling si Mama.",
+      "display_text": "Umiling si Mama."
+    },
+    {
+      "id": "L79",
+      "speaker": "narrator",
+      "text": "At 'yon na lang ang tanging litrato na meron siya",
+      "display_text": "At 'yon na lang ang tanging litrato na meron siya"
+    },
+    {
+      "id": "L80",
+      "speaker": "narrator",
+      "text": "ng dalawa niyang anak nang magkasama.",
+      "display_text": "ng dalawa niyang anak nang magkasama."
+    }
+  ]
+}

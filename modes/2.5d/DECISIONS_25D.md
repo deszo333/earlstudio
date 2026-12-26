@@ -49,3 +49,6 @@ Every 2.5D mode decision point is logged here (`DP25-XXX`) and mirrored in the r
   - Froze `modes/2.5d/design-system/tokens.json`, `modes/2.5d/assets/registry.json`, `modes/2.5d/design-system/STYLE_BIBLE.md`, and `modes/2.5d/HANDOVER.md` to **`style_status: "locked"`** (archiving all unselected candidates).
   - Mirrored lock in root `DECISIONS.md` (`DP-038`).
 - **Gate Status:** **`LOCKED`** — 2.5D Mode is now cleared for full episode production (`H1_p1p4_bold` + `E3_cinematic_mood_25d`).
+
+## DP25-005 — EP01 "My Twin" limit test
+New costumes/poses/monster_split in locked cutout builder, 9 E3 sets, 82 shots, ElevenLabs John Henry VO, cue_map additions. Stills errors=0; env/audio QA + visual inspection pending.

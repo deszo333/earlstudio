@@ -1,0 +1,3784 @@
+{
+  "episode_id": "ep01-my-twin-25d",
+  "voice_provider": "elevenlabs_john_henry_male",
+  "sample_rate": 44100,
+  "voice_lead_s": 0.15,
+  "voice_tail_s": 3.85,
+  "duration": 292.522,
+  "lines": [
+    {
+      "id": "L01",
+      "text": "Sa bayang ito, kapag dalawang tao ang magkamukha,",
+      "start": 0.15,
+      "end": 3.73,
+      "gap_after": 0.66,
+      "words": [
+        {
+          "word": "Sa",
+          "start": 0.15,
+          "end": 0.39
+        },
+        {
+          "word": "bayang",
+          "start": 0.39,
+          "end": 0.79
+        },
+        {
+          "word": "ito,",
+          "start": 0.79,
+          "end": 1.19
+        },
+        {
+          "word": "kapag",
+          "start": 1.65,
+          "end": 2.05
+        },
+        {
+          "word": "dalawang",
+          "start": 2.05,
+          "end": 2.47
+        },
+        {
+          "word": "tao",
+          "start": 2.47,
+          "end": 2.79
+        },
+        {
+          "word": "ang",
+          "start": 2.79,
+          "end": 3.01
+        },
+        {
+          "word": "magkamukha,",
+          "start": 3.01,
+          "end": 3.73
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "text": "isa sa kanila halimaw.",
+      "start": 4.39,
+      "end": 6.33,
+      "gap_after": 0.84,
+      "words": [
+        {
+          "word": "isa",
+          "start": 4.39,
+          "end": 4.65
+        },
+        {
+          "word": "sa",
+          "start": 4.65,
+          "end": 4.77
+        },
+        {
+          "word": "kanila",
+          "start": 4.77,
+          "end": 5.15
+        },
+        {
+          "word": "halimaw.",
+          "start": 5.75,
+          "end": 6.33
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "text": "Kapag hindi matukoy ng mga hunter kung sino,",
+      "start": 7.17,
+      "end": 9.53,
+      "gap_after": 0.66,
+      "words": [
+        {
+          "word": "Kapag",
+          "start": 7.17,
+          "end": 7.47
+        },
+        {
+          "word": "hindi",
+          "start": 7.47,
+          "end": 7.73
+        },
+        {
+          "word": "matukoy",
+          "start": 7.73,
+          "end": 8.25
+        },
+        {
+          "word": "ng",
+          "start": 8.25,
+          "end": 8.39
+        },
+        {
+          "word": "mga",
+          "start": 8.39,
+          "end": 8.61
+        },
+        {
+          "word": "hunter",
+          "start": 8.61,
+          "end": 8.97
+        },
+        {
+          "word": "kung",
+          "start": 8.97,
+          "end": 9.19
+        },
+        {
+          "word": "sino,",
+          "start": 9.19,
+          "end": 9.53
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "text": "pareho silang babarilin. Kaya kami nagtatago.",
+      "start": 10.19,
+      "end": 13.49,
+      "gap_after": 1.38,
+      "words": [
+        {
+          "word": "pareho",
+          "start": 10.19,
+          "end": 10.63
+        },
+        {
+          "word": "silang",
+          "start": 10.63,
+          "end": 10.91
+        },
+        {
+          "word": "babarilin.",
+          "start": 10.91,
+          "end": 11.61
+        },
+        {
+          "word": "Kaya",
+          "start": 12.21,
+          "end": 12.53
+        },
+        {
+          "word": "kami",
+          "start": 12.53,
+          "end": 12.83
+        },
+        {
+          "word": "nagtatago.",
+          "start": 12.83,
+          "end": 13.49
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "text": "Magkakambal kami ng kuya ko.",
+      "start": 14.87,
+      "end": 17.41,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Magkakambal",
+          "start": 14.87,
+          "end": 15.57
+        },
+        {
+          "word": "kami",
+          "start": 15.57,
+          "end": 15.75
+        },
+        {
+          "word": "ng",
+          "start": 15.75,
+          "end": 15.89
+        },
+        {
+          "word": "kuya",
+          "start": 15.89,
+          "end": 16.37
+        },
+        {
+          "word": "ko.",
+          "start": 17.17,
+          "end": 17.41
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "text": "Labindalawang taon na kaming nagpapalitan para maging isang bata—si Ben.",
+      "start": 17.41,
+      "end": 21.53,
+      "gap_after": 0.86,
+      "words": [
+        {
+          "word": "Labindalawang",
+          "start": 17.41,
+          "end": 17.79
+        },
+        {
+          "word": "taon",
+          "start": 17.79,
+          "end": 17.95
+        },
+        {
+          "word": "na",
+          "start": 17.95,
+          "end": 18.11
+        },
+        {
+          "word": "kaming",
+          "start": 18.11,
+          "end": 18.27
+        },
+        {
+          "word": "nagpapalitan",
+          "start": 18.27,
+          "end": 19.11
+        },
+        {
+          "word": "para",
+          "start": 19.11,
+          "end": 19.45
+        },
+        {
+          "word": "maging",
+          "start": 19.45,
+          "end": 19.77
+        },
+        {
+          "word": "isang",
+          "start": 19.77,
+          "end": 20.01
+        },
+        {
+          "word": "bata—si",
+          "start": 20.01,
+          "end": 20.43
+        },
+        {
+          "word": "Ben.",
+          "start": 21.27,
+          "end": 21.53
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "text": "Lunes, Miyerkules, Biyernes ako.",
+      "start": 22.39,
+      "end": 24.87,
+      "gap_after": 0.66,
+      "words": [
+        {
+          "word": "Lunes,",
+          "start": 22.39,
+          "end": 22.77
+        },
+        {
+          "word": "Miyerkules,",
+          "start": 23.29,
+          "end": 23.77
+        },
+        {
+          "word": "Biyernes",
+          "start": 24.25,
+          "end": 24.61
+        },
+        {
+          "word": "ako.",
+          "start": 24.61,
+          "end": 24.87
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "text": "Martes, Huwebes, Sabado siya.",
+      "start": 25.53,
+      "end": 28.01,
+      "gap_after": 0.62,
+      "words": [
+        {
+          "word": "Martes,",
+          "start": 25.53,
+          "end": 26.15
+        },
+        {
+          "word": "Huwebes,",
+          "start": 26.53,
+          "end": 27.11
+        },
+        {
+          "word": "Sabado",
+          "start": 27.33,
+          "end": 27.71
+        },
+        {
+          "word": "siya.",
+          "start": 27.71,
+          "end": 28.01
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "text": "Tuwing Linggo, kung sino ang unang makapagpatawa kay Mama,",
+      "start": 28.63,
+      "end": 31.81,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Tuwing",
+          "start": 28.63,
+          "end": 28.91
+        },
+        {
+          "word": "Linggo,",
+          "start": 28.91,
+          "end": 29.31
+        },
+        {
+          "word": "kung",
+          "start": 29.31,
+          "end": 29.85
+        },
+        {
+          "word": "sino",
+          "start": 29.85,
+          "end": 30.19
+        },
+        {
+          "word": "ang",
+          "start": 30.19,
+          "end": 30.39
+        },
+        {
+          "word": "unang",
+          "start": 30.39,
+          "end": 30.69
+        },
+        {
+          "word": "makapagpatawa",
+          "start": 30.69,
+          "end": 31.37
+        },
+        {
+          "word": "kay",
+          "start": 31.37,
+          "end": 31.55
+        },
+        {
+          "word": "Mama,",
+          "start": 31.55,
+          "end": 31.81
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "text": "siya ang lalabas.",
+      "start": 31.81,
+      "end": 33.37,
+      "gap_after": 0.74,
+      "words": [
+        {
+          "word": "siya",
+          "start": 31.81,
+          "end": 32.69
+        },
+        {
+          "word": "ang",
+          "start": 32.69,
+          "end": 32.81
+        },
+        {
+          "word": "lalabas.",
+          "start": 32.81,
+          "end": 33.37
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "text": "Tatlong Linggo pa lang ang nararanasan ko sa buong buhay ko.",
+      "start": 34.11,
+      "end": 37.49,
+      "gap_after": 0.8,
+      "words": [
+        {
+          "word": "Tatlong",
+          "start": 34.11,
+          "end": 34.53
+        },
+        {
+          "word": "Linggo",
+          "start": 34.53,
+          "end": 34.89
+        },
+        {
+          "word": "pa",
+          "start": 34.89,
+          "end": 35.19
+        },
+        {
+          "word": "lang",
+          "start": 35.19,
+          "end": 35.23
+        },
+        {
+          "word": "ang",
+          "start": 35.23,
+          "end": 35.35
+        },
+        {
+          "word": "nararanasan",
+          "start": 35.35,
+          "end": 35.97
+        },
+        {
+          "word": "ko",
+          "start": 35.97,
+          "end": 36.23
+        },
+        {
+          "word": "sa",
+          "start": 36.23,
+          "end": 36.41
+        },
+        {
+          "word": "buong",
+          "start": 36.41,
+          "end": 36.79
+        },
+        {
+          "word": "buhay",
+          "start": 36.79,
+          "end": 37.23
+        },
+        {
+          "word": "ko.",
+          "start": 37.23,
+          "end": 37.49
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "text": "Isa sa amin ang nagtatago sa maliit na kwarto sa likod ng aparador.",
+      "start": 38.29,
+      "end": 42.01,
+      "gap_after": 0.78,
+      "words": [
+        {
+          "word": "Isa",
+          "start": 38.29,
+          "end": 38.49
+        },
+        {
+          "word": "sa",
+          "start": 38.49,
+          "end": 38.69
+        },
+        {
+          "word": "amin",
+          "start": 38.69,
+          "end": 39.03
+        },
+        {
+          "word": "ang",
+          "start": 39.03,
+          "end": 39.15
+        },
+        {
+          "word": "nagtatago",
+          "start": 39.15,
+          "end": 39.77
+        },
+        {
+          "word": "sa",
+          "start": 39.77,
+          "end": 39.97
+        },
+        {
+          "word": "maliit",
+          "start": 39.97,
+          "end": 40.39
+        },
+        {
+          "word": "na",
+          "start": 40.39,
+          "end": 40.49
+        },
+        {
+          "word": "kwarto",
+          "start": 40.49,
+          "end": 40.89
+        },
+        {
+          "word": "sa",
+          "start": 40.89,
+          "end": 41.11
+        },
+        {
+          "word": "likod",
+          "start": 41.11,
+          "end": 41.39
+        },
+        {
+          "word": "ng",
+          "start": 41.39,
+          "end": 41.51
+        },
+        {
+          "word": "aparador.",
+          "start": 41.51,
+          "end": 42.01
+        }
+      ]
+    },
+    {
+      "id": "L13",
+      "text": "Ang isa, pumapasok sa eskwela.",
+      "start": 42.79,
+      "end": 45.05,
+      "gap_after": 0.92,
+      "words": [
+        {
+          "word": "Ang",
+          "start": 42.79,
+          "end": 42.91
+        },
+        {
+          "word": "isa,",
+          "start": 42.91,
+          "end": 43.29
+        },
+        {
+          "word": "pumapasok",
+          "start": 43.29,
+          "end": 44.41
+        },
+        {
+          "word": "sa",
+          "start": 44.41,
+          "end": 44.57
+        },
+        {
+          "word": "eskwela.",
+          "start": 44.57,
+          "end": 45.05
+        }
+      ]
+    },
+    {
+      "id": "L14",
+      "text": "Pag-uwi, kailangan mong ikwento ang lahat—",
+      "start": 45.97,
+      "end": 48.51,
+      "gap_after": 0.54,
+      "words": [
+        {
+          "word": "Pag-uwi,",
+          "start": 45.97,
+          "end": 46.27
+        },
+        {
+          "word": "kailangan",
+          "start": 46.81,
+          "end": 47.17
+        },
+        {
+          "word": "mong",
+          "start": 47.17,
+          "end": 47.37
+        },
+        {
+          "word": "ikwento",
+          "start": 47.37,
+          "end": 47.91
+        },
+        {
+          "word": "ang",
+          "start": 47.91,
+          "end": 48.09
+        },
+        {
+          "word": "lahat—",
+          "start": 48.09,
+          "end": 48.51
+        }
+      ]
+    },
+    {
+      "id": "L15",
+      "text": "literal na lahat.",
+      "start": 49.05,
+      "end": 50.47,
+      "gap_after": 0.82,
+      "words": [
+        {
+          "word": "literal",
+          "start": 49.05,
+          "end": 49.61
+        },
+        {
+          "word": "na",
+          "start": 49.61,
+          "end": 50.03
+        },
+        {
+          "word": "lahat.",
+          "start": 50.03,
+          "end": 50.47
+        }
+      ]
+    },
+    {
+      "id": "L16",
+      "text": "Isang Martes, nakalimutan ng kapatid ko na may girlfriend pala kami.",
+      "start": 51.29,
+      "end": 55.27,
+      "gap_after": 0.64,
+      "words": [
+        {
+          "word": "Isang",
+          "start": 51.29,
+          "end": 51.67
+        },
+        {
+          "word": "Martes,",
+          "start": 51.67,
+          "end": 52.23
+        },
+        {
+          "word": "nakalimutan",
+          "start": 52.57,
+          "end": 53.25
+        },
+        {
+          "word": "ng",
+          "start": 53.25,
+          "end": 53.41
+        },
+        {
+          "word": "kapatid",
+          "start": 53.41,
+          "end": 53.79
+        },
+        {
+          "word": "ko",
+          "start": 53.79,
+          "end": 53.99
+        },
+        {
+          "word": "na",
+          "start": 53.99,
+          "end": 54.13
+        },
+        {
+          "word": "may",
+          "start": 54.13,
+          "end": 54.25
+        },
+        {
+          "word": "girlfriend",
+          "start": 54.25,
+          "end": 54.67
+        },
+        {
+          "word": "pala",
+          "start": 54.67,
+          "end": 55.01
+        },
+        {
+          "word": "kami.",
+          "start": 55.01,
+          "end": 55.27
+        }
+      ]
+    },
+    {
+      "id": "L17",
+      "text": "Miyerkules, tinanong ko kung ano ang pangalan niya.",
+      "start": 55.91,
+      "end": 58.81,
+      "gap_after": 0.72,
+      "words": [
+        {
+          "word": "Miyerkules,",
+          "start": 55.91,
+          "end": 56.47
+        },
+        {
+          "word": "tinanong",
+          "start": 57.01,
+          "end": 57.43
+        },
+        {
+          "word": "ko",
+          "start": 57.43,
+          "end": 57.61
+        },
+        {
+          "word": "kung",
+          "start": 57.61,
+          "end": 57.79
+        },
+        {
+          "word": "ano",
+          "start": 57.79,
+          "end": 57.99
+        },
+        {
+          "word": "ang",
+          "start": 57.99,
+          "end": 58.11
+        },
+        {
+          "word": "pangalan",
+          "start": 58.11,
+          "end": 58.49
+        },
+        {
+          "word": "niya.",
+          "start": 58.49,
+          "end": 58.81
+        }
+      ]
+    },
+    {
+      "id": "L18",
+      "text": "Huwebes, wala na kaming girlfriend. Hindi tumawa si Mama.",
+      "start": 59.53,
+      "end": 63.73,
+      "gap_after": 0.8,
+      "words": [
+        {
+          "word": "Huwebes,",
+          "start": 59.53,
+          "end": 60.15
+        },
+        {
+          "word": "wala",
+          "start": 60.63,
+          "end": 60.81
+        },
+        {
+          "word": "na",
+          "start": 60.81,
+          "end": 60.99
+        },
+        {
+          "word": "kaming",
+          "start": 60.99,
+          "end": 61.15
+        },
+        {
+          "word": "girlfriend.",
+          "start": 61.25,
+          "end": 61.65
+        },
+        {
+          "word": "Hindi",
+          "start": 62.45,
+          "end": 62.81
+        },
+        {
+          "word": "tumawa",
+          "start": 62.81,
+          "end": 63.29
+        },
+        {
+          "word": "si",
+          "start": 63.29,
+          "end": 63.49
+        },
+        {
+          "word": "Mama.",
+          "start": 63.49,
+          "end": 63.73
+        }
+      ]
+    },
+    {
+      "id": "L19",
+      "text": "Ganyan nahuhuli ng mga hunter ang kopya—",
+      "start": 64.53,
+      "end": 66.99,
+      "gap_after": 0.58,
+      "words": [
+        {
+          "word": "Ganyan",
+          "start": 64.53,
+          "end": 64.95
+        },
+        {
+          "word": "nahuhuli",
+          "start": 64.95,
+          "end": 65.11
+        },
+        {
+          "word": "ng",
+          "start": 65.57,
+          "end": 65.71
+        },
+        {
+          "word": "mga",
+          "start": 65.71,
+          "end": 65.93
+        },
+        {
+          "word": "hunter",
+          "start": 65.93,
+          "end": 66.29
+        },
+        {
+          "word": "ang",
+          "start": 66.29,
+          "end": 66.49
+        },
+        {
+          "word": "kopya—",
+          "start": 66.49,
+          "end": 66.99
+        }
+      ]
+    },
+    {
+      "id": "L20",
+      "text": "nananakaw ng halimaw ang mukha sa litrato,",
+      "start": 67.57,
+      "end": 70.11,
+      "gap_after": 0.5,
+      "words": [
+        {
+          "word": "nananakaw",
+          "start": 67.57,
+          "end": 67.73
+        },
+        {
+          "word": "ng",
+          "start": 68.25,
+          "end": 68.39
+        },
+        {
+          "word": "halimaw",
+          "start": 68.39,
+          "end": 68.93
+        },
+        {
+          "word": "ang",
+          "start": 68.93,
+          "end": 69.09
+        },
+        {
+          "word": "mukha",
+          "start": 69.09,
+          "end": 69.51
+        },
+        {
+          "word": "sa",
+          "start": 69.51,
+          "end": 69.55
+        },
+        {
+          "word": "litrato,",
+          "start": 69.55,
+          "end": 70.11
+        }
+      ]
+    },
+    {
+      "id": "L21",
+      "text": "pero hindi ang alaala.",
+      "start": 70.61,
+      "end": 71.87,
+      "gap_after": 1.0,
+      "words": [
+        {
+          "word": "pero",
+          "start": 70.61,
+          "end": 70.91
+        },
+        {
+          "word": "hindi",
+          "start": 70.91,
+          "end": 71.37
+        },
+        {
+          "word": "ang",
+          "start": 71.37,
+          "end": 71.59
+        },
+        {
+          "word": "alaala.",
+          "start": 71.59,
+          "end": 71.87
+        }
+      ]
+    },
+    {
+      "id": "L22",
+      "text": "Noong nakaraang tag-init, nakita kong hinahabol ng kartero",
+      "start": 72.87,
+      "end": 76.63,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Noong",
+          "start": 72.87,
+          "end": 73.15
+        },
+        {
+          "word": "nakaraang",
+          "start": 73.15,
+          "end": 73.65
+        },
+        {
+          "word": "tag-init,",
+          "start": 73.65,
+          "end": 74.23
+        },
+        {
+          "word": "nakita",
+          "start": 74.69,
+          "end": 75.03
+        },
+        {
+          "word": "kong",
+          "start": 75.03,
+          "end": 75.23
+        },
+        {
+          "word": "hinahabol",
+          "start": 75.23,
+          "end": 75.89
+        },
+        {
+          "word": "ng",
+          "start": 75.89,
+          "end": 76.05
+        },
+        {
+          "word": "kartero",
+          "start": 76.05,
+          "end": 76.63
+        }
+      ]
+    },
+    {
+      "id": "L23",
+      "text": "ang sarili niyang kopya pababa sa kalsada.",
+      "start": 76.63,
+      "end": 78.97,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "ang",
+          "start": 76.63,
+          "end": 76.77
+        },
+        {
+          "word": "sarili",
+          "start": 76.77,
+          "end": 77.21
+        },
+        {
+          "word": "niyang",
+          "start": 77.21,
+          "end": 77.41
+        },
+        {
+          "word": "kopya",
+          "start": 77.41,
+          "end": 77.87
+        },
+        {
+          "word": "pababa",
+          "start": 77.87,
+          "end": 78.43
+        },
+        {
+          "word": "sa",
+          "start": 78.43,
+          "end": 78.47
+        },
+        {
+          "word": "kalsada.",
+          "start": 78.47,
+          "end": 78.97
+        }
+      ]
+    },
+    {
+      "id": "L24",
+      "text": "Pareho silang sumisigaw ng, 'Barilin mo siya!'",
+      "start": 78.97,
+      "end": 82.23,
+      "gap_after": 0.72,
+      "words": [
+        {
+          "word": "Pareho",
+          "start": 78.97,
+          "end": 80.07
+        },
+        {
+          "word": "silang",
+          "start": 80.07,
+          "end": 80.31
+        },
+        {
+          "word": "sumisigaw",
+          "start": 80.31,
+          "end": 80.91
+        },
+        {
+          "word": "ng,",
+          "start": 80.91,
+          "end": 81.07
+        },
+        {
+          "word": "'Barilin",
+          "start": 81.27,
+          "end": 81.87
+        },
+        {
+          "word": "mo",
+          "start": 81.87,
+          "end": 81.97
+        },
+        {
+          "word": "siya!'",
+          "start": 81.97,
+          "end": 82.23
+        }
+      ]
+    },
+    {
+      "id": "L25",
+      "text": "Pinapaluhod sila ng mga hunter at nagbilang.",
+      "start": 82.95,
+      "end": 85.19,
+      "gap_after": 0.66,
+      "words": [
+        {
+          "word": "Pinapaluhod",
+          "start": 82.95,
+          "end": 83.57
+        },
+        {
+          "word": "sila",
+          "start": 83.57,
+          "end": 83.83
+        },
+        {
+          "word": "ng",
+          "start": 83.83,
+          "end": 83.91
+        },
+        {
+          "word": "mga",
+          "start": 83.91,
+          "end": 84.13
+        },
+        {
+          "word": "hunter",
+          "start": 84.13,
+          "end": 84.47
+        },
+        {
+          "word": "at",
+          "start": 84.47,
+          "end": 84.67
+        },
+        {
+          "word": "nagbilang.",
+          "start": 84.67,
+          "end": 85.19
+        }
+      ]
+    },
+    {
+      "id": "L26",
+      "text": "Sampung segundo para lumabas ang halimaw.",
+      "start": 85.85,
+      "end": 88.17,
+      "gap_after": 0.56,
+      "words": [
+        {
+          "word": "Sampung",
+          "start": 85.85,
+          "end": 86.27
+        },
+        {
+          "word": "segundo",
+          "start": 86.27,
+          "end": 86.85
+        },
+        {
+          "word": "para",
+          "start": 86.85,
+          "end": 87.13
+        },
+        {
+          "word": "lumabas",
+          "start": 87.13,
+          "end": 87.67
+        },
+        {
+          "word": "ang",
+          "start": 87.67,
+          "end": 87.71
+        },
+        {
+          "word": "halimaw.",
+          "start": 87.71,
+          "end": 88.17
+        }
+      ]
+    },
+    {
+      "id": "L27",
+      "text": "Sa nuebe, bumiyak ang mukha ng isa",
+      "start": 88.73,
+      "end": 91.35,
+      "gap_after": 0.36,
+      "words": [
+        {
+          "word": "Sa",
+          "start": 88.73,
+          "end": 88.93
+        },
+        {
+          "word": "nuebe,",
+          "start": 88.93,
+          "end": 89.21
+        },
+        {
+          "word": "bumiyak",
+          "start": 89.79,
+          "end": 90.39
+        },
+        {
+          "word": "ang",
+          "start": 90.39,
+          "end": 90.53
+        },
+        {
+          "word": "mukha",
+          "start": 90.53,
+          "end": 90.85
+        },
+        {
+          "word": "ng",
+          "start": 90.85,
+          "end": 90.99
+        },
+        {
+          "word": "isa",
+          "start": 90.99,
+          "end": 91.35
+        }
+      ]
+    },
+    {
+      "id": "L28",
+      "text": "hanggang maging isang higanteng bibig na puno ng ngipin.",
+      "start": 91.71,
+      "end": 94.79,
+      "gap_after": 0.66,
+      "words": [
+        {
+          "word": "hanggang",
+          "start": 91.71,
+          "end": 92.01
+        },
+        {
+          "word": "maging",
+          "start": 92.01,
+          "end": 92.31
+        },
+        {
+          "word": "isang",
+          "start": 92.31,
+          "end": 92.59
+        },
+        {
+          "word": "higanteng",
+          "start": 92.59,
+          "end": 93.27
+        },
+        {
+          "word": "bibig",
+          "start": 93.27,
+          "end": 93.67
+        },
+        {
+          "word": "na",
+          "start": 93.67,
+          "end": 93.83
+        },
+        {
+          "word": "puno",
+          "start": 93.83,
+          "end": 94.13
+        },
+        {
+          "word": "ng",
+          "start": 94.13,
+          "end": 94.29
+        },
+        {
+          "word": "ngipin.",
+          "start": 94.29,
+          "end": 94.79
+        }
+      ]
+    },
+    {
+      "id": "L29",
+      "text": "Kinabukasan, nanginginig pa ang kamay ng totoong kartero",
+      "start": 95.45,
+      "end": 98.97,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Kinabukasan,",
+          "start": 95.45,
+          "end": 96.13
+        },
+        {
+          "word": "nanginginig",
+          "start": 96.71,
+          "end": 97.27
+        },
+        {
+          "word": "pa",
+          "start": 97.27,
+          "end": 97.45
+        },
+        {
+          "word": "ang",
+          "start": 97.45,
+          "end": 97.57
+        },
+        {
+          "word": "kamay",
+          "start": 97.57,
+          "end": 97.87
+        },
+        {
+          "word": "ng",
+          "start": 97.87,
+          "end": 98.01
+        },
+        {
+          "word": "totoong",
+          "start": 98.01,
+          "end": 98.39
+        },
+        {
+          "word": "kartero",
+          "start": 98.39,
+          "end": 98.97
+        }
+      ]
+    },
+    {
+      "id": "L30",
+      "text": "habang naghuhulog ng sulat.",
+      "start": 98.97,
+      "end": 100.57,
+      "gap_after": 0.54,
+      "words": [
+        {
+          "word": "habang",
+          "start": 98.97,
+          "end": 99.29
+        },
+        {
+          "word": "naghuhulog",
+          "start": 99.29,
+          "end": 99.95
+        },
+        {
+          "word": "ng",
+          "start": 99.95,
+          "end": 100.09
+        },
+        {
+          "word": "sulat.",
+          "start": 100.09,
+          "end": 100.57
+        }
+      ]
+    },
+    {
+      "id": "L31",
+      "text": "Kaya may isang patakaran si Mama: hindi kami kailanman lalabas nang magkasabay.",
+      "start": 101.11,
+      "end": 106.01,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Kaya",
+          "start": 101.11,
+          "end": 101.41
+        },
+        {
+          "word": "may",
+          "start": 101.41,
+          "end": 101.55
+        },
+        {
+          "word": "isang",
+          "start": 101.55,
+          "end": 101.83
+        },
+        {
+          "word": "patakaran",
+          "start": 101.83,
+          "end": 102.33
+        },
+        {
+          "word": "si",
+          "start": 102.33,
+          "end": 102.51
+        },
+        {
+          "word": "Mama:",
+          "start": 102.51,
+          "end": 102.77
+        },
+        {
+          "word": "hindi",
+          "start": 103.49,
+          "end": 103.83
+        },
+        {
+          "word": "kami",
+          "start": 103.83,
+          "end": 104.13
+        },
+        {
+          "word": "kailanman",
+          "start": 104.13,
+          "end": 104.47
+        },
+        {
+          "word": "lalabas",
+          "start": 104.67,
+          "end": 105.19
+        },
+        {
+          "word": "nang",
+          "start": 105.19,
+          "end": 105.33
+        },
+        {
+          "word": "magkasabay.",
+          "start": 105.33,
+          "end": 106.01
+        }
+      ]
+    },
+    {
+      "id": "L32",
+      "text": "Kahit mag-catch man lang, hindi pa namin nagawa.",
+      "start": 106.01,
+      "end": 109.39,
+      "gap_after": 0.48,
+      "words": [
+        {
+          "word": "Kahit",
+          "start": 106.01,
+          "end": 106.95
+        },
+        {
+          "word": "mag-catch",
+          "start": 106.95,
+          "end": 107.07
+        },
+        {
+          "word": "man",
+          "start": 107.07,
+          "end": 107.55
+        },
+        {
+          "word": "lang,",
+          "start": 107.55,
+          "end": 107.83
+        },
+        {
+          "word": "hindi",
+          "start": 108.37,
+          "end": 108.55
+        },
+        {
+          "word": "pa",
+          "start": 108.55,
+          "end": 108.75
+        },
+        {
+          "word": "namin",
+          "start": 108.75,
+          "end": 108.99
+        },
+        {
+          "word": "nagawa.",
+          "start": 108.99,
+          "end": 109.39
+        }
+      ]
+    },
+    {
+      "id": "L33",
+      "text": "Pero noong nakaraang Martes, nanalo siya ng dalawang ticket sa Halloween fair.",
+      "start": 109.87,
+      "end": 114.29,
+      "gap_after": 0.7,
+      "words": [
+        {
+          "word": "Pero",
+          "start": 109.87,
+          "end": 110.31
+        },
+        {
+          "word": "noong",
+          "start": 110.31,
+          "end": 110.49
+        },
+        {
+          "word": "nakaraang",
+          "start": 110.49,
+          "end": 110.99
+        },
+        {
+          "word": "Martes,",
+          "start": 110.99,
+          "end": 111.51
+        },
+        {
+          "word": "nanalo",
+          "start": 111.95,
+          "end": 112.37
+        },
+        {
+          "word": "siya",
+          "start": 112.37,
+          "end": 112.55
+        },
+        {
+          "word": "ng",
+          "start": 112.55,
+          "end": 112.67
+        },
+        {
+          "word": "dalawang",
+          "start": 112.67,
+          "end": 113.05
+        },
+        {
+          "word": "ticket",
+          "start": 113.05,
+          "end": 113.35
+        },
+        {
+          "word": "sa",
+          "start": 113.35,
+          "end": 113.59
+        },
+        {
+          "word": "Halloween",
+          "start": 113.59,
+          "end": 113.91
+        },
+        {
+          "word": "fair.",
+          "start": 113.91,
+          "end": 114.29
+        }
+      ]
+    },
+    {
+      "id": "L34",
+      "text": "'Sino ang isasama mo?' tanong ko. Tiningnan niya ako na parang tanga.",
+      "start": 114.99,
+      "end": 119.23,
+      "gap_after": 0.64,
+      "words": [
+        {
+          "word": "'Sino",
+          "start": 114.99,
+          "end": 115.27
+        },
+        {
+          "word": "ang",
+          "start": 115.27,
+          "end": 115.41
+        },
+        {
+          "word": "isasama",
+          "start": 115.41,
+          "end": 115.59
+        },
+        {
+          "word": "mo?'",
+          "start": 115.91,
+          "end": 116.11
+        },
+        {
+          "word": "tanong",
+          "start": 116.47,
+          "end": 116.75
+        },
+        {
+          "word": "ko.",
+          "start": 116.75,
+          "end": 116.97
+        },
+        {
+          "word": "Tiningnan",
+          "start": 117.63,
+          "end": 118.03
+        },
+        {
+          "word": "niya",
+          "start": 118.03,
+          "end": 118.21
+        },
+        {
+          "word": "ako",
+          "start": 118.21,
+          "end": 118.37
+        },
+        {
+          "word": "na",
+          "start": 118.37,
+          "end": 118.51
+        },
+        {
+          "word": "parang",
+          "start": 118.51,
+          "end": 118.83
+        },
+        {
+          "word": "tanga.",
+          "start": 118.83,
+          "end": 119.23
+        }
+      ]
+    },
+    {
+      "id": "L35",
+      "text": "'Ito lang ang gabing pwede mong takpan ang mukha mo.'",
+      "start": 119.87,
+      "end": 122.03,
+      "gap_after": 0.7,
+      "words": [
+        {
+          "word": "'Ito",
+          "start": 119.87,
+          "end": 120.07
+        },
+        {
+          "word": "lang",
+          "start": 120.07,
+          "end": 120.23
+        },
+        {
+          "word": "ang",
+          "start": 120.23,
+          "end": 120.37
+        },
+        {
+          "word": "gabing",
+          "start": 120.37,
+          "end": 120.61
+        },
+        {
+          "word": "pwede",
+          "start": 120.61,
+          "end": 120.89
+        },
+        {
+          "word": "mong",
+          "start": 120.89,
+          "end": 121.09
+        },
+        {
+          "word": "takpan",
+          "start": 121.09,
+          "end": 121.41
+        },
+        {
+          "word": "ang",
+          "start": 121.41,
+          "end": 121.53
+        },
+        {
+          "word": "mukha",
+          "start": 121.53,
+          "end": 121.85
+        },
+        {
+          "word": "mo.'",
+          "start": 121.85,
+          "end": 122.03
+        }
+      ]
+    },
+    {
+      "id": "L36",
+      "text": "Pagkatulog ni Mama, lumabas ako naka-skeleton.",
+      "start": 122.73,
+      "end": 124.89,
+      "gap_after": 1.32,
+      "words": [
+        {
+          "word": "Pagkatulog",
+          "start": 122.73,
+          "end": 123.27
+        },
+        {
+          "word": "ni",
+          "start": 123.27,
+          "end": 123.37
+        },
+        {
+          "word": "Mama,",
+          "start": 123.37,
+          "end": 123.65
+        },
+        {
+          "word": "lumabas",
+          "start": 124.25,
+          "end": 124.59
+        },
+        {
+          "word": "ako",
+          "start": 124.59,
+          "end": 124.77
+        },
+        {
+          "word": "naka-skeleton.",
+          "start": 124.77,
+          "end": 124.89
+        }
+      ]
+    },
+    {
+      "id": "L37",
+      "text": "Sa likod ko, anim na talampakang manok.",
+      "start": 126.21,
+      "end": 128.85,
+      "gap_after": 0.5,
+      "words": [
+        {
+          "word": "Sa",
+          "start": 126.21,
+          "end": 126.33
+        },
+        {
+          "word": "likod",
+          "start": 126.33,
+          "end": 126.59
+        },
+        {
+          "word": "ko,",
+          "start": 126.59,
+          "end": 126.83
+        },
+        {
+          "word": "anim",
+          "start": 127.43,
+          "end": 127.71
+        },
+        {
+          "word": "na",
+          "start": 127.71,
+          "end": 128.51
+        },
+        {
+          "word": "talampakang",
+          "start": 128.51,
+          "end": 128.81
+        },
+        {
+          "word": "manok.",
+          "start": 128.81,
+          "end": 128.85
+        }
+      ]
+    },
+    {
+      "id": "L38",
+      "text": "Anim na beses kaming sumakay sa bumper cars.",
+      "start": 129.35,
+      "end": 131.83,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Anim",
+          "start": 129.35,
+          "end": 129.83
+        },
+        {
+          "word": "na",
+          "start": 129.83,
+          "end": 129.97
+        },
+        {
+          "word": "beses",
+          "start": 129.97,
+          "end": 130.33
+        },
+        {
+          "word": "kaming",
+          "start": 130.33,
+          "end": 130.51
+        },
+        {
+          "word": "sumakay",
+          "start": 130.51,
+          "end": 130.95
+        },
+        {
+          "word": "sa",
+          "start": 130.95,
+          "end": 131.09
+        },
+        {
+          "word": "bumper",
+          "start": 131.09,
+          "end": 131.37
+        },
+        {
+          "word": "cars.",
+          "start": 131.37,
+          "end": 131.83
+        }
+      ]
+    },
+    {
+      "id": "L39",
+      "text": "Sa fried chicken stand, matagal niyang tinitigan ang drumstick",
+      "start": 131.83,
+      "end": 135.87,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Sa",
+          "start": 131.83,
+          "end": 132.63
+        },
+        {
+          "word": "fried",
+          "start": 132.63,
+          "end": 132.89
+        },
+        {
+          "word": "chicken",
+          "start": 132.89,
+          "end": 133.19
+        },
+        {
+          "word": "stand,",
+          "start": 133.19,
+          "end": 133.59
+        },
+        {
+          "word": "matagal",
+          "start": 133.97,
+          "end": 134.51
+        },
+        {
+          "word": "niyang",
+          "start": 134.51,
+          "end": 134.65
+        },
+        {
+          "word": "tinitigan",
+          "start": 134.65,
+          "end": 135.15
+        },
+        {
+          "word": "ang",
+          "start": 135.15,
+          "end": 135.29
+        },
+        {
+          "word": "drumstick",
+          "start": 135.29,
+          "end": 135.87
+        }
+      ]
+    },
+    {
+      "id": "L40",
+      "text": "at sumigaw ng, 'Papa!' Umiyak yung batang katabi namin.",
+      "start": 135.87,
+      "end": 139.95,
+      "gap_after": 0.76,
+      "words": [
+        {
+          "word": "at",
+          "start": 135.87,
+          "end": 136.05
+        },
+        {
+          "word": "sumigaw",
+          "start": 136.05,
+          "end": 136.47
+        },
+        {
+          "word": "ng,",
+          "start": 136.47,
+          "end": 136.65
+        },
+        {
+          "word": "'Papa!'",
+          "start": 136.97,
+          "end": 137.39
+        },
+        {
+          "word": "Umiyak",
+          "start": 138.37,
+          "end": 138.79
+        },
+        {
+          "word": "yung",
+          "start": 138.79,
+          "end": 138.95
+        },
+        {
+          "word": "batang",
+          "start": 138.95,
+          "end": 139.29
+        },
+        {
+          "word": "katabi",
+          "start": 139.29,
+          "end": 139.61
+        },
+        {
+          "word": "namin.",
+          "start": 139.61,
+          "end": 139.95
+        }
+      ]
+    },
+    {
+      "id": "L41",
+      "text": "Sa bawat nakakatawang nangyayari,",
+      "start": 140.71,
+      "end": 142.49,
+      "gap_after": 0.54,
+      "words": [
+        {
+          "word": "Sa",
+          "start": 140.71,
+          "end": 140.83
+        },
+        {
+          "word": "bawat",
+          "start": 140.83,
+          "end": 141.21
+        },
+        {
+          "word": "nakakatawang",
+          "start": 141.21,
+          "end": 141.87
+        },
+        {
+          "word": "nangyayari,",
+          "start": 141.87,
+          "end": 142.49
+        }
+      ]
+    },
+    {
+      "id": "L42",
+      "text": "iniisip ko kung paano ko siya ikukwento pag-uwi—",
+      "start": 143.03,
+      "end": 145.37,
+      "gap_after": 0.86,
+      "words": [
+        {
+          "word": "iniisip",
+          "start": 143.03,
+          "end": 143.63
+        },
+        {
+          "word": "ko",
+          "start": 143.63,
+          "end": 143.79
+        },
+        {
+          "word": "kung",
+          "start": 143.79,
+          "end": 143.97
+        },
+        {
+          "word": "paano",
+          "start": 143.97,
+          "end": 144.39
+        },
+        {
+          "word": "ko",
+          "start": 144.39,
+          "end": 144.53
+        },
+        {
+          "word": "siya",
+          "start": 144.53,
+          "end": 144.67
+        },
+        {
+          "word": "ikukwento",
+          "start": 144.67,
+          "end": 145.17
+        },
+        {
+          "word": "pag-uwi—",
+          "start": 145.17,
+          "end": 145.37
+        }
+      ]
+    },
+    {
+      "id": "L43",
+      "text": "pero paglingon ko, tumatawa na rin siya.",
+      "start": 146.23,
+      "end": 148.87,
+      "gap_after": 0.7,
+      "words": [
+        {
+          "word": "pero",
+          "start": 146.23,
+          "end": 146.53
+        },
+        {
+          "word": "paglingon",
+          "start": 146.53,
+          "end": 146.99
+        },
+        {
+          "word": "ko,",
+          "start": 146.99,
+          "end": 147.25
+        },
+        {
+          "word": "tumatawa",
+          "start": 147.85,
+          "end": 148.33
+        },
+        {
+          "word": "na",
+          "start": 148.33,
+          "end": 148.47
+        },
+        {
+          "word": "rin",
+          "start": 148.47,
+          "end": 148.61
+        },
+        {
+          "word": "siya.",
+          "start": 148.61,
+          "end": 148.87
+        }
+      ]
+    },
+    {
+      "id": "L44",
+      "text": "Sa tuktok ng roller coaster, hinawakan niya ang kamay ko.",
+      "start": 149.57,
+      "end": 152.81,
+      "gap_after": 0.7,
+      "words": [
+        {
+          "word": "Sa",
+          "start": 149.57,
+          "end": 149.77
+        },
+        {
+          "word": "tuktok",
+          "start": 149.77,
+          "end": 149.95
+        },
+        {
+          "word": "ng",
+          "start": 150.13,
+          "end": 150.29
+        },
+        {
+          "word": "roller",
+          "start": 150.29,
+          "end": 150.51
+        },
+        {
+          "word": "coaster,",
+          "start": 150.51,
+          "end": 151.01
+        },
+        {
+          "word": "hinawakan",
+          "start": 151.59,
+          "end": 152.03
+        },
+        {
+          "word": "niya",
+          "start": 152.03,
+          "end": 152.25
+        },
+        {
+          "word": "ang",
+          "start": 152.25,
+          "end": 152.33
+        },
+        {
+          "word": "kamay",
+          "start": 152.33,
+          "end": 152.61
+        },
+        {
+          "word": "ko.",
+          "start": 152.61,
+          "end": 152.81
+        }
+      ]
+    },
+    {
+      "id": "L45",
+      "text": "'Best Tuesday ever,' sabi niya.",
+      "start": 153.51,
+      "end": 156.03,
+      "gap_after": 0.58,
+      "words": [
+        {
+          "word": "'Best",
+          "start": 153.51,
+          "end": 153.91
+        },
+        {
+          "word": "Tuesday",
+          "start": 153.91,
+          "end": 154.35
+        },
+        {
+          "word": "ever,'",
+          "start": 154.35,
+          "end": 154.99
+        },
+        {
+          "word": "sabi",
+          "start": 155.41,
+          "end": 155.79
+        },
+        {
+          "word": "niya.",
+          "start": 155.79,
+          "end": 156.03
+        }
+      ]
+    },
+    {
+      "id": "L46",
+      "text": "Pagbagsak namin, lumipad ang ulo ng manok niya.",
+      "start": 156.61,
+      "end": 159.61,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Pagbagsak",
+          "start": 156.61,
+          "end": 157.11
+        },
+        {
+          "word": "namin,",
+          "start": 157.11,
+          "end": 157.47
+        },
+        {
+          "word": "lumipad",
+          "start": 158.01,
+          "end": 158.47
+        },
+        {
+          "word": "ang",
+          "start": 158.47,
+          "end": 158.59
+        },
+        {
+          "word": "ulo",
+          "start": 158.59,
+          "end": 158.89
+        },
+        {
+          "word": "ng",
+          "start": 158.89,
+          "end": 159.05
+        },
+        {
+          "word": "manok",
+          "start": 159.05,
+          "end": 159.31
+        },
+        {
+          "word": "niya.",
+          "start": 159.31,
+          "end": 159.61
+        }
+      ]
+    },
+    {
+      "id": "L47",
+      "text": "Paglingon ko, tinangay ng hangin ang maskara ko. Flash.",
+      "start": 159.61,
+      "end": 164.03,
+      "gap_after": 0.76,
+      "words": [
+        {
+          "word": "Paglingon",
+          "start": 159.61,
+          "end": 160.61
+        },
+        {
+          "word": "ko,",
+          "start": 160.61,
+          "end": 160.85
+        },
+        {
+          "word": "tinangay",
+          "start": 161.35,
+          "end": 161.73
+        },
+        {
+          "word": "ng",
+          "start": 161.73,
+          "end": 161.87
+        },
+        {
+          "word": "hangin",
+          "start": 161.87,
+          "end": 162.29
+        },
+        {
+          "word": "ang",
+          "start": 162.29,
+          "end": 162.39
+        },
+        {
+          "word": "maskara",
+          "start": 162.39,
+          "end": 162.73
+        },
+        {
+          "word": "ko.",
+          "start": 162.73,
+          "end": 163.05
+        },
+        {
+          "word": "Flash.",
+          "start": 163.63,
+          "end": 164.03
+        }
+      ]
+    },
+    {
+      "id": "L48",
+      "text": "Sa baba, nakatingin ang lahat sa higanteng screen—",
+      "start": 164.79,
+      "end": 167.83,
+      "gap_after": 0.68,
+      "words": [
+        {
+          "word": "Sa",
+          "start": 164.79,
+          "end": 165.01
+        },
+        {
+          "word": "baba,",
+          "start": 165.01,
+          "end": 165.25
+        },
+        {
+          "word": "nakatingin",
+          "start": 165.75,
+          "end": 166.29
+        },
+        {
+          "word": "ang",
+          "start": 166.29,
+          "end": 166.39
+        },
+        {
+          "word": "lahat",
+          "start": 166.39,
+          "end": 166.75
+        },
+        {
+          "word": "sa",
+          "start": 166.75,
+          "end": 166.91
+        },
+        {
+          "word": "higanteng",
+          "start": 166.91,
+          "end": 167.35
+        },
+        {
+          "word": "screen—",
+          "start": 167.35,
+          "end": 167.83
+        }
+      ]
+    },
+    {
+      "id": "L49",
+      "text": "magkatabi kami, magkahawak-kamay, parehong mukha.",
+      "start": 168.51,
+      "end": 172.37,
+      "gap_after": 0.6,
+      "words": [
+        {
+          "word": "magkatabi",
+          "start": 168.51,
+          "end": 169.01
+        },
+        {
+          "word": "kami,",
+          "start": 169.01,
+          "end": 169.27
+        },
+        {
+          "word": "magkahawak-kamay,",
+          "start": 169.81,
+          "end": 170.55
+        },
+        {
+          "word": "parehong",
+          "start": 171.45,
+          "end": 171.95
+        },
+        {
+          "word": "mukha.",
+          "start": 171.95,
+          "end": 172.37
+        }
+      ]
+    },
+    {
+      "id": "L50",
+      "text": "Unang litrato naming magkasama. Tapos may pumito.",
+      "start": 172.97,
+      "end": 176.51,
+      "gap_after": 0.6,
+      "words": [
+        {
+          "word": "Unang",
+          "start": 172.97,
+          "end": 173.41
+        },
+        {
+          "word": "litrato",
+          "start": 173.41,
+          "end": 173.89
+        },
+        {
+          "word": "naming",
+          "start": 173.89,
+          "end": 174.15
+        },
+        {
+          "word": "magkasama.",
+          "start": 174.15,
+          "end": 174.85
+        },
+        {
+          "word": "Tapos",
+          "start": 175.53,
+          "end": 175.87
+        },
+        {
+          "word": "may",
+          "start": 175.87,
+          "end": 176.03
+        },
+        {
+          "word": "pumito.",
+          "start": 176.03,
+          "end": 176.51
+        }
+      ]
+    },
+    {
+      "id": "L51",
+      "text": "Tumakbo kami sa mga bumper cars, umakyat sa bakod,",
+      "start": 177.11,
+      "end": 180.13,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Tumakbo",
+          "start": 177.11,
+          "end": 177.69
+        },
+        {
+          "word": "kami",
+          "start": 177.69,
+          "end": 177.73
+        },
+        {
+          "word": "sa",
+          "start": 177.73,
+          "end": 177.83
+        },
+        {
+          "word": "mga",
+          "start": 177.83,
+          "end": 177.99
+        },
+        {
+          "word": "bumper",
+          "start": 177.99,
+          "end": 178.33
+        },
+        {
+          "word": "cars,",
+          "start": 178.33,
+          "end": 178.79
+        },
+        {
+          "word": "umakyat",
+          "start": 179.13,
+          "end": 179.51
+        },
+        {
+          "word": "sa",
+          "start": 179.51,
+          "end": 179.67
+        },
+        {
+          "word": "bakod,",
+          "start": 179.67,
+          "end": 180.13
+        }
+      ]
+    },
+    {
+      "id": "L52",
+      "text": "at dumiretso sa mga hunter sa likod ng ferris wheel. 'Lumuhod!'",
+      "start": 180.13,
+      "end": 184.15,
+      "gap_after": 0.72,
+      "words": [
+        {
+          "word": "at",
+          "start": 180.13,
+          "end": 180.51
+        },
+        {
+          "word": "dumiretso",
+          "start": 180.51,
+          "end": 181.17
+        },
+        {
+          "word": "sa",
+          "start": 181.17,
+          "end": 181.31
+        },
+        {
+          "word": "mga",
+          "start": 181.31,
+          "end": 181.51
+        },
+        {
+          "word": "hunter",
+          "start": 181.51,
+          "end": 181.91
+        },
+        {
+          "word": "sa",
+          "start": 181.91,
+          "end": 182.13
+        },
+        {
+          "word": "likod",
+          "start": 182.13,
+          "end": 182.35
+        },
+        {
+          "word": "ng",
+          "start": 182.35,
+          "end": 182.47
+        },
+        {
+          "word": "ferris",
+          "start": 182.47,
+          "end": 182.85
+        },
+        {
+          "word": "wheel.",
+          "start": 182.85,
+          "end": 183.09
+        },
+        {
+          "word": "'Lumuhod!'",
+          "start": 183.65,
+          "end": 184.15
+        }
+      ]
+    },
+    {
+      "id": "L53",
+      "text": "Uno, hinawakan ko siya. Dos, 'Kambal kami!'",
+      "start": 184.87,
+      "end": 188.75,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Uno,",
+          "start": 184.87,
+          "end": 185.19
+        },
+        {
+          "word": "hinawakan",
+          "start": 185.77,
+          "end": 186.15
+        },
+        {
+          "word": "ko",
+          "start": 186.15,
+          "end": 186.39
+        },
+        {
+          "word": "siya.",
+          "start": 186.39,
+          "end": 186.57
+        },
+        {
+          "word": "Dos,",
+          "start": 187.17,
+          "end": 187.47
+        },
+        {
+          "word": "'Kambal",
+          "start": 188.11,
+          "end": 188.51
+        },
+        {
+          "word": "kami!'",
+          "start": 188.51,
+          "end": 188.75
+        }
+      ]
+    },
+    {
+      "id": "L54",
+      "text": "sigaw ko. 'Tanungin niyo si Mama.'",
+      "start": 188.75,
+      "end": 191.09,
+      "gap_after": 0.82,
+      "words": [
+        {
+          "word": "sigaw",
+          "start": 188.75,
+          "end": 189.65
+        },
+        {
+          "word": "ko.",
+          "start": 189.65,
+          "end": 189.87
+        },
+        {
+          "word": "'Tanungin",
+          "start": 190.29,
+          "end": 190.65
+        },
+        {
+          "word": "niyo",
+          "start": 190.65,
+          "end": 190.73
+        },
+        {
+          "word": "si",
+          "start": 190.73,
+          "end": 190.89
+        },
+        {
+          "word": "Mama.'",
+          "start": 190.89,
+          "end": 191.09
+        }
+      ]
+    },
+    {
+      "id": "L55",
+      "text": "Tres. Kwatro.",
+      "start": 191.91,
+      "end": 193.55,
+      "gap_after": 0.84,
+      "words": [
+        {
+          "word": "Tres.",
+          "start": 191.91,
+          "end": 192.35
+        },
+        {
+          "word": "Kwatro.",
+          "start": 193.07,
+          "end": 193.55
+        }
+      ]
+    },
+    {
+      "id": "L56",
+      "text": "Sa paligid namin, hinihila na ng mga tao ang mga anak nila palayo.",
+      "start": 194.39,
+      "end": 198.55,
+      "gap_after": 0.76,
+      "words": [
+        {
+          "word": "Sa",
+          "start": 194.39,
+          "end": 194.51
+        },
+        {
+          "word": "paligid",
+          "start": 194.51,
+          "end": 194.97
+        },
+        {
+          "word": "namin,",
+          "start": 194.97,
+          "end": 195.31
+        },
+        {
+          "word": "hinihila",
+          "start": 195.93,
+          "end": 196.51
+        },
+        {
+          "word": "na",
+          "start": 196.51,
+          "end": 196.69
+        },
+        {
+          "word": "ng",
+          "start": 196.69,
+          "end": 196.79
+        },
+        {
+          "word": "mga",
+          "start": 196.79,
+          "end": 196.97
+        },
+        {
+          "word": "tao",
+          "start": 196.97,
+          "end": 197.33
+        },
+        {
+          "word": "ang",
+          "start": 197.33,
+          "end": 197.47
+        },
+        {
+          "word": "mga",
+          "start": 197.47,
+          "end": 197.67
+        },
+        {
+          "word": "anak",
+          "start": 197.67,
+          "end": 197.93
+        },
+        {
+          "word": "nila",
+          "start": 197.93,
+          "end": 198.15
+        },
+        {
+          "word": "palayo.",
+          "start": 198.15,
+          "end": 198.55
+        }
+      ]
+    },
+    {
+      "id": "L57",
+      "text": "Singko. Humarap ako sa mga hunter,",
+      "start": 199.31,
+      "end": 202.03,
+      "gap_after": 0.72,
+      "words": [
+        {
+          "word": "Singko.",
+          "start": 199.31,
+          "end": 199.85
+        },
+        {
+          "word": "Humarap",
+          "start": 201.05,
+          "end": 201.19
+        },
+        {
+          "word": "ako",
+          "start": 201.19,
+          "end": 201.33
+        },
+        {
+          "word": "sa",
+          "start": 201.33,
+          "end": 201.41
+        },
+        {
+          "word": "mga",
+          "start": 201.41,
+          "end": 201.63
+        },
+        {
+          "word": "hunter,",
+          "start": 201.63,
+          "end": 202.03
+        }
+      ]
+    },
+    {
+      "id": "L58",
+      "text": "pero hinawakan niya ang pisngi ko gamit ang dalawang kamay.",
+      "start": 202.75,
+      "end": 206.03,
+      "gap_after": 0.62,
+      "words": [
+        {
+          "word": "pero",
+          "start": 202.75,
+          "end": 202.95
+        },
+        {
+          "word": "hinawakan",
+          "start": 202.95,
+          "end": 203.57
+        },
+        {
+          "word": "niya",
+          "start": 203.57,
+          "end": 203.79
+        },
+        {
+          "word": "ang",
+          "start": 203.79,
+          "end": 203.91
+        },
+        {
+          "word": "pisngi",
+          "start": 203.91,
+          "end": 204.27
+        },
+        {
+          "word": "ko",
+          "start": 204.27,
+          "end": 204.45
+        },
+        {
+          "word": "gamit",
+          "start": 204.89,
+          "end": 205.19
+        },
+        {
+          "word": "ang",
+          "start": 205.19,
+          "end": 205.31
+        },
+        {
+          "word": "dalawang",
+          "start": 205.31,
+          "end": 205.67
+        },
+        {
+          "word": "kamay.",
+          "start": 205.67,
+          "end": 206.03
+        }
+      ]
+    },
+    {
+      "id": "L59a",
+      "text": "Sais—'Siguraduhin mong ikwento mo kay",
+      "start": 206.65,
+      "end": 209.93,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Sais—'Siguraduhin",
+          "start": 206.65,
+          "end": 207.05
+        },
+        {
+          "word": "mong",
+          "start": 208.09,
+          "end": 208.97
+        },
+        {
+          "word": "ikwento",
+          "start": 209.23,
+          "end": 209.61
+        },
+        {
+          "word": "mo",
+          "start": 209.61,
+          "end": 209.77
+        },
+        {
+          "word": "kay",
+          "start": 209.77,
+          "end": 209.93
+        }
+      ]
+    },
+    {
+      "id": "L59b",
+      "text": "Mama yung manok,' bulong niya.",
+      "start": 209.93,
+      "end": 212.17,
+      "gap_after": 0.58,
+      "words": [
+        {
+          "word": "Mama",
+          "start": 209.93,
+          "end": 210.17
+        },
+        {
+          "word": "yung",
+          "start": 210.17,
+          "end": 210.41
+        },
+        {
+          "word": "manok,'",
+          "start": 210.41,
+          "end": 210.81
+        },
+        {
+          "word": "bulong",
+          "start": 211.33,
+          "end": 211.85
+        },
+        {
+          "word": "niya.",
+          "start": 211.85,
+          "end": 212.17
+        }
+      ]
+    },
+    {
+      "id": "L60",
+      "text": "Siyete. Mahigpit ang hawak niya, masakit na.",
+      "start": 212.75,
+      "end": 216.87,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Siyete.",
+          "start": 212.75,
+          "end": 213.19
+        },
+        {
+          "word": "Mahigpit",
+          "start": 214.05,
+          "end": 214.69
+        },
+        {
+          "word": "ang",
+          "start": 214.69,
+          "end": 214.83
+        },
+        {
+          "word": "hawak",
+          "start": 214.83,
+          "end": 215.23
+        },
+        {
+          "word": "niya,",
+          "start": 215.23,
+          "end": 215.53
+        },
+        {
+          "word": "masakit",
+          "start": 216.21,
+          "end": 216.65
+        },
+        {
+          "word": "na.",
+          "start": 216.65,
+          "end": 216.87
+        }
+      ]
+    },
+    {
+      "id": "L61",
+      "text": "Otso. Bumuka ang mukha niya",
+      "start": 216.87,
+      "end": 220.07,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Otso.",
+          "start": 216.87,
+          "end": 218.07
+        },
+        {
+          "word": "Bumuka",
+          "start": 218.81,
+          "end": 219.39
+        },
+        {
+          "word": "ang",
+          "start": 219.39,
+          "end": 219.59
+        },
+        {
+          "word": "mukha",
+          "start": 219.59,
+          "end": 220.03
+        },
+        {
+          "word": "niya",
+          "start": 220.03,
+          "end": 220.07
+        }
+      ]
+    },
+    {
+      "id": "L62",
+      "text": "mula noo hanggang leeg.",
+      "start": 220.07,
+      "end": 221.73,
+      "gap_after": 0.56,
+      "words": [
+        {
+          "word": "mula",
+          "start": 220.07,
+          "end": 220.47
+        },
+        {
+          "word": "noo",
+          "start": 220.47,
+          "end": 221.29
+        },
+        {
+          "word": "hanggang",
+          "start": 221.29,
+          "end": 221.33
+        },
+        {
+          "word": "leeg.",
+          "start": 221.33,
+          "end": 221.73
+        }
+      ]
+    },
+    {
+      "id": "L63",
+      "text": "Kinaladkad siya ng mga hunter, at nilagyan ako ng coat ng isa.",
+      "start": 222.29,
+      "end": 226.19,
+      "gap_after": 0.76,
+      "words": [
+        {
+          "word": "Kinaladkad",
+          "start": 222.29,
+          "end": 222.93
+        },
+        {
+          "word": "siya",
+          "start": 222.93,
+          "end": 223.13
+        },
+        {
+          "word": "ng",
+          "start": 223.13,
+          "end": 223.25
+        },
+        {
+          "word": "mga",
+          "start": 223.25,
+          "end": 223.43
+        },
+        {
+          "word": "hunter,",
+          "start": 223.43,
+          "end": 223.83
+        },
+        {
+          "word": "at",
+          "start": 223.83,
+          "end": 224.59
+        },
+        {
+          "word": "nilagyan",
+          "start": 224.59,
+          "end": 224.97
+        },
+        {
+          "word": "ako",
+          "start": 224.97,
+          "end": 225.17
+        },
+        {
+          "word": "ng",
+          "start": 225.17,
+          "end": 225.31
+        },
+        {
+          "word": "coat",
+          "start": 225.31,
+          "end": 225.63
+        },
+        {
+          "word": "ng",
+          "start": 225.63,
+          "end": 225.81
+        },
+        {
+          "word": "isa.",
+          "start": 225.81,
+          "end": 226.19
+        }
+      ]
+    },
+    {
+      "id": "L64",
+      "text": "'Ayos lang, anak. Hindi ka na niya masasaktan.'",
+      "start": 226.95,
+      "end": 229.89,
+      "gap_after": 0.84,
+      "words": [
+        {
+          "word": "'Ayos",
+          "start": 226.95,
+          "end": 227.33
+        },
+        {
+          "word": "lang,",
+          "start": 227.33,
+          "end": 227.49
+        },
+        {
+          "word": "anak.",
+          "start": 227.61,
+          "end": 227.85
+        },
+        {
+          "word": "Hindi",
+          "start": 228.57,
+          "end": 228.77
+        },
+        {
+          "word": "ka",
+          "start": 228.77,
+          "end": 228.95
+        },
+        {
+          "word": "na",
+          "start": 228.95,
+          "end": 229.03
+        },
+        {
+          "word": "niya",
+          "start": 229.03,
+          "end": 229.13
+        },
+        {
+          "word": "masasaktan.'",
+          "start": 229.13,
+          "end": 229.89
+        }
+      ]
+    },
+    {
+      "id": "L65",
+      "text": "Hindi ako makasagot. Sa sobrang iyak ko,",
+      "start": 230.73,
+      "end": 234.47,
+      "gap_after": 0.72,
+      "words": [
+        {
+          "word": "Hindi",
+          "start": 230.73,
+          "end": 231.35
+        },
+        {
+          "word": "ako",
+          "start": 231.35,
+          "end": 231.57
+        },
+        {
+          "word": "makasagot.",
+          "start": 231.57,
+          "end": 232.25
+        },
+        {
+          "word": "Sa",
+          "start": 233.15,
+          "end": 233.53
+        },
+        {
+          "word": "sobrang",
+          "start": 233.53,
+          "end": 234.01
+        },
+        {
+          "word": "iyak",
+          "start": 234.01,
+          "end": 234.43
+        },
+        {
+          "word": "ko,",
+          "start": 234.43,
+          "end": 234.47
+        }
+      ]
+    },
+    {
+      "id": "L66",
+      "text": "kinailangan kong hawakan nang mariin ang sariling mukha para hindi ito bumuka.",
+      "start": 235.19,
+      "end": 239.89,
+      "gap_after": 0.44,
+      "words": [
+        {
+          "word": "kinailangan",
+          "start": 235.19,
+          "end": 235.69
+        },
+        {
+          "word": "kong",
+          "start": 235.69,
+          "end": 235.91
+        },
+        {
+          "word": "hawakan",
+          "start": 235.91,
+          "end": 236.45
+        },
+        {
+          "word": "nang",
+          "start": 236.45,
+          "end": 236.63
+        },
+        {
+          "word": "mariin",
+          "start": 236.63,
+          "end": 237.15
+        },
+        {
+          "word": "ang",
+          "start": 237.15,
+          "end": 237.27
+        },
+        {
+          "word": "sariling",
+          "start": 237.27,
+          "end": 237.65
+        },
+        {
+          "word": "mukha",
+          "start": 237.65,
+          "end": 238.13
+        },
+        {
+          "word": "para",
+          "start": 238.13,
+          "end": 238.83
+        },
+        {
+          "word": "hindi",
+          "start": 238.83,
+          "end": 239.17
+        },
+        {
+          "word": "ito",
+          "start": 239.17,
+          "end": 239.45
+        },
+        {
+          "word": "bumuka.",
+          "start": 239.45,
+          "end": 239.89
+        }
+      ]
+    },
+    {
+      "id": "L67",
+      "text": "'Yon pala ang ginagawa niya kanina.",
+      "start": 240.33,
+      "end": 242.45,
+      "gap_after": 0.8,
+      "words": [
+        {
+          "word": "'Yon",
+          "start": 240.33,
+          "end": 240.89
+        },
+        {
+          "word": "pala",
+          "start": 240.89,
+          "end": 241.23
+        },
+        {
+          "word": "ang",
+          "start": 241.23,
+          "end": 241.33
+        },
+        {
+          "word": "ginagawa",
+          "start": 241.33,
+          "end": 241.85
+        },
+        {
+          "word": "niya",
+          "start": 241.85,
+          "end": 242.03
+        },
+        {
+          "word": "kanina.",
+          "start": 242.03,
+          "end": 242.45
+        }
+      ]
+    },
+    {
+      "id": "L68",
+      "text": "Alam niyang ako ang unang magbubukas.",
+      "start": 243.25,
+      "end": 245.75,
+      "gap_after": 0.96,
+      "words": [
+        {
+          "word": "Alam",
+          "start": 243.25,
+          "end": 243.57
+        },
+        {
+          "word": "niyang",
+          "start": 243.57,
+          "end": 243.77
+        },
+        {
+          "word": "ako",
+          "start": 243.77,
+          "end": 244.19
+        },
+        {
+          "word": "ang",
+          "start": 244.19,
+          "end": 244.49
+        },
+        {
+          "word": "unang",
+          "start": 244.49,
+          "end": 244.91
+        },
+        {
+          "word": "magbubukas.",
+          "start": 244.91,
+          "end": 245.75
+        }
+      ]
+    },
+    {
+      "id": "L69",
+      "text": "Labindalawang taon na ang nakalipas",
+      "start": 246.71,
+      "end": 249.21,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "Labindalawang",
+          "start": 246.71,
+          "end": 247.47
+        },
+        {
+          "word": "taon",
+          "start": 247.85,
+          "end": 248.17
+        },
+        {
+          "word": "na",
+          "start": 248.17,
+          "end": 248.29
+        },
+        {
+          "word": "ang",
+          "start": 248.29,
+          "end": 248.43
+        },
+        {
+          "word": "nakalipas",
+          "start": 248.43,
+          "end": 249.21
+        }
+      ]
+    },
+    {
+      "id": "L70",
+      "text": "nang mawala kay Mama ang batang si Ben.",
+      "start": 249.21,
+      "end": 251.57,
+      "gap_after": 0.72,
+      "words": [
+        {
+          "word": "nang",
+          "start": 249.21,
+          "end": 249.63
+        },
+        {
+          "word": "mawala",
+          "start": 249.63,
+          "end": 250.01
+        },
+        {
+          "word": "kay",
+          "start": 250.01,
+          "end": 250.27
+        },
+        {
+          "word": "Mama",
+          "start": 250.27,
+          "end": 250.53
+        },
+        {
+          "word": "ang",
+          "start": 250.53,
+          "end": 250.79
+        },
+        {
+          "word": "batang",
+          "start": 250.79,
+          "end": 251.15
+        },
+        {
+          "word": "si",
+          "start": 251.15,
+          "end": 251.31
+        },
+        {
+          "word": "Ben.",
+          "start": 251.31,
+          "end": 251.57
+        }
+      ]
+    },
+    {
+      "id": "L71",
+      "text": "Nakasabit ang litrato niya sa ibabaw ng bakanteng kuna.",
+      "start": 252.29,
+      "end": 255.43,
+      "gap_after": 0.86,
+      "words": [
+        {
+          "word": "Nakasabit",
+          "start": 252.29,
+          "end": 253.03
+        },
+        {
+          "word": "ang",
+          "start": 253.03,
+          "end": 253.13
+        },
+        {
+          "word": "litrato",
+          "start": 253.13,
+          "end": 253.59
+        },
+        {
+          "word": "niya",
+          "start": 253.59,
+          "end": 253.83
+        },
+        {
+          "word": "sa",
+          "start": 253.83,
+          "end": 253.99
+        },
+        {
+          "word": "ibabaw",
+          "start": 253.99,
+          "end": 254.43
+        },
+        {
+          "word": "ng",
+          "start": 254.43,
+          "end": 254.57
+        },
+        {
+          "word": "bakanteng",
+          "start": 254.57,
+          "end": 254.99
+        },
+        {
+          "word": "kuna.",
+          "start": 254.99,
+          "end": 255.43
+        }
+      ]
+    },
+    {
+      "id": "L72",
+      "text": "Isang gabi, umakyat sa bintana ang dalawang batang halimaw.",
+      "start": 256.29,
+      "end": 260.17,
+      "gap_after": 0.62,
+      "words": [
+        {
+          "word": "Isang",
+          "start": 256.29,
+          "end": 256.55
+        },
+        {
+          "word": "gabi,",
+          "start": 256.55,
+          "end": 256.93
+        },
+        {
+          "word": "umakyat",
+          "start": 257.53,
+          "end": 257.95
+        },
+        {
+          "word": "sa",
+          "start": 257.95,
+          "end": 258.13
+        },
+        {
+          "word": "bintana",
+          "start": 258.13,
+          "end": 258.63
+        },
+        {
+          "word": "ang",
+          "start": 258.63,
+          "end": 258.85
+        },
+        {
+          "word": "dalawang",
+          "start": 258.85,
+          "end": 259.25
+        },
+        {
+          "word": "batang",
+          "start": 259.25,
+          "end": 259.65
+        },
+        {
+          "word": "halimaw.",
+          "start": 259.65,
+          "end": 260.17
+        }
+      ]
+    },
+    {
+      "id": "L73",
+      "text": "Pareho naming pinili ang bata sa litrato.",
+      "start": 260.79,
+      "end": 263.21,
+      "gap_after": 0.98,
+      "words": [
+        {
+          "word": "Pareho",
+          "start": 260.79,
+          "end": 261.25
+        },
+        {
+          "word": "naming",
+          "start": 261.25,
+          "end": 261.53
+        },
+        {
+          "word": "pinili",
+          "start": 261.53,
+          "end": 261.99
+        },
+        {
+          "word": "ang",
+          "start": 261.99,
+          "end": 262.19
+        },
+        {
+          "word": "bata",
+          "start": 262.19,
+          "end": 262.51
+        },
+        {
+          "word": "sa",
+          "start": 262.51,
+          "end": 262.69
+        },
+        {
+          "word": "litrato.",
+          "start": 262.69,
+          "end": 263.21
+        }
+      ]
+    },
+    {
+      "id": "L74",
+      "text": "Pag-akyat ni Mama, dalawang batang Ben na ang magkahawak-kamay sa kuna.",
+      "start": 264.19,
+      "end": 268.73,
+      "gap_after": 0.74,
+      "words": [
+        {
+          "word": "Pag-akyat",
+          "start": 264.19,
+          "end": 264.45
+        },
+        {
+          "word": "ni",
+          "start": 264.45,
+          "end": 264.61
+        },
+        {
+          "word": "Mama,",
+          "start": 264.61,
+          "end": 264.91
+        },
+        {
+          "word": "dalawang",
+          "start": 265.79,
+          "end": 266.17
+        },
+        {
+          "word": "batang",
+          "start": 266.17,
+          "end": 266.63
+        },
+        {
+          "word": "Ben",
+          "start": 266.63,
+          "end": 266.95
+        },
+        {
+          "word": "na",
+          "start": 266.95,
+          "end": 267.09
+        },
+        {
+          "word": "ang",
+          "start": 267.09,
+          "end": 267.29
+        },
+        {
+          "word": "magkahawak-kamay",
+          "start": 267.29,
+          "end": 267.97
+        },
+        {
+          "word": "sa",
+          "start": 268.23,
+          "end": 268.37
+        },
+        {
+          "word": "kuna.",
+          "start": 268.37,
+          "end": 268.73
+        }
+      ]
+    },
+    {
+      "id": "L75",
+      "text": "Bumaba siya at nagtimpla ng dalawang bote.",
+      "start": 269.47,
+      "end": 272.21,
+      "gap_after": 0.82,
+      "words": [
+        {
+          "word": "Bumaba",
+          "start": 269.47,
+          "end": 270.13
+        },
+        {
+          "word": "siya",
+          "start": 270.13,
+          "end": 270.17
+        },
+        {
+          "word": "at",
+          "start": 270.17,
+          "end": 270.79
+        },
+        {
+          "word": "nagtimpla",
+          "start": 270.79,
+          "end": 271.35
+        },
+        {
+          "word": "ng",
+          "start": 271.35,
+          "end": 271.49
+        },
+        {
+          "word": "dalawang",
+          "start": 271.49,
+          "end": 271.89
+        },
+        {
+          "word": "bote.",
+          "start": 271.89,
+          "end": 272.21
+        }
+      ]
+    },
+    {
+      "id": "L76",
+      "text": "Kaninang umaga, pumunta si Mama sa perya para sa litrato namin.",
+      "start": 273.03,
+      "end": 277.31,
+      "gap_after": 0.78,
+      "words": [
+        {
+          "word": "Kaninang",
+          "start": 273.03,
+          "end": 273.59
+        },
+        {
+          "word": "umaga,",
+          "start": 273.71,
+          "end": 274.15
+        },
+        {
+          "word": "pumunta",
+          "start": 274.81,
+          "end": 275.07
+        },
+        {
+          "word": "si",
+          "start": 275.07,
+          "end": 275.25
+        },
+        {
+          "word": "Mama",
+          "start": 275.25,
+          "end": 275.45
+        },
+        {
+          "word": "sa",
+          "start": 275.45,
+          "end": 275.67
+        },
+        {
+          "word": "perya",
+          "start": 275.67,
+          "end": 276.09
+        },
+        {
+          "word": "para",
+          "start": 276.09,
+          "end": 276.37
+        },
+        {
+          "word": "sa",
+          "start": 276.37,
+          "end": 276.53
+        },
+        {
+          "word": "litrato",
+          "start": 276.53,
+          "end": 276.97
+        },
+        {
+          "word": "namin.",
+          "start": 276.97,
+          "end": 277.31
+        }
+      ]
+    },
+    {
+      "id": "L77",
+      "text": "'Pwede kong gupitin yung halimaw para sa'yo,' sabi ng lalaki.",
+      "start": 278.09,
+      "end": 281.41,
+      "gap_after": 0.76,
+      "words": [
+        {
+          "word": "'Pwede",
+          "start": 278.09,
+          "end": 278.33
+        },
+        {
+          "word": "kong",
+          "start": 278.33,
+          "end": 278.49
+        },
+        {
+          "word": "gupitin",
+          "start": 278.49,
+          "end": 278.89
+        },
+        {
+          "word": "yung",
+          "start": 278.89,
+          "end": 278.99
+        },
+        {
+          "word": "halimaw",
+          "start": 278.99,
+          "end": 279.43
+        },
+        {
+          "word": "para",
+          "start": 279.43,
+          "end": 279.67
+        },
+        {
+          "word": "sa'yo,'",
+          "start": 279.67,
+          "end": 280.05
+        },
+        {
+          "word": "sabi",
+          "start": 280.47,
+          "end": 280.87
+        },
+        {
+          "word": "ng",
+          "start": 280.87,
+          "end": 280.95
+        },
+        {
+          "word": "lalaki.",
+          "start": 280.95,
+          "end": 281.41
+        }
+      ]
+    },
+    {
+      "id": "L78",
+      "text": "Umiling si Mama.",
+      "start": 282.17,
+      "end": 283.01,
+      "gap_after": 0.68,
+      "words": [
+        {
+          "word": "Umiling",
+          "start": 282.17,
+          "end": 282.49
+        },
+        {
+          "word": "si",
+          "start": 282.49,
+          "end": 282.73
+        },
+        {
+          "word": "Mama.",
+          "start": 282.73,
+          "end": 283.01
+        }
+      ]
+    },
+    {
+      "id": "L79",
+      "text": "At 'yon na lang ang tanging litrato na meron siya",
+      "start": 283.69,
+      "end": 286.45,
+      "gap_after": 0.0,
+      "words": [
+        {
+          "word": "At",
+          "start": 283.69,
+          "end": 283.97
+        },
+        {
+          "word": "'yon",
+          "start": 283.97,
+          "end": 284.21
+        },
+        {
+          "word": "na",
+          "start": 284.21,
+          "end": 284.35
+        },
+        {
+          "word": "lang",
+          "start": 284.35,
+          "end": 284.53
+        },
+        {
+          "word": "ang",
+          "start": 284.53,
+          "end": 284.69
+        },
+        {
+          "word": "tanging",
+          "start": 284.69,
+          "end": 285.21
+        },
+        {
+          "word": "litrato",
+          "start": 285.21,
+          "end": 285.75
+        },
+        {
+          "word": "na",
+          "start": 285.75,
+          "end": 285.91
+        },
+        {
+          "word": "meron",
+          "start": 285.91,
+          "end": 286.23
+        },
+        {
+          "word": "siya",
+          "start": 286.23,
+          "end": 286.45
+        }
+      ]
+    },
+    {
+      "id": "L80",
+      "text": "ng dalawa niyang anak nang magkasama.",
+      "start": 286.45,
+      "end": 288.43,
+      "gap_after": 4.092,
+      "words": [
+        {
+          "word": "ng",
+          "start": 286.45,
+          "end": 286.55
+        },
+        {
+          "word": "dalawa",
+          "start": 286.55,
+          "end": 286.93
+        },
+        {
+          "word": "niyang",
+          "start": 286.93,
+          "end": 286.97
+        },
+        {
+          "word": "anak",
+          "start": 286.97,
+          "end": 287.51
+        },
+        {
+          "word": "nang",
+          "start": 287.51,
+          "end": 287.77
+        },
+        {
+          "word": "magkasama.",
+          "start": 287.77,
+          "end": 288.43
+        }
+      ]
+    }
+  ]
+}

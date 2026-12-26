@@ -506,3 +506,5 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
   - Created canonical locked builders `modes/2.5d/engine/web/core/cutout_people_locked.js` (`H1_p1p4_bold`) and `modes/2.5d/engine/web/core/env_25d_locked.js` (`E3_cinematic_mood_25d`).
   - Froze `modes/2.5d/design-system/{tokens.json,STYLE_BIBLE.md}`, `modes/2.5d/assets/registry.json`, `modes/2.5d/HANDOVER.md`, and `modes/2.5d/DECISIONS_25D.md` (`DP25-003`, `DP25-004`) to **`style_status: "locked"`**.
 - **Verification / Gate:** JSON + JS syntax checks passed; all HITL v3 visual proofs verified clean (`errors=0`). **2.5D Mode Status:** **`LOCKED`** (`H1_p1p4_bold` + `E3_cinematic_mood_25d`) — ready for first 2.5D episode!
+
+## DP-039 — 2.5D EP01 "My Twin" queued (see DP25-005). QA incomplete; render on Colab to inspect.
