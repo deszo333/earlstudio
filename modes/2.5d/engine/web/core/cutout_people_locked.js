@@ -16,6 +16,7 @@
  */
 import {
   buildPHCutoutPerson,
+  computeWalkState,
   paintPHCutout,
   PH_ROLES,
   PH_HAIR_CATALOG,
@@ -23,7 +24,7 @@ import {
 } from './cutout_people_v2_ph.js';
 
 export const LOCKED_PEOPLE_STYLE_ID = 'H1_p1p4_bold';
-export { PH_ROLES, PH_HAIR_CATALOG, validateHairGender };
+export { PH_ROLES, PH_HAIR_CATALOG, validateHairGender, computeWalkState };
 
 /**
  * Build an Earl Studio 2.5D character strictly locked to H1_p1p4_bold.

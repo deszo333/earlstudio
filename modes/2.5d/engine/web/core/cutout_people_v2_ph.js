@@ -135,6 +135,37 @@ export function validateHairGender(hairStyle, gender) {
 }
 
 /**
+ * Pure deterministic walk/run kinematics solver (ZERO frame-to-frame mutable state!).
+ * Ties stride phase directly to actual world displacement (anti-foot-sliding) and derives
+ * 3/4 walkDir + facing flipX analytically from shot start->end velocity.
+ */
+export function computeWalkState(pf = [0, 0, 0], pt = [0, 0, 0], rawU = 0, dur = 1.0, opts = {}) {
+  const dx = (pt[0] ?? 0) - (pf[0] ?? 0);
+  const dz = (pt[2] ?? 0) - (pf[2] ?? 0);
+  const totalDist = Math.hypot(dx, dz);
+  const distTraveled = totalDist * Math.max(0, Math.min(1, rawU));
+  const speed = totalDist / Math.max(0.05, dur);
+  const isRun = Boolean(opts.isRun);
+  const strideMeters = opts.strideMeters ?? (isRun ? 1.05 : 0.72);
+  const walkPhase = totalDist > 0.05
+    ? (distTraveled / strideMeters) * Math.PI * 2
+    : (opts.t || 0) * (isRun ? 11.5 : 7.0);
+  // 3/4 directional cue (-1..+1): positive = moving toward actor's facing direction
+  const autoFlipX = opts.flipX !== undefined ? Boolean(opts.flipX) : (dx < -0.14);
+  const lateralRatio = totalDist > 0.08 ? Math.abs(dx) / totalDist : 0;
+  // In local canvas space, actor faces right (+1) when unflipped and mirror-right when flipped
+  const walkDir = totalDist > 0.08 ? Math.min(1, 0.35 + lateralRatio * 0.65) : 0;
+  return {
+    walkPhase,
+    walkDir,
+    speed: Math.max(0.4, Math.min(2.4, speed || 1.0)),
+    flipX: autoFlipX,
+    totalDist,
+    distTraveled,
+  };
+}
+
+/**
  * Deterministic 2-segment planar IK solver (upper arm -> elbow -> wrist, thigh -> knee -> ankle).
  * Parallel-worker safe: pure function of endpoints and segment lengths.
  */
@@ -1158,34 +1189,46 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   const pBlend = rawPoseBlend * rawPoseBlend * (3 - 2 * rawPoseBlend);
   const effectivePose = (state.poseFrom && pBlend < 0.5) ? state.poseFrom : pose;
   const isKneel = effectivePose === 'kneel' || effectivePose === 'cry_crouch';
-  const isSit = effectivePose === 'sit';
+  const isSit = effectivePose === 'sit' || effectivePose === 'sit_typing' || effectivePose === 'sit_sad';
   const isRun = effectivePose === 'run';
-  const isWalk = effectivePose === 'walk';
+  const isSneak = effectivePose === 'walk_sneak';
+  const isWalkCarry = effectivePose === 'walk_carry';
+  const isWalk = effectivePose === 'walk' || isWalkCarry || isSneak;
+  const isTremble = effectivePose === 'tremble_fear';
   const walkSpeed = state.speed !== undefined ? Math.max(0.4, Math.min(2.4, state.speed)) : 1.0;
   const walkPhase = state.walkPhase !== undefined
     ? state.walkPhase
-    : (isRun ? t * 11.5 * walkSpeed : t * 7.0 * walkSpeed);
+    : (isRun ? t * 11.5 * walkSpeed : (isSneak ? t * 4.8 * walkSpeed : t * 7.0 * walkSpeed));
+  // 3/4 directional cue (0 = front-on, +1 = brisk 3/4 walk forward!)
+  const walkDir = state.walkDir !== undefined
+    ? Math.max(-1, Math.min(1, state.walkDir))
+    : ((isWalk || isRun) ? 0.72 : 0);
 
-  // Subtle deterministic breathing + hair/dress secondary motion (zero frame accumulation!)
+  // Subtle deterministic breathing + hair/dress secondary motion + horror micro-tremor (pure function of t!)
+  const tremorX = isTremble ? Math.sin(t * 42) * 3.8 : 0;
+  const tremorY = isTremble ? Math.cos(t * 37) * 2.2 : 0;
   const breath = Math.sin(t * 2.35) * (isRun ? 6 : 3.5);
-  const hairSway = Math.sin(t * 2.1 + 0.6) * (isRun ? 22 : (isWalk ? 11 : 5));
-  const dressSway = Math.sin(t * 2.4) * (isRun ? 18 : (isWalk ? 10 : 4));
+  const hairSway = Math.sin(t * 2.1 + 0.6) * (isRun ? 22 : (isWalk ? 13 : 5)) - walkDir * 9;
+  const dressSway = Math.sin(t * 2.4) * (isRun ? 18 : (isWalk ? 11 : 4)) - walkDir * 8;
 
   const hop = isRun
     ? Math.abs(Math.sin(walkPhase)) * 34
-    : (isWalk ? Math.abs(Math.sin(walkPhase)) * 20 : Math.abs(breath) * 0.6);
+    : (isSneak ? Math.abs(Math.sin(walkPhase)) * 12 : (isWalk ? Math.abs(Math.sin(walkPhase)) * 22 : Math.abs(breath) * 0.6));
   const footY = CH - 24;
-  const legLen = cfg.legLen * sChild * (isKneel ? 0.48 : (isSit ? 0.56 : 1.0));
+  const legLen = cfg.legLen * sChild * (isKneel ? 0.48 : (isSit ? 0.56 : (isSneak ? 0.84 : 1.0)));
   const bodyH = cfg.bodyH * sChild;
   const bodyW = cfg.bodyW * sChild * (cfg.richTraits ? (o.shoulderScale || 1.0) : 1.0);
   const headRX = cfg.headRX * (isChild ? 0.88 : 1.0);
   const headRY = cfg.headRY * (isChild ? 0.88 : 1.0);
-  const legTopY = footY - legLen - hop + (effectivePose === 'pickup' ? 28 * sChild : 0);
-  const bodyTopY = legTopY - bodyH + 22 - breath * 0.45;
+  const legTopY = footY - legLen - hop + (effectivePose === 'pickup' ? 28 * sChild : (effectivePose === 'sit_sad' ? 12 * sChild : 0)) + tremorY;
+  const bodyTopY = legTopY - bodyH + 22 - breath * 0.45 + (effectivePose === 'shrug' ? -10 : 0);
   const neckH = cfg.tag === 'P1' ? 8 : (cfg.tag === 'P3' ? 42 : (cfg.tag.startsWith('H') ? 14 : 24));
-  const headCY = bodyTopY - headRY - neckH + 14;
-  const bodyLeanRad = effectivePose === 'lean' ? 0.08 : (effectivePose === 'peek' ? 0.11 : (effectivePose === 'pickup' ? 0.10 : (isRun ? 0.05 : 0)));
-  const headOffsetX = Math.sin(bodyLeanRad) * 90;
+  const headCY = bodyTopY - headRY - neckH + 14 + (effectivePose === 'sit_sad' ? 14 : 0);
+  const bodyLeanRad = effectivePose === 'lean' ? 0.08
+    : (effectivePose === 'peek' || effectivePose === 'peek_corner') ? 0.13
+    : (effectivePose === 'pickup' || isSneak) ? 0.11
+    : (isRun ? 0.09 * Math.sign(walkDir || 1) : (isWalk ? 0.055 * walkDir : 0));
+  const headOffsetX = Math.sin(bodyLeanRad) * 90 + tremorX;
   const headCX = cx + headOffsetX;
 
   ctx.save();
@@ -1193,39 +1236,40 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   ctx.lineCap = 'round';
 
   // 1. Back hair layer (with deterministic secondary sway!)
-  drawPHBackHair(ctx, cx, headCY, headRX, headRY, o.hairStyle, o.hairHex, cfg.ink, cfg.lw, hairSway);
+  drawPHBackHair(ctx, cx + tremorX, headCY, headRX, headRY, o.hairStyle, o.hairHex, cfg.ink, cfg.lw, hairSway);
 
-  // 2. Two-Segment Knee-IK Legs & Footwear (walk, run, sit, kneel, climb, pickup!)
-  // RATIONALE: derive segment length from actual hip->ankle span `d` so standing legs stay
-  // strong & straight (no bow-leg distortion!), while sit/kneel/walk/run get crisp natural bend.
+  // 2. Two-Segment Knee-IK Legs & Footwear (directional 3/4 depth shading + anti-foot-sliding!)
   const stride = isRun
-    ? Math.sin(walkPhase) * 96
-    : (isWalk ? Math.sin(walkPhase) * 58 : (effectivePose === 'climb' ? Math.sin(t * 6) * 44 : 0));
-  for (const s of [-1, 1]) {
-    const hipX = cx + s * (bodyW * (isKneel ? 0.28 : (isSit ? 0.26 : 0.23)));
+    ? Math.sin(walkPhase) * 108
+    : (isSneak ? Math.sin(walkPhase) * 48 : (isWalk ? Math.sin(walkPhase) * 74 : (effectivePose === 'climb' ? Math.sin(t * 6) * 44 : 0)));
+  // Draw back leg first when walking in 3/4 so front stride cleanly overlaps!
+  const legOrder = walkDir >= 0 ? [-1, 1] : [1, -1];
+  for (const s of legOrder) {
+    const isBackLimb = (isWalk || isRun) && Math.abs(walkDir) > 0.25 && (s === (walkDir >= 0 ? -1 : 1));
+    const hipX = cx + tremorX + s * (bodyW * (isKneel ? 0.28 : (isSit ? 0.26 : (isBackLimb ? 0.18 : 0.23)))) + walkDir * 8;
     const hipY = legTopY - 4;
     const phaseOff = s === -1 ? 0 : Math.PI;
     const lift = isRun
-      ? Math.max(0, Math.sin(walkPhase + phaseOff)) * 52
-      : (isWalk ? Math.max(0, Math.sin(walkPhase + phaseOff)) * 28 : (effectivePose === 'climb' ? Math.max(0, Math.sin(t * 6 + phaseOff)) * 42 : 0));
-    const footX = hipX + (s === -1 ? -stride * 0.48 : stride * 0.48) + (isSit ? s * 8 : 0);
+      ? Math.max(0, Math.sin(walkPhase + phaseOff)) * 56
+      : (isSneak ? Math.max(0, Math.sin(walkPhase + phaseOff)) * 34 : (isWalk ? Math.max(0, Math.sin(walkPhase + phaseOff)) * 34 : (effectivePose === 'climb' ? Math.max(0, Math.sin(t * 6 + phaseOff)) * 42 : 0)));
+    const footX = hipX + (s === -1 ? -stride * 0.56 : stride * 0.56) + (isSit ? s * 8 : 0);
     const lyBot = footY - 12 - lift;
     const ankleY = lyBot - 14;
     const distLeg = Math.max(10, Math.hypot(footX - hipX, ankleY - hipY));
-    // Subtle natural bend only when moving/sitting/kneeling; straight iconic STORYAHE legs when standing
-    const bendRatio = (isSit || isKneel) ? 0.535 : (isRun ? 0.518 : (isWalk ? 0.506 : 0.5002));
+    const bendRatio = (isSit || isKneel) ? 0.535 : (isSneak ? 0.53 : (isRun ? 0.522 : (isWalk ? 0.512 : 0.5002)));
     const segL = distLeg * bendRatio;
-    const outwardSign = -s;
+    // Directional forward knee bend during 3/4 walk/run; outward clean bend when static/sit/kneel
+    const outwardSign = (isWalk || isRun) && Math.abs(walkDir) > 0.3 ? (walkDir >= 0 ? -1 : 1) : -s;
     const [kneeX, kneeY] = solve2SegJoint(hipX, hipY, footX, ankleY, segL, segL, outwardSign);
     const legW = cfg.tag === 'P3' ? 62 : 58;
     const legFill = (isDress || isShorts) ? o.skinHex : o.pantsHex;
+    const backShade = isBackLimb ? 'rgba(26, 16, 12, 0.24)' : null;
 
-    draw2SegLimb(ctx, hipX, hipY, kneeX, kneeY, footX, lyBot - 14, legW, legFill, cfg.ink, cfg.lw);
+    draw2SegLimb(ctx, hipX, hipY, kneeX, kneeY, footX, lyBot - 14, legW, legFill, cfg.ink, cfg.lw, backShade);
     if (isShorts) {
-      // Draw crisp shorts cuff over upper thigh segment (hip -> 82% toward knee)
       const shortX = hipX + (kneeX - hipX) * 0.82;
       const shortY = hipY + (kneeY - hipY) * 0.82;
-      drawLimb(ctx, hipX, hipY, shortX, shortY, legW * 1.12, o.pantsHex, cfg.ink, cfg.lw);
+      drawLimb(ctx, hipX, hipY, shortX, shortY, legW * 1.12, o.pantsHex, cfg.ink, cfg.lw, backShade);
     }
     if (!isKneel) {
       drawPHFootwear(ctx, footX, lyBot, s, o.footwear, cfg.ink, cfg.lw);
@@ -1242,9 +1286,7 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     }
   }
 
-  // 3. Two-Segment Elbow-IK Articulated Arms + Expressive Hands!
-  // RATIONALE (canvas Y-down): for downward left arm bendSign=+1 pushes elbow OUTWARD (left);
-  // for outward right arm bendSign=+1 drops elbow naturally BELOW shoulder->hand line.
+  // 3. Two-Segment Elbow-IK Articulated Arms + Expressive Hands (v3 full acting library!)
   const poseTargets = (pName) => {
     const syBase = bodyTopY + 56;
     let lT = [cx - bodyW * 0.74, bodyTopY + bodyH * 0.72];
@@ -1258,118 +1300,122 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       rT = [cx + bodyW * 1.16, bodyTopY + bodyH * 0.30];
       hL = expr === 'angry' ? 'fist' : 'open';
       hR = expr === 'angry' ? 'fist' : 'open';
-      bendL = -1;
-      bendR = 1;
+      bendL = -1; bendR = 1;
     } else if (pName === 'wave') {
       rT = [cx + bodyW * 1.06 + Math.sin(t * 5.2) * 38, bodyTopY - 56];
-      hR = 'wave';
-      bendL = 1;
-      bendR = 1;
+      hR = 'wave'; bendL = 1; bendR = 1;
     } else if (pName === 'point') {
       rT = [cx + bodyW * 1.24, bodyTopY + bodyH * 0.22];
-      hR = 'point';
-      bendL = 1;
-      bendR = 1;
+      hR = 'point'; bendL = 1; bendR = 1;
     } else if (pName === 'walk') {
-      lT = [cx - bodyW * 0.80 - stride * 0.50, bodyTopY + bodyH * 0.68 - Math.abs(stride) * 0.14];
-      rT = [cx + bodyW * 0.80 + stride * 0.50, bodyTopY + bodyH * 0.68 - Math.abs(stride) * 0.14];
-      bendL = 1;
-      bendR = -1;
+      // Stronger natural counter-swing synced to walkPhase + directional 3/4 lean
+      const swingL = stride * 1.10;
+      const swingR = -stride * 1.10;
+      lT = [cx - bodyW * 0.72 + swingL + walkDir * 22, bodyTopY + bodyH * 0.66 - Math.abs(swingL) * 0.28];
+      rT = [cx + bodyW * 0.72 + swingR + walkDir * 22, bodyTopY + bodyH * 0.66 - Math.abs(swingR) * 0.28];
+      bendL = 1; bendR = -1;
+    } else if (pName === 'walk_carry') {
+      // Carrying a box/bag/mug cleanly in front of chest while walking (both arms draw over torso!)
+      const carryShift = walkDir * 36;
+      lT = [cx - bodyW * 0.28 + carryShift, bodyTopY + bodyH * 0.50 + Math.sin(walkPhase) * 8];
+      rT = [cx + bodyW * 0.56 + carryShift, bodyTopY + bodyH * 0.48 + Math.sin(walkPhase) * 8];
+      hL = 'grip'; hR = 'grip'; bendL = 1; bendR = -1;
+    } else if (pName === 'walk_sneak') {
+      // Crouched tiptoe cautious walk with lifted balanced hands
+      lT = [cx - bodyW * 0.88 - stride * 0.35, bodyTopY + bodyH * 0.38];
+      rT = [cx + bodyW * 0.96 + stride * 0.35, bodyTopY + bodyH * 0.32];
+      hL = 'open'; hR = 'open'; bendL = -1; bendR = 1;
     } else if (pName === 'run') {
-      lT = [cx - bodyW * 0.96 - stride * 0.58, bodyTopY + bodyH * 0.34 - Math.abs(stride) * 0.22];
-      rT = [cx + bodyW * 0.96 + stride * 0.58, bodyTopY + bodyH * 0.34 - Math.abs(stride) * 0.22];
-      hL = 'fist';
-      hR = 'fist';
-      bendL = -1;
-      bendR = 1;
+      const swingL = stride * 0.82;
+      const swingR = -stride * 0.82;
+      lT = [cx - bodyW * 0.92 + swingL, bodyTopY + bodyH * 0.32 - Math.abs(swingL) * 0.24];
+      rT = [cx + bodyW * 0.92 + swingR, bodyTopY + bodyH * 0.32 - Math.abs(swingR) * 0.24];
+      hL = 'fist'; hR = 'fist'; bendL = -1; bendR = 1;
     } else if (pName === 'hold_prop') {
-      // Classic held-prop stance: right hand raised forward-out in crisp 'grip' for watering can/mug/phone/letter
       lT = [cx - bodyW * 0.72, bodyTopY + bodyH * 0.72];
       rT = [cx + bodyW * 0.98, bodyTopY + bodyH * 0.44 + Math.sin(t * 2.8) * 6];
-      hR = 'grip';
-      bendL = 1;
-      bendR = 1;
-    } else if (pName === 'hand_off') {
-      // Extending right arm across toward co-actor to pass gift/letter
+      hR = 'grip'; bendL = 1; bendR = 1;
+    } else if (pName === 'hand_off' || pName === 'handshake') {
       lT = [cx - bodyW * 0.70, bodyTopY + bodyH * 0.68];
-      rT = [cx + bodyW * 1.18, bodyTopY + bodyH * 0.36 + Math.sin(t * 2.2) * 5];
-      hR = 'grip';
-      bendL = 1;
-      bendR = 1;
+      rT = [cx + bodyW * 1.18, bodyTopY + bodyH * 0.36 + Math.sin(t * 2.4) * 5];
+      hR = pName === 'handshake' ? 'open' : 'grip'; bendL = 1; bendR = 1;
+    } else if (pName === 'door_knock') {
+      const knock = Math.max(0, Math.sin(t * 14)) * 26;
+      lT = [cx - bodyW * 0.72, bodyTopY + bodyH * 0.70];
+      rT = [cx + bodyW * 0.96 + knock, bodyTopY + bodyH * 0.14 - knock * 0.3];
+      hR = 'fist'; bendL = 1; bendR = 1;
+    } else if (pName === 'door_open') {
+      lT = [cx - bodyW * 0.70, bodyTopY + bodyH * 0.70];
+      rT = [cx + bodyW * 1.14, bodyTopY + bodyH * 0.40 + Math.sin(t * 2.0) * 6];
+      hR = 'grip'; bendL = 1; bendR = 1;
+    } else if (pName === 'shrug') {
+      lT = [cx - bodyW * 0.96, bodyTopY + bodyH * 0.36];
+      rT = [cx + bodyW * 0.96, bodyTopY + bodyH * 0.36];
+      hL = 'open'; hR = 'open'; bendL = -1; bendR = 1;
+    } else if (pName === 'beckon') {
+      const curl = Math.sin(t * 6.5) * 24;
+      lT = [cx - bodyW * 0.70, bodyTopY + bodyH * 0.72];
+      rT = [cx + bodyW * 0.96 - curl, bodyTopY + bodyH * 0.16 + Math.abs(curl) * 0.4];
+      hR = 'wave'; bendL = 1; bendR = 1;
+    } else if (pName === 'tremble_fear') {
+      lT = [cx - bodyW * 0.62 + tremorX * 1.4, bodyTopY + bodyH * 0.36 + tremorY];
+      rT = [cx + bodyW * 0.62 + tremorX * 1.4, bodyTopY + bodyH * 0.36 - tremorY];
+      hL = 'open'; hR = 'open'; bendL = 1; bendR = -1;
+    } else if (pName === 'head_turn_look') {
+      lT = [cx - bodyW * 0.76, bodyTopY + bodyH * 0.68];
+      rT = [cx + bodyW * 0.86, bodyTopY + bodyH * 0.56];
+      hR = 'open'; bendL = 1; bendR = -1;
     } else if (pName === 'pickup') {
-      // Reaching downward toward floor prop
       lT = [cx - bodyW * 0.76, bodyTopY + bodyH * 0.56];
       rT = [cx + bodyW * 0.78, bodyTopY + bodyH * 1.02];
-      hR = 'grip';
-      bendL = 1;
-      bendR = -1;
+      hR = 'grip'; bendL = 1; bendR = -1;
     } else if (pName === 'sit') {
-      // Relaxed seated hands resting forward on lap
       lT = [cx - bodyW * 0.64, bodyTopY + bodyH * 0.78];
       rT = [cx + bodyW * 0.64, bodyTopY + bodyH * 0.78];
-      hL = 'open';
-      hR = 'open';
-      bendL = 1;
-      bendR = -1;
+      hL = 'open'; hR = 'open'; bendL = 1; bendR = -1;
+    } else if (pName === 'sit_typing') {
+      const tap = Math.sin(t * 15) * 10;
+      lT = [cx - bodyW * 0.38, bodyTopY + bodyH * 0.62 + tap];
+      rT = [cx + bodyW * 0.42, bodyTopY + bodyH * 0.62 - tap];
+      hL = 'open'; hR = 'open'; bendL = 1; bendR = -1;
+    } else if (pName === 'sit_sad') {
+      lT = [cx - bodyW * 0.32, bodyTopY + bodyH * 0.76];
+      rT = [cx + bodyW * 0.32, bodyTopY + bodyH * 0.76];
+      hL = 'relaxed'; hR = 'relaxed'; bendL = 1; bendR = -1;
     } else if (pName === 'lean') {
-      // Leaning shoulder/arm casually against fence/wall
       lT = [cx - bodyW * 0.88, bodyTopY + bodyH * 0.58];
       rT = [cx + bodyW * 0.98, bodyTopY + bodyH * 0.46];
-      hR = 'open';
-      bendL = 1;
-      bendR = 1;
-    } else if (pName === 'peek') {
-      // Curious lean-peek with raised shielding/open hand
+      hR = 'open'; bendL = 1; bendR = 1;
+    } else if (pName === 'peek' || pName === 'peek_corner') {
       lT = [cx - bodyW * 0.70, bodyTopY + bodyH * 0.68];
-      rT = [cx + bodyW * 0.84, bodyTopY + bodyH * 0.08];
-      hR = 'open';
-      bendL = 1;
-      bendR = 1;
+      rT = [cx + bodyW * (pName === 'peek_corner' ? 1.02 : 0.84), bodyTopY + bodyH * 0.08];
+      hR = pName === 'peek_corner' ? 'grip' : 'open'; bendL = 1; bendR = 1;
     } else if (pName === 'climb') {
       lT = [cx - bodyW * 0.68, bodyTopY - 68 + Math.sin(t * 6) * 28];
       rT = [cx + bodyW * 0.68, bodyTopY - 40 - Math.sin(t * 6) * 28];
-      hL = 'grip';
-      hR = 'grip';
-      bendL = -1;
-      bendR = 1;
+      hL = 'grip'; hR = 'grip'; bendL = -1; bendR = 1;
     } else if (pName === 'hold_hands') {
       lT = [cx - bodyW * 0.92, bodyTopY + bodyH * 0.52];
       rT = [cx + bodyW * 1.12, bodyTopY + bodyH * 0.48];
-      hL = 'grip';
-      hR = 'grip';
-      bendL = -1;
-      bendR = 1;
+      hL = 'grip'; hR = 'grip'; bendL = -1; bendR = 1;
     } else if (pName === 'reach_cheeks') {
       lT = [cx + bodyW * 0.72, bodyTopY - 22];
       rT = [cx + bodyW * 1.12, bodyTopY - 32];
-      hL = 'open';
-      hR = 'open';
-      bendL = 1;
-      bendR = 1;
+      hL = 'open'; hR = 'open'; bendL = 1; bendR = 1;
     } else if (pName === 'aim_rifle') {
       lT = [cx + bodyW * 0.62, bodyTopY + bodyH * 0.36];
       rT = [cx + bodyW * 1.06, bodyTopY + bodyH * 0.26];
-      hL = 'grip';
-      hR = 'grip';
-      bendL = 1;
-      bendR = 1;
+      hL = 'grip'; hR = 'grip'; bendL = 1; bendR = 1;
     } else if (pName === 'kneel') {
       lT = [cx - bodyW * 0.70, bodyTopY + bodyH * 0.74];
       rT = [cx + bodyW * 0.70, bodyTopY + bodyH * 0.74];
-      hL = 'open';
-      hR = 'open';
-      bendL = 1;
-      bendR = -1;
+      hL = 'open'; hR = 'open'; bendL = 1; bendR = -1;
     } else if (pName === 'cry_crouch') {
       lT = [cx - bodyW * 0.42, bodyTopY + bodyH * 0.35];
       rT = [cx + bodyW * 0.42, bodyTopY + bodyH * 0.35];
-      hL = 'cover_face';
-      hR = 'cover_face';
-      bendL = 1;
-      bendR = -1;
+      hL = 'cover_face'; hR = 'cover_face'; bendL = 1; bendR = -1;
     } else if (expr === 'angry') {
-      hL = 'fist';
-      hR = 'fist';
+      hL = 'fist'; hR = 'fist';
     }
     return { lT, rT, hL, hR, bendL, bendR, syBase };
   };
@@ -1384,7 +1430,6 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   const drawArmsOverHead = effectivePose === 'hold_face';
   const armW = (cfg.tag === 'P1' || cfg.tag.startsWith('H')) ? 62 : (cfg.tag === 'P3' ? 52 : 58);
   const shortSleeve = o.outfit === 'pambahay_tee' || o.outfit === 'floral_daster' || o.outfit === 'sando_shorts' || o.outfit === 'barong_casual';
-  const armSegLen = (bodyH * 0.44);
   const handFill = o.outfit === 'chicken_costume' ? '#f59e0b' : (o.outfit === 'skeleton_costume' ? '#f8fafc' : o.skinHex);
   const handSize = armW * 0.56;
 
@@ -1392,32 +1437,49 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   let leftHandPx = [lEnd[0], lEnd[1]];
   let rightHandPx = [rEnd[0], rEnd[1]];
 
-  if (!drawArmsOverHead) {
-    const arms = [
-      { side: -1, sx: cx - bodyW * 0.46 + headOffsetX * 0.35, sy: bodyTopY + 56, end: lEnd, bend: curP.bendL, shape: handShapeL },
-      { side: 1, sx: cx + bodyW * 0.46 + headOffsetX * 0.35, sy: bodyTopY + 56, end: rEnd, bend: curP.bendR, shape: handShapeR },
-    ];
-    for (const a of arms) {
-      const distArm = Math.max(10, Math.hypot(a.end[0] - a.sx, a.end[1] - a.sy));
-      // Subtle expressive elbow bend proportional to actual reach (zero chicken-wing over-bend!)
-      const isHeroBent = (pose === 'wave' || pose === 'point' || pose === 'hold_prop' || pose === 'hand_off' || pose === 'peek' || pose === 'lean' || pose === 'run' || pose === 'arms_out') && (a.shape !== 'relaxed');
-      const armRatio = isHeroBent ? 0.514 : 0.503;
-      const segA = distArm * armRatio;
-      const [ex, ey] = solve2SegJoint(a.sx, a.sy, a.end[0], a.end[1], segA, segA, a.bend);
-      if (shortSleeve) {
-        draw2SegLimb(ctx, a.sx, a.sy, ex, ey, a.end[0], a.end[1], armW * 0.86, o.skinHex, cfg.ink, cfg.lw);
-        if (o.outfit !== 'sando_shorts') {
-          const slX = a.sx + (ex - a.sx) * 0.72;
-          const slY = a.sy + (ey - a.sy) * 0.72;
-          drawLimb(ctx, a.sx, a.sy, slX, slY, armW * 1.04, o.topHex, cfg.ink, cfg.lw);
-        }
-      } else {
-        draw2SegLimb(ctx, a.sx, a.sy, ex, ey, a.end[0], a.end[1], armW, o.topHex, cfg.ink, cfg.lw);
+  const armsSpec = [
+    { side: -1, sx: cx - bodyW * 0.46 + headOffsetX * 0.35, sy: bodyTopY + 56, end: lEnd, bend: curP.bendL, shape: handShapeL },
+    { side: 1, sx: cx + bodyW * 0.46 + headOffsetX * 0.35, sy: bodyTopY + 56, end: rEnd, bend: curP.bendR, shape: handShapeR },
+  ];
+  const isArmInFrontOfTorso = (a) => {
+    if (effectivePose === 'walk_carry' || effectivePose === 'sit_typing' || effectivePose === 'sit_sad' || effectivePose === 'cry_crouch') {
+      return true;
+    }
+    if ((isWalk || isRun) && Math.abs(walkDir) > 0.25) {
+      // Front-side arm draws over torso when swinging forward across silhouette
+      const isFrontSide = a.side === (walkDir >= 0 ? 1 : -1);
+      if (isFrontSide) return true;
+    }
+    return false;
+  };
+  function drawOneArm(a) {
+    const isBackArm = (isWalk || isRun) && Math.abs(walkDir) > 0.25 && (a.side === (walkDir >= 0 ? -1 : 1));
+    const armShade = isBackArm ? 'rgba(26, 16, 12, 0.22)' : null;
+    const distArm = Math.max(10, Math.hypot(a.end[0] - a.sx, a.end[1] - a.sy));
+    const isHeroBent = (pose === 'wave' || pose === 'point' || pose === 'hold_prop' || pose === 'hand_off' || pose === 'handshake' || pose === 'peek' || pose === 'peek_corner' || pose === 'lean' || pose === 'run' || pose === 'arms_out' || pose === 'door_knock' || pose === 'door_open' || pose === 'shrug' || pose === 'beckon' || pose === 'walk_carry' || pose === 'sit_typing' || pose === 'sit_sad') && (a.shape !== 'relaxed');
+    const armRatio = isHeroBent ? 0.514 : (isWalk ? 0.510 : 0.503);
+    const segA = distArm * armRatio;
+    const [ex, ey] = solve2SegJoint(a.sx, a.sy, a.end[0], a.end[1], segA, segA, a.bend);
+    if (shortSleeve) {
+      draw2SegLimb(ctx, a.sx, a.sy, ex, ey, a.end[0], a.end[1], armW * 0.86, o.skinHex, cfg.ink, cfg.lw, armShade);
+      if (o.outfit !== 'sando_shorts') {
+        const slX = a.sx + (ex - a.sx) * 0.72;
+        const slY = a.sy + (ey - a.sy) * 0.72;
+        drawLimb(ctx, a.sx, a.sy, slX, slY, armW * 1.04, o.topHex, cfg.ink, cfg.lw, armShade);
       }
-      const ang = Math.atan2(a.end[1] - ey, a.end[0] - ex);
-      drawPHHand(ctx, a.end[0], a.end[1], ang, a.shape, handSize, handFill, cfg.ink, cfg.lw, a.side);
-      if (a.side < 0) leftHandPx = [a.end[0], a.end[1]];
-      else rightHandPx = [a.end[0], a.end[1]];
+    } else {
+      draw2SegLimb(ctx, a.sx, a.sy, ex, ey, a.end[0], a.end[1], armW, o.topHex, cfg.ink, cfg.lw, armShade);
+    }
+    const ang = Math.atan2(a.end[1] - ey, a.end[0] - ex);
+    drawPHHand(ctx, a.end[0], a.end[1], ang, a.shape, handSize, handFill, cfg.ink, cfg.lw, a.side);
+    if (a.side < 0) leftHandPx = [a.end[0], a.end[1]];
+    else rightHandPx = [a.end[0], a.end[1]];
+  }
+
+  // 3A. Back/Side Arms (behind torso)
+  if (!drawArmsOverHead) {
+    for (const a of armsSpec) {
+      if (!isArmInFrontOfTorso(a)) drawOneArm(a);
     }
   }
 
@@ -1455,6 +1517,13 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     ctx.lineWidth = cfg.lw;
     ctx.strokeStyle = cfg.ink;
     ctx.stroke();
+  }
+
+  // 4B. Foreground Arms (drawn cleanly OVER torso for walk_carry, sit_typing, sit_sad, and 3/4 walk front arm!)
+  if (!drawArmsOverHead) {
+    for (const a of armsSpec) {
+      if (isArmInFrontOfTorso(a)) drawOneArm(a);
+    }
   }
 
   // 5. Neck (with warm jaw shadow; slightly broader on male characters when richTraits enabled)
@@ -1595,12 +1664,15 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   }
 
   // 8. Authentic Warm Dark-Brown Filipino Eyes + Expressive Brows!
-  // Deterministic expr transition: switches cleanly at mid-blend with subtle blink dip
+  // Deterministic expr transition + subtle micro-saccades + 3/4 walk gaze lead!
   const rawExprBlend = state.exprBlend !== undefined ? Math.max(0, Math.min(1, state.exprBlend)) : 1;
   const eBlinkDip = (state.exprFrom && rawExprBlend > 0.35 && rawExprBlend < 0.65) ? 0.88 : 0;
   const blink = Math.max(state.blink || 0, eBlinkDip);
-  const lookX = (state.lookX || 0) * 8;
-  const faceParallaxX = (state.lookX || 0) * 7; // subtle 3/4 head-turn parallax
+  const microSaccade = Math.sin(t * 0.7) * 0.10 + Math.sin(t * 2.3) * 0.04;
+  const baseLook = (state.lookX !== undefined ? state.lookX : (walkDir * 0.55)) + microSaccade;
+  const lookX = baseLook * 8;
+  const headTurnBoost = effectivePose === 'head_turn_look' ? 1.55 : 1.0;
+  const faceParallaxX = Math.max(-14, Math.min(14, (baseLook * 7 + walkDir * 5) * headTurnBoost)) + tremorX;
   const eyeY = headCY + headRY * 0.06;
   const eyeSep = headRX * 0.38;
   const faceInk = cfg.innerInk || cfg.ink;
@@ -2334,6 +2406,12 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
     return outVec.applyMatrix4(root.matrixWorld);
   }
 
+  function getFootWorldPos(outVec = new THREE.Vector3()) {
+    outVec.set(0, 0, 0);
+    root.updateMatrixWorld(true);
+    return outVec.applyMatrix4(root.matrixWorld);
+  }
+
   function getActorDimensions() {
     return {
       width,
@@ -2346,6 +2424,7 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
   setPose(opts.initialState || { expr: 'happy', pose: 'wave', talk: 0.35, t: 0.3 });
   root.userData.setPose = setPose;
   root.userData.getHandWorldPos = getHandWorldPos;
+  root.userData.getFootWorldPos = getFootWorldPos;
   root.userData.getActorDimensions = getActorDimensions;
   root.userData.lastAnchors = lastAnchors;
   root.userData.card = card;
