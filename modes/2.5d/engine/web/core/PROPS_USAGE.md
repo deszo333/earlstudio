@@ -1,0 +1,64 @@
+# Earl Studio 2.5D — Cross-Theme Props Kit (`props_25d_kit.js`) Usage Guide
+
+**Module:** `modes/2.5d/engine/web/core/props_25d_kit.js`
+**Style Guarantee:** 100% PBR `CanvasTexture` (`map + bumpMap`), zero solid untextured colors, zero placeholder faces (`drawLocked25DPortrait`), and `surfaceY` / `hasInteriorRecess` metadata built in.
+
+## Quick Import
+```js
+import {
+  buildFramedPortrait,
+  buildDetailedWindow,
+  buildMissingCurtainWindow,
+  buildSwingDoor,
+  buildTable,
+  buildChair,
+  buildFence,
+  buildWroughtIronGate,
+  buildHousePlaque,
+  buildShrub,
+  buildWateringCan,
+  buildSteamingMug,
+  buildWrappedGift,
+  buildGiftBag,
+  buildMovingBox,
+  buildMailbox,
+  buildReadableProp,
+  makeYardPhotoBackdrop,
+} from '../core/props_25d_kit.js';
+```
+
+## Available Exports & Parameters
+
+| Export | Tags | Key Parameters & Defaults | Notes |
+| :--- | :--- | :--- | :--- |
+| `buildFramedPortrait(opts)` | `interior`, `portrait`, `hero` | `{ w=0.72, h=0.54, tiltX=0, titleText='', subjects=[], drawBackdrop=null }` | Uses real `drawLocked25DPortrait()` (`F-001` compliant); tags `portraitProp.usesLockedCutout = true` |
+| `makeYardPhotoBackdrop(ctx, w, h)` | `portrait`, `backdrop` | Callback for `buildFramedPortrait({ drawBackdrop })` | Sunny PH sky + lawn + house backdrop |
+| `buildDetailedWindow(opts)` | `architecture`, `window` | `{ w=1.75, h=1.45, curtainBase='#e9e4d9', curtainStripe='#8ab0c9', lace=false, glassAlpha=0.55 }` | Guarantees `curtainZ >= mullionFrontZ + 0.025` (`F-007`); exposes `userData.curtains` |
+| `buildMissingCurtainWindow(opts)` | `architecture`, `window`, `horror` | `{ w=1.92, h=1.56, missingSide='right', curtainBase='#ddd6c8', lace=true }` | Bare curtain rod + brass rings + black glass void; exposes `userData.remainingCurtain` |
+| `buildSwingDoor(opts)` | `architecture`, `door` | `{ w=1.36, h=2.76, woodHex=0x5b3b24, knobHex=0xd9a74a, withRecess=true, swingOut=true, recessDepth=0.72 }` | Built-in dark interior recess (`hasInteriorRecess=true`); works with `guard.registerDoor()` + `applyDoorwayExit()` |
+| `buildTable(opts)` | `furniture`, `solid` | `{ w=1.5, h=0.88, d=0.82, woodHex=0x6b4528, runner=true, apron=true }` | Exposes `userData.surfaceY` for `guard.placeOnTop()` |
+| `buildChair(opts)` | `furniture`, `solid` | `{ seatH=0.52, woodHex=0x5d3b22 }` | Exposes `userData.surfaceY` |
+| `buildFence(opts)` | `exterior`, `fence`, `solid` | `{ length=8.0, height=1.35, style='plank'\|'picket', sightlineSafe=true }` | Clamps height `<= 1.40m` when `sightlineSafe: true` (`F-006`) |
+| `buildWroughtIronGate(opts)` | `exterior`, `gate`, `solid` | `{ span=2.64, pillarH=1.42, railTopY=1.12, pillarHex='#6e685f' }` | Exposes `userData.{pillarL, pillarR, capR}` (`capR.userData.surfaceY` ready for notes/props!) |
+| `buildHousePlaque(opts)` | `exterior`, `sign` | `{ text='24', bgHex='#1e293b', fgHex='#f8e6a0', w=0.56, h=0.34 }` | Crisp framed house number / sign |
+| `buildShrub(opts)` | `exterior`, `foliage` | `{ scale=1.0, flowerHex=null, baseHex='#264f22' }` | Garden bush / swaying foreground branch cluster |
+| `buildWateringCan(opts)` | `handheld`, `garden` | `{ bodyHex='#3b82f6', withDrops=true }` | Drops parented inside group (`F-007`); attach via `guard.attachToActorHand()` |
+| `buildSteamingMug(opts)` | `handheld`, `interior` | `{ bodyHex='#e8e2d5', stripeHex='#b45309', withSteam=true }` | Exposes `userData.updateSteam(t, rawU)` |
+| `buildWrappedGift(opts)` | `handheld`, `prop` | `{ w=0.36, h=0.28, d=0.30, paperHex='#d48a4e', ribbonHex='#991b1b' }` | Exposes `userData.surfaceY` |
+| `buildGiftBag(opts)` | `handheld`, `prop` | `{ w=0.28, h=0.34, d=0.16, bagHex='#c29b6c', badgeHex='#991b1b' }` | Kraft/gift bag for porch/fence or handheld carry |
+| `buildMovingBox(opts)` | `prop`, `solid` | `{ w=0.68, h=0.52, d=0.52, labelTop='FRAGILE' }` | Textured cardboard box with tape & `surfaceY` |
+| `buildMailbox(opts)` | `exterior`, `solid` | `{ postH=1.15, boxHex=0x3b4856 }` | Post-mounted suburban mailbox with flag |
+| `buildReadableProp(opts)` | `handheld`, `hero` | `{ kind='letter'\|'phone'\|'id_card'\|'note', title, body, accentHex }` | Crisp readable handheld prop for `attachToActorHand()` |
+
+## Copy-Paste Example
+```js
+const gate = buildWroughtIronGate({ span: 2.64, pillarH: 1.42 });
+gate.position.set(0, 0, -0.35);
+setGroup.add(gate);
+guard.registerSolid(gate.userData.pillarL, 'gate_L', { set: 'front_gate', margin: 0.03 });
+guard.registerSolid(gate.userData.pillarR, 'gate_R', { set: 'front_gate', margin: 0.03 });
+
+const note = buildReadableProp({ kind: 'letter', title: "PARA SA'YO", body: 'Huwag kang lumingon.' });
+guard.placeOnTop(note, gate.userData.capR);
+setGroup.add(note);
+```

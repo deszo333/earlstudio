@@ -36,130 +36,20 @@ import {
   buildDetailedWindow,
   buildFence,
   buildFramedPortrait,
+  buildGiftBag,
+  buildHousePlaque,
   buildMailbox,
+  buildMissingCurtainWindow,
   buildReadableProp,
+  buildShrub,
   buildSteamingMug,
   buildSwingDoor,
   buildTable,
+  buildWroughtIronGate,
+  makeYardPhotoBackdrop,
 } from '../core/props_25d_kit.js';
 import { loadThemePack } from '../../../themes/_schema/theme_loader.js';
 import { MANG_BRIAN_CAST } from './ep02_mang_brian_cast.js';
-
-function makePlaque(numStr, bg = '#1e293b', fg = '#f8e6a0') {
-  const mat = makeCanvasPBR((ctx, w, h) => {
-    ctx.fillStyle = bg; ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = fg; ctx.lineWidth = 10; ctx.strokeRect(10, 10, w - 20, h - 20);
-    ctx.fillStyle = fg; ctx.font = 'bold 118px Georgia, serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillText(numStr, w * 0.5, h * 0.52);
-  }, { w: 256, h: 160, roughness: 0.55, metalness: 0.18, bumpScale: 0.01 });
-  return new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.34, 0.05), mat);
-}
-
-function makeShrub(scale = 1, flowerCol = null) {
-  const g = new THREE.Group();
-  const leafMat = makeCanvasPBR((ctx, w, h) => {
-    ctx.fillStyle = '#264f22'; ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 85; i++) {
-      ctx.fillStyle = i % 2 === 0 ? '#396f30' : '#1a3817';
-      ctx.beginPath(); ctx.ellipse((i * 53) % w, (i * 89) % h, 26, 14, i * 0.7, 0, Math.PI * 2); ctx.fill();
-    }
-  }, { w: 256, h: 256, roughness: 0.88, bumpScale: 0.025 });
-  for (let i = 0; i < 5; i++) {
-    const a = (i / 5) * Math.PI * 2;
-    const b = new THREE.Mesh(new THREE.SphereGeometry(0.32 * scale, 10, 8), leafMat);
-    b.position.set(Math.cos(a) * 0.22 * scale, 0.28 * scale + (i % 2) * 0.12 * scale, Math.sin(a) * 0.18 * scale);
-    b.scale.set(1.15, 0.85, 1.0);
-    b.castShadow = true;
-    g.add(b);
-  }
-  if (flowerCol) {
-    const fMat = makeCanvasPBR((ctx, w, h) => {
-      ctx.fillStyle = flowerCol; ctx.fillRect(0, 0, w, h);
-      for (let i = 0; i < 30; i++) {
-        ctx.fillStyle = 'rgba(255,255,255,0.20)';
-        ctx.beginPath(); ctx.arc((i * 47) % w, (i * 61) % h, 12, 0, Math.PI * 2); ctx.fill();
-      }
-    }, { w: 128, h: 128, roughness: 0.78 });
-    for (let i = 0; i < 5; i++) {
-      const f = new THREE.Mesh(new THREE.SphereGeometry(0.06 * scale, 7, 6), fMat);
-      f.position.set(Math.cos(i * 1.3) * 0.30 * scale, (0.34 + (i % 3) * 0.09) * scale, Math.sin(i * 1.3) * 0.22 * scale + 0.10 * scale);
-      g.add(f);
-    }
-  }
-  return g;
-}
-
-function makeFamilyPhotoBackdrop(bctx, bw, bh) {
-  const sg = bctx.createLinearGradient(0, 0, 0, bh);
-  sg.addColorStop(0, '#85b8e3');
-  sg.addColorStop(0.58, '#cbe2f5');
-  sg.addColorStop(0.59, '#79a857');
-  sg.addColorStop(1, '#58823c');
-  bctx.fillStyle = sg;
-  bctx.fillRect(0, 0, bw, bh);
-  bctx.fillStyle = '#e7d9bf';
-  bctx.fillRect(bw * 0.14, bh * 0.34, bw * 0.72, bh * 0.26);
-  bctx.fillStyle = '#a0523d';
-  bctx.beginPath();
-  bctx.moveTo(bw * 0.08, bh * 0.36);
-  bctx.lineTo(bw * 0.5, bh * 0.18);
-  bctx.lineTo(bw * 0.92, bh * 0.36);
-  bctx.closePath();
-  bctx.fill();
-}
-
-// Custom helper: Brian's front window with LEFT curtain intact & RIGHT curtain MISSING (eerie black void!)
-function buildMissingCurtainWindow(w = 1.92, h = 1.56) {
-  const wg = new THREE.Group();
-  wg.name = 'missing_curtain_window';
-  const wood = makeWoodMat(0x3a2a1e, 1.5, 1.5);
-  const top = new THREE.Mesh(new THREE.BoxGeometry(w + 0.18, 0.10, 0.16), wood); top.position.y = h * 0.5 + 0.05; wg.add(top);
-  const bot = new THREE.Mesh(new THREE.BoxGeometry(w + 0.26, 0.11, 0.24), wood); bot.position.set(0, -h * 0.5 - 0.05, 0.04); wg.add(bot);
-  const lx = new THREE.Mesh(new THREE.BoxGeometry(0.10, h, 0.14), wood); lx.position.x = -w * 0.5 - 0.05; wg.add(lx);
-  const rx = new THREE.Mesh(new THREE.BoxGeometry(0.10, h, 0.14), wood); rx.position.x = w * 0.5 + 0.05; wg.add(rx);
-
-  // Mullions front face at z = +0.04 -> curtain sits strictly at z = +0.068 (F-007!)
-  const mv = new THREE.Mesh(new THREE.BoxGeometry(0.05, h, 0.08), wood); wg.add(mv);
-  const mh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.05, 0.08), wood); wg.add(mh);
-
-  // Pitch-black interior void backing
-  const voidMat = makeCanvasPBR((ctx, cw, ch) => {
-    const g = ctx.createLinearGradient(0, 0, cw, ch);
-    g.addColorStop(0, '#07090f');
-    g.addColorStop(0.55, '#0b0e17');
-    g.addColorStop(1, '#04050a');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
-    // Faint cold moon reflection streak on glass
-    ctx.fillStyle = 'rgba(170, 200, 240, 0.11)';
-    ctx.beginPath(); ctx.moveTo(cw * 0.52, 0); ctx.lineTo(cw * 0.72, 0); ctx.lineTo(cw * 0.45, ch); ctx.lineTo(cw * 0.34, ch); ctx.fill();
-  }, { w: 256, h: 256, roughness: 0.22, bumpScale: 0.002 });
-  const pane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), voidMat);
-  pane.position.z = -0.02;
-  wg.add(pane);
-
-  // Curtain rod clearly visible (right side BARE with two empty brass rings!)
-  const rodMat = makeMetalMat(0x8c7755, 0.42, 0.72);
-  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, w + 0.12, 8), rodMat);
-  rod.rotation.z = Math.PI / 2;
-  rod.position.set(0, h * 0.44, 0.078);
-  wg.add(rod);
-
-  // LEFT lace curtain PRESENT (matches Part 1!)
-  const leftCurt = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.38, h * 0.94), makeCurtainMat('#ddd6c8', '#b8b0a0', true));
-  leftCurt.position.set(-w * 0.30, -0.02, 0.068);
-  leftCurt.name = 'brian_remaining_curtain_L';
-  wg.add(leftCurt);
-
-  // Empty rings hanging on bare RIGHT side (visual clue: curtain was taken down!)
-  for (const rxPos of [0.22, 0.48, 0.74]) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.008, 6, 12), rodMat);
-    ring.position.set(rxPos, h * 0.43, 0.078);
-    wg.add(ring);
-  }
-  wg.userData.leftCurtain = leftCurt;
-  return wg;
-}
 
 // ============================================================================
 // SET 1: backyard_confront (S01–S03) — Dad pulls boy from fence & confronts Brian
@@ -185,21 +75,15 @@ export function buildBackyardConfrontSet(guard) {
   g.add(fence);
   guard.registerSolid(fence, 'backyard_fence', { set: 'backyard_confront', margin: 0.04 });
 
-  // Small kraft gift bag continuity prop by fence post
-  const bagMat = makeCanvasPBR((ctx, w, h) => {
-    ctx.fillStyle = '#c29b6c'; ctx.fillRect(0, 0, w, h);
-    ctx.fillStyle = 'rgba(72,48,26,0.18)';
-    for (let i = 0; i < 80; i++) ctx.fillRect((i * 41) % w, (i * 67) % h, 12, 3);
-    ctx.fillStyle = '#991b1b'; ctx.fillRect(w * 0.35, h * 0.35, w * 0.30, h * 0.22);
-  }, { w: 128, h: 160, roughness: 0.90, bumpScale: 0.014 });
-  const giftBag = new THREE.Mesh(new RoundedBoxGeometry(0.28, 0.34, 0.16, 2, 0.02), bagMat);
-  giftBag.position.set(-1.35, 0.17, -1.18); giftBag.rotation.y = 0.22; giftBag.castShadow = true;
+  // Small kraft gift bag continuity prop by fence post (reused from props_25d_kit.js!)
+  const giftBag = buildGiftBag({ w: 0.28, h: 0.34, d: 0.16, bagHex: '#c29b6c', badgeHex: '#991b1b' });
+  giftBag.position.set(-1.35, 0.17, -1.18); giftBag.rotation.y = 0.22;
   g.add(giftBag);
   guard.registerSolid(giftBag, 'gift_bag', { set: 'backyard_confront', margin: 0.02 });
 
   const fgBranch = new THREE.Group();
   fgBranch.position.set(-2.3, 3.75, 0.95);
-  fgBranch.add(makeShrub(0.95, null));
+  fgBranch.add(buildShrub({ scale: 0.95 }));
   g.add(fgBranch);
 
   const rim = new THREE.PointLight(0xffb470, 5.8, 10.0, 1.4);
@@ -365,7 +249,7 @@ export function buildKitchenNightSet(guard) {
       { opts: MANG_BRIAN_CAST.boy, state: { expr: 'happy', pose: 'idle', t: 0.35 }, cx: 0.21, cy: 0.64, scale: 0.36 },
       { opts: MANG_BRIAN_CAST.girl, state: { expr: 'happy', pose: 'idle', t: 0.40 }, cx: 0.79, cy: 0.63, scale: 0.36 },
     ],
-    drawBackdrop: makeFamilyPhotoBackdrop,
+    drawBackdrop: makeYardPhotoBackdrop,
   });
   wallPortrait.position.set(0.76, 3.95, backZ + 0.14);
   g.add(wallPortrait);
@@ -454,11 +338,11 @@ export function buildBrianNightStreetSet(guard) {
   guard.registerDoor(darkDoor, 'dark_brian_door', { set: 'brian_night_street' });
 
   // Positioned cleanly outside S18's tight window zoom while visible in S15-S17 (fixes QA-PT2-004!)
-  const plaque = makePlaque('26', '#181a1c', '#b4bcc8');
+  const plaque = buildHousePlaque({ text: '26', bgHex: '#181a1c', fgHex: '#b4bcc8' });
   plaque.position.set(-0.48, 2.52, -4.55); g.add(plaque);
 
   // HERO PROP (S18): Brian's front window with MISSING RIGHT CURTAIN revealing black interior!
-  const missWin = buildMissingCurtainWindow(2.02, 1.62);
+  const missWin = buildMissingCurtainWindow({ w: 2.02, h: 1.62, missingSide: 'right' });
   missWin.position.set(1.18, 2.38, -4.55);
   g.add(missWin);
 
@@ -475,7 +359,7 @@ export function buildBrianNightStreetSet(guard) {
   // Swaying shadow tree branch
   const fgBranch = new THREE.Group();
   fgBranch.position.set(2.45, 3.95, 0.85);
-  fgBranch.add(makeShrub(0.88, null));
+  fgBranch.add(buildShrub({ scale: 0.88 }));
   g.add(fgBranch);
 
   const motes = buildAmbientMotes(26, 0xbfd4f5, { x: 8, y: 4.5, z: 6 });
@@ -522,35 +406,20 @@ export function buildFrontGateNoteSet(guard) {
   g.add(frontDoor);
   guard.registerDoor(frontDoor, 'dad_front_door', { set: 'front_gate_note' });
 
-  const plaque = makePlaque('24', '#1d3246', '#f7e5a8');
+  const plaque = buildHousePlaque({ text: '24', bgHex: '#1d3246', fgHex: '#f7e5a8' });
   plaque.position.set(1.02, 2.52, -4.55); g.add(plaque);
 
   const porchBulb = buildPracticalBulb([-0.20, 3.68, -3.75], { radius: 0.11, color: 0xffc97a, intensity: 5.0, distance: 10.5, cordHeight: 0.68 });
   g.add(porchBulb);
   g.add(buildLightPoolDecal([-0.15, 0.07, -3.45], { radius: 2.2, colorHex: '#ffc97a', opacity: 0.24 }));
 
-  // Foreground iron gate & concrete brick pillars (sightline-safe height!)
-  const ironMat = makeMetalMat(0x20262e, 0.45, 0.72);
-  const pillarMat = makeConcreteMat('#6e685f', [1, 2]);
-  const pillarL = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.42, 0.42), pillarMat);
-  pillarL.position.set(-1.32, 0.71, -0.35); pillarL.castShadow = true; pillarL.receiveShadow = true; g.add(pillarL);
-  const pillarR = new THREE.Mesh(new THREE.BoxGeometry(0.42, 1.42, 0.42), pillarMat);
-  pillarR.position.set(1.32, 0.71, -0.35); pillarR.castShadow = true; pillarR.receiveShadow = true; g.add(pillarR);
-  guard.registerSolid(pillarL, 'gate_pillar_L', { set: 'front_gate_note', margin: 0.03 });
-  guard.registerSolid(pillarR, 'gate_pillar_R', { set: 'front_gate_note', margin: 0.03 });
-
-  const capR = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.08, 0.50), makeConcreteMat('#857e73', [1, 1]));
-  capR.position.set(1.32, 1.46, -0.35); capR.userData.surfaceY = 1.50; g.add(capR);
-
-  // Delicate low wrought-iron gate bars spanning between pillars (keeps Dad readable behind gate!)
-  const railTop = new THREE.Mesh(new THREE.BoxGeometry(2.26, 0.05, 0.05), ironMat);
-  railTop.position.set(0, 1.12, -0.35); g.add(railTop);
-  const railBot = new THREE.Mesh(new THREE.BoxGeometry(2.26, 0.05, 0.05), ironMat);
-  railBot.position.set(0, 0.22, -0.35); g.add(railBot);
-  for (let bx = -0.98; bx <= 0.98; bx += 0.28) {
-    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 1.02, 6), ironMat);
-    bar.position.set(bx, 0.68, -0.35); g.add(bar);
-  }
+  // Foreground iron gate & concrete brick pillars (reused from props_25d_kit.js!)
+  const gate = buildWroughtIronGate({ span: 2.64, pillarH: 1.42, railTopY: 1.12 });
+  gate.position.set(0, 0, -0.35);
+  g.add(gate);
+  guard.registerSolid(gate.userData.pillarL, 'gate_pillar_L', { set: 'front_gate_note', margin: 0.03 });
+  guard.registerSolid(gate.userData.pillarR, 'gate_pillar_R', { set: 'front_gate_note', margin: 0.03 });
+  const capR = gate.userData.capR;
 
   // HERO PROP (S20–S22): Readable folded letter from Mang Brian!
   const brianNote = buildReadableProp({

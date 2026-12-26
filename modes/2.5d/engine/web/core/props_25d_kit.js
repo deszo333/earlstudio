@@ -493,3 +493,250 @@ export function buildReadableProp({
   mesh.castShadow = true;
   return mesh;
 }
+
+/**
+ * Reusable house-number or name plaque with framed metal/enamel border.
+ * Harvested from EP02 Pt 2 (v4 Asset Promotion).
+ */
+export function buildHousePlaque({
+  text = '24',
+  bgHex = '#1e293b',
+  fgHex = '#f8e6a0',
+  w = 0.56,
+  h = 0.34,
+  d = 0.05,
+} = {}) {
+  const mat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = bgHex; ctx.fillRect(0, 0, cw, ch);
+    ctx.strokeStyle = fgHex; ctx.lineWidth = 10; ctx.strokeRect(10, 10, cw - 20, ch - 20);
+    ctx.fillStyle = fgHex; ctx.font = 'bold 118px Georgia, serif';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillText(String(text), cw * 0.5, ch * 0.52);
+  }, { w: 256, h: 160, roughness: 0.55, metalness: 0.18, bumpScale: 0.01, clamp: true });
+  const mesh = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), mat);
+  mesh.name = `house_plaque_${text}`;
+  mesh.castShadow = true;
+  return mesh;
+}
+
+/**
+ * Reusable textured garden shrub / bush cluster with optional tropical blossoms.
+ * Harvested from EP02 Pt 2 (v4 Asset Promotion).
+ */
+export function buildShrub({
+  scale = 1.0,
+  flowerHex = null,
+  baseHex = '#264f22',
+  lightHex = '#396f30',
+  darkHex = '#1a3817',
+} = {}) {
+  const g = new THREE.Group();
+  g.name = 'garden_shrub';
+  const leafMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = baseHex; ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 85; i++) {
+      ctx.fillStyle = i % 2 === 0 ? lightHex : darkHex;
+      ctx.beginPath(); ctx.ellipse((i * 53) % cw, (i * 89) % ch, 26, 14, i * 0.7, 0, Math.PI * 2); ctx.fill();
+    }
+  }, { w: 256, h: 256, roughness: 0.88, bumpScale: 0.025 });
+  for (let i = 0; i < 5; i++) {
+    const a = (i / 5) * Math.PI * 2;
+    const b = new THREE.Mesh(new THREE.SphereGeometry(0.32 * scale, 10, 8), leafMat);
+    b.position.set(Math.cos(a) * 0.22 * scale, 0.28 * scale + (i % 2) * 0.12 * scale, Math.sin(a) * 0.18 * scale);
+    b.scale.set(1.15, 0.85, 1.0);
+    b.castShadow = true;
+    g.add(b);
+  }
+  if (flowerHex) {
+    const fMat = makeCanvasPBR((ctx, cw, ch) => {
+      ctx.fillStyle = flowerHex; ctx.fillRect(0, 0, cw, ch);
+      for (let i = 0; i < 30; i++) {
+        ctx.fillStyle = 'rgba(255,255,255,0.20)';
+        ctx.beginPath(); ctx.arc((i * 47) % cw, (i * 61) % ch, 12, 0, Math.PI * 2); ctx.fill();
+      }
+    }, { w: 128, h: 128, roughness: 0.78 });
+    for (let i = 0; i < 5; i++) {
+      const f = new THREE.Mesh(new THREE.SphereGeometry(0.06 * scale, 7, 6), fMat);
+      f.position.set(Math.cos(i * 1.3) * 0.30 * scale, (0.34 + (i % 3) * 0.09) * scale, Math.sin(i * 1.3) * 0.22 * scale + 0.10 * scale);
+      g.add(f);
+    }
+  }
+  return g;
+}
+
+/**
+ * Reusable sunny yard + PH house backdrop callback for buildFramedPortrait() / drawLocked25DPortrait().
+ * Harvested from EP02 Pt 1 & Pt 2 (v4 Asset Promotion).
+ */
+export function makeYardPhotoBackdrop(bctx, bw, bh) {
+  const sg = bctx.createLinearGradient(0, 0, 0, bh);
+  sg.addColorStop(0, '#85b8e3');
+  sg.addColorStop(0.58, '#cbe2f5');
+  sg.addColorStop(0.59, '#79a857');
+  sg.addColorStop(1, '#58823c');
+  bctx.fillStyle = sg;
+  bctx.fillRect(0, 0, bw, bh);
+  bctx.fillStyle = '#e7d9bf';
+  bctx.fillRect(bw * 0.14, bh * 0.34, bw * 0.72, bh * 0.26);
+  bctx.fillStyle = '#a0523d';
+  bctx.beginPath();
+  bctx.moveTo(bw * 0.08, bh * 0.36);
+  bctx.lineTo(bw * 0.5, bh * 0.18);
+  bctx.lineTo(bw * 0.92, bh * 0.36);
+  bctx.closePath();
+  bctx.fill();
+}
+
+/**
+ * Reusable horror/mystery window with one curtain panel missing, bare curtain rod, hanging brass rings,
+ * pitch-black interior glass void, and guaranteed curtainZ >= mullionFrontZ + 0.025 (F-007).
+ * Harvested from EP02 Pt 2 (v4 Asset Promotion).
+ */
+export function buildMissingCurtainWindow({
+  w = 1.92,
+  h = 1.56,
+  missingSide = 'right', // 'right' | 'left'
+  curtainBase = '#ddd6c8',
+  curtainStripe = '#b8b0a0',
+  lace = true,
+  woodHex = 0x3a2a1e,
+} = {}) {
+  const wg = new THREE.Group();
+  wg.name = 'missing_curtain_window';
+  const wood = makeWoodMat(woodHex, 1.5, 1.5);
+  const top = new THREE.Mesh(new THREE.BoxGeometry(w + 0.18, 0.10, 0.16), wood); top.position.y = h * 0.5 + 0.05; wg.add(top);
+  const bot = new THREE.Mesh(new THREE.BoxGeometry(w + 0.26, 0.11, 0.24), wood); bot.position.set(0, -h * 0.5 - 0.05, 0.04); wg.add(bot);
+  const lx = new THREE.Mesh(new THREE.BoxGeometry(0.10, h, 0.14), wood); lx.position.x = -w * 0.5 - 0.05; wg.add(lx);
+  const rx = new THREE.Mesh(new THREE.BoxGeometry(0.10, h, 0.14), wood); rx.position.x = w * 0.5 + 0.05; wg.add(rx);
+
+  const mv = new THREE.Mesh(new THREE.BoxGeometry(0.05, h, 0.08), wood); wg.add(mv);
+  const mh = new THREE.Mesh(new THREE.BoxGeometry(w, 0.05, 0.08), wood); wg.add(mh);
+
+  const voidMat = makeCanvasPBR((ctx, cw, ch) => {
+    const g = ctx.createLinearGradient(0, 0, cw, ch);
+    g.addColorStop(0, '#07090f');
+    g.addColorStop(0.55, '#0b0e17');
+    g.addColorStop(1, '#04050a');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(170, 200, 240, 0.11)';
+    ctx.beginPath(); ctx.moveTo(cw * 0.52, 0); ctx.lineTo(cw * 0.72, 0); ctx.lineTo(cw * 0.45, ch); ctx.lineTo(cw * 0.34, ch); ctx.fill();
+  }, { w: 256, h: 256, roughness: 0.22, bumpScale: 0.002 });
+  const pane = new THREE.Mesh(new THREE.PlaneGeometry(w, h), voidMat);
+  pane.position.z = -0.02;
+  wg.add(pane);
+
+  const rodMat = makeMetalMat(0x8c7755, 0.42, 0.72);
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, w + 0.12, 8), rodMat);
+  rod.rotation.z = Math.PI / 2;
+  rod.position.set(0, h * 0.44, 0.078);
+  wg.add(rod);
+
+  const sPresent = missingSide === 'left' ? 1 : -1;
+  const sBare = -sPresent;
+  const curt = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.38, h * 0.94), makeCurtainMat(curtainBase, curtainStripe, lace));
+  curt.position.set(sPresent * w * 0.30, -0.02, 0.068);
+  curt.name = `remaining_curtain_${sPresent < 0 ? 'L' : 'R'}`;
+  wg.add(curt);
+
+  for (const frac of [0.12, 0.26, 0.40]) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.032, 0.008, 6, 12), rodMat);
+    ring.position.set(sBare * w * frac, h * 0.43, 0.078);
+    wg.add(ring);
+  }
+  wg.userData.remainingCurtain = curt;
+  wg.userData.leftCurtain = curt;
+  return wg;
+}
+
+/**
+ * Reusable textured kraft/paper gift bag (can sit on ground or attach to actor hand).
+ * Harvested from EP02 Pt 2 (v4 Asset Promotion).
+ */
+export function buildGiftBag({
+  w = 0.28,
+  h = 0.34,
+  d = 0.16,
+  bagHex = '#c29b6c',
+  badgeHex = '#991b1b',
+} = {}) {
+  const mat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = bagHex; ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(72,48,26,0.18)';
+    for (let i = 0; i < 80; i++) ctx.fillRect((i * 41) % cw, (i * 67) % ch, 12, 3);
+    ctx.fillStyle = badgeHex; ctx.fillRect(cw * 0.35, ch * 0.35, cw * 0.30, ch * 0.22);
+  }, { w: 128, h: 160, roughness: 0.90, bumpScale: 0.014 });
+  const mesh = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, 0.02), mat);
+  mesh.name = 'kraft_gift_bag';
+  mesh.castShadow = true;
+  mesh.userData.surfaceY = h;
+  return mesh;
+}
+
+/**
+ * Reusable sightline-safe PH wrought-iron front gate with concrete pillars & flat cap surfaceY.
+ * Exposes userData.pillarL, userData.pillarR, userData.capR (for placeOnTop note/prop placement!).
+ * Harvested from EP02 Pt 2 (v4 Asset Promotion).
+ */
+export function buildWroughtIronGate({
+  span = 2.64,
+  pillarH = 1.42,
+  railTopY = 1.12,
+  pillarHex = '#6e685f',
+  capHex = '#857e73',
+  ironHex = 0x20262e,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'wrought_iron_gate';
+  const safePillarH = Math.min(1.45, Math.max(0.95, pillarH));
+  const halfSpan = span * 0.5;
+  const ironMat = makeMetalMat(ironHex, 0.45, 0.72);
+  const pillarMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = pillarHex; ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 450; i++) {
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(30,28,25,0.14)' : 'rgba(225,220,210,0.12)';
+      ctx.fillRect((i * 59) % cw, (i * 97) % ch, 6, 4);
+    }
+  }, { w: 256, h: 256, roughness: 0.92, bumpScale: 0.02 });
+  const capMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = capHex; ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 200; i++) {
+      ctx.fillStyle = 'rgba(30,28,25,0.12)'; ctx.fillRect((i * 47) % cw, (i * 79) % ch, 8, 5);
+    }
+  }, { w: 128, h: 128, roughness: 0.90, bumpScale: 0.016 });
+
+  const pillarL = new THREE.Mesh(new THREE.BoxGeometry(0.42, safePillarH, 0.42), pillarMat);
+  pillarL.position.set(-halfSpan, safePillarH * 0.5, 0);
+  pillarL.castShadow = true; pillarL.receiveShadow = true;
+  pillarL.name = 'gate_pillar_L';
+  grp.add(pillarL);
+
+  const pillarR = new THREE.Mesh(new THREE.BoxGeometry(0.42, safePillarH, 0.42), pillarMat);
+  pillarR.position.set(halfSpan, safePillarH * 0.5, 0);
+  pillarR.castShadow = true; pillarR.receiveShadow = true;
+  pillarR.name = 'gate_pillar_R';
+  grp.add(pillarR);
+
+  const capR = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.08, 0.50), capMat);
+  capR.position.set(halfSpan, safePillarH + 0.04, 0);
+  capR.userData.surfaceY = safePillarH + 0.08;
+  capR.name = 'gate_pillar_cap_R';
+  grp.add(capR);
+
+  const innerW = Math.max(0.8, span - 0.38);
+  const railTop = new THREE.Mesh(new THREE.BoxGeometry(innerW, 0.05, 0.05), ironMat);
+  railTop.position.set(0, railTopY, 0); grp.add(railTop);
+  const railBot = new THREE.Mesh(new THREE.BoxGeometry(innerW, 0.05, 0.05), ironMat);
+  railBot.position.set(0, 0.22, 0); grp.add(railBot);
+
+  const barH = Math.max(0.4, railTopY - 0.10);
+  const barCount = Math.max(4, Math.floor(innerW / 0.28));
+  for (let i = 0; i <= barCount; i++) {
+    const bx = -innerW * 0.44 + (i / barCount) * (innerW * 0.88);
+    const bar = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, barH, 6), ironMat);
+    bar.position.set(bx, 0.22 + barH * 0.45, 0);
+    grp.add(bar);
+  }
+
+  grp.userData = { pillarL, pillarR, capR, railTopY };
+  return grp;
+}
