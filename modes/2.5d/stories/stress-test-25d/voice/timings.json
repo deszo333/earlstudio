@@ -1,0 +1,13 @@
+{
+  "duration": 18.0,
+  "word_count": 29,
+  "wps": 1.61,
+  "lines": [
+    { "id": "L01", "start": 0.0, "end": 2.9, "gap_after": 0.1, "text": "Hands and hairstyles test.", "words": [{"word": "Hands", "start": 0.0, "end": 0.6}, {"word": "test.", "start": 1.2, "end": 2.6}] },
+    { "id": "L02", "start": 3.0, "end": 5.9, "gap_after": 0.1, "text": "Held props track hands.", "words": [{"word": "Held", "start": 3.0, "end": 3.6}, {"word": "props", "start": 3.7, "end": 4.4}, {"word": "track.", "start": 4.6, "end": 5.6}] },
+    { "id": "L03", "start": 6.0, "end": 8.9, "gap_after": 0.1, "text": "IK walk and run.", "words": [{"word": "IK", "start": 6.0, "end": 6.6}, {"word": "walk", "start": 6.8, "end": 7.5}, {"word": "run.", "start": 7.8, "end": 8.6}] },
+    { "id": "L04", "start": 9.0, "end": 11.9, "gap_after": 0.1, "text": "Sit, kneel, lean, peek.", "words": [{"word": "Sit", "start": 9.0, "end": 9.6}, {"word": "kneel", "start": 9.7, "end": 10.4}, {"word": "lean.", "start": 10.6, "end": 11.6}] },
+    { "id": "L05", "start": 12.0, "end": 14.9, "gap_after": 0.1, "text": "Interior enclosure test.", "words": [{"word": "Interior", "start": 12.0, "end": 12.8}, {"word": "curtain", "start": 13.0, "end": 13.8}, {"word": "gap.", "start": 14.0, "end": 14.6}] },
+    { "id": "L06", "start": 15.0, "end": 17.9, "gap_after": 0.1, "text": "Collision guard night test.", "words": [{"word": "Collision", "start": 15.0, "end": 16.0}, {"word": "guard.", "start": 16.2, "end": 17.5}] }
+  ]
+}
