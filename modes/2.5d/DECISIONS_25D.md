@@ -27,3 +27,14 @@ Every 2.5D mode decision point is logged here (`DP25-XXX`) and mirrored in the r
   - Updated `modes/2.5d/engine/web/hitl_25d_showcase.js` (`window.renderPHCard` with per-style `faceYMap` + `window.renderPHInE3`) and built `modes/2.5d/engine/render_hitl_25d_v2.py`.
   - Rendered and visually verified all 4 HITL v2 comparison sheets (`hitl_25d_v2_people_5way.jpg`, `hitl_25d_v2_people_in_e3.jpg`, `hitl_25d_v2_ph_cast_range.jpg`, `hitl_25d_v2_closeup_emotions.jpg`), catching and fixing a Canvas2D path-stroke bug (`ctx.restore()` does not restore the active path — fixed by re-tracing `traceHeadPath()` / `traceTorsoPath()` before `ctx.stroke()`) and close-up vertical face framing per style.
 - **Verification / Gate:** `node --check`, `py_compile`, and JSON checks passed; all 4 HITL v2 sheets rendered (`errors=0`) and visually verified clean. **Environment Gate:** **`LOCKED (`E3`)`**. **People Gate:** **`in_review`** — awaiting user confirmation (`LOCK P#` or hybrid mix).
+
+## DP25-003 — `P1 × P4` Hybrid PH Cutout Candidates (`H1` / `H2` / `H3`) + 5-Character PH Family Distinction (`HITL v3`)
+- **Date:** `2026-12-26 04:58 UTC`
+- **Prompt Category:** Style HITL Iteration / Hybrid Character Design
+- **Improvement Category:** Character Design / Expressiveness / Cultural Distinction
+- **User Expressed:** *"I cant decide i like p1 style but the expressions/features and distinction of each character is p4."*
+- **Agent Actions:**
+  - Upgraded `modes/2.5d/engine/web/core/cutout_people_v2_ph.js` with 3 custom `P1 × P4` hybrids (`H1_p1p4_bold`, `H2_p1p4_dualweight`, `H3_p1p4_cinematic_rim`) combining `P1`'s bold `14px` espresso silhouette & compact *STORYAHE* proportions with `P4`'s warm radial kayumanggi shading, emotion-reactive eyelids + teardrops (`happy`, `hopeful`, `worried`, `heartbroken`, `angry`, `shocked`), soft rounded Pinoy nose, terracotta lips, and curved organic cheek shading.
+  - Expanded `PH_ROLES` to 5 distinct Filipino family archetypes (`ate`, `kuya`, `nanay`, `tatay`, `bata`) with distinct jaw shapes (`soft_oval`, `square_jaw`, `warm_round`, `chubby`), shoulder breadths, subtle feminine lashes, gold/pearl stud earrings, Nanay's wire-rim reading glasses & smile lines, and Tatay's mustache & silver temple hair.
+  - Built `modes/2.5d/engine/render_hitl_25d_v3.py`, rendered & visually inspected all 4 HITL v3 comparison sheets (upgraded hard vertical cheek shadow rects to smooth curved crescents after first self-QA check; re-verified `errors=0`).
+- **Gate Status:** **Environment:** **`LOCKED (`E3`)`**. **People:** **`in_review`** (`earl_studio_25d_hitl_review_v3.md`) — awaiting **`LOCK H1` / `LOCK H2` / `LOCK H3`**.

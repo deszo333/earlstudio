@@ -216,6 +216,9 @@ window.renderPHCard = (styleId, opts = {}, closeUp = false) => {
       P3_komiks_drama: 2.22,
       P4_soft_storybook_ph: 1.92,
       P5_bold_graphic_ph: 1.98,
+      H1_p1p4_bold: 1.62,
+      H2_p1p4_dualweight: 1.66,
+      H3_p1p4_cinematic_rim: 1.66,
     };
     const faceY = faceYMap[styleId] ?? 1.88;
     camera.fov = 34;

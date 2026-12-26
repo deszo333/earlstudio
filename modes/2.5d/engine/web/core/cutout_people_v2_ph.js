@@ -22,7 +22,7 @@ import * as THREE from '../../../../../engine/web/vendor/three.module.js';
 const CW = 1024;
 const CH = 1536;
 
-// Authentic Filipino role presets
+// Authentic Filipino role presets with strong visual character distinction
 export const PH_ROLES = {
   ate: {
     skinHex: '#dc9f74',
@@ -35,10 +35,13 @@ export const PH_ROLES = {
     footwear: 'tsinelas',
     ageGroup: 'adult',
     gender: 'female',
+    faceShape: 'soft_oval',
+    earrings: 'gold_stud',
+    shoulderScale: 0.98,
   },
   kuya: {
-    skinHex: '#cc8f63',
-    skinShade: '#a66b43',
+    skinHex: '#c6885b',
+    skinShade: '#9e643d',
     hairHex: '#181312',
     hairStyle: 'barbers_part',
     outfit: 'street_hoodie',
@@ -47,6 +50,8 @@ export const PH_ROLES = {
     footwear: 'sneakers',
     ageGroup: 'adult',
     gender: 'male',
+    faceShape: 'square_jaw',
+    shoulderScale: 1.07,
   },
   nanay: {
     skinHex: '#d3976c',
@@ -60,10 +65,31 @@ export const PH_ROLES = {
     footwear: 'tsinelas',
     ageGroup: 'elder',
     gender: 'female',
+    faceShape: 'warm_round',
+    earrings: 'pearl',
+    glasses: true,
+    ageLines: true,
+    shoulderScale: 1.0,
+  },
+  tatay: {
+    skinHex: '#bc7c50',
+    skinShade: '#935a34',
+    hairHex: '#221c1a',
+    hairStyle: 'tatay_short',
+    outfit: 'office_polo',
+    topHex: '#3b6ea5',
+    pantsHex: '#334155',
+    footwear: 'tsinelas',
+    ageGroup: 'elder',
+    gender: 'male',
+    faceShape: 'square_jaw',
+    mustache: true,
+    ageLines: true,
+    shoulderScale: 1.12,
   },
   bata: {
-    skinHex: '#e1a87e',
-    skinShade: '#bc8158',
+    skinHex: '#e3ab82',
+    skinShade: '#bf845a',
     hairHex: '#1b1413',
     hairStyle: 'bata_bangs',
     outfit: 'sando_shorts',
@@ -72,6 +98,8 @@ export const PH_ROLES = {
     footwear: 'tsinelas',
     ageGroup: 'child',
     gender: 'female',
+    faceShape: 'chubby',
+    shoulderScale: 0.92,
   },
 };
 
@@ -227,6 +255,32 @@ function drawPHMouth(ctx, cx, my, scale, expr, talk, strokeCol, lw, softLips = f
     ctx.beginPath();
     ctx.moveTo(cx - 24 * scale, my + 12 * scale);
     ctx.quadraticCurveTo(cx, my - 4 * scale, cx + 24 * scale, my + 12 * scale);
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = strokeCol;
+    ctx.stroke();
+  } else if (expr === 'worried') {
+    if (softLips) {
+      ctx.beginPath();
+      ctx.ellipse(cx, my + 9 * scale, 20 * scale, 5.5 * scale, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(176, 94, 82, 0.48)';
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.moveTo(cx - 22 * scale, my + 9 * scale);
+    ctx.bezierCurveTo(cx - 8 * scale, my + 2 * scale, cx + 8 * scale, my + 12 * scale, cx + 22 * scale, my + 6 * scale);
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = strokeCol;
+    ctx.stroke();
+  } else if (expr === 'hopeful') {
+    if (softLips) {
+      ctx.beginPath();
+      ctx.ellipse(cx, my + 6 * scale, 26 * scale, 7 * scale, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(182, 96, 84, 0.54)';
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.moveTo(cx - 28 * scale, my + 2 * scale);
+    ctx.quadraticCurveTo(cx, my + 18 * scale, cx + 28 * scale, my + 2 * scale);
     ctx.lineWidth = lw;
     ctx.strokeStyle = strokeCol;
     ctx.stroke();
@@ -441,7 +495,7 @@ function drawPHFrontHair(ctx, cx, headCY, rx, ry, hs, hair, ink, lw, styleTag) {
   ctx.lineCap = 'round';
 
   if (hs === 'barbers_part') {
-    // Clean Filipino barbers side-part (Kuya / Tatay!)
+    // Clean Filipino barbers side-part (Kuya!)
     ctx.beginPath();
     ctx.moveTo(cx - rx * 1.02, headCY - ry * 0.05);
     ctx.bezierCurveTo(cx - rx * 1.08, headCY - ry * 1.24, cx + rx * 1.08, headCY - ry * 1.24, cx + rx * 1.02, headCY - ry * 0.05);
@@ -451,6 +505,26 @@ function drawPHFrontHair(ctx, cx, headCY, rx, ry, hs, hair, ink, lw, styleTag) {
     ctx.closePath();
     ctx.fill();
     if (lw > 0) ctx.stroke();
+  } else if (hs === 'tatay_short') {
+    // Classic Filipino Tatay neat side-swept hair w/ subtle silver temple streaks!
+    ctx.beginPath();
+    ctx.moveTo(cx - rx * 1.00, headCY - ry * 0.06);
+    ctx.bezierCurveTo(cx - rx * 1.04, headCY - ry * 1.18, cx + rx * 1.04, headCY - ry * 1.18, cx + rx * 1.00, headCY - ry * 0.06);
+    ctx.lineTo(cx + rx * 0.86, headCY - ry * 0.28);
+    ctx.quadraticCurveTo(cx + rx * 0.28, headCY - ry * 0.64, cx - rx * 0.26, headCY - ry * 0.50);
+    ctx.quadraticCurveTo(cx - rx * 0.66, headCY - ry * 0.54, cx - rx * 0.88, headCY - ry * 0.26);
+    ctx.closePath();
+    ctx.fill();
+    if (lw > 0) ctx.stroke();
+    // Silver temple wisdom streaks
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * rx * 0.90, headCY - ry * 0.22);
+      ctx.quadraticCurveTo(cx + s * rx * 0.84, headCY - ry * 0.48, cx + s * rx * 0.66, headCY - ry * 0.62);
+      ctx.lineWidth = 7;
+      ctx.strokeStyle = 'rgba(226, 232, 240, 0.52)';
+      ctx.stroke();
+    }
   } else {
     // Natural Pinay curtain bangs & framing side strands!
     ctx.beginPath();
@@ -464,30 +538,32 @@ function drawPHFrontHair(ctx, cx, headCY, rx, ry, hs, hair, ink, lw, styleTag) {
     ctx.fill();
     if (lw > 0) ctx.stroke();
 
-    // Soft stray Filipino baby-hair wisps framing cheeks on P2/P3/P4
+    // Soft stray Filipino baby-hair wisps framing cheeks on P2/P3/P4 and H1/H2/H3!
     if (styleTag !== 'P1') {
       ctx.beginPath();
       ctx.moveTo(cx - rx * 0.88, headCY - ry * 0.10);
       ctx.quadraticCurveTo(cx - rx * 0.98, headCY + ry * 0.42, cx - rx * 0.74, headCY + ry * 0.72);
       ctx.moveTo(cx + rx * 0.88, headCY - ry * 0.10);
       ctx.quadraticCurveTo(cx + rx * 0.98, headCY + ry * 0.42, cx + rx * 0.74, headCY + ry * 0.72);
-      ctx.lineWidth = Math.max(5, lw * 0.9);
+      ctx.lineWidth = Math.max(5, Math.min(9, lw * 0.75));
       ctx.strokeStyle = hair;
       ctx.stroke();
     }
   }
 
-  // Warm hair gloss arc
+  // Warm hair gloss arc (plus golden E3 crown rim glow on H3/P5!)
   ctx.beginPath();
   ctx.arc(cx, headCY - ry * 0.16, rx * 0.74, Math.PI * 1.24, Math.PI * 1.76);
-  ctx.lineWidth = styleTag === 'P4' ? 14 : 11;
-  ctx.strokeStyle = styleTag === 'P5' ? 'rgba(255, 224, 178, 0.28)' : 'rgba(130, 102, 92, 0.34)';
+  ctx.lineWidth = (styleTag === 'P4' || styleTag.startsWith('H')) ? 14 : 11;
+  ctx.strokeStyle = (styleTag === 'P5' || styleTag === 'H3')
+    ? 'rgba(255, 224, 172, 0.36)'
+    : 'rgba(130, 102, 92, 0.34)';
   ctx.stroke();
   ctx.restore();
 }
 
 // =========================================================================
-// UNIFIED HIGH-CRAFT PH RENDERER (Distinct per Style P1..P5!)
+// UNIFIED HIGH-CRAFT PH RENDERER (P1..P5 + P1xP4 Hybrids H1..H3!)
 // =========================================================================
 function paintPHCutout(ctx, styleId, opts, state) {
   ctx.clearRect(0, 0, CW, CH);
@@ -504,38 +580,67 @@ function paintPHCutout(ctx, styleId, opts, state) {
   // Per-style visual DNA parameters
   const cfgMap = {
     P1_storyahe_ph: {
-      tag: 'P1', ink: '#241715', lw: 15, headRX: 174, headRY: 192, bodyW: 292, bodyH: 375, legLen: 295,
+      tag: 'P1', ink: '#241715', innerInk: '#241715', lw: 15, innerLw: 10,
+      headRX: 174, headRY: 192, bodyW: 292, bodyH: 375, legLen: 295,
       eyeStyle: 'cartoon_brown', noseStyle: 'cartoon', softLips: false, rimLight: false, celShadow: false,
+      radialSkin: false, richTraits: false,
     },
     P2_pinoy_chibi_cel: {
-      tag: 'P2', ink: '#211613', lw: 10, headRX: 172, headRY: 184, bodyW: 268, bodyH: 380, legLen: 335,
+      tag: 'P2', ink: '#211613', innerInk: '#211613', lw: 10, innerLw: 7.5,
+      headRX: 172, headRY: 184, bodyW: 268, bodyH: 380, legLen: 335,
       eyeStyle: 'warm_anime_brown', noseStyle: 'soft_rounded', softLips: false, rimLight: false, celShadow: true,
+      radialSkin: false, richTraits: false,
     },
     P3_komiks_drama: {
-      tag: 'P3', ink: '#1c1412', lw: 7, headRX: 124, headRY: 152, bodyW: 268, bodyH: 455, legLen: 500,
+      tag: 'P3', ink: '#1c1412', innerInk: '#1c1412', lw: 7, innerLw: 5.5,
+      headRX: 124, headRY: 152, bodyW: 268, bodyH: 455, legLen: 500,
       eyeStyle: 'komiks_expressive', noseStyle: 'comic', softLips: true, rimLight: false, celShadow: true,
+      radialSkin: false, richTraits: false,
     },
     P4_soft_storybook_ph: {
-      tag: 'P4', ink: '#4a2c20', lw: 6, headRX: 150, headRY: 168, bodyW: 274, bodyH: 410, legLen: 390,
+      tag: 'P4', ink: '#4a2c20', innerInk: '#4a2c20', lw: 6, innerLw: 5.5,
+      headRX: 150, headRY: 168, bodyW: 274, bodyH: 410, legLen: 390,
       eyeStyle: 'storybook_almond', noseStyle: 'soft_rounded', softLips: true, rimLight: false, celShadow: true,
+      radialSkin: true, richTraits: true,
     },
     P5_bold_graphic_ph: {
-      tag: 'P5', ink: '#2c1b15', lw: 4, headRX: 148, headRY: 166, bodyW: 278, bodyH: 420, legLen: 415,
+      tag: 'P5', ink: '#2c1b15', innerInk: '#2c1b15', lw: 4, innerLw: 4.5,
+      headRX: 148, headRY: 166, bodyW: 278, bodyH: 420, legLen: 415,
       eyeStyle: 'graphic_bold', noseStyle: 'soft_rounded', softLips: true, rimLight: true, celShadow: true,
+      radialSkin: false, richTraits: false,
+    },
+    // --- P1 (Style/Silhouette) x P4 (Expressions/Features/Character Distinction) HYBRIDS ---
+    H1_p1p4_bold: {
+      tag: 'H1', ink: '#241715', innerInk: '#241715', lw: 14, innerLw: 8.5,
+      headRX: 170, headRY: 186, bodyW: 288, bodyH: 382, legLen: 302,
+      eyeStyle: 'p1p4_expressive', noseStyle: 'soft_rounded', softLips: true, rimLight: false, celShadow: false,
+      radialSkin: true, richTraits: true,
+    },
+    H2_p1p4_dualweight: {
+      tag: 'H2', ink: '#241715', innerInk: '#4a2c20', lw: 14, innerLw: 5.0,
+      headRX: 168, headRY: 184, bodyW: 284, bodyH: 388, legLen: 312,
+      eyeStyle: 'p1p4_expressive', noseStyle: 'soft_rounded', softLips: true, rimLight: false, celShadow: true,
+      radialSkin: true, richTraits: true,
+    },
+    H3_p1p4_cinematic_rim: {
+      tag: 'H3', ink: '#241715', innerInk: '#4a2c20', lw: 14, innerLw: 5.0,
+      headRX: 168, headRY: 184, bodyW: 284, bodyH: 388, legLen: 312,
+      eyeStyle: 'p1p4_expressive', noseStyle: 'soft_rounded', softLips: true, rimLight: true, celShadow: true,
+      radialSkin: true, richTraits: true,
     },
   };
-  const cfg = cfgMap[styleId] || cfgMap.P1_storyahe_ph;
+  const cfg = cfgMap[styleId] || cfgMap.H2_p1p4_dualweight;
   const sChild = isChild ? 0.76 : 1.0;
   const hop = pose === 'walk' ? Math.abs(Math.sin(t * 7)) * 22 : Math.sin(t * 2.2) * 4;
   const footY = CH - 24;
   const legLen = cfg.legLen * sChild;
   const bodyH = cfg.bodyH * sChild;
-  const bodyW = cfg.bodyW * sChild;
+  const bodyW = cfg.bodyW * sChild * (cfg.richTraits ? (o.shoulderScale || 1.0) : 1.0);
   const headRX = cfg.headRX * (isChild ? 0.88 : 1.0);
   const headRY = cfg.headRY * (isChild ? 0.88 : 1.0);
   const legTopY = footY - legLen - hop;
   const bodyTopY = legTopY - bodyH + 22;
-  const neckH = cfg.tag === 'P1' ? 8 : (cfg.tag === 'P3' ? 42 : 24);
+  const neckH = cfg.tag === 'P1' ? 8 : (cfg.tag === 'P3' ? 42 : (cfg.tag.startsWith('H') ? 14 : 24));
   const headCY = bodyTopY - headRY - neckH + 14;
 
   ctx.save();
@@ -590,7 +695,7 @@ function paintPHCutout(ctx, styleId, opts, state) {
     lEnd = [cx - bodyW * 0.76 - stride * 0.5, bodyTopY + bodyH * 0.66];
     rEnd = [cx + bodyW * 0.76 + stride * 0.5, bodyTopY + bodyH * 0.66];
   }
-  const armW = cfg.tag === 'P1' ? 68 : (cfg.tag === 'P3' ? 54 : 60);
+  const armW = (cfg.tag === 'P1' || cfg.tag.startsWith('H')) ? 65 : (cfg.tag === 'P3' ? 54 : 60);
   const shortSleeve = o.outfit === 'pambahay_tee' || o.outfit === 'floral_daster' || o.outfit === 'sando_shorts';
   for (const [sx, end] of [[cx - bodyW * 0.46, lEnd], [cx + bodyW * 0.46, rEnd]]) {
     const sy = bodyTopY + 56;
@@ -626,7 +731,7 @@ function paintPHCutout(ctx, styleId, opts, state) {
       ctx.lineTo(cx - bodyW * 0.64, bodyTopY + bodyH);
       ctx.closePath();
     } else {
-      roundRect(ctx, cx - bodyW * 0.5, bodyTopY + 8, bodyW, bodyH - 10, cfg.tag === 'P1' ? 44 : 32);
+      roundRect(ctx, cx - bodyW * 0.5, bodyTopY + 8, bodyW, bodyH - 10, (cfg.tag === 'P1' || cfg.tag.startsWith('H')) ? 44 : 32);
     }
   }
   traceTorsoPath();
@@ -634,9 +739,9 @@ function paintPHCutout(ctx, styleId, opts, state) {
   ctx.fill();
   ctx.save();
   ctx.clip();
-  drawPHOutfitDetails(ctx, cx, bodyTopY, bodyW, bodyH, o, cfg.ink, cfg.lw);
+  drawPHOutfitDetails(ctx, cx, bodyTopY, bodyW, bodyH, o, cfg.innerInk || cfg.ink, cfg.innerLw || cfg.lw);
   if (cfg.celShadow) {
-    ctx.fillStyle = cfg.tag === 'P4' ? 'rgba(60, 32, 22, 0.16)' : 'rgba(20, 16, 24, 0.20)';
+    ctx.fillStyle = (cfg.tag === 'P4' || cfg.tag.startsWith('H')) ? 'rgba(60, 32, 22, 0.16)' : 'rgba(20, 16, 24, 0.20)';
     ctx.fillRect(cx + bodyW * 0.14, bodyTopY, bodyW * 0.6, bodyH + 10);
   }
   if (cfg.rimLight) {
@@ -652,30 +757,33 @@ function paintPHCutout(ctx, styleId, opts, state) {
     ctx.stroke();
   }
 
-  // 5. Neck (with warm jaw shadow)
+  // 5. Neck (with warm jaw shadow; slightly broader on male characters when richTraits enabled)
+  const neckW = (cfg.richTraits && o.gender === 'male') ? 76 : 64;
   if (neckH > 10) {
-    roundRect(ctx, cx - 32, bodyTopY - neckH - 16, 64, neckH + 38, 18);
+    roundRect(ctx, cx - neckW * 0.5, bodyTopY - neckH - 16, neckW, neckH + 38, 18);
     ctx.fillStyle = o.skinHex;
     ctx.fill();
     ctx.save();
     ctx.clip();
     ctx.fillStyle = o.skinShade;
     ctx.beginPath();
-    ctx.ellipse(cx, bodyTopY - neckH - 4, 48, 30, 0, 0, Math.PI * 2);
+    ctx.ellipse(cx, bodyTopY - neckH - 4, neckW * 0.78, 30, 0, 0, Math.PI * 2);
     ctx.fill();
     ctx.restore();
     if (cfg.lw > 0) {
-      roundRect(ctx, cx - 32, bodyTopY - neckH - 16, 64, neckH + 38, 18);
+      roundRect(ctx, cx - neckW * 0.5, bodyTopY - neckH - 16, neckW, neckH + 38, 18);
       ctx.lineWidth = cfg.lw;
       ctx.strokeStyle = cfg.ink;
       ctx.stroke();
     }
   }
 
-  // 6. Ears (warm kayumanggi)
+  // 6. Ears (warm kayumanggi) + authentic PH stud/pearl earrings
   for (const s of [-1, 1]) {
+    const earX = cx + s * (headRX * 0.94);
+    const earY = headCY + 14;
     ctx.beginPath();
-    ctx.ellipse(cx + s * (headRX * 0.94), headCY + 14, 24, 34, 0, 0, Math.PI * 2);
+    ctx.ellipse(earX, earY, 24, 34, 0, 0, Math.PI * 2);
     ctx.fillStyle = o.skinHex;
     ctx.fill();
     if (cfg.lw > 0) {
@@ -683,14 +791,39 @@ function paintPHCutout(ctx, styleId, opts, state) {
       ctx.strokeStyle = cfg.ink;
       ctx.stroke();
     }
+    if (cfg.richTraits && o.earrings) {
+      ctx.beginPath();
+      ctx.arc(earX + s * 4, earY + 26, o.earrings === 'pearl' ? 10 : 8, 0, Math.PI * 2);
+      ctx.fillStyle = o.earrings === 'pearl' ? '#f8fafc' : '#fbbf24';
+      ctx.fill();
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = cfg.innerInk || cfg.ink;
+      ctx.stroke();
+    }
   }
 
-  // 7. Head Shape (distinct silhouette per style!)
+  // 7. Head Shape (distinct silhouette per style & per character faceShape!)
   function traceHeadPath() {
     ctx.beginPath();
     if (cfg.tag === 'P1') {
       ctx.ellipse(cx, headCY + 8, headRX, headRY, 0, 0, Math.PI * 2);
+    } else if (cfg.richTraits && o.faceShape === 'square_jaw') {
+      // Kuya / Tatay: stronger, slightly wider Pinoy jaw while staying iconic!
+      ctx.moveTo(cx - headRX * 0.94, headCY - headRY * 0.10);
+      ctx.bezierCurveTo(cx - headRX, headCY - headRY * 1.12, cx + headRX, headCY - headRY * 1.12, cx + headRX * 0.94, headCY - headRY * 0.10);
+      ctx.bezierCurveTo(cx + headRX * 0.95, headCY + headRY * 0.72, cx + headRX * 0.56, headCY + headRY * 0.98, cx, headCY + headRY * 1.00);
+      ctx.bezierCurveTo(cx - headRX * 0.56, headCY + headRY * 0.98, cx - headRX * 0.95, headCY + headRY * 0.72, cx - headRX * 0.94, headCY - headRY * 0.10);
+      ctx.closePath();
+    } else if (cfg.richTraits && (o.faceShape === 'chubby' || o.faceShape === 'warm_round')) {
+      // Bata / Nanay: fuller warm Pinoy cheeks!
+      const cheek = o.faceShape === 'chubby' ? 1.04 : 0.98;
+      ctx.moveTo(cx - headRX * 0.94, headCY - headRY * 0.12);
+      ctx.bezierCurveTo(cx - headRX, headCY - headRY * 1.10, cx + headRX, headCY - headRY * 1.10, cx + headRX * 0.94, headCY - headRY * 0.12);
+      ctx.bezierCurveTo(cx + headRX * cheek, headCY + headRY * 0.74, cx + headRX * 0.48, headCY + headRY * 1.01, cx, headCY + headRY * 1.01);
+      ctx.bezierCurveTo(cx - headRX * 0.48, headCY + headRY * 1.01, cx - headRX * cheek, headCY + headRY * 0.74, cx - headRX * 0.94, headCY - headRY * 0.12);
+      ctx.closePath();
     } else {
+      // Ate / default soft tapered Pinoy oval
       ctx.moveTo(cx - headRX * 0.94, headCY - headRY * 0.10);
       ctx.bezierCurveTo(cx - headRX, headCY - headRY * 1.12, cx + headRX, headCY - headRY * 1.12, cx + headRX * 0.94, headCY - headRY * 0.10);
       ctx.bezierCurveTo(cx + headRX * 0.90, headCY + headRY * 0.66, cx + headRX * 0.34, headCY + headRY * 0.96, cx, headCY + headRY * 1.0);
@@ -699,7 +832,7 @@ function paintPHCutout(ctx, styleId, opts, state) {
     }
   }
   traceHeadPath();
-  if (cfg.tag === 'P4') {
+  if (cfg.radialSkin) {
     const fg = ctx.createRadialGradient(cx - 26, headCY - 20, 20, cx, headCY + 10, headRY * 1.15);
     fg.addColorStop(0, o.skinHex);
     fg.addColorStop(1, o.skinShade);
@@ -710,20 +843,47 @@ function paintPHCutout(ctx, styleId, opts, state) {
   ctx.fill();
   ctx.save();
   ctx.clip();
-  // Warm facial shading + optional baked golden rim light (P5)
+  // Organic curved warm facial shading + curved golden rim highlight (H2 / H3 / P4 / P5)
   if (cfg.celShadow) {
-    ctx.fillStyle = 'rgba(130, 72, 42, 0.16)';
-    ctx.fillRect(cx + headRX * 0.34, headCY - headRY, headRX, headRY * 2.2);
+    if (cfg.tag.startsWith('H') || cfg.tag === 'P4') {
+      // Smooth curved crescent shadow hugging right temple/cheek/chin (zero hard vertical seam!)
+      ctx.beginPath();
+      ctx.moveTo(cx + headRX * 0.62, headCY - headRY * 1.10);
+      ctx.quadraticCurveTo(cx + headRX * 0.44, headCY + headRY * 0.35, cx - headRX * 0.25, headCY + headRY * 1.05);
+      ctx.lineTo(cx + headRX * 1.25, headCY + headRY * 1.15);
+      ctx.lineTo(cx + headRX * 1.25, headCY - headRY * 1.15);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(116, 62, 34, 0.17)';
+      ctx.fill();
+    } else {
+      ctx.fillStyle = 'rgba(130, 72, 42, 0.16)';
+      ctx.fillRect(cx + headRX * 0.34, headCY - headRY, headRX, headRY * 2.2);
+    }
   }
   if (cfg.rimLight) {
-    ctx.fillStyle = 'rgba(255, 224, 168, 0.36)';
-    ctx.fillRect(cx - headRX, headCY - headRY, 26, headRY * 2.1);
+    if (cfg.tag === 'H3') {
+      // Curved warm golden-amber bulb rim hugging left cheek & jawline for E3!
+      ctx.beginPath();
+      ctx.moveTo(cx - headRX * 0.68, headCY - headRY * 1.05);
+      ctx.quadraticCurveTo(cx - headRX * 0.72, headCY + headRY * 0.20, cx - headRX * 0.22, headCY + headRY * 1.02);
+      ctx.lineTo(cx - headRX * 1.20, headCY + headRY * 1.10);
+      ctx.lineTo(cx - headRX * 1.20, headCY - headRY * 1.10);
+      ctx.closePath();
+      ctx.fillStyle = 'rgba(255, 224, 158, 0.40)';
+      ctx.fill();
+    } else {
+      ctx.fillStyle = 'rgba(255, 224, 168, 0.36)';
+      ctx.fillRect(cx - headRX, headCY - headRY, 26, headRY * 2.1);
+    }
   }
-  // Warm Filipino cheek glow
+  // Warm Filipino cheek glow (brighter on Bata, warmer on P4/H*)
   for (const s of [-1, 1]) {
     ctx.beginPath();
-    ctx.ellipse(cx + s * (headRX * 0.54), headCY + headRY * 0.30, 30, 16, 0, 0, Math.PI * 2);
-    ctx.fillStyle = cfg.tag === 'P4' ? 'rgba(196, 86, 68, 0.30)' : 'rgba(214, 96, 82, 0.28)';
+    const blushR = (cfg.richTraits && o.ageGroup === 'child') ? 34 : 30;
+    ctx.ellipse(cx + s * (headRX * 0.54), headCY + headRY * 0.30, blushR, 16, 0, 0, Math.PI * 2);
+    ctx.fillStyle = (cfg.richTraits && o.ageGroup === 'child')
+      ? 'rgba(218, 92, 74, 0.38)'
+      : ((cfg.tag === 'P4' || cfg.tag.startsWith('H')) ? 'rgba(196, 86, 68, 0.30)' : 'rgba(214, 96, 82, 0.28)');
     ctx.fill();
   }
   ctx.restore();
@@ -739,13 +899,16 @@ function paintPHCutout(ctx, styleId, opts, state) {
   const lookX = (state.lookX || 0) * 8;
   const eyeY = headCY + headRY * 0.06;
   const eyeSep = headRX * 0.38;
+  const faceInk = cfg.innerInk || cfg.ink;
+  const faceLw = cfg.innerLw || Math.max(5.5, cfg.lw * 0.72);
+
   for (const s of [-1, 1]) {
     const ex = cx + s * eyeSep;
     if (blink > 0.7) {
       ctx.beginPath();
       ctx.arc(ex, eyeY + 6, 26, Math.PI * 1.1, Math.PI * 1.9);
-      ctx.lineWidth = Math.max(7, cfg.lw * 0.8);
-      ctx.strokeStyle = cfg.ink;
+      ctx.lineWidth = Math.max(6.5, faceLw * 1.15);
+      ctx.strokeStyle = faceInk;
       ctx.stroke();
     } else if (cfg.eyeStyle === 'cartoon_brown') {
       ctx.beginPath();
@@ -836,6 +999,107 @@ function paintPHCutout(ctx, styleId, opts, state) {
       ctx.lineWidth = 7;
       ctx.strokeStyle = cfg.ink;
       ctx.stroke();
+    } else if (cfg.eyeStyle === 'p1p4_expressive') {
+      // P1xP4 HYBRID: Rich warm almond Pinoy eyes with emotion-reactive upper/lower lids + distinct gender/age sizing!
+      const isKidEye = o.ageGroup === 'child';
+      const erx = isKidEye ? 34 : (o.gender === 'male' ? 29 : 32);
+      const ery = expr === 'shocked' ? 36 : (isKidEye ? 31 : (o.gender === 'male' ? 23 : 27));
+
+      // Sclera + clipped multi-tone warm dark-brown iris
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(ex, eyeY, erx, ery, 0, 0, Math.PI * 2);
+      ctx.fillStyle = '#fffaf2';
+      ctx.fill();
+      ctx.clip();
+
+      const irisR = expr === 'shocked' ? 13 : (isKidEye ? 22 : 19);
+      const ig = ctx.createLinearGradient(ex, eyeY - irisR, ex, eyeY + irisR);
+      ig.addColorStop(0, '#1d100a');
+      ig.addColorStop(0.58, '#452616');
+      ig.addColorStop(1, '#724228');
+      ctx.beginPath();
+      ctx.ellipse(ex + lookX, eyeY + 1, irisR, irisR * 1.08, 0, 0, Math.PI * 2);
+      ctx.fillStyle = ig;
+      ctx.fill();
+
+      // Deep espresso pupil
+      ctx.beginPath();
+      ctx.arc(ex + lookX, eyeY + 2, irisR * 0.48, 0, Math.PI * 2);
+      ctx.fillStyle = '#120a07';
+      ctx.fill();
+
+      // Warm cream main catchlight + subtle secondary sparkle
+      ctx.beginPath();
+      ctx.arc(ex + lookX - irisR * 0.34, eyeY - irisR * 0.30, expr === 'hopeful' ? 7.5 : 6.2, 0, Math.PI * 2);
+      ctx.fillStyle = '#fff8ec';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(ex + lookX + irisR * 0.30, eyeY + irisR * 0.34, 3.0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 244, 224, 0.80)';
+      ctx.fill();
+
+      // Emotion-reactive eyelid occlusion (makes expressions read INSTANTLY!)
+      if (expr === 'angry') {
+        ctx.beginPath();
+        ctx.moveTo(ex - s * (erx + 8), eyeY - ery - 10);
+        ctx.lineTo(ex + s * (erx + 8), eyeY - ery - 10);
+        ctx.lineTo(ex + s * (erx + 8), eyeY - ery * 0.55);
+        ctx.lineTo(ex - s * (erx + 8), eyeY - ery * 0.05);
+        ctx.closePath();
+        ctx.fillStyle = o.skinHex;
+        ctx.fill();
+      } else if (expr === 'heartbroken' || expr === 'sad') {
+        ctx.beginPath();
+        ctx.moveTo(ex - s * (erx + 8), eyeY - ery - 10);
+        ctx.lineTo(ex + s * (erx + 8), eyeY - ery - 10);
+        ctx.lineTo(ex + s * (erx + 8), eyeY - ery * 0.12);
+        ctx.lineTo(ex - s * (erx + 8), eyeY - ery * 0.62);
+        ctx.closePath();
+        ctx.fillStyle = o.skinHex;
+        ctx.fill();
+      } else if (expr === 'happy') {
+        // Gentle joyful lower-cheek push!
+        ctx.beginPath();
+        ctx.ellipse(ex, eyeY + ery + 12, erx * 1.15, ery * 0.58, 0, 0, Math.PI * 2);
+        ctx.fillStyle = o.skinHex;
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Crisp upper lash/lid contour (angled dynamically per emotion!)
+      ctx.beginPath();
+      if (expr === 'angry') {
+        ctx.moveTo(ex - s * (erx + 2), eyeY - ery * 0.04);
+        ctx.lineTo(ex + s * (erx + 4), eyeY - ery * 0.58);
+      } else if (expr === 'heartbroken' || expr === 'sad') {
+        ctx.moveTo(ex - s * (erx + 2), eyeY - ery * 0.60);
+        ctx.quadraticCurveTo(ex, eyeY - ery * 0.58, ex + s * (erx + 4), eyeY - ery * 0.10);
+      } else {
+        ctx.moveTo(ex - s * (erx + 2), eyeY - ery * 0.18);
+        ctx.quadraticCurveTo(ex, eyeY - ery * 1.16, ex + s * (erx + 5), eyeY - ery * 0.22);
+      }
+      ctx.lineWidth = Math.max(6.5, faceLw * 1.25);
+      ctx.strokeStyle = faceInk;
+      ctx.stroke();
+
+      // Subtle feminine outer lash flick (distinguishes Ate/Nanay/Bata cleanly from Kuya/Tatay!)
+      if (o.gender === 'female' && expr !== 'angry') {
+        ctx.beginPath();
+        ctx.moveTo(ex + s * (erx + 1), eyeY - ery * 0.28);
+        ctx.lineTo(ex + s * (erx + 11), eyeY - ery * 0.48);
+        ctx.lineWidth = Math.max(4.5, faceLw * 0.85);
+        ctx.strokeStyle = faceInk;
+        ctx.stroke();
+      }
+
+      // Soft warm Pinoy double-eyelid crease above eye
+      ctx.beginPath();
+      ctx.moveTo(ex - s * (erx * 0.55), eyeY - ery - 7);
+      ctx.quadraticCurveTo(ex, eyeY - ery - 14, ex + s * (erx * 0.55), eyeY - ery - 6);
+      ctx.lineWidth = 2.8;
+      ctx.strokeStyle = 'rgba(116, 68, 42, 0.52)';
+      ctx.stroke();
     } else {
       // P5: Bold modern graphic expressive almond eyes
       ctx.beginPath();
@@ -858,47 +1122,135 @@ function paintPHCutout(ctx, styleId, opts, state) {
       ctx.stroke();
     }
 
-    // Fuller Natural Filipino Eyebrows (inner = ex - s*24, outer = ex + s*28)
-    const by = eyeY - (cfg.tag === 'P3' ? 36 : 52);
-    const bw = cfg.tag === 'P3' ? 24 : 28;
+    // Fuller Natural Filipino Eyebrows (inner = ex - s*bw, outer = ex + s*bw)
+    const by = eyeY - (cfg.tag === 'P3' ? 36 : (expr === 'shocked' ? 60 : 50));
+    const bw = cfg.tag === 'P3' ? 24 : 29;
     ctx.beginPath();
     if (expr === 'angry') {
-      ctx.moveTo(ex - s * bw, by + 11);
-      ctx.lineTo(ex + s * (bw + 3), by - 11);
+      ctx.moveTo(ex - s * bw, by + 13);
+      ctx.lineTo(ex + s * (bw + 4), by - 12);
     } else if (expr === 'sad' || expr === 'heartbroken') {
-      ctx.moveTo(ex - s * bw, by - 10);
-      ctx.lineTo(ex + s * (bw + 2), by + 11);
+      ctx.moveTo(ex - s * bw, by - 12);
+      ctx.lineTo(ex + s * (bw + 3), by + 12);
+    } else if (expr === 'worried') {
+      ctx.moveTo(ex - s * bw, by - 8);
+      ctx.quadraticCurveTo(ex, by - 4, ex + s * (bw + 2), by + 8);
+    } else if (expr === 'hopeful') {
+      ctx.moveTo(ex - bw, by - 2);
+      ctx.quadraticCurveTo(ex, by - 14, ex + bw, by + 2);
+    } else if (expr === 'shocked') {
+      ctx.moveTo(ex - bw, by + 2);
+      ctx.quadraticCurveTo(ex, by - 18, ex + bw, by + 2);
     } else {
       ctx.moveTo(ex - bw, by + 3);
       ctx.quadraticCurveTo(ex, by - 9, ex + bw, by + 3);
     }
-    ctx.lineWidth = o.gender === 'male' ? 12 : (cfg.tag === 'P3' ? 7 : 9.5);
+    ctx.lineWidth = o.gender === 'male' ? 12.5 : (cfg.tag === 'P3' ? 7 : 9.5);
     ctx.strokeStyle = o.hairHex;
     ctx.stroke();
 
-    // Glistening tear waterline on heartbroken
+    // Glistening tear waterline + shimmering falling tear on heartbroken!
     if (expr === 'heartbroken') {
       ctx.beginPath();
-      ctx.ellipse(ex, eyeY + (cfg.tag === 'P3' ? 16 : 26), 20, 6, 0, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(186, 230, 253, 0.88)';
+      ctx.ellipse(ex, eyeY + (cfg.tag === 'P3' ? 16 : 24), 21, 6.5, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(186, 230, 253, 0.90)';
       ctx.fill();
+      if (cfg.eyeStyle === 'p1p4_expressive' && s === 1) {
+        const tx = ex + 14;
+        const ty = eyeY + 46;
+        ctx.beginPath();
+        ctx.moveTo(tx, ty - 14);
+        ctx.quadraticCurveTo(tx + 9, ty + 2, tx, ty + 10);
+        ctx.quadraticCurveTo(tx - 9, ty + 2, tx, ty - 14);
+        ctx.closePath();
+        ctx.fillStyle = 'rgba(196, 238, 255, 0.90)';
+        ctx.fill();
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = 'rgba(96, 165, 250, 0.65)';
+        ctx.stroke();
+      }
     }
   }
 
-  // 9. Authentic Soft Filipino Nose + Zero-Tongue Mouth
+  // Subtle nose-bridge furrow crease on angry/worried for P1xP4 expressiveness
+  if (cfg.eyeStyle === 'p1p4_expressive' && (expr === 'angry' || expr === 'worried')) {
+    ctx.beginPath();
+    ctx.moveTo(cx - 7, eyeY - 38);
+    ctx.lineTo(cx - 5, eyeY - 22);
+    ctx.moveTo(cx + 7, eyeY - 38);
+    ctx.lineTo(cx + 5, eyeY - 22);
+    ctx.lineWidth = 3.5;
+    ctx.strokeStyle = 'rgba(110, 62, 38, 0.65)';
+    ctx.stroke();
+  }
+
+  // Nanay/Tatay gentle smile/laugh lines for authentic age distinction
+  if (cfg.richTraits && o.ageLines) {
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * 46, eyeY + 54);
+      ctx.quadraticCurveTo(cx + s * 58, eyeY + 78, cx + s * 48, eyeY + 102);
+      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = 'rgba(124, 72, 46, 0.42)';
+      ctx.stroke();
+    }
+  }
+
+  // 9. Authentic Soft Filipino Nose + Zero-Tongue Mouth (+ optional Tatay mustache)
   const noseScale = cfg.tag === 'P3' ? 0.88 : 1.0;
-  drawPHNose(ctx, cx, eyeY + (cfg.tag === 'P3' ? 32 : 42), noseScale, cfg.noseStyle, cfg.ink);
+  drawPHNose(ctx, cx, eyeY + (cfg.tag === 'P3' ? 32 : 42), noseScale, cfg.noseStyle, faceInk);
+
+  if (cfg.richTraits && o.mustache) {
+    // Warm classic Pinoy Tatay mustache
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(cx, eyeY + 68);
+    ctx.quadraticCurveTo(cx - 24, eyeY + 62, cx - 44, eyeY + 80);
+    ctx.quadraticCurveTo(cx - 18, eyeY + 82, cx, eyeY + 76);
+    ctx.quadraticCurveTo(cx + 18, eyeY + 82, cx + 44, eyeY + 80);
+    ctx.quadraticCurveTo(cx + 24, eyeY + 62, cx, eyeY + 68);
+    ctx.closePath();
+    ctx.fillStyle = o.hairHex;
+    ctx.fill();
+    ctx.restore();
+  }
+
   drawPHMouth(
     ctx,
     cx,
-    eyeY + (cfg.tag === 'P3' ? 76 : 90),
+    eyeY + (cfg.tag === 'P3' ? 76 : (o.mustache ? 96 : 90)),
     cfg.tag === 'P3' ? 0.80 : 0.96,
     expr,
     state.talk || 0,
-    cfg.ink,
-    Math.max(5.5, cfg.lw * 0.72),
+    faceInk,
+    faceLw,
     cfg.softLips,
   );
+
+  // Nanay delicate warm gold/espresso reading glasses (distinct silhouette!)
+  if (cfg.richTraits && o.glasses) {
+    ctx.save();
+    ctx.strokeStyle = '#5c3a28';
+    ctx.lineWidth = 5.5;
+    for (const s of [-1, 1]) {
+      const gx = cx + s * eyeSep;
+      ctx.beginPath();
+      ctx.ellipse(gx, eyeY + 3, 44, 34, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(255, 252, 240, 0.14)';
+      ctx.fill();
+      ctx.stroke();
+    }
+    // Nose bridge + temple arms
+    ctx.beginPath();
+    ctx.moveTo(cx - eyeSep + 44, eyeY + 1);
+    ctx.quadraticCurveTo(cx, eyeY - 6, cx + eyeSep - 44, eyeY + 1);
+    ctx.moveTo(cx - eyeSep - 44, eyeY);
+    ctx.lineTo(cx - headRX * 0.94, eyeY - 4);
+    ctx.moveTo(cx + eyeSep + 44, eyeY);
+    ctx.lineTo(cx + headRX * 0.94, eyeY - 4);
+    ctx.stroke();
+    ctx.restore();
+  }
 
   // 10. Front Hair Crown, Curtain Bangs & Wispy Strands
   drawPHFrontHair(ctx, cx, headCY, headRX, headRY, o.hairStyle, o.hairHex, cfg.ink, cfg.lw, cfg.tag);
