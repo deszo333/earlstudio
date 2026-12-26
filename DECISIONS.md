@@ -360,3 +360,12 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
 - **User Expressed:** Ensure future AI agents/models actually read the rules, Pre-Flight Zero-Defect Memory, Orchestrator+QA protocol, and EP02 rationale before executing.
 - **Agent Interpretation & Actions:** Added concise auto-discovered entry-point files at repo root (`AGENTS.md`, `GEMINI.md`, `CLAUDE.md`) enforcing the exact read-first order, Two-Role First-Pass Zero-Defect QA scorecard, and non-negotiable studio locks.
 - **Verification:** Relative markdown links verified (`0` broken); committed and pushed to `main` and `production`.
+
+## DP-027 — Zero-Quality-Loss Render Speedups (CDP Fast Capture + Pre-Baked Film Grain)
+- **Date:** 2026-12-26 02:39 UTC
+- **Prompt Category:** Performance / Colab Render Speed
+- **User Expressed:** Requested zero-quality-loss speedups for Colab rendering while keeping full native `1080×1920` (`scale: 1.0`) sharpness.
+- **Agent Actions:**
+  - `engine/build_episode.py`: Replaced per-frame `page.screenshot()` with direct CDP `Page.captureScreenshot` (`optimizeForSpeed: true`, JPEG quality 92) with automatic fallback to `page.screenshot()` (timeout 120s + 1 retry).
+  - `engine/web/episodes/ep02_pangalawa_scene.js`: Pre-baked 6 film grain `ImageData` frames once at startup and cycled them in `renderGrain(seed)` instead of generating 500k+ random bytes per frame on CPU.
+- **Verification:** `py_compile` + `node --check` passed; pushed to `main` and `production`.

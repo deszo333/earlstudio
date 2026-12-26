@@ -277,14 +277,25 @@ def _render_chunk(
         page.goto(f"http://127.0.0.1:{port}/{stage_html}", wait_until="networkidle")
         page.evaluate("async ([e, t]) => await window.loadEpisodeData(e, t)", [ep_url, tm_url])
 
+        # Fast zero-quality-loss capture via CDP (skips Playwright font/compositor waits per frame!)
+        cdp = page.context.new_cdp_session(page)
+        import base64
         total = end_f - start_f
         for i, fi in enumerate(range(start_f, end_f)):
             page.evaluate("(t) => window.setFrame(t)", fi / fps)
             try:
-                shot = page.screenshot(type="jpeg", quality=92, timeout=120000)
-            except Exception as _ss_err:
-                worker_errors.append(f"[W{worker_id}] screenshot retry on frame {fi}: {_ss_err}")
-                shot = page.screenshot(type="jpeg", quality=92, timeout=120000)
+                res = cdp.send(
+                    "Page.captureScreenshot",
+                    {"format": "jpeg", "quality": 92, "optimizeForSpeed": True},
+                )
+                shot = base64.b64decode(res["data"])
+            except Exception as _cdp_err:
+                worker_errors.append(f"[W{worker_id}] CDP fallback on frame {fi}: {_cdp_err}")
+                try:
+                    shot = page.screenshot(type="jpeg", quality=92, timeout=120000)
+                except Exception as _ss_err:
+                    worker_errors.append(f"[W{worker_id}] screenshot retry on frame {fi}: {_ss_err}")
+                    shot = page.screenshot(type="jpeg", quality=92, timeout=120000)
             proc.stdin.write(shot)
             if i % 40 == 0 or i == total - 1:
                 print(f"[W{worker_id}] {i+1}/{total} frames", flush=True)
