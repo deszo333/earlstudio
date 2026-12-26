@@ -1,8 +1,8 @@
 {
-  "job_id": "ep02-pangalawa-pero-panganay-elevenlabs",
+  "job_id": "stress-test-3d-spatial-v1",
   "branch": "production",
   "mode": "episode",
-  "target": "stories/ep02-pangalawa-pero-panganay",
+  "target": "stories/stress-test-3d-spatial",
   "quality": {
     "width": 1080,
     "height": 1920,
@@ -10,10 +10,10 @@
     "workers": "auto",
     "scale": 0.6667
   },
-  "voice_provider": "elevenlabs_trisha_female",
+  "voice_provider": "silent_stress_test",
   "subtitle_style": "earl_bold_gold_pop",
-  "output_drive_dir": "EarlStudio/outputs/ep02-pangalawa-pero-panganay",
+  "output_drive_dir": "EarlStudio/outputs/stress-test-3d-spatial",
   "push_back_to_github": true,
-  "release_tag": "run-ep02-v1",
-  "notes": "EP02 ('Pangalawa Pero Panganay') with user ElevenLabs female VO (Trisha, 103.27s incl. 3.6s Final Card) + 33 shots (avg 3.13s, max 3.96s, 16 unique actions, 0% generic poses, 0 treadmills) + 6 bespoke PBR living sets + smooth emotion fades + light sweeps/steam/clocks + 31 calm CC0 audio cues (29 CC0 + 2 fallback, unbroken piano, morning birds, -14 LUFS) + 33/33 Env & Craft QA PASS."
+  "release_tag": "run-stress-test-3d-v1",
+  "notes": "8s complex 3D spatial & physics stress test (5 r6_v4 actors: dance, jump, kick bouncing red box via evalKickArc(), tear-apart box splitting into 2 tumbling halves, safe hug with 0.95m separation & minCenterDist=0.85m, grounded tabletop props) verified by spatial_guard.js + qa_env_audit.py (PASS 3/3, 0 err, 0 warn)."
 }
