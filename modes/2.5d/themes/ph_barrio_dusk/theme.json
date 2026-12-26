@@ -1,0 +1,39 @@
+{
+  "id": "ph_barrio_dusk",
+  "label": "PH Rural Barrio / Province Dusk",
+  "version": "1.0.0",
+  "style_environment": "E3_cinematic_mood_25d",
+  "style_people": "H1_p1p4_bold",
+  "lighting_default": "dusk_amber_indigo",
+  "supported_lighting_presets": [
+    "sunny_morning",
+    "golden_afternoon",
+    "dusk_amber_indigo",
+    "moonlit_night"
+  ],
+  "palette": {
+    "wall": "#b69872",
+    "wainscot": "#8c8376",
+    "trim": "#5a3c24",
+    "roof": "#6a5136",
+    "porch": "#78573b",
+    "wood": "#5e3e24",
+    "shutter": "#6c4a2b",
+    "bamboo": "#9e8b58",
+    "road": "#7c654d",
+    "lawn": "#4b6b33"
+  },
+  "scale": {
+    "porchHeight": 0.24,
+    "fenceMaxHeight": 1.32,
+    "doorWidth": 1.18,
+    "doorHeight": 2.58
+  },
+  "modules": {
+    "textures": "textures.js",
+    "architecture": "architecture.js",
+    "props": "props.js",
+    "audio_map": "audio_map.json"
+  },
+  "audio_map": "audio_map.json"
+}

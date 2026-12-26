@@ -1,0 +1,21 @@
+{
+  "_comment": "Verified CC0 audio refs for ph_barrio_dusk — strictly referencing assets/audio/cue_map.json.",
+  "theme_id": "ph_barrio_dusk",
+  "music": {
+    "eerie_dusk": { "cue": "horror_drone", "file": "assets/audio/music/horror_ambient/ambient_horror_track01.ogg" },
+    "suspense": { "cue": "suspense_dark", "file": "assets/audio/music/suspense_darkest_hour/darkest_20hour_0.mp3" },
+    "melancholy": { "cue": "contemplation", "file": "assets/audio/music/sad_contemplation/contemplation.mp3" },
+    "music_box": { "cue": "music_box", "file": "assets/audio/music/sad_music_box/musicbox3_sad_tune.ogg" }
+  },
+  "ambience": {
+    "barrio_night": { "cue": "street_night", "file": "assets/audio/ambience/crickets_night/crickets_1.mp3" },
+    "dark_province": { "cue": "dark_town", "file": "assets/audio/ambience/dark_ambiences/ambience_1.ogg" },
+    "morning_birds": { "cue": "morning_birds", "file": "assets/audio/ambience/morning/amb_morning_0.ogg" }
+  },
+  "sfx": {
+    "door_creak": { "cue": "door_creak", "file": "assets/audio/sfx/creaky_door/creaky_door_hinge.wav" },
+    "footstep_wood": { "cue": "footstep_wood", "file": "assets/audio/sfx/footsteps/01_footstep_0.ogg" },
+    "heartbeat": { "cue": "heartbeat", "file": "assets/audio/sfx/heartbeat/232481_rwheart_wav.ogg" },
+    "shock": { "cue": "shock_stinger", "file": "assets/audio/sfx/sting_dramatic_hit/578351_dissonant_piano_sting_2.ogg" }
+  }
+}

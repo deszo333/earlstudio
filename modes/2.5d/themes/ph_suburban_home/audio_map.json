@@ -1,0 +1,22 @@
+{
+  "_comment": "Verified CC0 audio refs for ph_suburban_home — strictly referencing assets/audio/cue_map.json.",
+  "theme_id": "ph_suburban_home",
+  "music": {
+    "warm_memory": { "cue": "warm_hope", "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg" },
+    "melancholy": { "cue": "contemplation", "file": "assets/audio/music/sad_contemplation/contemplation.mp3" },
+    "chill_day": { "cue": "chill", "file": "assets/audio/music/chill_loopable/a_chill_fever_0.mp3" },
+    "eerie_dusk": { "cue": "suspense_dark", "file": "assets/audio/music/suspense_darkest_hour/darkest_20hour_0.mp3" }
+  },
+  "ambience": {
+    "morning": { "cue": "morning_birds", "file": "assets/audio/ambience/morning/amb_morning_0.ogg" },
+    "dusk_porch": { "cue": "house_porch", "file": "assets/audio/ambience/crickets_night/crickets_1.mp3" },
+    "night_street": { "cue": "street_night", "file": "assets/audio/ambience/crickets_night/crickets_1.mp3" }
+  },
+  "sfx": {
+    "door_open": { "cue": "door_open", "file": "assets/audio/sfx/wood_metal_foley/door_open_01.ogg" },
+    "door_creak": { "cue": "door_creak", "file": "assets/audio/sfx/creaky_door/creaky_door_hinge.wav" },
+    "door_latch": { "cue": "door_latch", "file": "assets/audio/sfx/wood_metal_foley/lock_open_01.ogg" },
+    "footstep_concrete": { "cue": "footstep_pavement", "file": "assets/audio/sfx/footsteps/01_footstep_0.ogg" },
+    "shock": { "cue": "shock_stinger", "file": "assets/audio/sfx/sting_dramatic_hit/578351_dissonant_piano_sting_2.ogg" }
+  }
+}
