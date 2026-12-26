@@ -103,7 +103,11 @@ Before writing **any** scene code, set file, prop texture, or `episode.json` for
   1. Never allow hardcoded `solidCollisions: []` or `propFloating: []` in any 2.5D scene — `qa_env_audit.py` must flag scenes that lack real registered solids (`solidGuardActive: true`).
   2. Wire a real `2.5D` `spatial_guard` (`Box3` solids for every table, counter, fence, box stack, wall, chair, pot row, door, plus `attachToHand()` helper for held props like watering cans — never world-space floating coordinates!).
   3. Run `resolveActorCollisions()` / Z-plane clearance (`|z_actor - z_solid_edge| >= 0.25m`) every frame before rendering.
-- **Rule Location:** Pending implementation in `modes/2.5d/engine/web/core/spatial_guard_25d.js` + `engine/qa_env_audit.py`.
+- **Rule Location:** **IMPLEMENTED (`upgrade/25d-engine-v2`):**
+  - `modes/2.5d/engine/web/core/spatial_guard_25d.js` (`a35b9de`, `b1a0e07`): real slab-vs-`Box3` collision, Z-plane clearance `>= 0.25m`, `attachToActorHand()`, `placeOnTop()`, `resolveActorCollisions()`, `checkHairGenderSanity()`, and exact `SphereGeometry` grounding.
+  - `engine/qa_env_audit.py` (`a35b9de`, `b1a0e07`): hard anti-stub gates (`STUB_SPATIAL_GUARD`, `NO_REGISTERED_SOLIDS`, `HAIR_GENDER_MISMATCH`, `PLACEHOLDER_PORTRAIT_PROP`) + `QA-007` explicit `start`/`end` shot-window timing fix (mirrored in `engine/build_episode.py`).
+  - `modes/2.5d/engine/web/episodes/ep02_mang_brian_pt1_{sets,scene}.js` & `episode.json` (`b1a0e07`): real solids registered on all 5 sets, `waterGrp` locked to Brian's hand (`S03`), subtle matte asphalt (`S04`), table apron/shelf (`S05`), Dad clear of counter (`S10`). Verified via live collision-injection FAIL test + clean `PASS 14/14`.
+  - `modes/2.5d/stories/stress-test-25d/` (`a378742`): reusable 6-shot regression suite (`PASS 6/6, errors=0, warnings=0`).
 
 ---
 

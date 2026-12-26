@@ -511,3 +511,11 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
 
 ## DP-040 — 2.5D EP02 Part 1 "Si Mang Brian" Built, Audited & Queued (`2026-12-26`, see `DP25-006`)
 - Full Part 1 (`44.196s`, 14 shots, 5 E3 sets) built with new reusable `drawLocked25DPortrait()` (kills `F-001` permanently). Role 2 QA caught real defects (`F-006`, `F-007`), all fixed and logged in `FAILURE_LEDGER.md` (`5 -> 7`). Re-verified `qa_env_audit` **PASS (14/14, 0 err, 0 warn)**, `qa_audio_audit` **PASS**, `manifest.json` queued for Colab 24fps MP4 render.
+
+## DP-041 — 2.5D Engine v2 Deep-Upgrade Sprint (`2026-12-26`, see `DP25-007`)
+- Implemented studio-wide reusable 2.5D upgrades without altering locked `H1_p1p4_bold` × `E3_cinematic_mood_25d` style or touching `3D r6_v4` / `assets/subtitles/styles.json`:
+  - `1027c59`: Articulated `H1` hands, proportional 2-seg elbow/knee IK, deterministic secondary motion, `PH_HAIR_CATALOG` (12 gender-validated styles), new PH outfits, `getHandWorldPos()`.
+  - `a35b9de`: `spatial_guard_25d.js` (slab-vs-`Box3`, Z-clearance `>= 0.25m`, `attachToActorHand()`, `resolveActorCollisions()`), anti-stub gates in `engine/qa_env_audit.py`, and `QA-007` shot-window timing fix in `qa_env_audit.py` + `build_episode.py`.
+  - `aa9926f`: Reusable `env_25d_helpers.js`, `props_25d_kit.js`, and `camera_25d.js`.
+  - `b1a0e07`: Upgraded `ep02_mang_brian_pt1` proving ground (`F-008` fixed; `PASS 14/14, 0 err, 0 warn` + live collision injection caught).
+  - `a378742`: Added `modes/2.5d/stories/stress-test-25d/` (`PASS 6/6, 0 err, 0 warn` + 6/6 adversarial negative gates + visual inspection).

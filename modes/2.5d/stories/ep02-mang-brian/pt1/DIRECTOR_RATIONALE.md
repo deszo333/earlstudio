@@ -30,7 +30,7 @@
 | `dad` | Narrator (Filipino father, late 30s) | `barbers_part` (`#181312`), `square_jaw`, clean-shaven | `office_polo` (`#4f6d8a` slate blue), dark slacks (`#1f2937`) | `2.86` |
 | `brian` | Mang Brian (older neighbor, late 50s) | `tatay_short` silver-gray (`#6b7280`), `warm_round`, wire-rim `glasses`, `mustache`, `ageLines` | `pambahay_tee` muted sage (`#6b7c65`), brown slacks (`#3f362d`) | `2.74` |
 | `paul` | Neighbor Paul (cautious, 40s) | `barbers_part` (`#231b19`), `square_jaw`, `ageLines`, darker skin (`#bc7f54`) | `street_hoodie` rust-maroon (`#7c3f34`), dark pants (`#1e293b`) | `2.82` |
-| `boy` | Son (lively 7yo) | `bata_bangs` (`#1b1413`), `chubby` | `sando_shorts` cobalt blue (`#2563eb`), dark shorts | `1.98` |
+| `boy` | Son (lively 7yo) | `barbers_part` (`#1b1413`), `chubby` (fixed from `bata_bangs` pigtails per `F-007`) | `sando_shorts` cobalt blue (`#2563eb`), dark shorts | `1.98` |
 | `girl` | Daughter (quiet 9yo — foreshadowing!) | `long_wavy` (`#1b1413`), `soft_oval`, feminine lashes | `floral_daster` dusty rose (`#d9778b`) | `2.04` |
 
 ### Every Visible Prop Across All 5 E3 Sets
@@ -42,9 +42,9 @@
 | `sunny_street` | **Framed family portrait leaning on open porch box** | **REAL `drawLocked25DPortrait()` compositing `dad` + `boy` + `girl` cutouts inside walnut frame & glass glint!** | Subtle sun sheen drift |
 | `sunny_street` | Lawn grass, asphalt street, curb, concrete walkway, bougainvillea shrubs, palm/tree branch FG | Multi-octave organic grass PBR, `makeAsphaltMat`, concrete PBR, leaf cluster PBR | Swaying foreground branch, shrubs, gliding birds, drifting clouds, sunlit pollen motes |
 | `brian_lawn` | Brian's older house facade, porch steps & wood railing, plaque `"26"`, side window w/ lace **curtains** | Muted sage stucco PBR, weathered wood PBR, lace curtain CanvasPBR (foreshadows Part 2!) | Curtain gentle drift |
-| `brian_lawn` | Garden hose coil + **metal watering can / nozzle spray** | Matte green rubber hose PBR, galvanized metal can PBR | Live animated arcing water droplets + shimmer mist |
+| `brian_lawn` | Garden hose coil + **galvanized watering can w/ brass rose** (attached to Brian's right hand via `spatialGuard.attachToActorHand`) | Matte green rubber hose PBR, `buildWateringCan` metal PBR w/ drops parented inside `waterGrp` | Live animated arcing water droplets tracking hand-attached can (`F-007`, `F-008`) |
 | `brian_lawn` | Terracotta flowerpots w/ marigolds & gumamela | Terracotta PBR, dark soil PBR, leaf & flower petal textures | Gentle breeze sway on stems |
-| `brian_lawn` | Porch wood table w/ woven runner + **wrapped gift box** | Woodgrain PBR, woven mat PBR, pastel-mint patterned gift wrap + red crossed ribbon + bow + handwritten tag `"Para sa'yo :)"` | Soft glint pulse on ribbon + subtle warm lamp halation |
+| `brian_lawn` | Porch wood table w/ **wooden apron + lower shelf**, woven runner + **wrapped gift box** | Woodgrain PBR, woven mat PBR, mint patterned gift wrap + red crossed ribbon + bow + handwritten tag `"Para sa'yo :)"` | Soft tag sway; apron/shelf hides awkward leg gap (`F-008`) |
 | `brian_lawn` | Boy's red/cream rubber ball on lawn + mailbox `"26"` | Striped rubber PBR ball, painted metal mailbox PBR | Ball slight roll/settle in S05 |
 | `paul_fence` | Low concrete-and-picket dividing fence w/ cap rail & ivy | Stucco footing PBR, weathered vertical wood slats w/ gaps, leaf ivy PBR | Swaying ivy leaves |
 | `paul_fence` | Paul's house behind fence + warm lit window w/ curtains + plaque `"22"` | Cream stucco PBR, tile roof, glowing curtain CanvasPBR | Subtle warm interior lamp flicker |
@@ -54,7 +54,7 @@
 | `kitchen_window` | Multi-pane wooden window w/ sill, mullions & parted curtains looking out to glowing twilight backyard & fence | Wood PBR, floral curtain PBR, glass pane sheen, real exterior backyard visible behind glass! | Curtains gently shifting |
 | `kitchen_window` | **Wall-mounted framed family portrait** | **REAL `drawLocked25DPortrait()` compositing `dad` + `boy` + `girl` cutouts inside walnut frame!** | Caught in subtle warm bulb halation |
 | `kitchen_window` | **Working analog wall clock** + kitchen counter edge w/ steaming mug | `buildStoryClock`, `makeWoodMat`, ceramic mug + `buildSteamSystem` | Live clock hands ticking + rising steam + dust motes |
-| `backyard_fence` | Tall weathered wooden plank fence (`y=0..2.15`) w/ horizontal rails, posts, nail heads | Vertical cedar/pine woodgrain PBR + subtle knothole shadow detail | Overhead tree branch dappled shadow sway |
+| `backyard_fence` | Sightline-safe weathered wooden plank fence (`y=0..1.40`) w/ horizontal rails & posts (`F-006`) | Vertical cedar/pine woodgrain PBR + subtle knothole shadow detail | Overhead tree branch dappled shadow sway |
 | `backyard_fence` | Twilight backyard lawn, dark neighboring house gable behind Brian, glowing distant streetlamp | Organic dusk grass PBR, dark siding PBR, warm rim light cone | Swaying tall grass blades, drifting fireflies/motes, swaying overhead branch |
 | `backyard_fence` | Small wrapped paper gift bag resting near fence post | Kraft paper PBR w/ twisted twine handles & red tag | Subtle wind sway on tag |
 

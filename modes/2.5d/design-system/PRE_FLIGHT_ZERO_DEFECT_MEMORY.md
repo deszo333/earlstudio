@@ -60,3 +60,18 @@
 - **Parent FX inside toggleable prop groups:** Water droplets, sparks, or glow particles tied to a prop (e.g., watering can) MUST be children of that prop's toggleable group (`dropsGrp.visible = Boolean(sh.showWatering)`), never orphaned directly on the set root.
 - **Curtain vs mullion z-gap:** Keep window curtains `>= 0.02m` in front of mullion front faces (`z = +0.062` when `mh` half-depth is `+0.04`) to eliminate horizontal z-fighting stipple.
 - **9:16 portrait framing & fence height:** Keep hero two-shots within `x ∈ [-0.75, +0.75]` (`z >= 4.6`), hero wall props (clock/photo) within `|x| <= 1.15m`, and fences `<= 1.40m` tall whenever faces/upper bodies read behind them.
+
+## 10. 2.5D Engine v2 Reusable Systems & Anti-Stub QA (`F-008`, `DP25-007`)
+- **Mandatory real 2.5D Spatial Guard (`modes/2.5d/engine/web/core/spatial_guard_25d.js`):**
+  - Never hardcode `solidCollisions: []` or `propFloating: []`! Every 2.5D scene MUST call `createSpatialGuard25D()`, register every solid table/counter/fence/box/wall/pot/ball (`registerSolid`), and return `spatialGuard.auditScene(actors, camera, sh.set, { t })` from `window.__qaInspectScene(t)`.
+  - `engine/qa_env_audit.py` now enforces hard anti-stub gates for all 2.5D scenes: `STUB_SPATIAL_GUARD` (`solidGuardActive !== true`), `NO_REGISTERED_SOLIDS` (`registeredSolidsCount <= 0`), `HAIR_GENDER_MISMATCH`, and `PLACEHOLDER_PORTRAIT_PROP` (`usesLockedCutout === false`).
+- **World-Space Hand-Attached Props (`attachToActorHand`):**
+  - Never float held props (watering cans, mugs, letters, phones, umbrellas, flashlights, gift bags) at hardcoded world coords. Use `spatialGuard.attachToActorHand(actor, 'left'|'right', prop, offset, rotOffset)` backed by `actor.userData.getHandWorldPos()` (handles `flipX` negative scale and nested `prop.parent` automatically).
+- **Articulated Hands, Proportional 2-Seg IK & Secondary Motion (`cutout_people_v2_ph.js`):**
+  - Use explicit hand shapes (`relaxed`, `open`, `point`, `wave`, `grip`, `fist`, `cover_face`) and reusable poses (`sit`, `lean`, `peek`, `hold_prop`, `hand_off`, `pickup`, plus existing poses). Always derive 2-seg IK lengths from actual joint spans (`hip -> ankle` / `shoulder -> wrist`) with canvas Y-down perp sign so legs never X-cross or bow.
+  - Validate every character's `hairStyle` against `PH_HAIR_CATALOG` (12 styles with explicit `female`/`male`/`unisex` metadata).
+- **Reusable Set, Prop & Camera Kits:**
+  - `modes/2.5d/engine/web/core/env_25d_helpers.js`: `makeCanvasPBR`, `makeSubtleAsphaltMat` (no garish yellow road stripes!), `SKY_PRESETS`, `buildSkyBackdrop`, `applyE3LightingPreset`, `buildPracticalBulb`, `buildWindowLightShaft`, `setup25DSet`.
+  - `modes/2.5d/engine/web/core/props_25d_kit.js`: `buildFramedPortrait` (`drawLocked25DPortrait`), `buildDetailedWindow` (guaranteed `curtainZ >= mullionFrontZ + 0.025`), `buildSwingDoor`, `buildTable` (with apron + `surfaceY`), `buildChair`, `buildFence` (`sightlineSafe` clamp `<= 1.40m`), `buildWateringCan` (drops parented inside!), `buildSteamingMug`, `buildWrappedGift`, `buildMovingBox`, `buildMailbox`, `buildReadableProp`.
+  - `modes/2.5d/engine/web/core/camera_25d.js`: `frameActorsSafe`, `checkHeadClearance`, `applyCameraMotion` (`maxYaw <= 28deg`, impact punch `<= 0.35s`).
+- **Regression Suite:** Run `python engine/qa_env_audit.py --episode modes/2.5d/stories/stress-test-25d` after any core 2.5D engine edit.

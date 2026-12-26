@@ -36,7 +36,8 @@ Every episode / Part (`pt1`, `pt2`, `pt3`) **MUST** contain a complete `DIRECTOR
 5. **Zero Solid Colors & Living World:** Procedural/painted textures on every wall, road, floor, fence, ceiling, and prop + visible `updateAmbient(t, rawU)` motion every shot.
 6. **Pacing, Acting & Captions:** `<= 5.5s` shot cap, real walking locomotion (zero treadmills), expressive limbs/faces (no frozen mannequins), zero literal thought bubbles, zero idle camera shake, `<= 14`-char `earl_bold_gold_pop` captions clear of mouths/props.
 7. **Relaxed CC0 Audio:** `qa_audio_audit.py` **PASS** (`-14 LUFS`, `TP <= -1.2 dBTP`, `<= 1.5 cues/sec`, `license_verified: true`).
-8. **Zero Neglected Props & Real-Character Photos:** Every framed photo, screen, poster, ID, or mirror depicting a person renders actual locked character cutout detail (no blank frames, no crude oval/rect stand-ins), every secondary prop is textured & detailed, and zero shots are skipped or rushed because of story length (Parts 1–3 built independently at full Grade A).
+8. **Zero Neglected Props & Real-Character Photos:** Every framed photo, screen, poster, ID, or mirror depicting a person renders actual locked character cutout detail (`drawLocked25DPortrait` / `buildFramedPortrait`, `portraitProp.usesLockedCutout === true` — zero `PLACEHOLDER_PORTRAIT_PROP`), every secondary prop is textured & detailed, and zero shots are skipped or rushed because of story length (Parts 1–3 built independently at full Grade A).
+9. **Anti-Stub 2.5D Spatial Guard & Hair/Gender Sanity (`F-008`, `F-007`):** `window.__qaInspectScene(t)` **MUST** return `spatialAudit.solidGuardActive === true` and `registeredSolidsCount > 0` via `spatial_guard_25d.js` (zero hardcoded `solidCollisions: []` / `propFloating: []` stubs!), zero `SOLID_COLLISION` (including `z_clearance >= 0.25m`), zero `HAIR_GENDER_MISMATCH` against `PH_HAIR_CATALOG`, and held props attached via `attachToActorHand()`.
 
 ---
 
