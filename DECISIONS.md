@@ -472,3 +472,16 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
   - `engine/web/core/spatial_guard.js`: Added runtime `resolveActorCollisions()` push-out solver (separates actor-vs-actor & actor-vs-solid furniture every frame) and upgraded `checkActorOverlaps()` to test real `Box3` intersections across `head`, `torso`, `legL`, `legR`.
   - `engine/web/episodes/stress_test_3d_scene.js`: Wired `guard.resolveActorCollisions()` into `setFrame(t)`, turned `huggerA`/`huggerB` strictly face-to-face (`rot.y = ±π/2`, `2.05m → 1.04m`), and moved `dancer` to `(-1.90, y, -2.95)` clear of `kicker` (caught by the new limb-vs-limb QA check: `0.182m` overlap at end of `S01`!).
 - **Verification:** Visually inspected `hug_verify_sheet.jpg` (`5.9s`, `6.5s`, `7.2s`, `7.9s`) — zero head/torso/leg pass-through; `qa_env_audit.py` re-verified `3/3 PASS | errors=0 | warnings=0`.
+
+## DP-036 — Isolated 2.5D Mode (`modes/2.5d/`) + Mode Router + HITL People & Environment Selection (`DP25-001`)
+- **Date:** `2026-12-26 04:32 UTC`
+- **Prompt Category:** Architecture / Mode Isolation / Style HITL
+- **Improvement Category:** Feature / Governance / Visual Exploration
+- **User Expressed:** Shared 3 `@jaonimations` (*STORYAHE*) screenshots confirming true 2.5D (expressive 2D paper-cutout characters standing inside real 3D worlds with foreground occlusion & ground shadows); asked to read all original studio MDs & decision points, replicate every studio standard and replicability lock inside an isolated 2.5D mode, and present People Design and Environment Design choices for HITL approval.
+- **Agent Actions:**
+  - Updated `AGENTS.md`, `GEMINI.md`, and `CLAUDE.md` with a strict **3D vs 2.5D Mode Router** so future agents read ONLY the requested mode's track.
+  - Created isolated `modes/2.5d/` governance & replicability suite (`AGENT_RULES.md`, `HANDOVER.md`, `DECISIONS_25D.md`, `assets/registry.json`, `design-system/{HITL_DESIGN_REVIEW_PROTOCOL.md,STYLE_BIBLE.md,tokens.json,PRE_FLIGHT_ZERO_DEFECT_MEMORY.md,ORCHESTRATOR_QA_PROTOCOL.md,ONE_SHOT_EPISODE_BLUEPRINT.md}`).
+  - Built 3 articulated 2.5D People candidates (`P1_storyahe_bold`, `P2_chibi_anime_cel`, `P3_webtoon_drama` in `modes/2.5d/engine/web/core/cutout_people_candidates.js`) with cached `1024×1536` canvases, zero pink tongues, articulated limbs, grounded contact shadows, and alpha-tested silhouette cast shadows.
+  - Built 3 Environment candidates (`E1_toon_inked_3d`, `E2_storybook_pbr_3d`, `E3_cinematic_mood_25d` in `modes/2.5d/engine/web/core/env_25d_candidates.js`) tested across Barrio Road, Indoor Table Occlusion, and Front Gate Doorway, plus `render_hitl_25d.py` + `hitl_25d_showcase.{html,js}`.
+  - Self-inspected all 3 rendered HITL sheets via `view_file`, fixed eyebrow tilt signs, color-agnostic P2 cel shading, organic grass texture, palm canopy framing, and ASCII sheet headers, and re-verified clean (`errors=0`).
+- **Verification / Gate:** All Python/JS/JSON syntax checks passed; all 3 HITL sheets rendered (`errors=0`) and visually verified. **Gate:** `in_review` — awaiting user HITL selection (`LOCK` or hybrid tweaks) for People + Environment design.

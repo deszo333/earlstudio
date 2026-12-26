@@ -1,0 +1,57 @@
+{
+  "studio": "Earl Studio",
+  "mode": "2.5d",
+  "active_people_style": "pending_hitl_selection",
+  "active_environment_style": "pending_hitl_selection",
+  "hitl_gate_status": "in_review",
+  "governance": {
+    "agent_rules": "modes/2.5d/AGENT_RULES.md",
+    "hitl_protocol": "modes/2.5d/design-system/HITL_DESIGN_REVIEW_PROTOCOL.md",
+    "style_bible": "modes/2.5d/design-system/STYLE_BIBLE.md",
+    "tokens": "modes/2.5d/design-system/tokens.json",
+    "preflight_memory": "modes/2.5d/design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md",
+    "orchestrator_qa": "modes/2.5d/design-system/ORCHESTRATOR_QA_PROTOCOL.md",
+    "one_shot_blueprint": "modes/2.5d/design-system/ONE_SHOT_EPISODE_BLUEPRINT.md"
+  },
+  "people_candidates": {
+    "P1_storyahe_bold": {
+      "status": "in_review",
+      "version": "v1",
+      "builder": "modes/2.5d/engine/web/core/cutout_people_candidates.js"
+    },
+    "P2_chibi_anime_cel": {
+      "status": "in_review",
+      "version": "v1",
+      "builder": "modes/2.5d/engine/web/core/cutout_people_candidates.js"
+    },
+    "P3_webtoon_drama": {
+      "status": "in_review",
+      "version": "v1",
+      "builder": "modes/2.5d/engine/web/core/cutout_people_candidates.js"
+    }
+  },
+  "environment_candidates": {
+    "E1_toon_inked_3d": {
+      "status": "in_review",
+      "version": "v1",
+      "builder": "modes/2.5d/engine/web/core/env_25d_candidates.js"
+    },
+    "E2_storybook_pbr_3d": {
+      "status": "in_review",
+      "version": "v1",
+      "builder": "modes/2.5d/engine/web/core/env_25d_candidates.js"
+    },
+    "E3_cinematic_mood_25d": {
+      "status": "in_review",
+      "version": "v1",
+      "builder": "modes/2.5d/engine/web/core/env_25d_candidates.js"
+    }
+  },
+  "shared_locks": {
+    "subtitles": "assets/subtitles/styles.json",
+    "audio_library": "assets/audio/README.md",
+    "audio_mixer": "engine/sfx_and_mix.py",
+    "episode_builder": "engine/build_episode.py",
+    "colab_runner": "colab/runner.ipynb"
+  }
+}

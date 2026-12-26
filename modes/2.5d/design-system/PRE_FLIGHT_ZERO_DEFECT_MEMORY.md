@@ -1,0 +1,49 @@
+# Earl Studio (2.5D Mode) — Pre-Flight Zero-Defect Memory
+
+> **Purpose:** Distills EVERY past visual, spatial, pacing, audio, and QA failure from Earl Studio (`DP-001`–`DP-035`) into exact upfront **2.5D Paper-Cutout-in-3D-World** engineering rules so Role 1 (Main Creator) passes Independent Adversarial QA on **Attempt #1 (`0` findings, `0` polish iterations)**.
+>
+> **Living Memory Rule:** Whenever the Independent QA & Polish Agent catches ANY new 2.5D defect, append the rule here immediately after fixing it!
+
+---
+
+## 1. 2.5D Paper-Cutout Depth, Layering & Anti-Clipping Math (Why 2.5D Eliminates 3D Collisions)
+- **Z-Plane Separation (Zero Paper Slicing / Z-Fighting):**
+  - Every 2D cutout actor sits on a clean world `z` plane. Two actors passing or standing side-by-side MUST maintain either **horizontal spacing `>= 1.15u`** OR **depth spacing `|dz| >= 0.22u`** (never intersect two perpendicular/angled paper planes through each other!).
+  - When an actor stands behind foreground furniture (chair backrest, dining table, steel gate, doorway frame), keep **`z_actor <= z_furniture - 0.35u`** so foreground depth occlusion looks clean and crisp without slicing through the tabletop.
+- **Real Ground Contact & Shadows (Zero Floating Stickers!):**
+  - Every cutout's feet MUST touch `y = 0` (when standing) or exact seat height `y_seat` (when seated), backed by BOTH:
+    1. A soft grounded contact shadow oval directly under the feet (`y = 0.012`, `polygonOffset`), AND
+    2. Real Three.js directional cast shadow (`customDepthMaterial` alphaTest on cutout planes so the shadow matches the character's exact silhouette, NOT a giant square rectangle!).
+- **Camera Angle Discipline for 2D Cutouts:**
+  - Flat 2D cutouts look razor-sharp from front / 3/4 angles (`<= 32°` off camera normal). Never swing the camera 90° edge-on to a flat paper cutout (it disappears into a razor line)! Either gently billboard yaw toward the camera (`max 0.35 rad`) or keep camera orbits within `±28°` of the stage front.
+
+## 2. Audio-First Timing & Shot Sizing (`DP-021`, `DP-022`, `DP-024`)
+- Transcribe/align the real user voiceover MP3/WAV *first* (`faster-whisper`, zero pause crushing).
+- Size shots to real audio duration: **`~1 shot per 2.5–3.3s`**, **ZERO shots `> 5.5s`** (target `<= 4.2s`).
+- Frame `0` (`t = 0.0`) MUST open on `S01` (zero ending-shot spoiler flash).
+- Final Card uses WAV tail padding (`voice_tail_s`) + `gap_after`, never a fake empty spoken line.
+
+## 3. Zero Solid Colors & Full Architectural Enclosure (`DP-015`)
+- **ZERO untextured flat solid-color surfaces** on floors, dirt roads, grass, walls, ceilings, doors, fences, tables, chairs, or sky! Even stylized Toon-Inked 3D sets MUST use procedural Canvas textures (`map` + subtle `bumpMap`/`roughnessMap` or painted cel grain).
+- Every interior set MUST include a textured ceiling (`y >= 4.75`) + enclosed `+Z` reverse wall + live ambient motion (`updateAmbient(t, rawU)`: swaying palms, drifting clouds, ticking clock, swaying bulb, flickering porch light, dust motes, rain streaks).
+
+## 4. Character Expression, Mouth & Consistency Locks (`DP-007`, `DP-014`, `DP-023`)
+- **ZERO goofy pink tongues.** Mouths use crisp dark cavities (`#18181f`) + clean white teeth (`#f8fafc`).
+- **Cached high-res canvas (`1024×1024`) per actor** updated in-place (`tex.needsUpdate = true`), never reallocated per frame.
+- **Articulated 2D limbs & secondary motion:** Every cutout animates live — arm waves/gestures, head tilt/nod, staggered blinking, pupil gaze (`lookX`/`lookY`), speech-driven lip-sync (**zero phantom talk on silent actors!**), and smooth `hopeful → heartbroken` emotion fades.
+- **Explicit casting:** Always specify `hairStyle`, `outfit`, `palette`, `ageGroup` (`adult`, `child`, `elder`) explicitly on every actor.
+
+## 5. Real Locomotion & Anti-C+ Craft (`DP-022`)
+- **Zero treadmills:** Walking cutouts MUST translate visibly across the ground (`>= 1.10u` & `>= 0.50 u/s`) with synchronized lively 2.5D walk-hop/leg-swing bounce — never walk in place!
+- **Rich beat acting:** `<= 25%` generic idle poses, `>= 8` unique visual actions/gestures, and `4–6+` bespoke readable story props per episode so the story reads clearly **even on mute**.
+- **Zero literal thought/memory bubbles** and **zero continuous idle camera shake** (impact punch `<= 0.35s` only).
+
+## 6. 9:16 Portrait Framing & Locked Subtitles (`earl_bold_gold_pop`)
+- Never touch `assets/subtitles/styles.json` (`78px` bold uppercase, `73%` safe band).
+- Enforce `<= 14`-char caption chunking in `renderCaptions()` so long Tagalog words never clip off `1080px` edges.
+- Keep actor faces and key hero props completely clear of `top: 66–80%`.
+
+## 7. Relaxed & Fitting CC0 Audio (`DP-019`)
+- Target **`0.25–0.85` SFX cues/sec** (hard fail `> 1.5/s`); every cue matches a visible action or emotional beat.
+- Prefer verified CC0 clips from `assets/audio/` (`cue_map.json`, `license_verified: true`) over harsh procedural synths.
+- Mix target: `-14.0 ± 1.5 LUFS`, `TP <= -1.2 dBTP`, `LRA <= 9.0`, `0` clips.

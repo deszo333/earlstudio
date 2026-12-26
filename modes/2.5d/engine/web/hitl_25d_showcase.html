@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Earl Studio (2.5D) — HITL Design Selection Stage</title>
+  <link rel="icon" href="data:," />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 540px;
+      height: 960px;
+      overflow: hidden;
+      background: #0e1320;
+      font-family: "DejaVu Sans", "Arial Black", sans-serif;
+    }
+    #stage { position: relative; width: 540px; height: 960px; overflow: hidden; }
+    canvas#gl { position: absolute; inset: 0; width: 540px; height: 960px; display: block; }
+    #mood-grade {
+      position: absolute; inset: 0; pointer-events: none; opacity: 0;
+      background: radial-gradient(circle at 50% 42%, rgba(255,210,140,0.12) 0%, rgba(10,15,28,0.52) 100%);
+    }
+    #sample-cap {
+      position: absolute; left: 24px; right: 24px; top: 73%;
+      transform: translateY(-50%);
+      text-align: center; pointer-events: none; opacity: 0;
+      font-family: "Montserrat Black", "Arial Black", "DejaVu Sans", sans-serif;
+      font-size: 40px; font-weight: 900; text-transform: uppercase;
+      color: #ffffff;
+      -webkit-text-stroke: 8px #0b0b0f;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 4px 0 rgba(0,0,0,0.55));
+    }
+    #sample-cap .gold { color: #ffd83d; }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl" width="540" height="960"></canvas>
+    <div id="mood-grade"></div>
+    <div id="sample-cap"></div>
+  </div>
+  <script type="module" src="./hitl_25d_showcase.js"></script>
+</body>
+</html>
