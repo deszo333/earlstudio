@@ -519,3 +519,6 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
   - `aa9926f`: Reusable `env_25d_helpers.js`, `props_25d_kit.js`, and `camera_25d.js`.
   - `b1a0e07`: Upgraded `ep02_mang_brian_pt1` proving ground (`F-008` fixed; `PASS 14/14, 0 err, 0 warn` + live collision injection caught).
   - `a378742`: Added `modes/2.5d/stories/stress-test-25d/` (`PASS 6/6, 0 err, 0 warn` + 6/6 adversarial negative gates + visual inspection).
+
+## DP-042 — 2.5D EP02 Part 2 "Ang Nawawalang Kurtina" Built on Engine v2 & Queued (`2026-12-26`, see `DP25-008`)
+- Full Part 2 (`76.816s`, 22 shots, 5 E3 sets) built with 100% v2 Engine modules (`spatial_guard_25d`, `props_25d_kit`, `env_25d_helpers`, `camera_25d`). `qa_env_audit` **PASS (22/22, 0 err, 0 warn, `solidGuardActive: true`)**, `qa_audio_audit` **PASS (-14.15 LUFS)**, Role 2 QA **Grade A-** (`F-009` logged honestly, ledger `8 -> 9`). Queued for Colab 24fps MP4 render.

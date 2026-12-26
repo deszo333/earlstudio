@@ -1,8 +1,8 @@
 {
-  "job_id": "ep02-mang-brian-pt1-25d-v1",
+  "job_id": "ep02-mang-brian-pt2-25d-v1",
   "branch": "production",
   "mode": "episode",
-  "target": "modes/2.5d/stories/ep02-mang-brian/pt1",
+  "target": "modes/2.5d/stories/ep02-mang-brian/pt2",
   "quality": {
     "width": 1080,
     "height": 1920,
@@ -12,8 +12,8 @@
   },
   "voice_provider": "elevenlabs_john_henry_male",
   "subtitle_style": "earl_bold_gold_pop",
-  "output_drive_dir": "EarlStudio/outputs/ep02-mang-brian-pt1-25d",
+  "output_drive_dir": "EarlStudio/outputs/ep02-mang-brian-pt2-25d",
   "push_back_to_github": true,
-  "release_tag": "run-ep02-mang-brian-pt1-25d-v1",
-  "notes": "2.5D EP02 Part 1 'Si Mang Brian' (H1_p1p4_bold + E3_cinematic_mood_25d), 44.196s, 14 shots, 5 sets, real locked character portraits via drawLocked25DPortrait(), 10 CC0 SFX cues. Verified: qa_env_audit PASS (14/14, 0 err, 0 warn), qa_audio_audit PASS (-14.96 LUFS, 0 mismatches), Role 2 QA findings QA-001..QA-005 & QA-008 resolved (FAILURE_LEDGER.md updated 5 -> 7)."
+  "release_tag": "run-ep02-mang-brian-pt2-25d-v1",
+  "notes": "2.5D Engine v2 EP02 Part 2 'Ang Nawawalang Kurtina' (H1_p1p4_bold + E3_cinematic_mood_25d), 76.816s, 22 shots, 5 E3 sets, real spatial_guard_25d (14 solids, solidGuardActive=true), attachToActorHand note, real locked family portrait, missing right lace curtain window. Verified: qa_env_audit PASS (22/22, 0 err, 0 warn), qa_audio_audit PASS (-14.15 LUFS, -1.20 dBTP, LRA 3.60, 0 mismatches), Role 2 QA Grade A- (F-009 logged honestly; FAILURE_LEDGER.md updated 8 -> 9)."
 }

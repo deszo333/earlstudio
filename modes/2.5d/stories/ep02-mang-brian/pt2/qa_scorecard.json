@@ -1,0 +1,115 @@
+{
+  "episode_id": "ep02-mang-brian-pt2-25d",
+  "title": "EP02 Part 2 — Ang Nawawalang Kurtina",
+  "mode": "2.5d",
+  "auditor": "Role 2 — Independent Adversarial QA Agent",
+  "audit_date": "2026-12-26",
+  "submission_1_verdict": "FAIL",
+  "submission_1_reason": "Submission #1 required 1 small spacing/walk-speed polish pass caught automatically by spatial_guard_25d + qa_env_audit before reaching clean PASS.",
+  "current_verdict": "PASS",
+  "current_qa_summary": "PASS | 22/22 shots passed | errors=0 | warnings=0",
+  "grade": "A-",
+  "creator_failures_count": 1,
+  "polish_iterations_required": 1,
+  "director_rationale_audit": {
+    "status": "PASS",
+    "proof_of_read_ledger_count": 8,
+    "matches_live_ledger": true,
+    "three_f_preventions": ["F-008", "F-006", "F-007"],
+    "prop_inventory_complete": true,
+    "shots_rationalized": 22,
+    "max_shot_duration_s": 5.38,
+    "avg_shot_duration_s": 3.49
+  },
+  "code_integrity_audit": {
+    "status": "PASS",
+    "scene_file": "modes/2.5d/engine/web/episodes/ep02_mang_brian_pt2_scene.js",
+    "sets_file": "modes/2.5d/engine/web/episodes/ep02_mang_brian_pt2_sets.js",
+    "uses_real_spatial_guard": true,
+    "calls_audit_scene": true,
+    "stubbed_solid_collisions": false,
+    "registered_solids_count": 14,
+    "uses_build_framed_portrait": true,
+    "uses_build_detailed_window": true,
+    "missing_curtain_z_gap_m": 0.028,
+    "uses_sightline_safe_fence": true,
+    "uses_attach_to_actor_hand": true,
+    "uses_place_on_top": true,
+    "boy_hair_style_verified": "barbers_part (male — zero female pigtails)"
+  },
+  "audio_and_timing_audit": {
+    "status": "PASS",
+    "timings_keys_present": ["duration", "word_count", "wps", "lines"],
+    "duration_s": 76.816,
+    "word_count": 173,
+    "wps": 2.25,
+    "lines_count": 22,
+    "total_cues": 13,
+    "cues_per_sec": 0.169,
+    "cc0_cue_count": 13,
+    "procedural_cue_count": 0,
+    "license_verified": true,
+    "license_issues": [],
+    "unresolved_cues": [],
+    "loudnorm_output_i": -14.15,
+    "loudnorm_output_tp": -1.20,
+    "loudnorm_output_lra": 3.60
+  },
+  "visual_inspection": {
+    "inspected_files": [
+      "out/final/contact_sheet.jpg",
+      "out/stills/S01_0.0s.png",
+      "out/stills/S09_26.0s.png",
+      "out/stills/S18_55.3s.png",
+      "out/stills/S21_70.4s.png",
+      "out/stills/S22_72.2s.png"
+    ],
+    "verified_highlights": [
+      "S01: Sightline-safe plank fence (h=1.32m) keeps Mang Brian's full face, glasses, and mustache clear; boy uses male barbers_part hair; true silhouette shadows on yard.",
+      "S09-S14: Enclosed kitchen_night interior shows textured ceiling, analog clock 10:45, REAL locked H1_p1p4_bold framed family portrait (dad, boy, girl), and steaming mug placed via placeOnTop().",
+      "S15-S18: Empty concrete driveway clearly shows tire tracks & oil stain with no car; pitch-black house '26'; S18 missing right lace curtain clue reads cleanly with zero z-fighting.",
+      "S19-S22: Readable folded letter ('PARA SA'YO / Huwag mo na siyang...') attached to Dad's right hand via attachToActorHand(); zero pink tongues; crisp warm porch bulb halation."
+    ]
+  },
+  "findings": [
+    {
+      "id": "QA-PT2-001",
+      "severity": "info",
+      "stage": "submission_1",
+      "category": "spatial_spacing_walk_speed",
+      "description": "Submission #1 required 1 small spacing/walk-speed polish pass caught automatically by spatial_guard_25d + qa_env_audit. Resolved prior to final audit (current state: PASS | 22/22 | errors=0 | warnings=0)."
+    },
+    {
+      "id": "QA-PT2-002",
+      "severity": "minor_polish",
+      "stage": "current_visual",
+      "shot": "S21, S22",
+      "category": "prop_occlusion",
+      "description": "Top horizontal wrought-iron gate rail crosses slightly over the lower subtitle line of the hand-held letter ('Huwag mo na siyang...'), though the header 'PARA SA'YO' remains legible. Future pass: raise attachToActorHand Y offset slightly so the full letter clears the gate rail."
+    },
+    {
+      "id": "QA-PT2-003",
+      "severity": "minor_polish",
+      "stage": "current_visual",
+      "shot": "S22",
+      "category": "final_card_contrast",
+      "description": "During final card fade-in ('Itutuloy — Part 3: Maling Anak'), the card text overlays Dad's face without a dark backing scrim."
+    },
+    {
+      "id": "QA-PT2-004",
+      "severity": "minor_polish",
+      "stage": "current_visual",
+      "shot": "S18",
+      "category": "edge_framing",
+      "description": "At tight zoom on the missing-curtain window, house plaque '26' is partially cropped to '6' on the far left edge (hero clue — bare right pane + intact left lace curtain — remains unobstructed and clear)."
+    },
+    {
+      "id": "QA-PT2-005",
+      "severity": "minor_polish",
+      "stage": "current_visual",
+      "shot": "S09",
+      "category": "rationale_pose_mismatch",
+      "description": "DIRECTOR_RATIONALE.md describes Dad as 'sit' in S09, while visually in S09_26.0s.png Dad stands/leans slightly right of the dining table (cleanly clear of table/chair with zero clipping)."
+    }
+  ]
+}

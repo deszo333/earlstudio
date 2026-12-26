@@ -12,8 +12,8 @@
 
 | Metric | Count | Notes |
 | :--- | :---: | :--- |
-| **Total Recorded Failures** | **`8`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Mang Brian Pt 1) |
-| **2.5D Failures** | **`6`** | `F-001`, `F-002`, `F-003`, `F-006`, `F-007`, `F-008` |
+| **Total Recorded Failures** | **`9`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009` (EP02 Pt 2) |
+| **2.5D Failures** | **`7`** | `F-001`, `F-002`, `F-003`, `F-006`, `F-007`, `F-008`, `F-009` |
 | **Pipeline / Shared Failures** | **`2`** | `F-004`, `F-005` |
 | **3D Failures (Pre-Ledger Archive)** | *see `DECISIONS.md`* | Earlier 3D `C+` lessons distilled in `design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` |
 | **Target For Next Part (Submission #1)** | **`0`** | **Every defect or polish pass = `+1` failure logged here** |
@@ -108,6 +108,14 @@ Before writing **any** scene code, set file, prop texture, or `episode.json` for
   - `engine/qa_env_audit.py` (`a35b9de`, `b1a0e07`): hard anti-stub gates (`STUB_SPATIAL_GUARD`, `NO_REGISTERED_SOLIDS`, `HAIR_GENDER_MISMATCH`, `PLACEHOLDER_PORTRAIT_PROP`) + `QA-007` explicit `start`/`end` shot-window timing fix (mirrored in `engine/build_episode.py`).
   - `modes/2.5d/engine/web/episodes/ep02_mang_brian_pt1_{sets,scene}.js` & `episode.json` (`b1a0e07`): real solids registered on all 5 sets, `waterGrp` locked to Brian's hand (`S03`), subtle matte asphalt (`S04`), table apron/shelf (`S05`), Dad clear of counter (`S10`). Verified via live collision-injection FAIL test + clean `PASS 14/14`.
   - `modes/2.5d/stories/stress-test-25d/` (`a378742`): reusable 6-shot regression suite (`PASS 6/6, errors=0, warnings=0`).
+
+### `F-009` — Initial Actor/Prop Spacing & Walk-Speed Polish Needed on EP02 Part 2 Submission #1
+- **Date:** `2026-12-26` | **Mode:** `2.5D` | **Episode:** `ep02-mang-brian` | **Part:** `Pt 2` | **Post-Fix Grade:** **`A-`**
+- **Exact Oversight:** Real `spatial_guard_25d.js` + `qa_env_audit.py` caught 3 spacing violations and 3 walk speeds below `0.50 u/s` on Submission #1 (`19/22` passed, `errors=8`): `boy` clipped `gift_bag` z-clearance in `S01`/`S03`, `dad <-> boy` crossed within `0.75m` in `S01`/`S02`, and `S04.dad` (`0.30 u/s`), `S19.dad` (`0.44 u/s`), `S02.boy` (`0.46 u/s`) walked below the `0.50 u/s` threshold.
+- **Evidence:** `qa_env_audit.py` Submission #1 log + `modes/2.5d/stories/ep02-mang-brian/pt2/qa_scorecard.json`.
+- **Why It Was Overlooked:** Estimated walk distances by eye in `episode.json` without pre-checking `dist / dur >= 0.50 u/s` and placed `gift_bag` inside the boy's exit lane.
+- **Permanent Prevention:** Always verify `hypot(to-pos) / dur >= 0.55 u/s` and `|z_actor - z_prop| >= 0.45m` for every `walk` shot before the first `build_episode.py` run.
+- **Rule Location:** `modes/2.5d/stories/ep02-mang-brian/pt2/qa_scorecard.json`.
 
 ---
 
