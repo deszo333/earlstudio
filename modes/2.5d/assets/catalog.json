@@ -1,0 +1,954 @@
+{
+  "schema_version": "4.0.0",
+  "mode": "2.5d",
+  "style_locks": {
+    "people": "H1_p1p4_bold",
+    "environment": "E3_cinematic_mood_25d",
+    "subtitles": "earl_bold_gold_pop"
+  },
+  "counts": {
+    "themes": 2,
+    "cross_theme_props": 18,
+    "character_presets": 14,
+    "hairstyles": 12,
+    "outfits": 13,
+    "poses": 31,
+    "hand_shapes": 7,
+    "lighting_presets": 5,
+    "staging_recipes": 6,
+    "audio_music": 17,
+    "audio_ambience": 5,
+    "audio_sfx": 28
+  },
+  "themes": {
+    "ph_barrio_dusk": {
+      "id": "ph_barrio_dusk",
+      "label": "PH Rural Barrio / Province Dusk",
+      "style_environment": "E3_cinematic_mood_25d",
+      "lighting_default": "dusk_amber_indigo",
+      "supported_lighting_presets": [
+        "sunny_morning",
+        "golden_afternoon",
+        "dusk_amber_indigo",
+        "moonlit_night"
+      ],
+      "tags": [],
+      "usage_md": "modes/2.5d/themes/ph_barrio_dusk/USAGE.md",
+      "exports": {
+        "textures": [
+          "createBarrioTextures"
+        ],
+        "architecture": [
+          "buildBambooFence",
+          "buildBarrioGround",
+          "buildBarrioHouse"
+        ],
+        "props": [
+          "buildBarrioLampPost",
+          "buildClayBangaPot",
+          "buildWoodenBangko"
+        ]
+      },
+      "audio_cues": {
+        "music": [
+          "eerie_dusk",
+          "melancholy",
+          "music_box",
+          "suspense"
+        ],
+        "ambience": [
+          "barrio_night",
+          "dark_province",
+          "morning_birds"
+        ],
+        "sfx": [
+          "door_creak",
+          "footstep_wood",
+          "heartbeat",
+          "shock"
+        ]
+      }
+    },
+    "ph_suburban_home": {
+      "id": "ph_suburban_home",
+      "label": "PH Suburban Concrete Subdivision Home",
+      "style_environment": "E3_cinematic_mood_25d",
+      "lighting_default": "dusk_amber_indigo",
+      "supported_lighting_presets": [
+        "sunny_morning",
+        "golden_afternoon",
+        "dusk_amber_indigo",
+        "moonlit_night",
+        "warm_interior"
+      ],
+      "tags": [],
+      "usage_md": "modes/2.5d/themes/ph_suburban_home/USAGE.md",
+      "exports": {
+        "textures": [
+          "createSuburbanTextures"
+        ],
+        "architecture": [
+          "buildSuburbanFence",
+          "buildSuburbanHouse",
+          "buildSuburbanYard"
+        ],
+        "props": [
+          "buildMailbox",
+          "buildMovingBox",
+          "buildPottedPlant",
+          "buildReadableProp",
+          "buildStreetLamp",
+          "buildTable",
+          "buildWateringCan",
+          "buildWrappedGift"
+        ]
+      },
+      "audio_cues": {
+        "music": [
+          "chill_day",
+          "eerie_dusk",
+          "melancholy",
+          "warm_memory"
+        ],
+        "ambience": [
+          "dusk_porch",
+          "morning",
+          "night_street"
+        ],
+        "sfx": [
+          "door_creak",
+          "door_latch",
+          "door_open",
+          "footstep_concrete",
+          "shock"
+        ]
+      }
+    }
+  },
+  "core_modules": {
+    "props_25d_kit.js": {
+      "path": "modes/2.5d/engine/web/core/props_25d_kit.js",
+      "exports": [
+        {
+          "name": "buildChair",
+          "kind": "function",
+          "params": "{ seatH = 0.52, woodHex = 0x5c3c24 } = {}",
+          "doc": ""
+        },
+        {
+          "name": "buildDetailedWindow",
+          "kind": "function",
+          "params": "{ w = 1.6, h = 1.45, curtainBase = '#efeae0', curtainStripe =...",
+          "doc": ""
+        },
+        {
+          "name": "buildFence",
+          "kind": "function",
+          "params": "{ length = 9.0, height = 1.32, style = 'picket', sightlineSaf...",
+          "doc": ""
+        },
+        {
+          "name": "buildFramedPortrait",
+          "kind": "function",
+          "params": "{ w = 0.66, h = 0.50, tiltX = 0, titleText = '', frameHex = 0...",
+          "doc": "- Watering can parents dropsGrp inside itself so droplets track hand-attached cans (F-007/F-008)"
+        },
+        {
+          "name": "buildGiftBag",
+          "kind": "function",
+          "params": "{ w = 0.28, h = 0.34, d = 0.16, bagHex = '#c29b6c', badgeHex ...",
+          "doc": "Reusable textured kraft/paper gift bag (can sit on ground or attach to actor hand)."
+        },
+        {
+          "name": "buildHousePlaque",
+          "kind": "function",
+          "params": "{ text = '24', bgHex = '#1e293b', fgHex = '#f8e6a0', w = 0.56...",
+          "doc": "Reusable house-number or name plaque with framed metal/enamel border."
+        },
+        {
+          "name": "buildMailbox",
+          "kind": "function",
+          "params": "{ postH = 1.15, boxHex = 0x3b4856 } = {}",
+          "doc": ""
+        },
+        {
+          "name": "buildMissingCurtainWindow",
+          "kind": "function",
+          "params": "{ w = 1.92, h = 1.56, missingSide = 'right', // 'right' | 'le...",
+          "doc": "Reusable horror/mystery window with one curtain panel missing, bare curtain rod, hanging brass rings,"
+        },
+        {
+          "name": "buildMovingBox",
+          "kind": "function",
+          "params": "{ w = 0.86, h = 0.66, d = 0.70, labelTop = 'FRAGILE', labelSu...",
+          "doc": ""
+        },
+        {
+          "name": "buildReadableProp",
+          "kind": "function",
+          "params": "{ kind = 'letter', title = 'PAALALA', body = 'Mag-ingat sa ga...",
+          "doc": "Reusable readable handheld story props: 'letter' | 'phone' | 'id_card' | 'note'."
+        },
+        {
+          "name": "buildShrub",
+          "kind": "function",
+          "params": "{ scale = 1.0, flowerHex = null, baseHex = '#264f22', lightHe...",
+          "doc": "Reusable textured garden shrub / bush cluster with optional tropical blossoms."
+        },
+        {
+          "name": "buildSteamingMug",
+          "kind": "function",
+          "params": "{ bodyHex = '#ebe5d8', stripeHex = '#3e5f7c', withSteam = tru...",
+          "doc": ""
+        },
+        {
+          "name": "buildSwingDoor",
+          "kind": "function",
+          "params": "{ w = 1.36, h = 2.80, woodHex = 0x7c4a2d, knobHex = 0xd4af37,...",
+          "doc": ""
+        },
+        {
+          "name": "buildTable",
+          "kind": "function",
+          "params": "{ w = 1.20, h = 0.88, d = 0.78, woodHex = 0x6b442a, runner = ...",
+          "doc": ""
+        },
+        {
+          "name": "buildWateringCan",
+          "kind": "function",
+          "params": "{ metalHex = 0xc6d4e2, roseHex = 0xd9a84e, withDrops = true }...",
+          "doc": ""
+        },
+        {
+          "name": "buildWrappedGift",
+          "kind": "function",
+          "params": "{ w = 0.38, h = 0.34, d = 0.34, wrapHex = '#c9e0d4', ribbonHe...",
+          "doc": ""
+        },
+        {
+          "name": "buildWroughtIronGate",
+          "kind": "function",
+          "params": "{ span = 2.64, pillarH = 1.42, railTopY = 1.12, pillarHex = '...",
+          "doc": "Reusable sightline-safe PH wrought-iron front gate with concrete pillars & flat cap surfaceY."
+        },
+        {
+          "name": "makeYardPhotoBackdrop",
+          "kind": "function",
+          "params": "bctx, bw, bh",
+          "doc": "Reusable sunny yard + PH house backdrop callback for buildFramedPortrait() / drawLocked25DPortrait()."
+        }
+      ]
+    },
+    "env_25d_helpers.js": {
+      "path": "modes/2.5d/engine/web/core/env_25d_helpers.js",
+      "exports": [
+        {
+          "name": "SKY_PRESETS",
+          "kind": "const",
+          "params": "",
+          "doc": ""
+        },
+        {
+          "name": "applyE3LightingPreset",
+          "kind": "function",
+          "params": "scene, hemi, keyLight, presetName, { halationEl = null, grade...",
+          "doc": ""
+        },
+        {
+          "name": "applyEndCardScrim",
+          "kind": "function",
+          "params": "cardEl, rawU, { scrimStart = 0.22, scrimEnd = 0.46, textStart...",
+          "doc": "Smart closing end-card scrim helper (fixes QA-PT2-003!):"
+        },
+        {
+          "name": "buildDriftingClouds",
+          "kind": "function",
+          "params": "count = 6, { y = 6.8, z = -9.6, spanX = 22, colorHex = '#e6ec...",
+          "doc": "Deterministic soft drifting cloud parallax strip (pure function of t — parallel-render safe!)."
+        },
+        {
+          "name": "buildLightPoolDecal",
+          "kind": "function",
+          "params": "pos = [0, 0.02, 0], { radius = 2.0, colorHex = '#ffcb84', opa...",
+          "doc": "Soft additive warm/cool spill light pool decal for porches, lamps, and doorways."
+        },
+        {
+          "name": "buildPracticalBulb",
+          "kind": "function",
+          "params": "pos = [0, 4.0, 0], { radius = 0.12, color = 0xffcb84, intensi...",
+          "doc": "Practical warm bulb with subtle glowing halation halo sprite + flickering point light."
+        },
+        {
+          "name": "buildRainStreaks",
+          "kind": "function",
+          "params": "count = 160, { xSpan = 10, yMin = 0.1, yMax = 6.5, zMin = -4....",
+          "doc": "Deterministic slanted rain streaks FX (pure function of t — parallel-render safe!)."
+        },
+        {
+          "name": "buildSkyBackdrop",
+          "kind": "function",
+          "params": "presetName = 'sunny_morning', { width = 34, height = 18, pos ...",
+          "doc": ""
+        },
+        {
+          "name": "buildWindowLightShaft",
+          "kind": "function",
+          "params": "width = 1.6, length = 3.2, colorHex = '#ffe2a6', opacity = 0.16",
+          "doc": "Soft volumetric angled light shaft streaming through a window."
+        },
+        {
+          "name": "computeCanvasLuminanceStats",
+          "kind": "function",
+          "params": "renderer, { grid = 20 } = {}",
+          "doc": "Fast luminance contrast telemetry for qa_env_audit.py luminanceCheck:"
+        },
+        {
+          "name": "makeCanvasPBR",
+          "kind": "function",
+          "params": "drawFn, { w = 512, h = 512, roughness = 0.88, metalness = 0.0...",
+          "doc": "Guaranteed-PBR CanvasTexture material builder (always attaches both map AND bumpMap!)."
+        },
+        {
+          "name": "makeConcreteMat",
+          "kind": "function",
+          "params": "base = '#b8b2a6', rep = [3, 2]",
+          "doc": ""
+        },
+        {
+          "name": "makeCurtainMat",
+          "kind": "function",
+          "params": "base = '#e9e4d9', stripe = '#8ab0c9', lace = false",
+          "doc": ""
+        },
+        {
+          "name": "makeGrassMat",
+          "kind": "function",
+          "params": "baseHex = '#568039', darkHex = '#385824', lightHex = '#7da650...",
+          "doc": ""
+        },
+        {
+          "name": "makeRoofTileMat",
+          "kind": "function",
+          "params": "base = '#8f4432', dark = '#632c20', hi = '#b35c44', rep = [4, 2]",
+          "doc": ""
+        },
+        {
+          "name": "makeSubtleAsphaltMat",
+          "kind": "function",
+          "params": "repX = 4, repY = 1.5, baseHex = '#3b3e42'",
+          "doc": "Subtle matte Philippine neighborhood asphalt with aggregate grain & faint center wear."
+        },
+        {
+          "name": "setup25DSet",
+          "kind": "function",
+          "params": "group, { isInterior = false } = {}",
+          "doc": ""
+        }
+      ]
+    },
+    "spatial_guard_25d.js": {
+      "path": "modes/2.5d/engine/web/core/spatial_guard_25d.js",
+      "exports": [
+        {
+          "name": "createSpatialGuard25D",
+          "kind": "function",
+          "params": "",
+          "doc": ""
+        },
+        {
+          "name": "evalKickArc",
+          "kind": "re-export",
+          "params": "",
+          "doc": ""
+        }
+      ]
+    },
+    "camera_25d.js": {
+      "path": "modes/2.5d/engine/web/core/camera_25d.js",
+      "exports": [
+        {
+          "name": "applyCameraMotion",
+          "kind": "function",
+          "params": "camera, sh, rawU, u, t, { maxYawDeg = 28 } = {}",
+          "doc": "Apply smooth camera push-in/dolly/rack-focus with maxYaw <= 28deg cutout guard"
+        },
+        {
+          "name": "checkHeadClearance",
+          "kind": "function",
+          "params": "actor, camera, { finalCard = false } = {}",
+          "doc": "Project actor head & bbox into NDC and verify frustum + subtitle-band clearance."
+        },
+        {
+          "name": "frameActorsSafe",
+          "kind": "function",
+          "params": "actorList, { fov = 50, aspect = 1080 / 1920, padX = 1.25, yOf...",
+          "doc": "Compute a safe 9:16 vertical portrait camera pose framing every actor comfortably"
+        }
+      ]
+    },
+    "cutout_people_locked.js": {
+      "path": "modes/2.5d/engine/web/core/cutout_people_locked.js",
+      "exports": [
+        {
+          "name": "LOCKED_PEOPLE_STYLE_ID",
+          "kind": "const",
+          "params": "",
+          "doc": ""
+        },
+        {
+          "name": "PH_HAIR_CATALOG",
+          "kind": "re-export",
+          "params": "",
+          "doc": ""
+        },
+        {
+          "name": "PH_ROLES",
+          "kind": "re-export",
+          "params": "",
+          "doc": ""
+        },
+        {
+          "name": "buildLocked25DPerson",
+          "kind": "function",
+          "params": "opts = {}",
+          "doc": "Build an Earl Studio 2.5D character strictly locked to H1_p1p4_bold."
+        },
+        {
+          "name": "computeWalkState",
+          "kind": "re-export",
+          "params": "",
+          "doc": ""
+        },
+        {
+          "name": "drawLocked25DPortrait",
+          "kind": "function",
+          "params": "targetCtx, x, y, w, h, subjects = [], drawBackdrop = null",
+          "doc": "Permanently prevents placeholder geometric stand-ins (FAILURE_LEDGER.md F-001)."
+        },
+        {
+          "name": "validateHairGender",
+          "kind": "re-export",
+          "params": "",
+          "doc": ""
+        }
+      ]
+    },
+    "cutout_people_v2_ph.js": {
+      "path": "modes/2.5d/engine/web/core/cutout_people_v2_ph.js",
+      "exports": [
+        {
+          "name": "PH_HAIR_CATALOG",
+          "kind": "const",
+          "params": "",
+          "doc": ""
+        },
+        {
+          "name": "PH_ROLES",
+          "kind": "const",
+          "params": "",
+          "doc": ""
+        },
+        {
+          "name": "buildPHCutoutPerson",
+          "kind": "function",
+          "params": "styleId = 'P2_pinoy_chibi_cel', opts = {}",
+          "doc": ""
+        },
+        {
+          "name": "computeWalkState",
+          "kind": "function",
+          "params": "pf = [0, 0, 0], pt = [0, 0, 0], rawU = 0, dur = 1.0, opts = {}",
+          "doc": "Pure deterministic walk/run kinematics solver (ZERO frame-to-frame mutable state!)."
+        },
+        {
+          "name": "paintPHCutout",
+          "kind": "function",
+          "params": "ctx, styleId, opts, state",
+          "doc": ""
+        },
+        {
+          "name": "validateHairGender",
+          "kind": "function",
+          "params": "hairStyle, gender",
+          "doc": ""
+        }
+      ]
+    }
+  },
+  "lighting_presets": [
+    "dusk_amber_indigo",
+    "golden_afternoon",
+    "moonlit_night",
+    "sunny_morning",
+    "warm_interior"
+  ],
+  "characters": {
+    "usage_md": "modes/2.5d/assets/characters/USAGE.md",
+    "presets": {
+      "ate_home": {
+        "id": "ate_home",
+        "label": "Ate at Home (Messy Pusod & Apron)",
+        "tags": [
+          "adult",
+          "female",
+          "family",
+          "home"
+        ],
+        "gender": "female",
+        "ageGroup": "adult",
+        "hairStyle": "messy_pusod",
+        "outfit": "apron_home",
+        "height": 2.76
+      },
+      "ate_student": {
+        "id": "ate_student",
+        "label": "Pinay Student (Uniform & High Ponytail)",
+        "tags": [
+          "teen",
+          "female",
+          "school",
+          "campus"
+        ],
+        "gender": "female",
+        "ageGroup": "adult",
+        "hairStyle": "high_ponytail",
+        "outfit": "school_uniform",
+        "height": 2.7
+      },
+      "boy_kid": {
+        "id": "boy_kid",
+        "label": "Young Filipino Boy (Sando & Shorts)",
+        "tags": [
+          "child",
+          "male",
+          "family",
+          "everyday"
+        ],
+        "gender": "male",
+        "ageGroup": "child",
+        "hairStyle": "boy_crop",
+        "outfit": "sando_shorts",
+        "height": 1.98
+      },
+      "concerned_neighbor": {
+        "id": "concerned_neighbor",
+        "label": "Concerned Adult Neighbor (Hoodie)",
+        "tags": [
+          "adult",
+          "male",
+          "neighbor",
+          "drama"
+        ],
+        "gender": "male",
+        "ageGroup": "adult",
+        "hairStyle": "barbers_part",
+        "outfit": "street_hoodie",
+        "height": 2.82
+      },
+      "dad_office": {
+        "id": "dad_office",
+        "label": "Working Filipino Dad (Office Polo)",
+        "tags": [
+          "family",
+          "adult",
+          "male",
+          "protagonist",
+          "suburban"
+        ],
+        "gender": "male",
+        "ageGroup": "adult",
+        "hairStyle": "barbers_part",
+        "outfit": "office_polo",
+        "height": 2.86
+      },
+      "elder_neighbor": {
+        "id": "elder_neighbor",
+        "label": "Quiet Elder Neighbor (Mang Brian Archetype)",
+        "tags": [
+          "elder",
+          "male",
+          "neighbor",
+          "mystery",
+          "suburban"
+        ],
+        "gender": "male",
+        "ageGroup": "elder",
+        "hairStyle": "tatay_short",
+        "outfit": "pambahay_tee",
+        "height": 2.74
+      },
+      "girl_kid": {
+        "id": "girl_kid",
+        "label": "Young Filipino Girl (Long Wavy, Daster)",
+        "tags": [
+          "child",
+          "female",
+          "family",
+          "everyday"
+        ],
+        "gender": "female",
+        "ageGroup": "child",
+        "hairStyle": "long_wavy",
+        "outfit": "floral_daster",
+        "height": 2.04
+      },
+      "girl_pigtails": {
+        "id": "girl_pigtails",
+        "label": "Playful Little Girl (Red-Tie Pigtails)",
+        "tags": [
+          "child",
+          "female",
+          "playful"
+        ],
+        "gender": "female",
+        "ageGroup": "child",
+        "hairStyle": "bata_bangs",
+        "outfit": "sando_shorts",
+        "height": 1.96
+      },
+      "hunter_barrio": {
+        "id": "hunter_barrio",
+        "label": "Barrio Hunter / Watchman (Coat & Kulot)",
+        "tags": [
+          "adult",
+          "male",
+          "barrio",
+          "horror",
+          "action"
+        ],
+        "gender": "male",
+        "ageGroup": "adult",
+        "hairStyle": "curly_kulot",
+        "outfit": "hunter_coat",
+        "height": 2.88
+      },
+      "kuya_teen": {
+        "id": "kuya_teen",
+        "label": "Pinoy Kuya / Teen (Taper Fade & Hoodie)",
+        "tags": [
+          "teen",
+          "male",
+          "street",
+          "modern"
+        ],
+        "gender": "male",
+        "ageGroup": "adult",
+        "hairStyle": "teen_fade",
+        "outfit": "street_hoodie",
+        "height": 2.84
+      },
+      "lola_barrio": {
+        "id": "lola_barrio",
+        "label": "Province Lola (Silver-Streaked Wave)",
+        "tags": [
+          "elder",
+          "female",
+          "barrio",
+          "folklore"
+        ],
+        "gender": "female",
+        "ageGroup": "elder",
+        "hairStyle": "lola_wave",
+        "outfit": "floral_daster",
+        "height": 2.68
+      },
+      "mailman_suburban": {
+        "id": "mailman_suburban",
+        "label": "Neighborhood Mailman / Delivery",
+        "tags": [
+          "adult",
+          "male",
+          "suburban",
+          "utility"
+        ],
+        "gender": "male",
+        "ageGroup": "adult",
+        "hairStyle": "barbers_part",
+        "outfit": "mailman",
+        "height": 2.82
+      },
+      "nanay_home": {
+        "id": "nanay_home",
+        "label": "Warm Filipino Nanay (Floral Daster)",
+        "tags": [
+          "elder",
+          "female",
+          "family",
+          "home"
+        ],
+        "gender": "female",
+        "ageGroup": "elder",
+        "hairStyle": "nanay_bun",
+        "outfit": "floral_daster",
+        "height": 2.74
+      },
+      "tatay_barong": {
+        "id": "tatay_barong",
+        "label": "Filipino Tatay (Casual Barong)",
+        "tags": [
+          "elder",
+          "male",
+          "formal",
+          "fiesta"
+        ],
+        "gender": "male",
+        "ageGroup": "elder",
+        "hairStyle": "tatay_short",
+        "outfit": "barong_casual",
+        "height": 2.86
+      }
+    },
+    "hair_catalog": {
+      "barbers_part": {
+        "gender": "male",
+        "desc": "Clean Filipino barbers side-part"
+      },
+      "bata_bangs": {
+        "gender": "female",
+        "desc": "Female side pigtails with red #ef4444 hair ties — DO NOT use on boys!"
+      },
+      "bob_cut": {
+        "gender": "female",
+        "desc": "Neat chin-length Filipino bob with soft side sweep"
+      },
+      "boy_crop": {
+        "gender": "male",
+        "desc": "Short tousled Filipino boy crop (great for kids!)"
+      },
+      "curly_kulot": {
+        "gender": "unisex",
+        "desc": "Natural Pinoy wavy/curly kulot crown"
+      },
+      "high_ponytail": {
+        "gender": "female",
+        "desc": "Lively high ponytail with hair tie & swaying tail"
+      },
+      "lola_wave": {
+        "gender": "female",
+        "desc": "Elder Lola short softly waved bob with silver streaks"
+      },
+      "long_wavy": {
+        "gender": "female",
+        "desc": "Long flowing wavy dark hair past shoulders"
+      },
+      "messy_pusod": {
+        "gender": "female",
+        "desc": "Messy Pinay bun (pusod) with loose nape wisps"
+      },
+      "nanay_bun": {
+        "gender": "female",
+        "desc": "Classic Nanay top bun with subtle silver streak"
+      },
+      "tatay_short": {
+        "gender": "male",
+        "desc": "Classic Tatay neat short cut with silver temple streaks"
+      },
+      "teen_fade": {
+        "gender": "male",
+        "desc": "Modern neat Pinoy teen taper fade with textured top"
+      }
+    },
+    "outfits": [
+      "apron_home",
+      "barong_casual",
+      "chicken_costume",
+      "floral_daster",
+      "hunter_coat",
+      "mailman",
+      "office_polo",
+      "pambahay_tee",
+      "raincoat",
+      "sando_shorts",
+      "school_uniform",
+      "skeleton_costume",
+      "street_hoodie"
+    ],
+    "poses": [
+      "aim_rifle",
+      "arms_out",
+      "beckon",
+      "climb",
+      "cry_crouch",
+      "door_knock",
+      "door_open",
+      "hand_off",
+      "handshake",
+      "head_turn_look",
+      "hold_face",
+      "hold_hands",
+      "hold_prop",
+      "idle",
+      "kneel",
+      "lean",
+      "peek",
+      "peek_corner",
+      "pickup",
+      "point",
+      "reach_cheeks",
+      "run",
+      "shrug",
+      "sit",
+      "sit_sad",
+      "sit_typing",
+      "tremble_fear",
+      "walk",
+      "walk_carry",
+      "walk_sneak",
+      "wave"
+    ],
+    "hand_shapes": [
+      "cover_face",
+      "fist",
+      "grip",
+      "open",
+      "point",
+      "relaxed",
+      "wave"
+    ]
+  },
+  "staging_recipes": {
+    "usage_md": "modes/2.5d/library/USAGE.md",
+    "recipes": {
+      "barrio_rain_sneak_suspense": {
+        "id": "barrio_rain_sneak_suspense",
+        "label": "Rainy Barrio Dusk Lane Sneak + Porch Witness Three-Shot",
+        "proven_in": "stress-test-25d T08 (v3)",
+        "theme": "ph_barrio_dusk",
+        "lighting": "dusk_amber_indigo",
+        "tags": [
+          "barrio",
+          "horror",
+          "rain",
+          "sneak",
+          "three_shot"
+        ]
+      },
+      "dusk_porch_confrontation": {
+        "id": "dusk_porch_confrontation",
+        "label": "Two-Shot Dusk Porch Confrontation (Lawn vs Raised Porch)",
+        "proven_in": "ep02-mang-brian/pt2 S04-S06",
+        "theme": "ph_suburban_home",
+        "lighting": "dusk_amber_indigo",
+        "tags": [
+          "drama",
+          "tension",
+          "exterior",
+          "two_shot",
+          "porch"
+        ]
+      },
+      "gate_letter_cliffhanger": {
+        "id": "gate_letter_cliffhanger",
+        "label": "Moonlit Wrought-Iron Gate Held-Letter Reveal + End-Card Scrim Pullback",
+        "proven_in": "ep02-mang-brian/pt2 S21-S22 (v3)",
+        "theme": "ph_suburban_home",
+        "lighting": "moonlit_night",
+        "tags": [
+          "cliffhanger",
+          "horror",
+          "handheld_prop",
+          "end_card"
+        ]
+      },
+      "midnight_kitchen_guilt": {
+        "id": "midnight_kitchen_guilt",
+        "label": "Enclosed Interior Midnight Kitchen Reflection (Clock + Portrait + Mug)",
+        "proven_in": "ep02-mang-brian/pt2 S09-S12",
+        "theme": "interior_custom",
+        "lighting": "warm_interior",
+        "tags": [
+          "interior",
+          "melancholy",
+          "guilt",
+          "solo"
+        ]
+      },
+      "unobstructed_doorway_retreat": {
+        "id": "unobstructed_doorway_retreat",
+        "label": "Unobstructed Diagonal Retreat Into Recessed Doorway + Silent Shut",
+        "proven_in": "ep02-mang-brian/pt2 S08 (v3)",
+        "theme": "ph_suburban_home",
+        "lighting": "dusk_amber_indigo",
+        "tags": [
+          "suspense",
+          "exit",
+          "doorway",
+          "exterior",
+          "two_shot"
+        ]
+      },
+      "window_reveal_impact_punch": {
+        "id": "window_reveal_impact_punch",
+        "label": "Moonlit Missing-Curtain Window Discovery Push-In (Impact Punch <= 0.35s)",
+        "proven_in": "ep02-mang-brian/pt2 S18 (v3)",
+        "theme": "ph_suburban_home",
+        "lighting": "moonlit_night",
+        "tags": [
+          "horror",
+          "reveal",
+          "clue",
+          "exterior",
+          "prop_hero"
+        ]
+      }
+    }
+  },
+  "audio_cc0": {
+    "music": [
+      "chill",
+      "contemplation",
+      "courtroom_tense",
+      "default",
+      "grinding",
+      "horror_drone",
+      "melancholy",
+      "music_box",
+      "omen",
+      "payday_bright",
+      "rage",
+      "somber_loss",
+      "suspense_dark",
+      "tense_memory",
+      "time_skip",
+      "tragic_cliff",
+      "warm_hope"
+    ],
+    "ambience": [
+      "dark_town",
+      "fair_crowd",
+      "house_porch",
+      "morning_birds",
+      "street_night"
+    ],
+    "sfx": [
+      "bag_crinkle",
+      "book_thud",
+      "clock_tick",
+      "cloth_rustle",
+      "coin_jingle",
+      "door_creak",
+      "door_latch",
+      "door_open",
+      "door_slam",
+      "duffel_thump",
+      "footstep_mall",
+      "footstep_pavement",
+      "footstep_tile",
+      "footstep_wood",
+      "heartbeat",
+      "horror_gasp",
+      "horror_riser",
+      "laptop_slide",
+      "phone_chime",
+      "school_bell",
+      "shock_stinger",
+      "shop_bell",
+      "sigh",
+      "slam",
+      "spoon_clink",
+      "stamp_thunk",
+      "transfer_whoosh",
+      "wind_gust"
+    ]
+  }
+}

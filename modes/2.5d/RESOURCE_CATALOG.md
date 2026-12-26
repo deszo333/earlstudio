@@ -1,0 +1,76 @@
+# Earl Studio 2.5D — Master Resource Catalog (Auto-Generated)
+
+> **DO NOT EDIT BY HAND.** Regenerate after adding/promoting any asset via `python engine/generate_catalog.py`.
+> **Context-Window Safe Tiered Index:** Scan this compact map first, then open only the `USAGE.md` you need — or query via `python engine/query_catalog.py --kind <prop|theme|character|recipe|pose|audio> --search <term>`.
+> **Style Locks:** People `H1_p1p4_bold` × Environment `E3_cinematic_mood_25d` × Subtitles `earl_bold_gold_pop`.
+
+**Inventory:** `2` Themes · `18` Cross-Theme Props · `14` Character Presets · `12` Hairstyles · `13` Outfits · `31` Poses · `7` Hand Shapes · `5` Lighting Presets · `6` Staging Recipes · `17/5/28` CC0 Music/Amb/SFX.
+
+## 1. Reusable Theme Packs (`modes/2.5d/themes/`)
+Load via `import { loadThemePack } from '../../../themes/_schema/theme_loader.js';` | Scaffold new: `python engine/scaffold_asset.py theme --id <id> --label "<Label>"`
+
+| Theme ID | Label | Default Lighting | Architecture & Props Exports | Usage Guide |
+| :--- | :--- | :--- | :--- | :--- |
+| `ph_barrio_dusk` | PH Rural Barrio / Province Dusk | `dusk_amber_indigo` | `buildBambooFence, buildBarrioGround, buildBarrioHouse, buildBarrioLampPost, buildClayBangaPot, buildWoodenBangko` | [`USAGE.md`](./themes/ph_barrio_dusk/USAGE.md) |
+| `ph_suburban_home` | PH Suburban Concrete Subdivision Home | `dusk_amber_indigo` | `buildSuburbanFence, buildSuburbanHouse, buildSuburbanYard, buildMailbox, buildMovingBox, buildPottedPlant` | [`USAGE.md`](./themes/ph_suburban_home/USAGE.md) |
+
+## 2. Cross-Theme Props Kit (`modes/2.5d/engine/web/core/props_25d_kit.js`)
+Full parameters & copy-paste snippets: [`PROPS_USAGE.md`](./engine/web/core/PROPS_USAGE.md)
+
+`buildChair`, `buildDetailedWindow`, `buildFence`, `buildFramedPortrait`, `buildGiftBag`, `buildHousePlaque`, `buildMailbox`, `buildMissingCurtainWindow`, `buildMovingBox`, `buildReadableProp`, `buildShrub`, `buildSteamingMug`, `buildSwingDoor`, `buildTable`, `buildWateringCan`, `buildWrappedGift`, `buildWroughtIronGate`, `makeYardPhotoBackdrop`
+
+## 3. Character Presets & Cutout Rig (`modes/2.5d/assets/characters/`)
+Load via `buildCharacterPreset(id, overrides)` | Full table & copy-paste: [`characters/USAGE.md`](./assets/characters/USAGE.md) | Scaffold new: `python engine/scaffold_asset.py character ...`
+
+| Preset ID | Gender / Age | Hair | Outfit | Label |
+| :--- | :--- | :--- | :--- | :--- |
+| `ate_home` | female / adult | `messy_pusod` | `apron_home` | Ate at Home (Messy Pusod & Apron) |
+| `ate_student` | female / adult | `high_ponytail` | `school_uniform` | Pinay Student (Uniform & High Ponytail) |
+| `boy_kid` | male / child | `boy_crop` | `sando_shorts` | Young Filipino Boy (Sando & Shorts) |
+| `concerned_neighbor` | male / adult | `barbers_part` | `street_hoodie` | Concerned Adult Neighbor (Hoodie) |
+| `dad_office` | male / adult | `barbers_part` | `office_polo` | Working Filipino Dad (Office Polo) |
+| `elder_neighbor` | male / elder | `tatay_short` | `pambahay_tee` | Quiet Elder Neighbor (Mang Brian Archetype) |
+| `girl_kid` | female / child | `long_wavy` | `floral_daster` | Young Filipino Girl (Long Wavy, Daster) |
+| `girl_pigtails` | female / child | `bata_bangs` | `sando_shorts` | Playful Little Girl (Red-Tie Pigtails) |
+| `hunter_barrio` | male / adult | `curly_kulot` | `hunter_coat` | Barrio Hunter / Watchman (Coat & Kulot) |
+| `kuya_teen` | male / adult | `teen_fade` | `street_hoodie` | Pinoy Kuya / Teen (Taper Fade & Hoodie) |
+| `lola_barrio` | female / elder | `lola_wave` | `floral_daster` | Province Lola (Silver-Streaked Wave) |
+| `mailman_suburban` | male / adult | `barbers_part` | `mailman` | Neighborhood Mailman / Delivery |
+| `nanay_home` | female / elder | `nanay_bun` | `floral_daster` | Warm Filipino Nanay (Floral Daster) |
+| `tatay_barong` | male / elder | `tatay_short` | `barong_casual` | Filipino Tatay (Casual Barong) |
+
+- **Hairstyles (`12`):** Female: `bata_bangs`, `bob_cut`, `high_ponytail`, `lola_wave`, `long_wavy`, `messy_pusod`, `nanay_bun` | Male: `barbers_part`, `boy_crop`, `tatay_short`, `teen_fade` | Unisex: `curly_kulot`
+- **Outfits (`13`):** `apron_home`, `barong_casual`, `chicken_costume`, `floral_daster`, `hunter_coat`, `mailman`, `office_polo`, `pambahay_tee`, `raincoat`, `sando_shorts`, `school_uniform`, `skeleton_costume`, `street_hoodie`
+- **Poses (`31`):** `aim_rifle`, `arms_out`, `beckon`, `climb`, `cry_crouch`, `door_knock`, `door_open`, `hand_off`, `handshake`, `head_turn_look`, `hold_face`, `hold_hands`, `hold_prop`, `idle`, `kneel`, `lean`, `peek`, `peek_corner`, `pickup`, `point`, `reach_cheeks`, `run`, `shrug`, `sit`, `sit_sad`, `sit_typing`, `tremble_fear`, `walk`, `walk_carry`, `walk_sneak`, `wave`
+- **Hand Shapes (`7`):** `cover_face`, `fist`, `grip`, `open`, `point`, `relaxed`, `wave`
+
+## 4. Proven Staging & Cinematography Recipes (`modes/2.5d/library/staging_recipes.json`)
+Full camera coords & actor lanes: [`library/USAGE.md`](./library/USAGE.md)
+
+| Recipe ID | Theme / Lighting | Proven In | Summary |
+| :--- | :--- | :--- | :--- |
+| `barrio_rain_sneak_suspense` | `ph_barrio_dusk` / `dusk_amber_indigo` | `stress-test-25d T08 (v3)` | Rainy Barrio Dusk Lane Sneak + Porch Witness Three-Shot |
+| `dusk_porch_confrontation` | `ph_suburban_home` / `dusk_amber_indigo` | `ep02-mang-brian/pt2 S04-S06` | Two-Shot Dusk Porch Confrontation (Lawn vs Raised Porch) |
+| `gate_letter_cliffhanger` | `ph_suburban_home` / `moonlit_night` | `ep02-mang-brian/pt2 S21-S22 (v3)` | Moonlit Wrought-Iron Gate Held-Letter Reveal + End-Card Scrim Pullback |
+| `midnight_kitchen_guilt` | `interior_custom` / `warm_interior` | `ep02-mang-brian/pt2 S09-S12` | Enclosed Interior Midnight Kitchen Reflection (Clock + Portrait + Mug) |
+| `unobstructed_doorway_retreat` | `ph_suburban_home` / `dusk_amber_indigo` | `ep02-mang-brian/pt2 S08 (v3)` | Unobstructed Diagonal Retreat Into Recessed Doorway + Silent Shut |
+| `window_reveal_impact_punch` | `ph_suburban_home` / `moonlit_night` | `ep02-mang-brian/pt2 S18 (v3)` | Moonlit Missing-Curtain Window Discovery Push-In (Impact Punch <= 0.35s) |
+
+## 5. Core Engine APIs & Lighting (`modes/2.5d/engine/web/core/`)
+- **Lighting Presets (`SKY_PRESETS`):** `dusk_amber_indigo`, `golden_afternoon`, `moonlit_night`, `sunny_morning`, `warm_interior`
+- **`env_25d_helpers.js`:** `SKY_PRESETS`, `applyE3LightingPreset`, `applyEndCardScrim`, `buildDriftingClouds`, `buildLightPoolDecal`, `buildPracticalBulb`, `buildRainStreaks`, `buildSkyBackdrop`, `buildWindowLightShaft`, `computeCanvasLuminanceStats`, `makeCanvasPBR`, `makeConcreteMat`, `makeCurtainMat`, `makeGrassMat`, `makeRoofTileMat`, `makeSubtleAsphaltMat`, `setup25DSet`
+- **`spatial_guard_25d.js`:** `createSpatialGuard25D()` → `registerSolid`, `registerWalkableSurface`, `registerDoor`, `snapActorToSupport`, `snapPropToSupport`, `applyDoorwayExit`, `attachToActorHand`, `placeOnTop`, `resolveActorCollisions`, `auditScene`
+- **`camera_25d.js`:** `applyCameraMotion`, `checkHeadClearance`, `frameActorsSafe`
+
+## 6. Verified CC0 Audio Library (`assets/audio/cue_map.json`)
+- **Music (`17`):** `chill`, `contemplation`, `courtroom_tense`, `default`, `grinding`, `horror_drone`, `melancholy`, `music_box`, `omen`, `payday_bright`, `rage`, `somber_loss`, `suspense_dark`, `tense_memory`, `time_skip`, `tragic_cliff`, `warm_hope`
+- **Ambience (`5`):** `dark_town`, `fair_crowd`, `house_porch`, `morning_birds`, `street_night`
+- **SFX (`28`):** `bag_crinkle`, `book_thud`, `clock_tick`, `cloth_rustle`, `coin_jingle`, `door_creak`, `door_latch`, `door_open`, `door_slam`, `duffel_thump`, `footstep_mall`, `footstep_pavement`, `footstep_tile`, `footstep_wood`, `heartbeat`, `horror_gasp`, `horror_riser`, `laptop_slide`, `phone_chime`, `school_bell`, `shock_stinger`, `shop_bell`, `sigh`, `slam`, `spoon_clink`, `stamp_thunk`, `transfer_whoosh`, `wind_gust`
+
+## 7. Asset Reuse, Promotion & Validation Commands
+```bash
+python engine/query_catalog.py --kind prop --search window
+python engine/scaffold_asset.py theme --id school_corridor --label "PH Campus Corridor"
+python engine/generate_catalog.py && python engine/validate_library.py
+python engine/validate_library.py --audit-episode modes/2.5d/stories/<ep_slug>
+```

@@ -39,6 +39,7 @@ REQUIRED_FILES = [
     "architecture.js",
     "props.js",
     "audio_map.json",
+    "USAGE.md",
 ]
 
 
@@ -85,8 +86,11 @@ def validate_themes(themes_dir: Path, cue_map_path: Path = CUE_MAP_PATH) -> tupl
         tid = tdir.name
         # 1. Required files
         for fname in REQUIRED_FILES:
-            if not (tdir / fname).exists():
+            fpath = tdir / fname
+            if not fpath.exists():
                 errors.append(f"[{tid}] Missing required file: {fname}")
+            elif fname == "USAGE.md" and len(fpath.read_text(encoding="utf-8").strip()) < 40:
+                errors.append(f"[{tid}] USAGE.md is empty or too short")
 
         manifest_path = tdir / "theme.json"
         if manifest_path.exists():
