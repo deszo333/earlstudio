@@ -77,8 +77,9 @@ def _run_live_inspect(ep_dir: Path) -> dict[str, Any]:
             f0_shot = f0_insp.get("shotId", "")
             for i, sh in enumerate(episode["shots"]):
                 sl, el = line_map[sh["start_line"]], line_map[sh["end_line"]]
-                s = sl["start"] + sh.get("start_offset", 0)
-                e = el["end"] + el.get("gap_after", 0) + sh.get("end_offset", 0)
+                # QA-007 fix: honor explicit sh["start"]/sh["end"] when multiple shots share a start_line
+                s = float(sh["start"]) if "start" in sh else sl["start"] + sh.get("start_offset", 0)
+                e = float(sh["end"]) if "end" in sh else el["end"] + el.get("gap_after", 0) + sh.get("end_offset", 0)
                 dur = max(0.05, e - s)
                 t_mid = (s + e) * 0.5
                 dt_delta = min(0.35, max(0.18, dur - 0.14))
@@ -148,6 +149,14 @@ def audit_report(report: dict[str, Any], episode_data: dict[str, Any] | None = N
         elif actual_f0 != expected_f0:
             failures.append(f"frame_zero_spoiler: t=0.0 resolved to {actual_f0}, expected {expected_f0}")
 
+    is_25d = bool(
+        (episode_data and episode_data.get("mode") == "2.5d")
+        or "modes/2.5d" in str(report.get("stage_html", ""))
+    )
+    ep_shot_map = {
+        s.get("id", ""): s for s in (episode_data.get("shots", []) if episode_data else [])
+    }
+
     for sh in shots:
         sid = sh.get("id", "?")
         sset = sh.get("set", "?")
@@ -214,15 +223,25 @@ def audit_report(report: dict[str, Any], episode_data: dict[str, Any] | None = N
         if sub_overlaps:
             shot_errs.append(f"actor_head_in_subtitle_band={sub_overlaps}")
 
-        # Hard 3D Spatial / Collision / Grounding / Face-Visibility Gates (DP-033)
+        # Hard 3D/2.5D Spatial / Collision / Grounding / Face-Visibility / Anti-Stub Gates (DP-033, F-008)
         spatial_samples = sh.get("spatialSamples") or []
         if not spatial_samples and mid.get("spatialAudit"):
             spatial_samples = [{"phase": "mid", "t": sh.get("midTime", 0), "audit": mid.get("spatialAudit")}]
+        ep_sh = ep_shot_map.get(sid, {})
+        if is_25d and not spatial_samples:
+            shot_errs.append("STUB_SPATIAL_GUARD: missing spatialAudit payload in 2.5D scene")
         for sp in spatial_samples:
             sa = sp.get("audit")
             if not sa:
+                if is_25d:
+                    shot_errs.append(f"STUB_SPATIAL_GUARD[{sp.get('phase', '?')}]: empty spatialAudit")
                 continue
             ph = sp.get("phase", "?")
+            if is_25d:
+                if sa.get("solidGuardActive") is not True:
+                    shot_errs.append(f"STUB_SPATIAL_GUARD[{ph}]: solidGuardActive !== true (anti-cheat gate F-008)")
+                elif int(sa.get("registeredSolidsCount", 0)) <= 0 and not ep_sh.get("emptySet", False):
+                    shot_errs.append(f"NO_REGISTERED_SOLIDS[{ph}]: registeredSolidsCount=0 on non-empty 2.5D set")
             for col in sa.get("solidCollisions", []):
                 shot_errs.append(
                     f"SOLID_COLLISION[{ph}]: {col.get('actorId')}.{col.get('part')} clips "
@@ -248,6 +267,18 @@ def audit_report(report: dict[str, Any], episode_data: dict[str, Any] | None = N
                 shot_errs.append(
                     f"PROP_FLOATING[{ph}]: {pf.get('propName')} on {pf.get('support')} "
                     f"(gap={pf.get('gapM')}m)"
+                )
+            for hm in sa.get("hairGenderMismatches", []):
+                shot_errs.append(
+                    f"HAIR_GENDER_MISMATCH[{ph}]: {hm.get('actorId')} uses '{hm.get('hairStyle')}' "
+                    f"(expected={hm.get('expectedGender')}, actual={hm.get('actualGender')})"
+                )
+
+        # 2.5D portrait/prop detail gate (F-001: forbid primitive stand-ins for pictured people)
+        for pp in mid.get("portraitPropAudit", []) or []:
+            if pp.get("usesLockedCutout") is False:
+                shot_errs.append(
+                    f"PLACEHOLDER_PORTRAIT_PROP: {pp.get('name', '?')} does not use drawLocked25DPortrait()"
                 )
 
         for e in shot_errs:

@@ -1,0 +1,450 @@
+/**
+ * Earl Studio (2.5D Mode) — Deterministic 2.5D Spatial Collision, Hand-Attach & QA Guard
+ *
+ * Adapts engine/web/core/spatial_guard.js specifically for vertical 2D paper-cutout actors
+ * inside real 3D E3_cinematic_mood_25d worlds (FAILURE_LEDGER.md F-007 & F-008).
+ *
+ * Key Capabilities:
+ *   - registerSolid(obj, name, opts)           : register tables, counters, fences, boxes, walls, balls, pots
+ *   - registerGroundedProp(obj, name, sup, o)  : verify props sit flush on floor/surface (zero float/sink)
+ *   - snapToFloor(obj, floorY = 0)             : flush-snap object min.y to floorY
+ *   - placeOnTop(prop, surface, opts)          : honors surface.userData.surfaceY or Box3.max.y
+ *   - attachToActorHand(actor, side, prop, ..) : locks held props to live animated hand world coords!
+ *   - getActorSlabBox(actor)                   : true 2.5D cutout slab Box3 (width x height x thickness)
+ *   - checkCollisions(actorMap, activeSet, o)  : detects Box3 overlap AND Z-plane clearance slicing (<0.25m)
+ *   - resolveActorCollisions(actorMap, set, o) : deterministic Z-clearance & co-actor separation solver
+ *   - checkActorOverlaps(actorMap, opts)       : prevents paper-plane intersection / z-fighting
+ *   - checkFaceVisibility(actorMap, cam, opts) : catches edge-on cutout yaw (>32deg)
+ *   - checkPropGrounding(activeSet, t)         : catches floating/sinking props (skips hand-attached props)
+ *   - checkHairGenderSanity(actorMap)          : catches F-007 hair/gender mismatches
+ *   - auditScene(actorMap, cam, activeSet, o)  : returns anti-stub payload with solidGuardActive: true
+ */
+import * as THREE from '../../../../../engine/web/vendor/three.module.js';
+import { evalKickArc } from '../../../../../engine/web/core/spatial_guard.js';
+
+export { evalKickArc };
+
+function isObjectVisibleInTree(obj) {
+  let cur = obj;
+  while (cur) {
+    if (!cur.visible) return false;
+    cur = cur.parent;
+  }
+  return true;
+}
+
+function boxOverlap3D(a, b) {
+  const ox = Math.min(a.max.x, b.max.x) - Math.max(a.min.x, b.min.x);
+  const oy = Math.min(a.max.y, b.max.y) - Math.max(a.min.y, b.min.y);
+  const oz = Math.min(a.max.z, b.max.z) - Math.max(a.min.z, b.min.z);
+  if (ox <= 0 || oy <= 0 || oz <= 0) return { hit: false, depth: 0, ox: 0, oy: 0, oz: 0 };
+  return { hit: true, depth: Math.min(ox, oy, oz), ox, oy, oz };
+}
+
+function shrinkBox(box, margin) {
+  if (!margin) return box.clone();
+  const out = box.clone();
+  out.min.x += margin;
+  out.min.y += margin;
+  out.min.z += margin;
+  out.max.x -= margin;
+  out.max.y -= margin;
+  out.max.z -= margin;
+  return out;
+}
+
+export function createSpatialGuard25D() {
+  const solids = [];
+  const groundedProps = [];
+  const _boxA = new THREE.Box3();
+  const _boxB = new THREE.Box3();
+  const _tmpV = new THREE.Vector3();
+  const _tmpV2 = new THREE.Vector3();
+  const _worldPos = new THREE.Vector3();
+  const _fwd = new THREE.Vector3();
+  const _camDir = new THREE.Vector3();
+  const _quat = new THREE.Quaternion();
+
+  /**
+   * Register a solid 3D prop/furniture/wall so actors cannot slice through it.
+   * @param {THREE.Object3D} obj
+   * @param {string} name
+   * @param {object} [opts]
+   */
+  function registerSolid(obj, name, opts = {}) {
+    if (!obj) return null;
+    obj.userData = obj.userData || {};
+    obj.userData.solid = true;
+    obj.userData.solidName = name;
+    if (opts.surfaceY !== undefined) obj.userData.surfaceY = opts.surfaceY;
+    const entry = {
+      obj,
+      name,
+      set: opts.set || '*',
+      kind: opts.kind || 'furniture',
+      margin: opts.margin ?? 0.02,
+      minZClearance: opts.minZClearance ?? 0.25, // RATIONALE (F-008): keep 2.5D card >= 0.25m clear of solid edges
+      ignoreActors: opts.ignoreActors || null,
+    };
+    solids.push(entry);
+    return entry;
+  }
+
+  function clearSolidsForSet(setName) {
+    for (let i = solids.length - 1; i >= 0; i--) {
+      if (solids[i].set === setName) solids.splice(i, 1);
+    }
+  }
+
+  function registerGroundedProp(obj, name, supportObj = null, opts = {}) {
+    if (!obj) return null;
+    const entry = {
+      obj,
+      name,
+      set: opts.set || '*',
+      supportObj,
+      floorY: opts.floorY ?? 0,
+      tolerance: opts.tolerance ?? 0.06,
+      ignoreDuring: opts.ignoreDuring || null,
+    };
+    groundedProps.push(entry);
+    return entry;
+  }
+
+  function snapToFloor(obj, floorY = 0) {
+    if (!obj) return 0;
+    obj.updateMatrixWorld(true);
+    _boxA.setFromObject(obj);
+    if (!Number.isFinite(_boxA.min.y)) return 0;
+    const dy = floorY - _boxA.min.y;
+    obj.position.y += dy;
+    obj.updateMatrixWorld(true);
+    return dy;
+  }
+
+  function placeOnTop(prop, surface, opts = {}) {
+    if (!prop || !surface) return 0;
+    surface.updateMatrixWorld(true);
+    prop.updateMatrixWorld(true);
+    const surfBox = new THREE.Box3().setFromObject(surface);
+    const propBox = new THREE.Box3().setFromObject(prop);
+    const targetTopY = (surface.userData?.surfaceY !== undefined)
+      ? surface.userData.surfaceY
+      : surfBox.max.y;
+    if (opts.x !== undefined) prop.position.x = opts.x;
+    if (opts.z !== undefined) prop.position.z = opts.z;
+    const dy = targetTopY - propBox.min.y + (opts.offsetY ?? 0);
+    prop.position.y += dy;
+    prop.updateMatrixWorld(true);
+    return targetTopY;
+  }
+
+  /**
+   * Lock a held prop (watering can, mug, letter, phone, gift bag, flashlight, umbrella)
+   * directly to an actor's animated hand position in world space every frame!
+   * Handles negative actor.scale.x (flipX) AND nested prop.parent transforms.
+   */
+  function attachToActorHand(actor, handSide = 'right', prop, offset = [0, 0, 0.06], rotOffset = null) {
+    if (!actor || !prop) return false;
+    actor.updateMatrixWorld(true);
+    const getHand = actor.userData?.getHandWorldPos;
+    if (typeof getHand !== 'function') {
+      console.warn('[spatial_guard_25d] actor lacks getHandWorldPos() — update cutout rig!');
+      return false;
+    }
+    const handW = getHand(handSide, _tmpV);
+    const flipSign = actor.scale.x < 0 ? -1 : 1;
+    // Mirror X offset & Y/Z rotation automatically when actor is horizontally flipped
+    _tmpV2.set(
+      handW.x + (offset[0] ?? 0) * flipSign,
+      handW.y + (offset[1] ?? 0),
+      handW.z + (offset[2] ?? 0.06),
+    );
+    if (prop.parent) {
+      prop.parent.updateMatrixWorld(true);
+      prop.parent.worldToLocal(_tmpV2);
+    }
+    prop.position.copy(_tmpV2);
+    if (rotOffset) {
+      prop.rotation.set(
+        rotOffset[0] ?? 0,
+        (rotOffset[1] ?? 0) * flipSign,
+        (rotOffset[2] ?? 0) * flipSign,
+      );
+    }
+    prop.userData = prop.userData || {};
+    prop.userData.attachedToHand = true;
+    prop.updateMatrixWorld(true);
+    return true;
+  }
+
+  /**
+   * Compute an accurate 2.5D cutout actor slab Box3 (body width x height x thickness).
+   * Unlike raw PlaneGeometry Box3 (which includes wide transparent margins), this matches
+   * the actual visible character silhouette so clearance checks stay exact and fair.
+   */
+  function getActorSlabBox(actor, outBox = new THREE.Box3()) {
+    actor.updateMatrixWorld(true);
+    actor.getWorldPosition(_worldPos);
+    const dims = typeof actor.userData?.getActorDimensions === 'function'
+      ? actor.userData.getActorDimensions()
+      : { width: 1.8, height: 2.75, bodyHalfWidth: 0.42, thickness: 0.14 };
+    const sx = Math.abs(actor.scale?.x ?? 1);
+    const sy = Math.abs(actor.scale?.y ?? 1);
+    const halfW = dims.bodyHalfWidth * sx;
+    const halfT = Math.max(0.05, dims.thickness * 0.5 * sx);
+    const h = dims.height * sy;
+    outBox.min.set(_worldPos.x - halfW, _worldPos.y + 0.02, _worldPos.z - halfT);
+    outBox.max.set(_worldPos.x + halfW, _worldPos.y + h, _worldPos.z + halfT);
+    return outBox;
+  }
+
+  function checkCollisions(actorMap, activeSet, opts = {}) {
+    const tolerance = opts.tolerance ?? 0.04;
+    const excludePairs = opts.excludePairs || [];
+    const isExcluded = (aid, sname) =>
+      excludePairs.some(([ea, es]) => (ea === '*' || ea === aid) && (es === '*' || es === sname));
+
+    const violations = [];
+    const activeSolids = solids.filter((s) => (s.set === '*' || s.set === activeSet) && isObjectVisibleInTree(s.obj));
+
+    for (const [aid, actor] of Object.entries(actorMap)) {
+      if (!actor || !isObjectVisibleInTree(actor)) continue;
+      const aBox = getActorSlabBox(actor, _boxA);
+
+      for (const s of activeSolids) {
+        if (isExcluded(aid, s.name)) continue;
+        if (s.ignoreActors && s.ignoreActors.includes(aid)) continue;
+        s.obj.updateMatrixWorld(true);
+        _boxB.setFromObject(s.obj);
+        if (!Number.isFinite(_boxB.min.x)) continue;
+        const sBox = shrinkBox(_boxB, s.margin);
+
+        // 1. Direct 3D slab-vs-Box3 overlap
+        const ov = boxOverlap3D(aBox, sBox);
+        if (ov.hit && ov.depth > tolerance) {
+          violations.push({
+            actorId: aid,
+            part: 'cutout_slab',
+            solidName: s.name,
+            depth: Number(ov.depth.toFixed(3)),
+            kind: 'overlap',
+          });
+          continue;
+        }
+
+        // 2. Z-plane clearance slicing check when X and Y overlap (prevents 2.5D card clipping solid edges)
+        const xyOverlap =
+          aBox.max.x > sBox.min.x && aBox.min.x < sBox.max.x &&
+          aBox.max.y > sBox.min.y && aBox.min.y < sBox.max.y;
+        if (xyOverlap && s.minZClearance > 0 && s.kind !== 'wall_backdrop') {
+          const distFront = aBox.min.z - sBox.max.z;
+          const distBack = sBox.min.z - aBox.max.z;
+          const zGap = Math.max(distFront, distBack);
+          if (zGap >= 0 && zGap < s.minZClearance) {
+            violations.push({
+              actorId: aid,
+              part: 'z_clearance',
+              solidName: s.name,
+              depth: Number((s.minZClearance - zGap).toFixed(3)),
+              zGap: Number(zGap.toFixed(3)),
+              minRequired: s.minZClearance,
+              kind: 'z_slice_risk',
+            });
+          }
+        }
+      }
+    }
+    return violations;
+  }
+
+  /**
+   * Deterministic push-out solver: keeps 2.5D actors cleanly outside registered solids
+   * (respecting >= minZClearance along Z) and separated from co-actors.
+   */
+  function resolveActorCollisions(actorMap, activeSet, opts = {}) {
+    const minDx = opts.minActorXSpacing ?? 0.85;
+    const minDz = opts.minActorZSep ?? 0.22;
+    const list = Object.entries(actorMap).filter(([, m]) => m && isObjectVisibleInTree(m));
+    const activeSolids = solids.filter((s) => (s.set === '*' || s.set === activeSet) && isObjectVisibleInTree(s.obj));
+
+    for (let pass = 0; pass < 3; pass++) {
+      // 1. Co-actor separation
+      for (let i = 0; i < list.length; i++) {
+        for (let j = i + 1; j < list.length; j++) {
+          const [, a] = list[i];
+          const [, b] = list[j];
+          const dx = b.position.x - a.position.x;
+          const dz = b.position.z - a.position.z;
+          if (Math.abs(dx) < minDx && Math.abs(dz) < minDz) {
+            const signZ = dz >= 0 ? 1 : -1;
+            const pushZ = (minDz - Math.abs(dz)) * 0.5 + 0.02;
+            a.position.z -= signZ * pushZ;
+            b.position.z += signZ * pushZ;
+          }
+        }
+      }
+
+      // 2. Actor slab vs solid Z-plane push-out
+      for (const [aid, actor] of list) {
+        for (const s of activeSolids) {
+          if (s.ignoreActors && s.ignoreActors.includes(aid)) continue;
+          const aBox = getActorSlabBox(actor, _boxA);
+          s.obj.updateMatrixWorld(true);
+          _boxB.setFromObject(s.obj);
+          const sBox = shrinkBox(_boxB, s.margin);
+          const xyOverlap =
+            aBox.max.x > sBox.min.x && aBox.min.x < sBox.max.x &&
+            aBox.max.y > sBox.min.y && aBox.min.y < sBox.max.y;
+          if (!xyOverlap) continue;
+          const pad = s.minZClearance;
+          const halfT = (aBox.max.z - aBox.min.z) * 0.5;
+          const actorZ = (aBox.min.z + aBox.max.z) * 0.5;
+          const solidMidZ = (sBox.min.z + sBox.max.z) * 0.5;
+          const frontTarget = sBox.max.z + pad + halfT;
+          const backTarget = sBox.min.z - pad - halfT;
+          if (actorZ > backTarget && actorZ < frontTarget) {
+            actor.position.z = actorZ >= solidMidZ ? frontTarget : backTarget;
+            actor.updateMatrixWorld(true);
+          }
+        }
+      }
+    }
+  }
+
+  function checkActorOverlaps(actorMap, opts = {}) {
+    const minDx = opts.minActorXSpacing ?? 0.75;
+    const minDz = opts.minActorZSep ?? 0.20;
+    const list = Object.entries(actorMap).filter(([, m]) => m && isObjectVisibleInTree(m));
+    const violations = [];
+    for (let i = 0; i < list.length; i++) {
+      for (let j = i + 1; j < list.length; j++) {
+        const [na, a] = list[i];
+        const [nb, b] = list[j];
+        const dx = Math.abs(a.position.x - b.position.x);
+        const dz = Math.abs(a.position.z - b.position.z);
+        if (dx < minDx && dz < minDz) {
+          violations.push({
+            actorA: na,
+            actorB: nb,
+            centerDist: Number(Math.hypot(dx, dz).toFixed(3)),
+            minAllowed: minDx,
+          });
+        }
+      }
+    }
+    return violations;
+  }
+
+  function checkFaceVisibility(actorMap, camera, opts = {}) {
+    const maxYawDeg = opts.maxYawDeg ?? 32;
+    const skipActors = new Set(opts.skipActors || []);
+    const violations = [];
+    for (const [aid, actor] of Object.entries(actorMap)) {
+      if (!actor || !isObjectVisibleInTree(actor) || skipActors.has(aid)) continue;
+      actor.updateMatrixWorld(true);
+      actor.getWorldPosition(_worldPos);
+      actor.getWorldQuaternion(_quat);
+      // Cutout planes face local +Z (or -Z since DoubleSide — measure acute angle to normal!)
+      _fwd.set(0, 0, 1).applyQuaternion(_quat).setY(0).normalize();
+      _camDir.subVectors(camera.position, _worldPos).setY(0).normalize();
+      const absDot = Math.abs(_fwd.dot(_camDir));
+      const yawDeg = Math.acos(Math.max(0, Math.min(1, absDot))) * (180 / Math.PI);
+      if (yawDeg > maxYawDeg) {
+        violations.push({
+          actorId: aid,
+          reason: 'cutout_edge_on_yaw',
+          pitchDownDeg: Number(yawDeg.toFixed(1)),
+          yawOffNormalDeg: Number(yawDeg.toFixed(1)),
+        });
+      }
+    }
+    return violations;
+  }
+
+  function checkPropGrounding(activeSet, t = 0) {
+    const violations = [];
+    for (const p of groundedProps) {
+      if (p.set !== '*' && p.set !== activeSet) continue;
+      if (!isObjectVisibleInTree(p.obj)) continue;
+      if (p.obj.userData?.attachedToHand) continue;
+      if (typeof p.ignoreDuring === 'function' && p.ignoreDuring(t)) continue;
+      p.obj.updateMatrixWorld(true);
+      _boxA.setFromObject(p.obj);
+      let expectedY = p.floorY;
+      let supportName = 'floor';
+      if (p.supportObj) {
+        p.supportObj.updateMatrixWorld(true);
+        _boxB.setFromObject(p.supportObj);
+        expectedY = (p.supportObj.userData?.surfaceY !== undefined)
+          ? p.supportObj.userData.surfaceY
+          : _boxB.max.y;
+        supportName = p.supportObj.userData?.solidName || p.supportObj.name || 'surface';
+      }
+      const gap = _boxA.min.y - expectedY;
+      if (Math.abs(gap) > p.tolerance) {
+        violations.push({
+          propName: p.name,
+          support: supportName,
+          gapM: Number(gap.toFixed(3)),
+        });
+      }
+    }
+    return violations;
+  }
+
+  function checkHairGenderSanity(actorMap) {
+    const mismatches = [];
+    for (const [aid, actor] of Object.entries(actorMap)) {
+      if (!actor || !isObjectVisibleInTree(actor)) continue;
+      const hm = actor.userData?.hairGenderMismatch;
+      if (hm) {
+        mismatches.push({ actorId: aid, ...hm });
+      }
+    }
+    return mismatches;
+  }
+
+  function auditScene(actorMap, camera, activeSet, opts = {}) {
+    const activeSolidsCount = solids.filter((s) => (s.set === '*' || s.set === activeSet) && isObjectVisibleInTree(s.obj)).length;
+    const solidCollisions = checkCollisions(actorMap, activeSet, opts);
+    const actorOverlaps = checkActorOverlaps(actorMap, opts);
+    const faceHidden = checkFaceVisibility(actorMap, camera, opts);
+    const propFloating = checkPropGrounding(activeSet, opts.t ?? 0);
+    const hairGenderMismatches = checkHairGenderSanity(actorMap);
+    return {
+      solidGuardActive: true,
+      registeredSolidsCount: solids.length,
+      activeSolidsCount,
+      solidCollisions,
+      actorOverlaps,
+      faceHidden,
+      propFloating,
+      hairGenderMismatches,
+      ok:
+        solidCollisions.length === 0 &&
+        actorOverlaps.length === 0 &&
+        faceHidden.length === 0 &&
+        propFloating.length === 0 &&
+        hairGenderMismatches.length === 0,
+    };
+  }
+
+  return {
+    registerSolid,
+    clearSolidsForSet,
+    registerGroundedProp,
+    snapToFloor,
+    placeOnTop,
+    attachToActorHand,
+    getActorSlabBox,
+    checkCollisions,
+    resolveActorCollisions,
+    checkActorOverlaps,
+    checkFaceVisibility,
+    checkPropGrounding,
+    checkHairGenderSanity,
+    auditScene,
+    getSolidsCount: () => solids.length,
+  };
+}

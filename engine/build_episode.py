@@ -635,8 +635,9 @@ def _make_contact_sheet_from_mp4(
 
     def _extract_one(i: int, sh: dict[str, Any]) -> tuple[int, str, Path] | None:
         sl, el = line_map[sh["start_line"]], line_map[sh["end_line"]]
-        s = sl["start"] + sh.get("start_offset", 0)
-        e = el["end"] + el.get("gap_after", 0) + sh.get("end_offset", 0)
+        # QA-007 fix: honor explicit sh["start"]/sh["end"] when multiple shots share a start_line
+        s = float(sh["start"]) if "start" in sh else sl["start"] + sh.get("start_offset", 0)
+        e = float(sh["end"]) if "end" in sh else el["end"] + el.get("gap_after", 0) + sh.get("end_offset", 0)
         t_mid = max(0.0, (s + e) * 0.5)
         sp = tmp_dir / f"S{i+1:02d}.jpg"
         r = subprocess.run(
@@ -799,11 +800,13 @@ def main() -> None:
             page.goto(f"http://127.0.0.1:{port}/{stage_html}?scale=0.5", wait_until="networkidle")
             page.evaluate("async ([e, t]) => await window.loadEpisodeData(e, t)", [ep_url, tm_url])
             has_qa_hook = bool(page.evaluate("() => typeof window.__qaInspectScene === 'function'"))
+            f0_shot = page.evaluate("() => window.__qaInspectScene(0.0)?.shotId || ''") if has_qa_hook else ""
 
             for i, sh in enumerate(episode["shots"]):
                 sl, el = line_map[sh["start_line"]], line_map[sh["end_line"]]
-                s = sl["start"] + sh.get("start_offset", 0)
-                e = el["end"] + el.get("gap_after", 0) + sh.get("end_offset", 0)
+                # QA-007 fix: honor explicit sh["start"]/sh["end"] when multiple shots share a start_line
+                s = float(sh["start"]) if "start" in sh else sl["start"] + sh.get("start_offset", 0)
+                e = float(sh["end"]) if "end" in sh else el["end"] + el.get("gap_after", 0) + sh.get("end_offset", 0)
                 dur = max(0.05, e - s)
                 t_start = s + min(0.06, dur * 0.12)
                 t_mid = (s + e) * 0.5
@@ -827,6 +830,8 @@ def main() -> None:
                         insp_t0 = page.evaluate("(t) => window.__qaInspectScene(t)", t0_m)
                         insp_t1 = page.evaluate("(t) => window.__qaInspectScene(t)", t1_m)
                         insp_mid = page.evaluate("(t) => window.__qaInspectScene(t)", t_mid)
+                        t_end_m = max(s + 0.06, e - 0.08)
+                        insp_end = page.evaluate("(t) => window.__qaInspectScene(t)", t_end_m)
                         qa_shots.append({
                             "shotIndex": i + 1,
                             "id": sh["id"],
@@ -837,6 +842,11 @@ def main() -> None:
                             "motionT0": round(t0_m, 3),
                             "motionT1": round(t1_m, 3),
                             "inspectMid": insp_mid,
+                            "spatialSamples": [
+                                {"phase": "start", "t": round(t0_m, 3), "audit": insp_t0.get("spatialAudit")},
+                                {"phase": "mid", "t": round(t_mid, 3), "audit": insp_mid.get("spatialAudit")},
+                                {"phase": "end", "t": round(t_end_m, 3), "audit": insp_end.get("spatialAudit")},
+                            ],
                             "motionFpT0": insp_t0.get("motionFingerprint", {}),
                             "motionFpT1": insp_t1.get("motionFingerprint", {}),
                         })
@@ -857,6 +867,7 @@ def main() -> None:
                 "stage_html": stage_html,
                 "duration": timings["duration"],
                 "has_qa_hook": has_qa_hook,
+                "frame_zero_shot_id": f0_shot,
                 "webgl_backend": webgl_backend,
                 "webgl_renderer": webgl_renderer,
                 "console_errors": errors,
