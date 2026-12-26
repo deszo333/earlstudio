@@ -238,7 +238,8 @@ export function createSpatialGuard() {
   }
 
   function checkActorOverlaps(actorMap, opts = {}) {
-    const minDist = opts.minCenterDist ?? 0.38;
+    const minDist = opts.minCenterDist ?? 0.85;
+    const armTol = opts.actorBoxTolerance ?? 0.08;
     const list = Object.entries(actorMap).filter(([, m]) => m && isObjectVisibleInTree(m));
     const violations = [];
     for (let i = 0; i < list.length; i++) {
@@ -257,6 +258,27 @@ export function createSpatialGuard() {
             centerDist: Number(dist.toFixed(3)),
             minAllowed: minDist,
           });
+          continue;
+        }
+        // Check actual world Box3 overlap on the torso core + shoulders (excluding outstretched arm children)
+        // so blocky r6_v4 rigs never silently overlap without false-positive 2m arm spans.
+        const tA = mA.userData?.parts?.torso || mA.userData?.parts?.torsoMesh;
+        const tB = mB.userData?.parts?.torso || mB.userData?.parts?.torsoMesh;
+        if (tA && tB) {
+          tA.updateMatrixWorld(true);
+          tB.updateMatrixWorld(true);
+          _boxA.setFromObject(tA);
+          _boxB.setFromObject(tB);
+          const depth = boxOverlapDepth(_boxA, _boxB);
+          if (depth > armTol) {
+            violations.push({
+              actorA: idA,
+              actorB: idB,
+              centerDist: Number(dist.toFixed(3)),
+              torsoOverlapDepth: Number(depth.toFixed(3)),
+              minAllowed: minDist,
+            });
+          }
         }
       }
     }

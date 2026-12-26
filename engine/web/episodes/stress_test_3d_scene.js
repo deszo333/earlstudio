@@ -108,10 +108,18 @@ frontWall.position.set(0, 3, 6.2);
 frontWall.rotation.y = Math.PI;
 room.add(frontWall);
 
-const ceil = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), makeAcousticCeilingMat('#e5e7eb'));
+const ceilMat = makeAcousticCeilingMat('#f1f5f9');
+ceilMat.emissive = new THREE.Color(0x475569);
+ceilMat.emissiveIntensity = 0.45;
+const ceil = new THREE.Mesh(new THREE.PlaneGeometry(14, 14), ceilMat);
 ceil.rotation.x = Math.PI / 2;
 ceil.position.y = 5.4;
 room.add(ceil);
+
+// Soft warm overhead room bounce so the ceiling & faces read cleanly
+const roomFill = new THREE.PointLight(0xfff4df, 6.5, 16, 1.2);
+roomFill.position.set(0, 4.4, -1.2);
+room.add(roomFill);
 
 // Solid Furniture: Back Display Table + Tabletop Items (snapped via guard.placeOnTop!)
 const tableGrp = new THREE.Group();
@@ -153,10 +161,10 @@ const kickBox = new THREE.Mesh(
 );
 kickBox.castShadow = true;
 room.add(kickBox);
-const KICK_START = [-1.25, 0.18, -1.55];
-const KICK_TIME = 2.0;
+const KICK_START = [-0.35, 0.18, -1.45];
+const KICK_TIME = 1.6;
 
-// Dynamic Tear-Apart Box (splits into 2 halves at t = 3.8s!)
+// Dynamic Tear-Apart Box (splits into 2 halves at t = 3.6s right in center foreground!)
 const tearWhole = new THREE.Mesh(
   new RoundedBoxGeometry(0.56, 0.34, 0.40, 2, 0.02),
   new THREE.MeshStandardMaterial({ map: makeShoeBoxTex('TEAR', '#f59e0b'), roughness: 0.75 })
@@ -169,9 +177,9 @@ const tearRight = new THREE.Mesh(
   new RoundedBoxGeometry(0.28, 0.34, 0.40, 2, 0.02),
   new THREE.MeshStandardMaterial({ map: makeShoeBoxTex('RIGHT', '#d97706'), roughness: 0.75 })
 );
-tearWhole.position.set(1.25, 0.17, -1.45);
+tearWhole.position.set(0.05, 0.17, -1.45);
 room.add(tearWhole, tearLeft, tearRight);
-const TEAR_TIME = 3.8;
+const TEAR_TIME = 3.6;
 
 enableSetShadows(room);
 
@@ -239,23 +247,27 @@ function updateDynamicProps(t) {
     kickBox.rotation.set(res.rot[0], res.rot[1], res.rot[2]);
   }
 
-  // Tear-apart box splits into 2 tumbling halves
-  if (t < TEAR_TIME) {
+  // Tear-apart box splits into 2 tumbling halves right in open center stage!
+  if (t < 2.8) {
+    tearWhole.visible = false;
+    tearLeft.visible = false;
+    tearRight.visible = false;
+  } else if (t < TEAR_TIME) {
     tearWhole.visible = true;
     tearLeft.visible = false;
     tearRight.visible = false;
-    tearWhole.position.set(1.25, 0.17, -1.45);
-    const shake = t > TEAR_TIME - 0.5 ? Math.sin(t * 48) * 0.03 : 0;
+    tearWhole.position.set(0.05, 0.17, -1.45);
+    const shake = t > TEAR_TIME - 0.55 ? Math.sin(t * 48) * 0.035 : 0;
     tearWhole.position.x += shake;
   } else {
     tearWhole.visible = false;
     tearLeft.visible = true;
     tearRight.visible = true;
     const dt = t - TEAR_TIME;
-    const L = evalKickArc([1.10, 0.35, -1.45], [-1.35, 3.6, 0.9], dt, {
+    const L = evalKickArc([-0.10, 0.35, -1.45], [-1.35, 3.8, 0.9], dt, {
       floorY: 0, radius: 0.17, restitution: 0.38, spinRate: [-4.5, 3.0, 6.0],
     });
-    const R = evalKickArc([1.40, 0.35, -1.45], [1.45, 3.9, 1.1], dt, {
+    const R = evalKickArc([0.20, 0.35, -1.45], [1.45, 4.1, 1.1], dt, {
       floorY: 0, radius: 0.17, restitution: 0.38, spinRate: [4.8, -2.5, -6.2],
     });
     tearLeft.position.set(L.pos[0], L.pos[1], L.pos[2]);
@@ -266,18 +278,25 @@ function updateDynamicProps(t) {
 }
 
 function updateActors(t) {
-  // 1. DANCER (back-left lane, x=-2.25, z=-2.55 — completely clear!)
+  const showHug = t >= 5.6;
+  dancer.visible = !showHug;
+  jumper.visible = !showHug;
+  kicker.visible = t < 2.8;
+  huggerA.visible = showHug;
+  huggerB.visible = showHug;
+
+  // 1. DANCER (back-left lane, unobstructed!)
   {
     const p = dancer.userData.parts;
-    dancer.position.set(-2.25, Math.abs(Math.sin(t * 6.0)) * 0.08, -2.55);
-    dancer.rotation.y = 0.35 + Math.sin(t * 3.0) * 0.32;
+    dancer.position.set(-1.65, Math.abs(Math.sin(t * 6.0)) * 0.08, -2.65);
+    dancer.rotation.y = 0.28 + Math.sin(t * 3.0) * 0.32;
     if (p.armL) p.armL.rotation.x = -2.2 + Math.sin(t * 6.0) * 0.65;
     if (p.armR) p.armR.rotation.x = -2.2 - Math.sin(t * 6.0) * 0.65;
     if (p.torsoPivot) p.torsoPivot.rotation.z = Math.sin(t * 3.0) * 0.14;
     if (p.head) p.head.rotation.y = Math.sin(t * 3.0) * 0.22;
   }
 
-  // 2. JUMPER (back-right lane, x=+2.25, z=-2.55 — rhythmic jump!)
+  // 2. JUMPER (back-right lane, rhythmic jump, unobstructed!)
   {
     const p = jumper.userData.parts;
     const cycle = t % 2.0;
@@ -286,8 +305,8 @@ function updateActors(t) {
       const u = (cycle - 0.35) / 1.0;
       jy = Math.sin(u * Math.PI) * 1.15;
     }
-    jumper.position.set(2.25, jy, -2.55);
-    jumper.rotation.y = -0.35;
+    jumper.position.set(1.65, jy, -2.65);
+    jumper.rotation.y = -0.28;
     const air = jy > 0.05;
     if (p.armL) p.armL.rotation.x = air ? -2.7 : -0.35;
     if (p.armR) p.armR.rotation.x = air ? -2.7 : -0.35;
@@ -295,12 +314,12 @@ function updateActors(t) {
     if (p.legR) p.legR.rotation.x = air ? 0.30 : 0;
   }
 
-  // 3. KICKER (starts at x=-2.15, z=-1.55, steps & kicks kickBox at t=2.0s!)
+  // 3. KICKER (open center-left, steps & kicks red KICK box across open floor!)
   {
     const p = kicker.userData.parts;
     const walkU = Math.min(1, t / KICK_TIME);
-    kicker.position.set(-2.25 + walkU * 0.55, 0, -1.55);
-    kicker.rotation.y = Math.PI * 0.45;
+    kicker.position.set(-1.35 + walkU * 0.52, 0, -1.45);
+    kicker.rotation.y = Math.PI * 0.46;
     let legKick = 0;
     if (t > KICK_TIME - 0.45 && t < KICK_TIME + 0.45) {
       const u = (t - (KICK_TIME - 0.45)) / 0.9;
@@ -314,14 +333,14 @@ function updateActors(t) {
     if (p.head) p.head.rotation.x = 0.05;
   }
 
-  // 4. HUGGERS A & B (center-front open rug, approach and hug cleanly with 0.95m separation — zero head/shoulder overlap!)
+  // 4. HUGGERS A & B (S03 open center stage, 1.95m -> 1.05m — clear daylight between shoulders!)
   {
-    const hugU = Math.max(0, Math.min(1, (t - 4.4) / 1.4));
-    const sep = 1.55 - hugU * 0.60; // final separation 0.95m > 0.85m minCenterDist for blocky r6_v4 rigs!
-    huggerA.position.set(-sep * 0.5, 0, -0.35);
-    huggerB.position.set(sep * 0.5, 0, -0.35);
-    huggerA.rotation.y = Math.PI * 0.35 * hugU;
-    huggerB.rotation.y = -Math.PI * 0.35 * hugU;
+    const hugU = Math.max(0, Math.min(1, (t - 5.7) / 1.4));
+    const sep = 1.95 - hugU * 0.90; // 1.95m -> 1.05m (zero shoulder/arm overlap!)
+    huggerA.position.set(-sep * 0.5, 0, -1.15);
+    huggerB.position.set(sep * 0.5, 0, -1.15);
+    huggerA.rotation.y = Math.PI * 0.32 * hugU;
+    huggerB.rotation.y = -Math.PI * 0.32 * hugU;
 
     const pA = huggerA.userData.parts;
     const pB = huggerB.userData.parts;
@@ -330,8 +349,8 @@ function updateActors(t) {
     if (pA.armR) pA.armR.rotation.x = reach;
     if (pB.armL) pB.armL.rotation.x = reach;
     if (pB.armR) pB.armR.rotation.x = reach;
-    if (pA.head) pA.head.rotation.y = 0.25 * hugU;
-    if (pB.head) pB.head.rotation.y = -0.25 * hugU;
+    if (pA.head) pA.head.rotation.y = 0.22 * hugU;
+    if (pB.head) pB.head.rotation.y = -0.22 * hugU;
   }
 
   // Ambient clock & dust motes always move

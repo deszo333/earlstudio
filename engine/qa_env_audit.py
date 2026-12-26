@@ -229,10 +229,16 @@ def audit_report(report: dict[str, Any], episode_data: dict[str, Any] | None = N
                     f"{col.get('solidName')} (depth={col.get('depth')}m)"
                 )
             for ov in sa.get("actorOverlaps", []):
-                shot_errs.append(
-                    f"ACTOR_OVERLAP[{ph}]: {ov.get('actorA')} <-> {ov.get('actorB')} "
-                    f"(dist={ov.get('centerDist')}m < {ov.get('minAllowed')}m)"
-                )
+                if ov.get("torsoOverlapDepth") is not None:
+                    shot_errs.append(
+                        f"ACTOR_OVERLAP[{ph}]: {ov.get('actorA')} <-> {ov.get('actorB')} "
+                        f"(torsoOverlap={ov.get('torsoOverlapDepth')}m, dist={ov.get('centerDist')}m)"
+                    )
+                else:
+                    shot_errs.append(
+                        f"ACTOR_OVERLAP[{ph}]: {ov.get('actorA')} <-> {ov.get('actorB')} "
+                        f"(dist={ov.get('centerDist')}m < {ov.get('minAllowed')}m)"
+                    )
             for fh in sa.get("faceHidden", []):
                 shot_errs.append(
                     f"FACE_HIDDEN[{ph}]: {fh.get('actorId')} ({fh.get('reason')}, "

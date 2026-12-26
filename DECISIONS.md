@@ -452,3 +452,13 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
   - `py_compile`, `node --check`, and `json.tool` passed across all new & edited files.
   - `qa_env_audit.py --episode stories/stress-test-3d-spatial`: **`PASS | 3/3 shots passed | errors=0 | warnings=0`**.
   - Visually inspected 6-frame contact sheet (`stress_test_3d_sheet.jpg`) with `view_file`; caught and widened hug separation `0.58m → 0.95m` (`minCenterDist: 0.85m`).
+
+## DP-034 — Fix Stress-Test Staging, Real `Box3` Shoulder Overlap Check, Brighten Ceiling & Optional Colab `cloudflared` Bridge
+- **Date:** `2026-12-26 04:05 UTC`
+- **Prompt Category:** Bugfix / Spatial QA / Colab Bridge
+- **User Evidence:** Colab stress-test screenshot (`photo-20261226-120249-7lqiks.jpg`) showed: (1) front huggers blocking dancer/kicker/boxes, (2) shoulder overlap between huggers, (3) dark unlit ceiling, and (4) requested Colab live tunnel bridge support.
+- **Agent Actions:**
+  - `engine/web/core/spatial_guard.js`: Upgraded `checkActorOverlaps()` to check actual world `Box3` overlap on `torsoPivot` / shoulders (default `minCenterDist: 0.85m`, `actorBoxTolerance: 0.08m`), catching blocky `r6_v4` shoulder overlaps that center distance alone misses.
+  - `engine/web/episodes/stress_test_3d_scene.js`: Brightened ceiling (`emissiveIntensity: 0.45` + overhead `roomFill` bounce light); cleanly staged `S01` (`dancer`, `jumper`, `kicker` + red `KICK` box unobstructed), `S02` (orange `TEAR` box splitting cleanly in open center), and `S03` (`huggerA`/`huggerB` appearing unobstructed at `1.95m → 1.05m` separation).
+  - `colab/runner.ipynb`: Added optional Cell 5 (`ENABLE_TUNNEL = False`) using `cloudflared` quick tunnel to serve rendered outputs over a temporary HTTPS URL alongside the existing GitHub Release/`colab-outputs` bridge (Cell 4).
+- **Verification:** `node --check`, `json.tool colab/runner.ipynb`, and `qa_env_audit.py --episode stories/stress-test-3d-spatial` passed (**`3/3 | errors=0 | warnings=0`**); visually verified `stress_test_3d_v2_sheet.jpg` with `view_file`.
