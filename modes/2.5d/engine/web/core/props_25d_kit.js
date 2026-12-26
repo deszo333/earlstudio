@@ -716,6 +716,12 @@ export function buildWroughtIronGate({
   pillarR.name = 'gate_pillar_R';
   grp.add(pillarR);
 
+  const capL = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.08, 0.50), capMat);
+  capL.position.set(-halfSpan, safePillarH + 0.04, 0);
+  capL.userData.surfaceY = safePillarH + 0.08;
+  capL.name = 'gate_pillar_cap_L';
+  grp.add(capL);
+
   const capR = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.08, 0.50), capMat);
   capR.position.set(halfSpan, safePillarH + 0.04, 0);
   capR.userData.surfaceY = safePillarH + 0.08;

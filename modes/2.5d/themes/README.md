@@ -29,17 +29,16 @@ grp.userData.frontDoor = facade.userData.door; // ready for guard.applyDoorwayEx
 setup25DSet(grp, { isInterior: false });
 ```
 
-## How to Add a New Theme in 5 Minutes (e.g. `school_corridor`)
+## How to Add a New Theme in 60 Seconds (e.g. `school_corridor`)
 
-1. Create `modes/2.5d/themes/<new_id>/` with 5 small files:
-   - `theme.json` (palette, scale, lighting_default, `style_environment: "E3_cinematic_mood_25d"`)
-   - `textures.js` (PBR textures using `makeCanvasPBR` — zero solid flat colors!)
-   - `architecture.js` (thin wrappers delegating to `_schema/theme_engine.js`!)
-   - `props.js` (theme-tuned props reusing `props_25d_kit.js`)
-   - `audio_map.json` (**strictly** referencing verified CC0 entries from `assets/audio/cue_map.json`)
-2. Register it in `modes/2.5d/themes/_schema/theme_loader.js`.
-3. Validate everything with one command:
+1. Run the deterministic scaffolder (copies `_template/` with `USAGE.md` & valid CC0 defaults):
    ```bash
-   python engine/validate_themes.py
+   python engine/scaffold_asset.py theme --id school_corridor --label "PH Campus Corridor"
    ```
-   It verifies JSON schema, JS module syntax (`node --check`), and checks that **every** referenced CC0 audio cue & file path exists on disk.
+2. Customize `theme.json`, `textures.js` (PBR `makeCanvasPBR` — zero solid colors!), `architecture.js` (delegates to `_schema/theme_engine.js`), `props.js`, `audio_map.json` (verified CC0 refs only), and `USAGE.md`.
+3. Register it in `modes/2.5d/themes/_schema/theme_loader.js`.
+4. Regenerate the studio catalog & validate everything in one command:
+   ```bash
+   python engine/generate_catalog.py && python engine/validate_library.py
+   ```
+   This verifies JSON schema, non-empty `USAGE.md`, JS syntax (`node --check`), relative ES imports/exports, verified CC0 audio file existence, and `RESOURCE_CATALOG.md` freshness!

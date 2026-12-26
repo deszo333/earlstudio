@@ -45,5 +45,24 @@
     "audio_mixer": "engine/sfx_and_mix.py",
     "episode_builder": "engine/build_episode.py",
     "colab_runner": "colab/runner.ipynb"
+  },
+  "reusable_library_v4": {
+    "resource_catalog_md": "modes/2.5d/RESOURCE_CATALOG.md",
+    "catalog_json": "modes/2.5d/assets/catalog.json",
+    "themes_dir": "modes/2.5d/themes/",
+    "theme_template": "modes/2.5d/themes/_template/",
+    "props_kit": "modes/2.5d/engine/web/core/props_25d_kit.js",
+    "props_usage": "modes/2.5d/engine/web/core/PROPS_USAGE.md",
+    "character_presets": "modes/2.5d/assets/characters/character_presets.js",
+    "character_presets_json": "modes/2.5d/assets/characters/characters.json",
+    "staging_recipes": "modes/2.5d/library/staging_recipes.json",
+    "studio_metrics": "modes/2.5d/STUDIO_METRICS.json",
+    "tools": {
+      "generate_catalog": "engine/generate_catalog.py",
+      "query_catalog": "engine/query_catalog.py",
+      "scaffold_asset": "engine/scaffold_asset.py",
+      "validate_library": "engine/validate_library.py",
+      "validate_themes": "engine/validate_themes.py"
+    }
   }
 }

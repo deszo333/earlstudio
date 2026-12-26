@@ -11,7 +11,7 @@ STOP. Earl Studio supports **TWO strictly isolated visual modes** inside one rep
 **ONLY read the track for the mode the user asks for** (do NOT mix 3D and 2.5D assets or rules!):
 
 - **If the user asks for `2.5D` (Paper-Cutout 2D characters in 3D worlds):**
-  → Go straight to **[`modes/2.5d/AGENT_RULES.md`](./modes/2.5d/AGENT_RULES.md)** and read ONLY the `modes/2.5d/` track (plus shared audio `assets/audio/`, locked subtitles `assets/subtitles/styles.json`, and Colab builder `engine/build_episode.py`).
+  → Go straight to **[`modes/2.5d/AGENT_RULES.md`](./modes/2.5d/AGENT_RULES.md)** AND **[`modes/2.5d/RESOURCE_CATALOG.md`](./modes/2.5d/RESOURCE_CATALOG.md)** (compact Turn-1 index of every reusable Theme Pack, Prop, Character Preset, Pose, Staging Recipe & CC0 Audio cue — reuse first, promote new reusable assets after QA via `engine/generate_catalog.py` + `engine/validate_library.py`!). Read ONLY the `modes/2.5d/` track (plus shared audio `assets/audio/`, locked subtitles `assets/subtitles/styles.json`, and Colab builder `engine/build_episode.py`).
 - **If the user asks for `3D` (or doesn't specify, default 3D `r6_v4`):**
   → Follow the **3D Track** below in order:
 

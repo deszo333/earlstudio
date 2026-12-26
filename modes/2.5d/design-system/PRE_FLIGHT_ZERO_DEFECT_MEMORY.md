@@ -92,3 +92,14 @@
 - **E3 Dusk/Night Lighting & End-Card Polish (`env_25d_helpers.js`):**
   - `applyE3LightingPreset()` auto-configures a shadowless sky-bounce `DirectionalLight` (`__e3BounceLight`) so roof-shadowed dusk/night stucco retains rich texture without washing out contrast.
   - Use `buildLightPoolDecal()`, `buildDriftingClouds()`, `buildRainStreaks()`, `applyEndCardScrim(cardEl, rawU)`, and `computeCanvasLuminanceStats(renderer)` in `__qaInspectScene`.
+
+## 12. 2.5D Engine v4 Self-Growing Studio Library & Promotion Pipeline (`DP25-010`)
+- **Turn-1 Discovery (`modes/2.5d/RESOURCE_CATALOG.md` + `engine/query_catalog.py`):**
+  - Always scan `modes/2.5d/RESOURCE_CATALOG.md` (compact tiered index) or run `python engine/query_catalog.py --kind <theme|prop|character|recipe|pose|audio> --search <term>` BEFORE writing episode sets or cast configs. Open only the specific `USAGE.md` you need to preserve context budget.
+- **Reusable Character Presets & Staging Recipes:**
+  - Spawn verified, gender-validated `H1_p1p4_bold` actors in 1 line via `buildCharacterPreset(id, overrides)` (`modes/2.5d/assets/characters/character_presets.js`, 14 PH archetypes).
+  - Reuse frustum-safe camera/blocking templates from `modes/2.5d/library/staging_recipes.json` (6 proven Grade-A recipes) to prevent `F-006`/`F-009`/`F-010` regressions.
+- **Deterministic Scaffolding & Mandatory Library Gate:**
+  - Scaffold new themes (`_template/`) or gender-checked character presets with `python engine/scaffold_asset.py theme|character ...`.
+  - After promoting any reusable asset, regenerate & validate via `python engine/generate_catalog.py && python engine/validate_library.py` (enforces non-empty `USAGE.md`, ES import/export resolution, `PH_HAIR_CATALOG` gender match, `characters.json`↔`character_presets.js` sync, verified CC0 audio paths, and `CATALOG_STALE` freshness!).
+- **Auto-Escalation Law (`modes/2.5d/STUDIO_METRICS.json`):** Any failure category occurring `>= 2` times across episodes MUST be promoted into a hard automated gate in `qa_env_audit.py` or `validate_library.py`.

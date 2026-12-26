@@ -5,11 +5,17 @@
 
 ---
 
-## 0. STOP — Mandatory Proof-of-Read & Failure Counter Gate
+## 0. STOP — Mandatory Proof-of-Read, Resource Reuse & Failure Counter Gate
 Before creating or editing **ANY** 2.5D episode/part:
 1. Read root [`FAILURE_LEDGER.md`](../../FAILURE_LEDGER.md) **IN FULL** (never skim).
-2. In `DIRECTOR_RATIONALE.md`, include **`## Failure-Ledger Acknowledgment`** (current Total Recorded Failures count + 3 relevant `F-XXX` preventions), **`## Complete Prop Inventory`** (real locked character cutouts for ALL photos/screens/IDs/mirrors — zero placeholder shapes!), **`## Every-Shot Rationalization`**, and **`## Audio & Timing Verification Plan`** (`word_count`/`wps` verified).
-3. **Every defect or polish pass = `+1` failure** in `FAILURE_LEDGER.md` with exact evidence + honest root cause + permanent prevention. Build **Parts 1–3 one part at a time** at full Grade A detail.
+2. Read **[`modes/2.5d/RESOURCE_CATALOG.md`](./RESOURCE_CATALOG.md)** on Turn 1 (or query via `python engine/query_catalog.py`) BEFORE inventing any new character, prop, theme, pose, or shot setup!
+3. In `DIRECTOR_RATIONALE.md`, include:
+   - **`## Failure-Ledger Acknowledgment`** (current Total Recorded Failures count + 3 relevant `F-XXX` preventions),
+   - **`## Asset Reuse & Promotion Plan`** (which existing Theme Packs, Character Presets, Props, Staging Recipes & CC0 cues are **reused**, vs which **new** reusable assets will be built and promoted after QA!),
+   - **`## Complete Prop Inventory`** (real locked character cutouts for ALL photos/screens/IDs/mirrors — zero placeholder shapes!),
+   - **`## Every-Shot Rationalization`**, and **`## Audio & Timing Verification Plan`** (`word_count`/`wps` verified).
+4. **Post-QA Asset Harvest & Promotion Law (Engine v4):** After the episode/part passes QA, promote every genuinely reusable new asset (parameterized for `>= 2` stories — character preset, outfit, hairstyle, prop, window/door/house variant, texture, theme pack, staging recipe, pose, or verified CC0 cue) into the right library/theme folder, update its `USAGE.md`, run `python engine/generate_catalog.py && python engine/validate_library.py --audit-episode modes/2.5d/stories/<ep_slug>`, and update [`modes/2.5d/STUDIO_METRICS.json`](./STUDIO_METRICS.json). **Never leave reusable studio craft trapped inside a single episode!**
+5. **Every defect or polish pass = `+1` failure** in `FAILURE_LEDGER.md` with exact evidence + honest root cause + permanent prevention. Build **Parts 1–3 one part at a time** at full Grade A detail.
 
 ## 1. Mandatory Reading Order (BEFORE Creating or Editing Anything in 2.5D)
 1. [`modes/2.5d/design-system/HITL_DESIGN_REVIEW_PROTOCOL.md`](./design-system/HITL_DESIGN_REVIEW_PROTOCOL.md) — **Human-in-the-Loop (HITL) Gate:** `DRAFT -> PREVIEW -> FEEDBACK -> REVISE -> LOCK -> ENCODE`. NEVER lock a People Design or Environment Design without explicit user approval (`LOCK` / `APPROVE`)!

@@ -1,19 +1,20 @@
 # Earl Studio (2.5D Mode) — Live Agent Handover State
 
-> **Last Updated:** `2026-12-26` (`DP25-009` / `DP-043` — **2.5D Engine v3** Theme Packs + Elevation/Doorway Physics + Next-Gen Motion)
-> **Current Gate:** **`2.5D ENGINE v3 VERIFIED & ACTIVE — EP02 PT 2 UPGRADED (22/22 PASS) + STRESS SUITE (9/9 PASS) + 2 THEME PACKS VALIDATED`**
+> **Last Updated:** `2026-12-27` (`DP25-010` / `DP-044` — **2.5D Engine v4** Self-Growing Studio Library, Auto-Catalog & Asset Promotion Pipeline)
+> **Current Gate:** **`2.5D ENGINE v4 VERIFIED & ACTIVE — AUTO-CATALOG + VALIDATE_LIBRARY + 14 CHAR PRESETS + 18 PROPS + 6 STAGING RECIPES + 2 THEME PACKS`**
+> **Turn-1 Resource Map:** **[`modes/2.5d/RESOURCE_CATALOG.md`](./RESOURCE_CATALOG.md)** (`catalog.json` + `engine/query_catalog.py`)
 > **Locked Visual Stack:** **`H1_p1p4_bold`** (People + `drawLocked25DPortrait`) + **`E3_cinematic_mood_25d`** (Environment)
 > **Live Failure Ledger Count:** **`10`** (`FAILURE_LEDGER.md` — `F-001`–`F-010`)
 
-## Reusable 2.5D Engine v3 Core Modules (`modes/2.5d/engine/web/core/` & `modes/2.5d/themes/`)
-| Module | Purpose |
+## Reusable 2.5D Engine v4 Core Modules & Self-Growing Library
+| Module / Tool | Purpose |
 | :--- | :--- |
-| `cutout_people_locked.js` / `cutout_people_v2_ph.js` | `H1_p1p4_bold` + articulated hands, proportional 2-seg IK, deterministic `computeWalkState()` (anti-foot-sliding + 3/4 directional walk w/ foreground arm layering & depth-shaded back limbs), 12 new v3 poses (`walk_carry`, `walk_sneak`, `door_knock`, `door_open`, `sit_typing`, `sit_sad`, `head_turn_look`, `shrug`, `beckon`, `handshake`, `tremble_fear`, `peek_corner`), `PH_HAIR_CATALOG` (12 gender-validated styles), `getHandWorldPos()`, `getFootWorldPos()` |
-| `spatial_guard_25d.js` | Real 2.5D slab-vs-`Box3` collision, Z-clearance `>= 0.25m`, `registerWalkableSurface()`, deterministic smoothstep `snapActorToSupport()` / `snapPropToSupport()`, `registerDoor()` + aperture-clipped `applyDoorwayExit()`, `attachToActorHand()`, `placeOnTop()`, `resolveActorCollisions()`, `checkHairGenderSanity()`, hard QA checks (`ACTOR_SUNKEN`, `DOOR_NO_RECESS`, camera-space `ACTOR_OCCLUDING_WALKER`, anti-stub `solidGuardActive: true`) |
-| `env_25d_helpers.js` | `makeCanvasPBR`, `makeSubtleAsphaltMat`, calibrated `SKY_PRESETS` w/ automatic sky-bounce fill (`__e3BounceLight`), `buildSkyBackdrop`, `applyE3LightingPreset`, `buildPracticalBulb`, `buildLightPoolDecal`, `buildDriftingClouds`, `buildRainStreaks`, `buildWindowLightShaft`, `applyEndCardScrim`, `computeCanvasLuminanceStats`, `setup25DSet` |
-| `props_25d_kit.js` | `buildFramedPortrait`, `buildDetailedWindow` (curtain z-gap), `buildSwingDoor` (`withRecess: true`, `swingOut: true`, dark interior vestibule), `buildTable`, `buildChair`, `buildFence` (`<= 1.40m`), `buildWateringCan`, `buildSteamingMug`, `buildWrappedGift`, `buildMovingBox`, `buildMailbox`, `buildReadableProp` |
-| `camera_25d.js` | `frameActorsSafe`, `checkHeadClearance`, `applyCameraMotion` (`maxYaw <= 28deg`, impact punch `<= 0.35s`) |
-| `modes/2.5d/themes/` + `engine/validate_themes.py` | DRY parametric Theme Pack system (`_schema/theme_engine.js`, `_schema/theme_loader.js`, `ph_suburban_home`, `ph_barrio_dusk`, `README.md`) + automated schema/JS/CC0-audio validator (`validate_themes.py`) |
+| `RESOURCE_CATALOG.md` + `assets/catalog.json` | Auto-generated compact Turn-1 index (`76 lines`) + machine-readable JSON catalog (`engine/generate_catalog.py`, `engine/query_catalog.py`) |
+| `assets/characters/{characters.json, character_presets.js, USAGE.md}` | `14` verified, gender-validated `H1_p1p4_bold` PH archetypes (`buildCharacterPreset(id, overrides)`) + `12` hairstyles, `13` outfits, `31` poses, `7` hand shapes |
+| `library/{staging_recipes.json, USAGE.md}` + `STUDIO_METRICS.json` | `6` Grade-A frustum-safe camera/blocking/audio recipes harvested from EP02 + compounding self-learning studio telemetry & auto-escalation rules |
+| `themes/{_schema, _template, ph_suburban_home, ph_barrio_dusk}` | DRY parametric Theme Pack system with per-theme `USAGE.md` guides, `_template/` starter skeleton, and `engine/scaffold_asset.py` CLI |
+| `engine/validate_library.py` & `engine/validate_themes.py` | Enforces `USAGE.md`, ES import/export resolution, `PH_HAIR_CATALOG` gender match, `characters.json`↔JS sync, CC0 audio disk checks, `CATALOG_STALE`, and `--audit-episode` trapped-builder checks |
+| `core/{cutout_people_*, spatial_guard_25d, env_25d_helpers, props_25d_kit, camera_25d}.js` | `18` cross-theme props (`PROPS_USAGE.md`), walkable elevation snapping, aperture-clipped doorway exits, directional 3/4 walks, E3 dusk sky-bounce, end-card scrim, luminance telemetry |
 
 ## Active 2.5D Episodes & Suites
 | Episode / Part | Status | Duration / Shots | Verification |
