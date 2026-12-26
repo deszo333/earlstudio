@@ -1,0 +1,86 @@
+{
+  "_comment": "Proven Grade-A 9:16 portrait staging & cinematography recipes harvested from passed Earl Studio 2.5D episodes. Zero edge crops (F-006), zero walker head occlusions (F-010), verified walk speeds (>= 0.55 u/s).",
+  "version": "1.0.0",
+  "recipes": {
+    "dusk_porch_confrontation": {
+      "label": "Two-Shot Dusk Porch Confrontation (Lawn vs Raised Porch)",
+      "proven_in": "ep02-mang-brian/pt2 S04-S06",
+      "theme": "ph_suburban_home",
+      "lighting": "dusk_amber_indigo",
+      "tags": ["drama", "tension", "exterior", "two_shot", "porch"],
+      "cam_from": { "pos": [-0.15, 1.88, 5.15], "look": [0.05, 1.66, -2.35], "fov": 49 },
+      "cam_to": { "pos": [0.10, 1.86, 4.65], "look": [0.08, 1.66, -2.35], "fov": 48 },
+      "actor_lanes": {
+        "challenger_lawn": { "pos": [-0.62, 0, -1.78], "pose": "point", "lookX": 0.6 },
+        "defender_porch": { "pos": [0.68, 0, -2.85], "pose": "lean", "lookX": -0.4, "note": "auto-snapped to porch topY=0.22 via snapActorToSupport()" }
+      },
+      "audio_cues": { "music": "courtroom_tense", "ambience": "house_porch", "sfx": ["footstep_pavement"] }
+    },
+    "unobstructed_doorway_retreat": {
+      "label": "Unobstructed Diagonal Retreat Into Recessed Doorway + Silent Shut",
+      "proven_in": "ep02-mang-brian/pt2 S08 (v3)",
+      "theme": "ph_suburban_home",
+      "lighting": "dusk_amber_indigo",
+      "tags": ["suspense", "exit", "doorway", "exterior", "two_shot"],
+      "cam_from": { "pos": [-0.12, 1.92, 5.35], "look": [-0.06, 1.68, -2.65], "fov": 50 },
+      "cam_to": { "pos": [-0.20, 1.96, 5.85], "look": [-0.12, 1.68, -3.05], "fov": 51 },
+      "actor_lanes": {
+        "watcher_left": { "pos": [-1.15, 0, -1.58], "pose": "idle", "lookX": 0.45, "note": "strictly left of door x=-0.15 -> zero ACTOR_OCCLUDING_WALKER!" },
+        "retreater_porch": { "pos": [0.82, 0, -2.85], "to": [-0.15, 0, -4.48], "pose": "walk", "doorwayExit": true }
+      },
+      "audio_cues": { "music": "suspense_dark", "ambience": "street_night", "sfx": ["door_creak", "door_latch"] }
+    },
+    "midnight_kitchen_guilt": {
+      "label": "Enclosed Interior Midnight Kitchen Reflection (Clock + Portrait + Mug)",
+      "proven_in": "ep02-mang-brian/pt2 S09-S12",
+      "theme": "interior_custom",
+      "lighting": "warm_interior",
+      "tags": ["interior", "melancholy", "guilt", "solo"],
+      "cam_from": { "pos": [0.15, 2.08, 4.45], "look": [-0.10, 2.05, -2.35], "fov": 55 },
+      "cam_to": { "pos": [-0.05, 2.02, 3.85], "look": [-0.12, 1.98, -2.35], "fov": 53 },
+      "actor_lanes": {
+        "reflector": { "pos": [0.35, 0, -0.45], "pose": "idle", "note": "clear of table at x=-0.98, wall props within |x|<=1.05" }
+      },
+      "audio_cues": { "music": "melancholy", "ambience": "house_porch", "sfx": ["sigh"] }
+    },
+    "window_reveal_impact_punch": {
+      "label": "Moonlit Missing-Curtain Window Discovery Push-In (Impact Punch <= 0.35s)",
+      "proven_in": "ep02-mang-brian/pt2 S18 (v3)",
+      "theme": "ph_suburban_home",
+      "lighting": "moonlit_night",
+      "tags": ["horror", "reveal", "clue", "exterior", "prop_hero"],
+      "cam_from": { "pos": [0.85, 2.25, 2.35], "look": [1.12, 2.35, -4.55], "fov": 42 },
+      "cam_to": { "pos": [1.05, 2.32, 0.85], "look": [1.18, 2.38, -4.55], "fov": 38 },
+      "actor_lanes": {},
+      "audio_cues": { "music": "horror_drone", "ambience": "street_night", "sfx": ["shock_stinger"] }
+    },
+    "gate_letter_cliffhanger": {
+      "label": "Moonlit Wrought-Iron Gate Held-Letter Reveal + End-Card Scrim Pullback",
+      "proven_in": "ep02-mang-brian/pt2 S21-S22 (v3)",
+      "theme": "ph_suburban_home",
+      "lighting": "moonlit_night",
+      "tags": ["cliffhanger", "horror", "handheld_prop", "end_card"],
+      "cam_from": { "pos": [0.22, 1.92, 2.55], "look": [0.22, 1.84, -1.18], "fov": 41 },
+      "cam_to": { "pos": [0.0, 2.02, 5.15], "look": [0.0, 1.66, -1.25], "fov": 48 },
+      "actor_lanes": {
+        "reader": { "pos": [0.18, 0, -1.18], "pose": "hold_prop", "handR": "grip", "note": "attach letter with offset [-0.04, 0.28, 0.24] to clear iron gate rail y=1.12!" }
+      },
+      "audio_cues": { "music": "horror_drone", "ambience": "street_night", "sfx": ["heartbeat"] }
+    },
+    "barrio_rain_sneak_suspense": {
+      "label": "Rainy Barrio Dusk Lane Sneak + Porch Witness Three-Shot",
+      "proven_in": "stress-test-25d T08 (v3)",
+      "theme": "ph_barrio_dusk",
+      "lighting": "dusk_amber_indigo",
+      "tags": ["barrio", "horror", "rain", "sneak", "three_shot"],
+      "cam_from": { "pos": [-0.12, 1.94, 5.65], "look": [0.0, 1.62, -2.2], "fov": 50 },
+      "cam_to": { "pos": [0.15, 1.92, 5.15], "look": [0.0, 1.62, -2.4], "fov": 49 },
+      "actor_lanes": {
+        "sneaker_road": { "pos": [-1.25, 0, 0.35], "to": [0.15, 0, 0.35], "pose": "walk_sneak" },
+        "scared_fence": { "pos": [1.05, 0, -0.15], "pose": "tremble_fear" },
+        "porch_witness": { "pos": [0.35, 0, -2.95], "pose": "door_open" }
+      },
+      "audio_cues": { "music": "horror_drone", "ambience": "dark_town", "sfx": ["door_creak", "footstep_wood"] }
+    }
+  }
+}

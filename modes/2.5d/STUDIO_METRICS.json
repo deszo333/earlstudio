@@ -1,0 +1,52 @@
+{
+  "_comment": "Earl Studio 2.5D Self-Learning Telemetry Scorecard. Updated after every episode QA pass. Auto-escalation law: any failure category occurring >= 2 times MUST be promoted into a hard automated code gate in qa_env_audit.py or validate_library.py.",
+  "schema_version": "1.0.0",
+  "last_updated": "2026-12-27",
+  "engine_version": "2.5D Engine v4",
+  "auto_escalation_threshold": 2,
+  "episodes": [
+    {
+      "id": "ep01-my-twin",
+      "engine_version": "v1",
+      "shots": 82,
+      "first_pass_qa": false,
+      "final_grade": "limit_test",
+      "failures_logged": ["F-001", "F-002", "F-003", "F-004", "F-005"],
+      "assets_promoted": ["drawLocked25DPortrait (v2)", "buildFramedPortrait (v2)"]
+    },
+    {
+      "id": "ep02-mang-brian/pt1",
+      "engine_version": "v1 -> v2",
+      "shots": 14,
+      "first_pass_qa": false,
+      "final_grade": "A",
+      "failures_logged": ["F-006", "F-007", "F-008"],
+      "assets_promoted": ["spatial_guard_25d.js", "props_25d_kit.js", "env_25d_helpers.js", "camera_25d.js", "PH_HAIR_CATALOG"]
+    },
+    {
+      "id": "ep02-mang-brian/pt2",
+      "engine_version": "v2 -> v3 -> v4",
+      "shots": 22,
+      "first_pass_qa": false,
+      "final_grade": "A",
+      "failures_logged": ["F-009", "F-010"],
+      "assets_promoted": [
+        "ph_suburban_home Theme Pack",
+        "registerWalkableSurface + snapActorToSupport",
+        "applyDoorwayExit + recessed buildSwingDoor",
+        "computeWalkState + 12 v3 poses",
+        "buildHousePlaque + buildShrub + buildMissingCurtainWindow + buildWroughtIronGate + buildGiftBag + makeYardPhotoBackdrop",
+        "5 staging recipes + 5 character presets"
+      ]
+    }
+  ],
+  "hard_gates_escalated": [
+    { "defect": "F-001 placeholder portraits", "gate": "PLACEHOLDER_PORTRAIT_PROP (qa_env_audit.py)" },
+    { "defect": "F-007 hair/gender mismatch", "gate": "HAIR_GENDER_MISMATCH (spatial_guard_25d.js + validate_library.py)" },
+    { "defect": "F-008 hardcoded empty spatial stubs", "gate": "STUB_SPATIAL_GUARD + NO_REGISTERED_SOLIDS (qa_env_audit.py)" },
+    { "defect": "F-010 sunken porch feet", "gate": "ACTOR_SUNKEN (spatial_guard_25d.js + qa_env_audit.py)" },
+    { "defect": "F-010 flat door no recess", "gate": "DOOR_NO_RECESS (spatial_guard_25d.js + qa_env_audit.py)" },
+    { "defect": "F-010 crushed black dusk frames", "gate": "CRUSHED_BLACK_FRAME + LOW_CONTRAST_WASH (qa_env_audit.py)" },
+    { "defect": "v4 stale catalog / unverified library", "gate": "CATALOG_STALE + ES_IMPORT_BROKEN + MISSING_USAGE_MD (validate_library.py)" }
+  ]
+}
