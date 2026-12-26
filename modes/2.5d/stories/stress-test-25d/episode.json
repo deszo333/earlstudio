@@ -46,8 +46,8 @@
       "cam_from": { "pos": [-0.45, 1.90, 6.2], "look": [0.0, 1.48, -0.8], "fov": 54 },
       "cam_to": { "pos": [0.35, 1.88, 5.8], "look": [0.05, 1.48, -0.8], "fov": 54 },
       "actors": {
-        "kuya": { "action": "run", "pos": [-1.45, 0, -1.2], "to": [-0.25, 0, -1.2], "pose": "run", "expr": "shocked", "speed": 1.35 },
-        "boy": { "action": "walk", "pos": [1.35, 0, -0.25], "to": [0.45, 0, -0.25], "pose": "walk", "expr": "happy", "flipX": true, "speed": 1.0 }
+        "kuya": { "action": "run", "pos": [-2.15, 0, -1.2], "to": [2.15, 0, -1.2], "pose": "run", "expr": "shocked", "speed": 1.35 },
+        "boy": { "action": "walk", "pos": [2.05, 0, -0.25], "to": [0.35, 0, -0.25], "pose": "walk", "expr": "happy", "flipX": true, "speed": 1.0 }
       }
     },
     {

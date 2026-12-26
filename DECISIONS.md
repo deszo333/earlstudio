@@ -522,3 +522,11 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
 
 ## DP-042 — 2.5D EP02 Part 2 "Ang Nawawalang Kurtina" Built on Engine v2 & Queued (`2026-12-26`, see `DP25-008`)
 - Full Part 2 (`76.816s`, 22 shots, 5 E3 sets) built with 100% v2 Engine modules (`spatial_guard_25d`, `props_25d_kit`, `env_25d_helpers`, `camera_25d`). `qa_env_audit` **PASS (22/22, 0 err, 0 warn, `solidGuardActive: true`)**, `qa_audio_audit` **PASS (-14.15 LUFS)**, Role 2 QA **Grade A-** (`F-009` logged honestly, ledger `8 -> 9`). Queued for Colab 24fps MP4 render.
+
+## DP-043 — 2.5D Engine v3: DRY Theme Packs, Walkable Elevation, Doorway Physics & Next-Gen Motion (`2026-12-26`, see `DP25-009`)
+- Studio-wide 2.5D Engine v3 sprint resolving `F-010` permanently while keeping locked `H1_p1p4_bold` × `E3_cinematic_mood_25d` style and `3D r6_v4` / `styles.json` untouched:
+  - `165feb5`: `spatial_guard_25d.js` walkable-surface smoothstep elevation (`registerWalkableSurface`, `snapActorToSupport`, `snapPropToSupport`), aperture-clipped `applyDoorwayExit()`, recessed outward-swinging `buildSwingDoor()`, and `qa_env_audit.py` hard gates (`ACTOR_SUNKEN`, `DOOR_NO_RECESS`, `CRUSHED_BLACK_FRAME`, camera-space `ACTOR_OCCLUDING_WALKER`, `LOW_CONTRAST_WASH`).
+  - `c6c7593`: `cutout_people_v2_ph.js` pure-`t` anti-foot-sliding `computeWalkState()`, directional 3/4 walks w/ foreground arm layering & depth-shaded back limbs, 12 new acting poses, and `getFootWorldPos()`.
+  - `eab5227`: `env_25d_helpers.js` calibrated E3 dusk/night sky-bounce fill, light pool decals, drifting clouds, rain streaks FX, `applyEndCardScrim()`, and `computeCanvasLuminanceStats()`.
+  - `42494cf`: DRY parametric Theme Pack system (`modes/2.5d/themes/{_schema,ph_suburban_home,ph_barrio_dusk}`) + `engine/validate_themes.py` CC0 audio & schema validator.
+  - `0be3cd9`: Upgraded EP02 Pt 2 proving ground (fixed `F-010` + `QA-PT2-002/003/004`, before/after visually verified) & expanded `stress-test-25d` to 9 shots covering both Theme Packs. Verified `validate_themes.py` PASS, `qa_env_audit.py` PASS on `pt2` (`22/22`), `pt1` (`14/14`), `stress-test-25d` (`9/9`), and 8/8 adversarial negative tests.

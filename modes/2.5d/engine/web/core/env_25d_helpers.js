@@ -611,6 +611,7 @@ export function computeCanvasLuminanceStats(renderer, { grid = 20 } = {}) {
     const variance = lumas.reduce((a, b) => a + (b - mean) * (b - mean), 0) / n;
     const sorted = [...lumas].sort((a, b) => a - b);
     return {
+      checked: true,
       meanLuma: +mean.toFixed(2),
       stdLuma: +Math.sqrt(variance).toFixed(2),
       p10Luma: +sorted[Math.floor(n * 0.1)].toFixed(2),

@@ -75,3 +75,20 @@
   - `modes/2.5d/engine/web/core/props_25d_kit.js`: `buildFramedPortrait` (`drawLocked25DPortrait`), `buildDetailedWindow` (guaranteed `curtainZ >= mullionFrontZ + 0.025`), `buildSwingDoor`, `buildTable` (with apron + `surfaceY`), `buildChair`, `buildFence` (`sightlineSafe` clamp `<= 1.40m`), `buildWateringCan` (drops parented inside!), `buildSteamingMug`, `buildWrappedGift`, `buildMovingBox`, `buildMailbox`, `buildReadableProp`.
   - `modes/2.5d/engine/web/core/camera_25d.js`: `frameActorsSafe`, `checkHeadClearance`, `applyCameraMotion` (`maxYaw <= 28deg`, impact punch `<= 0.35s`).
 - **Regression Suite:** Run `python engine/qa_env_audit.py --episode modes/2.5d/stories/stress-test-25d` after any core 2.5D engine edit.
+
+## 11. 2.5D Engine v3 Theme Packs, Walkable Elevation, Doorway Physics & Next-Gen Motion (`F-010`, `DP25-009`)
+- **Reusable Theme Pack System (`modes/2.5d/themes/`):**
+  - Load cohesive `E3_cinematic_mood_25d` sets in 3 lines via `loadThemePack('ph_suburban_home' | 'ph_barrio_dusk')` (`modes/2.5d/themes/_schema/theme_loader.js`, backed by DRY `theme_engine.js`).
+  - Every house facade built via `theme_engine.js` automatically includes wainscot plinth, porch columns, railings, roof overhang/fascia/gutter, shutters, lace/striped curtains (`curtainZ >= mullionFrontZ + 0.025`), raised porch slab registered as a **walkable surface**, recessed outward-swinging doorway registered in `spatialGuard`, and warm porch spill light pool!
+  - Validate every theme's schema, JS syntax, and verified CC0 `audio_map.json` paths via `python engine/validate_themes.py`.
+- **Walkable-Surface Elevation & Doorway Exit Physics (`spatial_guard_25d.js`):**
+  - Register every raised porch, step, ramp, or stage via `guard.registerWalkableSurface(mesh, name, { set, topY, rampEdge: 0.28 })`.
+  - Call `guard.snapActorToSupport(actor, activeSet, { defaultY, swayY })` and `guard.snapPropToSupport(prop, activeSet)` — pure deterministic `smoothstep` ramp over `rampEdge` (**zero `prevY` state — 100% parallel-render safe!**).
+  - Use `buildSwingDoor({ withRecess: true, swingOut: true })` + `guard.registerDoor()` + `guard.applyDoorwayExit(actor, door, rawU, ...)` (with `renderer.localClippingEnabled = true`) for clean aperture-clipped exits into dark interior recesses!
+  - `qa_env_audit.py` now hard-fails on `ACTOR_SUNKEN` (`>0.04m` below support), `DOOR_NO_RECESS` (open door lacking interior recess), and `CRUSHED_BLACK_FRAME` (`meanLuma < 12.0`), and warns on camera-space `ACTOR_OCCLUDING_WALKER` & `LOW_CONTRAST_WASH` (`stdLuma < 10.0`).
+- **Deterministic 3/4 Directional Walks & Expanded Acting Library (`cutout_people_v2_ph.js`):**
+  - Use `computeWalkState(pf, pt, rawU, dur, { isRun, flipX, t })` for displacement-coupled anti-foot-sliding `walkPhase` and automatic 3/4 walk cues (depth-shaded back limbs, foreground arm layering, subtle gaze lead).
+  - 12 new pure-`t` poses available out of the box: `walk_carry`, `walk_sneak`, `door_knock`, `door_open`, `sit_typing`, `sit_sad`, `head_turn_look`, `shrug`, `beckon`, `handshake`, `tremble_fear`, `peek_corner`; plus `actor.userData.getFootWorldPos()`.
+- **E3 Dusk/Night Lighting & End-Card Polish (`env_25d_helpers.js`):**
+  - `applyE3LightingPreset()` auto-configures a shadowless sky-bounce `DirectionalLight` (`__e3BounceLight`) so roof-shadowed dusk/night stucco retains rich texture without washing out contrast.
+  - Use `buildLightPoolDecal()`, `buildDriftingClouds()`, `buildRainStreaks()`, `applyEndCardScrim(cardEl, rawU)`, and `computeCanvasLuminanceStats(renderer)` in `__qaInspectScene`.

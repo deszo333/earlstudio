@@ -292,12 +292,12 @@ def audit_report(report: dict[str, Any], episode_data: dict[str, Any] | None = N
 
         # Optional dusk/night luminance & contrast floor-and-ceiling check (F-010)
         luma = mid.get("luminanceCheck")
-        if isinstance(luma, dict) and luma.get("checked"):
+        if isinstance(luma, dict) and luma.get("meanLuma") is not None:
             mean_l = float(luma.get("meanLuma", 50))
             std_l = float(luma.get("stdLuma", 30))
             if mean_l < 12.0:
                 shot_errs.append(f"CRUSHED_BLACK_FRAME: meanLuma={mean_l:.1f}<12.0 (add E3 bounce fill)")
-            elif std_l < 10.0:
+            if std_l < 10.0:
                 warnings.append(f"{sid} ({sset}): LOW_CONTRAST_WASH: stdLuma={std_l:.1f}<10.0")
 
         # 2.5D portrait/prop detail gate (F-001: forbid primitive stand-ins for pictured people)

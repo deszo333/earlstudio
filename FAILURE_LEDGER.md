@@ -12,8 +12,8 @@
 
 | Metric | Count | Notes |
 | :--- | :---: | :--- |
-| **Total Recorded Failures** | **`9`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009` (EP02 Pt 2) |
-| **2.5D Failures** | **`7`** | `F-001`, `F-002`, `F-003`, `F-006`, `F-007`, `F-008`, `F-009` |
+| **Total Recorded Failures** | **`10`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) |
+| **2.5D Failures** | **`8`** | `F-001`, `F-002`, `F-003`, `F-006`, `F-007`, `F-008`, `F-009`, `F-010` |
 | **Pipeline / Shared Failures** | **`2`** | `F-004`, `F-005` |
 | **3D Failures (Pre-Ledger Archive)** | *see `DECISIONS.md`* | Earlier 3D `C+` lessons distilled in `design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` |
 | **Target For Next Part (Submission #1)** | **`0`** | **Every defect or polish pass = `+1` failure logged here** |
@@ -116,6 +116,24 @@ Before writing **any** scene code, set file, prop texture, or `episode.json` for
 - **Why It Was Overlooked:** Estimated walk distances by eye in `episode.json` without pre-checking `dist / dur >= 0.50 u/s` and placed `gift_bag` inside the boy's exit lane.
 - **Permanent Prevention:** Always verify `hypot(to-pos) / dur >= 0.55 u/s` and `|z_actor - z_prop| >= 0.45m` for every `walk` shot before the first `build_episode.py` run.
 - **Rule Location:** `modes/2.5d/stories/ep02-mang-brian/pt2/qa_scorecard.json`.
+
+### `F-010` — Sunken Feet on Raised Porch Slab, Non-Recessed Doorway/Occluded Retreat, Crushed-Black Dusk Wall & Silent Option Alias Mismatch
+- **Date:** `2026-12-26` | **Mode:** `2.5D` | **Episode:** `ep02-mang-brian` | **Part:** `Pt 2` | **Colab Review**
+- **Exact Oversight:**
+  1. **Sunken porch feet & furniture:** In `brian_porch` (`S04`–`S08`, `00:22.52`, `00:25.17`), Mang Brian stood at `y=0` and `pTable` sat at `y=0` while the raised concrete porch slab top sat at `y=0.22m`, sinking Brian's ankles/tsinelas and table legs into concrete.
+  2. **Occluded retreat & flat non-recessed door:** In `S08` (`00:25.17`), Brian retreated straight behind Dad's head (`x: 0.68 -> -0.62`, behind `dad` at `x=-0.75`) toward a flat door lacking a dark interior vestibule recess.
+  3. **Crushed-black dusk wall:** Roof overhang shadow + low `dusk_amber_indigo` hemi/bounce fill crushed the sage stucco wall to near-black (`00:09.05`, `00:22.52`), lacking architectural trim/relief.
+  4. **Front-facing glidey walk & silent `{setName, shrink}` option mismatch:** Cutout walks lacked directional 3/4 turn cues & displacement-coupled stride phase; `ep02_mang_brian_pt2_sets.js` passed `{ setName, shrink }` instead of `{ set, margin }` on 14 `registerSolid()` calls (silently falling back to global `set: '*'`). Plus minor Role 2 QA items (`QA-PT2-002` gate rail crossing letter, `QA-PT2-003` end-card scrim clash, `QA-PT2-004` `S18` plaque `"26"` clipped to `"6"`).
+- **Evidence:** Colab renders `00:09.05`, `00:22.52`, `00:25.17`; `modes/2.5d/engine/web/episodes/ep02_mang_brian_pt2_sets.js:184,237,242-248,260-265`; `modes/2.5d/stories/ep02-mang-brian/pt2/episode.json:464-760`; `qa_scorecard.json:83-105`.
+- **Why It Was Overlooked:** `spatial_guard_25d.js` checked solid overlap & prop floating, but did not track walkable surface elevations (`topY`), doorway recesses, or camera-space walker head occlusions; `dusk_amber_indigo` had no calibrated sky-bounce fill or automated luminance floor/ceiling check.
+- **Permanent Prevention (IMPLEMENTED in 2.5D Engine v3 `upgrade/25d-engine-v3`):**
+  1. `modes/2.5d/engine/web/core/spatial_guard_25d.js` (`165feb5`): normalized `{set/setName, margin/shrink}`, added `registerWalkableSurface()`, deterministic smoothstep `snapActorToSupport()` / `snapPropToSupport()`, `registerDoor()` + `applyDoorwayExit()` (outward swing + hardware `THREE.Plane` aperture clipping), and hard QA checks (`ACTOR_SUNKEN`, `DOOR_NO_RECESS`, camera-space `ACTOR_OCCLUDING_WALKER`).
+  2. `modes/2.5d/engine/web/core/props_25d_kit.js` (`165feb5`): upgraded `buildSwingDoor()` with `withRecess: true`, `swingOut: true`, dark interior vestibule recess & `hasInteriorRecess: true`.
+  3. `modes/2.5d/engine/web/core/cutout_people_v2_ph.js` (`c6c7593`): pure-`t` `computeWalkState()` anti-foot-sliding, directional 3/4 walk with foreground arm layering & depth-shaded back limbs, 12 new acting poses, and `getFootWorldPos()`.
+  4. `modes/2.5d/engine/web/core/env_25d_helpers.js` (`eab5227`): calibrated dusk/night sky-bounce fill presets, `buildLightPoolDecal()`, `buildDriftingClouds()`, `buildRainStreaks()`, `applyEndCardScrim()`, and `computeCanvasLuminanceStats()`.
+  5. `modes/2.5d/themes/` & `engine/validate_themes.py` (`42494cf`): DRY parametric Theme Pack system (`ph_suburban_home`, `ph_barrio_dusk`) auto-building E3 architectural facades (porch columns, railings, wainscot, gutter, shutters, recessed doors, walkable porches) + automated CC0 audio & schema validator.
+  6. `engine/qa_env_audit.py` (`165feb5` + v3 audit fix): hard gates `ACTOR_SUNKEN`, `DOOR_NO_RECESS`, `CRUSHED_BLACK_FRAME`, and warnings `ACTOR_OCCLUDING_WALKER`, `LOW_CONTRAST_WASH` — all verified via 8/8 adversarial negative tests + EP02 Pt 2 before/after inspection (`0be3cd9`).
+- **Rule Location:** `modes/2.5d/design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` §11; `modes/2.5d/design-system/ORCHESTRATOR_QA_PROTOCOL.md` checklist #10.
 
 ---
 
