@@ -3,6 +3,7 @@
  */
 import * as THREE from '../../../../engine/web/vendor/three.module.js';
 import { buildCutoutPerson } from './core/cutout_people_candidates.js';
+import { buildPHCutoutPerson } from './core/cutout_people_v2_ph.js';
 import { build25DEnvironment } from './core/env_25d_candidates.js';
 
 const W = 540;
@@ -160,6 +161,113 @@ window.renderEnvShot = (locationId, envStyle, peopleStyle = 'P1_storyahe_bold') 
     camera.position.set(0.0, 1.95, 3.65);
     camera.lookAt(0.0, 1.72, -1.25);
     capEl.innerHTML = '<span class="gold">BINUKSAN</span> NIYA';
+    capEl.style.opacity = '1';
+  }
+
+  if (env.userData?.updateAmbient) env.userData.updateAmbient(0.8);
+  camera.updateProjectionMatrix();
+  renderer.render(scene, camera);
+  return true;
+};
+
+window.renderPHCard = (styleId, opts = {}, closeUp = false) => {
+  clearStage();
+  scene.background = new THREE.Color(0xeef4fa);
+  moodEl.style.opacity = '0';
+  capEl.style.opacity = '0';
+
+  hemi.intensity = 1.18;
+  sun.color.setHex(0xfff4df);
+  sun.intensity = 1.95;
+  sun.position.set(-3.2, 6.5, 5.2);
+
+  const bgC = document.createElement('canvas');
+  bgC.width = 256; bgC.height = 512;
+  const bctx = bgC.getContext('2d');
+  const g = bctx.createLinearGradient(0, 0, 0, 512);
+  g.addColorStop(0, '#c8d6e8');
+  g.addColorStop(0.65, '#f0ece4');
+  g.addColorStop(1, '#d8c5b0');
+  bctx.fillStyle = g;
+  bctx.fillRect(0, 0, 256, 512);
+  const bgTex = new THREE.CanvasTexture(bgC);
+  bgTex.colorSpace = THREE.SRGBColorSpace;
+  const bgPlane = new THREE.Mesh(new THREE.PlaneGeometry(14, 18), new THREE.MeshBasicMaterial({ map: bgTex }));
+  bgPlane.position.set(0, 3.2, -3.5);
+  stageRoot.add(bgPlane);
+
+  const floor = new THREE.Mesh(
+    new THREE.PlaneGeometry(14, 10),
+    new THREE.MeshStandardMaterial({ color: 0xe2d6c5, roughness: 0.94 }),
+  );
+  floor.rotation.x = -Math.PI / 2;
+  floor.receiveShadow = true;
+  stageRoot.add(floor);
+
+  const actor = buildPHCutoutPerson(styleId, opts);
+  actor.position.set(0, 0, 0);
+  actor.userData.setPose(opts.state || { expr: 'happy', pose: 'wave', talk: 0.35, t: 0.3 });
+  stageRoot.add(actor);
+
+  if (closeUp) {
+    const faceYMap = {
+      P1_storyahe_ph: 1.56,
+      P2_pinoy_chibi_cel: 1.72,
+      P3_komiks_drama: 2.22,
+      P4_soft_storybook_ph: 1.92,
+      P5_bold_graphic_ph: 1.98,
+    };
+    const faceY = faceYMap[styleId] ?? 1.88;
+    camera.fov = 34;
+    camera.position.set(0, faceY, 2.38);
+    camera.lookAt(0, faceY - 0.04, 0);
+  } else {
+    camera.fov = 44;
+    camera.position.set(0, 1.56, 5.10);
+    camera.lookAt(0, 1.44, 0);
+  }
+  camera.updateProjectionMatrix();
+  renderer.render(scene, camera);
+  return true;
+};
+
+window.renderPHInE3 = (locationId, styleId, opts = {}) => {
+  clearStage();
+  moodEl.style.opacity = '0.92';
+
+  const env = build25DEnvironment(locationId, 'E3_cinematic_mood_25d');
+  stageRoot.add(env);
+
+  const actor = buildPHCutoutPerson(styleId, opts);
+  stageRoot.add(actor);
+
+  if (locationId === 'barrio_road') {
+    scene.background = new THREE.Color(0x1d2b4f);
+    hemi.intensity = 0.72;
+    sun.color.setHex(0xffbe7a);
+    sun.intensity = 2.45;
+    sun.position.set(-5.2, 6.2, 3.6);
+
+    actor.position.set(0.10, 0, -1.35);
+    actor.userData.setPose(opts.state || { expr: 'happy', pose: 'wave', talk: 0.4, t: 0.4 });
+    camera.fov = 52;
+    camera.position.set(-0.22, 1.68, 3.35);
+    camera.lookAt(0.12, 1.44, -1.35);
+    capEl.innerHTML = 'SA DULO NG <span class="gold">BARYO</span>';
+    capEl.style.opacity = '1';
+  } else if (locationId === 'indoor_table') {
+    scene.background = new THREE.Color(0x28241d);
+    hemi.intensity = 0.56;
+    sun.color.setHex(0xffe6ba);
+    sun.intensity = 1.55;
+    sun.position.set(-3.0, 4.8, 2.5);
+
+    actor.position.set(0.32, 0, -1.32);
+    actor.userData.setPose(opts.state || { expr: 'heartbroken', pose: 'idle', talk: 0.0, t: 0.5 });
+    camera.fov = 52;
+    camera.position.set(-0.18, 1.98, 2.35);
+    camera.lookAt(0.18, 1.64, -1.25);
+    capEl.innerHTML = 'HINDI KO NA <span class="gold">KAYA</span>';
     capEl.style.opacity = '1';
   }
 

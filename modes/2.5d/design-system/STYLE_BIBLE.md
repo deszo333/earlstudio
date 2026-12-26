@@ -1,7 +1,7 @@
 # Earl Studio (2.5D Mode) — Universal Style Bible
 
-> **Status:** **`in_review` (HITL Phase 1 — Awaiting User Selection of People Design + Environment Design)**
-> **Reference Inspiration:** `@jaonimations` (*STORYAHE* — flat expressive 2D cutout characters standing inside real 3D environments with foreground occlusion, warm bulbs, and real ground shadows) upgraded with Earl Studio's Masterpiece standards (`DP-001`–`DP-035`).
+> **Status:** **`partial_lock_env_only` — Environment `E3_cinematic_mood_25d` LOCKED (`DP25-002`); People Design v2 (PH Features) `in_review`**
+> **Reference Inspiration:** `@jaonimations` (*STORYAHE* — flat expressive 2D cutout characters standing inside real 3D environments with foreground occlusion, warm bulbs, and real ground shadows) upgraded with Earl Studio's Masterpiece standards (`DP-001`–`DP-037`).
 > **Machine-Readable Tokens:** [`modes/2.5d/design-system/tokens.json`](./tokens.json)
 
 ---
@@ -10,7 +10,12 @@
 1. **Why 2.5D:** Replaces heavy blocky 3D limbs (which suffer shoulder/table clipping) with **razor-crisp, articulated 2D character cutouts** rendered on high-res (`1024px`) cached offscreen canvases, standing upright inside real 3D sets.
 2. **Real 3D Depth & Occlusion:** Foreground chairs, dining tables, steel front gates, doorways, and foliage sit at closer `Z` coordinates in front of the 2D character, while walls, bamboo fences, palms, doors, and practical bulbs sit behind — producing authentic depth parallax and occlusion on every camera move.
 3. **True Silhouette Shadows:** Every 2D cutout uses an alpha-tested `customDepthMaterial` (`alphaTest: 0.45`) plus a grounded foot contact shadow oval so the character casts a **real person-shaped shadow** across dirt roads and floors (never a square card shadow!).
-4. **Universal Inherited Locks (Active Immediately):**
+4. **Filipino (PH) Character Mandate (`DP25-002`):**
+   - Warm kayumanggi / morena / moreno skin palette (`#e0ad82`, `#d49b6e`, `#c4885a`, `#eab991`) — never pale default anime peach unless a specific character calls for it.
+   - Dark espresso/warm brown eyes (`#2b1a12`, `#3d2518`, `#4f3120`), expressive thick Pinoy brows, soft rounded Pinoy nose bridge & nostrils, natural warm terracotta lips.
+   - Thick dark-espresso Pinoy hair silhouettes (messy *pusod* w/ loose strands, barbers side-part, *nanay* low bun w/ silver streaks, *bata* bangs).
+   - Authentic everyday PH outfits (*pambahay* tee & shorts, floral *daster*, hoodie, *sando*, office polo, *tsinelas* / slip-on sandals).
+5. **Universal Inherited Locks (Active Immediately):**
    - **ZERO solid flat untextured colors** on any environment/prop surface (procedural Canvas PBR or painted cel textures everywhere).
    - **ZERO goofy pink tongues** (`#18181f` cavity + `#f8fafc` teeth).
    - **ZERO literal floating thought/memory bubbles.**
@@ -20,22 +25,26 @@
 
 ---
 
-## 2. People Design Candidates (`in_review` — Select in HITL!)
+## 2. Environment Design — **LOCKED (`E3_cinematic_mood_25d` / `DP25-002`)**
 
-| Option | ID | Visual Signature | Best Strength | Status |
-| :---: | :--- | :--- | :--- | :---: |
-| **P1** | `storyahe_bold` | Thick plum-dark ink outline (`#2b1636`), rounded oval head, big clean cartoon eyes, rosy cheeks, expressive articulated pill arms, bold color-blocked clothes (`@jaonimations` *STORYAHE* vibe) | Instantly iconic viral Filipino storytelling charm; ultra-readable on phone | `in_review` |
-| **P2** | `chibi_anime_cel` | Medium dark ink (`#1f1b24`), layered anime hair with shine halo & bangs, jewel eyes with lashes & dual highlights, 2-tone cel shading on skin & clothes, articulated hands | Higher anime polish & stronger emotional expressions while staying friendly | `in_review` |
-| **P3** | `webtoon_drama` | Taller manhwa/webtoon cutout proportions, refined tapered ink linework, sculpted hair & jawline, detailed collars/lanyards/folds, expressive dramatic eyes | Maximum cinematic seriousness for heavy POV drama, thriller, & horror | `in_review` |
+| Option | ID | Visual Signature | Status |
+| :---: | :--- | :--- | :---: |
+| **E3** | **`E3_cinematic_mood_25d`** | **LOCKED:** Deep moody warm-vs-cool 3D lighting, dusk/night sky tones, practical hanging bulb halation glow, floating dust motes, tactile matte PBR surfaces (no toon ink edges on 3D sets), soft atmospheric vignette & foreground occlusion | **`locked` (`DP25-002`)** |
+| **E1** | `E1_toon_inked_3d` | Stylized 3D sets with dark ink outlines on architecture & props | `rejected_by_user` |
+| **E2** | `E2_storybook_pbr_3d` | Bright sunlit matte PBR 3D diorama | `rejected_by_user` |
 
 ---
 
-## 3. Environment Design Candidates (`in_review` — Select in HITL!)
+## 3. People Design Candidates v2 — Authentic PH Features (`in_review` — Select in HITL!)
 
-| Option | ID | Visual Signature | Best Strength | Status |
+All 5 candidates (`modes/2.5d/engine/web/core/cutout_people_v2_ph.js`) implement the PH Character Mandate, 4 family cast roles (`ate`, `kuya`, `nanay`, `bata`), articulated arms, live emotions (`happy`, `heartbroken`, `angry`, `neutral`, `worried`, `shocked`), zero pink tongues, and alpha-tested silhouette cast shadows tested live inside **locked `E3`**.
+
+| Option | ID | Visual Signature | Best Strength in `E3` | Status |
 | :---: | :--- | :--- | :--- | :---: |
-| **E1** | `toon_inked_3d` | Stylized 3D sets with crisp dark ink outlines on walls, bamboo fences, doors, tables, & chairs + painted cel textures + bold ground shadows | Closest cohesive match to `@jaonimations` *STORYAHE* cartoon-3D look | `in_review` |
-| **E2** | `storybook_pbr_3d` | Tactile matte PBR 3D worlds (real woodgrain, plaster, floral oilcloth, acoustic ceiling, dirt/tile) with crisp 2D cutout standing inside | Handcrafted *Paper Mario* / *Gumball* diorama richness | `in_review` |
-| **E3** | `cinematic_mood_25d` | Deep moody warm-vs-cool lighting, practical bulb halation glow, floating dust motes, soft vignette & atmospheric depth | High-emotion indie short-film atmosphere (drama & barrio horror) | `in_review` |
+| **P1** | `P1_storyahe_ph` | Thick warm espresso outline (`15px`, `#241715`), rounded oval Pinoy head, big expressive dark-brown eyes, soft rounded nose, bold color-blocked *pambahay* clothes | Iconic viral Pinoy *STORYAHE* charm; ultra-punchy contrast against moody `E3` shadows | `in_review` |
+| **P2** | `P2_pinoy_chibi_cel` | Medium warm ink (`10px`, `#211613`), soft Pinoy chibi-anime proportions, layered hair sheen, expressive warm brown eyes with lashes & dual highlights, 2-tone cel shading | Sweet spot between viral approachability & anime emotional polish | `in_review` |
+| **P3** | `P3_komiks_drama` | Refined tapered ink (`7px`, `#1c1412`), taller modern Pinoy *komiks* / webtoon proportions, sculpted jaw & nose bridge, structured shirt folds & subtle shadows | Maximum dramatic weight for heavy POV *hugot*, family conflict, & thriller/horror | `in_review` |
+| **P4** | `P4_soft_storybook_ph` | Soft warm-umber colored outlines (`6px`, `#4a2c20`), painterly blush & skin-shadow gradients, gentle storybook Pinoy silhouette | Blends organically into `E3`'s warm bulb glow & dust motes like an indie animated short film | `in_review` |
+| **P5** | `P5_bold_graphic_ph` | Clean modern 2D graphic vector shapes (`4px`, `#2c1b15`) with crisp cel plane breaks and warm golden rim-light baked directly onto the cutout edge | Ultra-modern Netflix/indie editorial pop; reads like custom-lit 2D characters inside `E3` | `in_review` |
 
-*(Once the user approves/locks their chosen People + Environment — or a hybrid blend — this Style Bible will be frozen to **`locked`**!)*
+*(Once the user approves/locks their chosen PH People style — or a hybrid blend — `active_people_style` and `style_status` will freeze to **`locked`**!)*

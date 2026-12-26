@@ -485,3 +485,14 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
   - Built 3 Environment candidates (`E1_toon_inked_3d`, `E2_storybook_pbr_3d`, `E3_cinematic_mood_25d` in `modes/2.5d/engine/web/core/env_25d_candidates.js`) tested across Barrio Road, Indoor Table Occlusion, and Front Gate Doorway, plus `render_hitl_25d.py` + `hitl_25d_showcase.{html,js}`.
   - Self-inspected all 3 rendered HITL sheets via `view_file`, fixed eyebrow tilt signs, color-agnostic P2 cel shading, organic grass texture, palm canopy framing, and ASCII sheet headers, and re-verified clean (`errors=0`).
 - **Verification / Gate:** All Python/JS/JSON syntax checks passed; all 3 HITL sheets rendered (`errors=0`) and visually verified. **Gate:** `in_review` — awaiting user HITL selection (`LOCK` or hybrid tweaks) for People + Environment design.
+
+## DP-037 — 2.5D Mode: Lock `E3_cinematic_mood_25d` Environment + HITL v2 5-Style Authentic PH People Comparison (`DP25-002`)
+- **Date:** `2026-12-26 04:46 UTC`
+- **Prompt Category:** Style HITL Lock / Cultural Authenticity / Character Design
+- **Improvement Category:** Feature / Governance / Visual Exploration
+- **User Expressed:** Approved and selected **`E3`** (`E3_cinematic_mood_25d`) for the 2.5D Environment Design; undecided on People Design and asked for more authentic Filipino (PH) features and richer comparison renders before locking.
+- **Agent Actions:**
+  - Locked `E3_cinematic_mood_25d` (`E1`/`E2` marked `rejected_by_user`) and added `ph_character_mandate` + 5 `people_candidates_v2_ph` in `modes/2.5d/design-system/{tokens.json,STYLE_BIBLE.md}`, `modes/2.5d/assets/registry.json`, `modes/2.5d/HANDOVER.md`, and `modes/2.5d/DECISIONS_25D.md` (`DP25-002`).
+  - Built `modes/2.5d/engine/web/core/cutout_people_v2_ph.js` (5 authentic PH cutout styles `P1_storyahe_ph`–`P5_bold_graphic_ph`, 4 PH family presets `ate`/`kuya`/`nanay`/`bata`, kayumanggi skin, dark brown eyes, soft Pinoy noses, messy *pusod*/barbers/*nanay* bun/*bata* bangs, *pambahay*/*daster*/*sando*/hoodie/*tsinelas*, zero pink tongues, alpha-tested silhouette shadows) + `modes/2.5d/engine/render_hitl_25d_v2.py` + updated `hitl_25d_showcase.js`.
+  - Rendered and visually verified all 4 HITL v2 sheets (`5-way Studio`, `Live Inside Locked E3 Barrio + Indoor Table`, `PH Family Cast Range`, `Close-Up PH Features & Emotions`); caught & fixed Canvas2D `ctx.restore()` cheek-ring stroke bug and per-style close-up framing.
+- **Verification / Gate:** Syntax + JSON validation passed; all 4 HITL v2 sheets rendered (`errors=0`) and verified clean. **Environment:** **`LOCKED (`E3`)`**. **People:** **`in_review`** — awaiting user HITL confirmation (`LOCK P#` or hybrid).

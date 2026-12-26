@@ -1,9 +1,9 @@
 {
   "studio": "Earl Studio",
   "mode": "2.5d",
-  "active_people_style": "pending_hitl_selection",
-  "active_environment_style": "pending_hitl_selection",
-  "hitl_gate_status": "in_review",
+  "active_people_style": "pending_hitl_v2_ph_selection",
+  "active_environment_style": "E3_cinematic_mood_25d (LOCKED — DP25-002)",
+  "hitl_gate_status": "env_locked_people_in_review_v2",
   "governance": {
     "agent_rules": "modes/2.5d/AGENT_RULES.md",
     "hitl_protocol": "modes/2.5d/design-system/HITL_DESIGN_REVIEW_PROTOCOL.md",
@@ -14,38 +14,22 @@
     "one_shot_blueprint": "modes/2.5d/design-system/ONE_SHOT_EPISODE_BLUEPRINT.md"
   },
   "people_candidates": {
-    "P1_storyahe_bold": {
-      "status": "in_review",
-      "version": "v1",
-      "builder": "modes/2.5d/engine/web/core/cutout_people_candidates.js"
-    },
-    "P2_chibi_anime_cel": {
-      "status": "in_review",
-      "version": "v1",
-      "builder": "modes/2.5d/engine/web/core/cutout_people_candidates.js"
-    },
-    "P3_webtoon_drama": {
-      "status": "in_review",
-      "version": "v1",
-      "builder": "modes/2.5d/engine/web/core/cutout_people_candidates.js"
-    }
+    "P1_storyahe_ph": { "status": "in_review", "version": "v2_ph", "builder": "modes/2.5d/engine/web/core/cutout_people_v2_ph.js" },
+    "P2_pinoy_chibi_cel": { "status": "in_review", "version": "v2_ph", "builder": "modes/2.5d/engine/web/core/cutout_people_v2_ph.js" },
+    "P3_komiks_drama": { "status": "in_review", "version": "v2_ph", "builder": "modes/2.5d/engine/web/core/cutout_people_v2_ph.js" },
+    "P4_soft_storybook_ph": { "status": "in_review", "version": "v2_ph", "builder": "modes/2.5d/engine/web/core/cutout_people_v2_ph.js" },
+    "P5_bold_graphic_ph": { "status": "in_review", "version": "v2_ph", "builder": "modes/2.5d/engine/web/core/cutout_people_v2_ph.js" }
   },
   "environment_candidates": {
-    "E1_toon_inked_3d": {
-      "status": "in_review",
-      "version": "v1",
-      "builder": "modes/2.5d/engine/web/core/env_25d_candidates.js"
-    },
-    "E2_storybook_pbr_3d": {
-      "status": "in_review",
-      "version": "v1",
-      "builder": "modes/2.5d/engine/web/core/env_25d_candidates.js"
-    },
     "E3_cinematic_mood_25d": {
-      "status": "in_review",
+      "status": "locked",
+      "locked_date": "2026-12-26",
+      "decision_ref": "DP25-002",
       "version": "v1",
       "builder": "modes/2.5d/engine/web/core/env_25d_candidates.js"
-    }
+    },
+    "E1_toon_inked_3d": { "status": "rejected_by_user", "decision_ref": "DP25-002" },
+    "E2_storybook_pbr_3d": { "status": "rejected_by_user", "decision_ref": "DP25-002" }
   },
   "shared_locks": {
     "subtitles": "assets/subtitles/styles.json",
