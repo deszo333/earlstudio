@@ -1,0 +1,143 @@
+{
+  "episode_id": "ep02-mang-brian-pt3-25d",
+  "title": "EP02 Part 3 — Maling Anak",
+  "mode": "2.5d",
+  "auditor": "Role 2 — Independent Adversarial QA Agent",
+  "audit_date": "2026-12-26",
+  "submission_1_verdict": "FAIL",
+  "submission_1_reason": "Submission #1 failed qa_env_audit.py (20/24 shots passed, errors=12) because dad.z_clearance clipped bedroom_chair (depth=0.136m) in S11, S12, S14, S15. Visual pass also caught theme_loader.js relative import depth (2 vs 3 levels up), girlWin sill crossing the girl's face in S03-S05a, Dad positioned left in S11-S15, and letter text sitting behind the 73% subtitle band in S16-S18.",
+  "current_verdict": "PASS",
+  "current_qa_summary": "PASS | 24/24 shots passed | errors=0 | warnings=0",
+  "grade": "B+",
+  "creator_failures_count": 1,
+  "polish_iterations_required": 2,
+  "director_rationale_audit": {
+    "status": "PASS",
+    "proof_of_read_ledger_count": 10,
+    "matches_live_ledger": true,
+    "three_f_preventions": [
+      "F-010",
+      "F-008",
+      "F-009"
+    ],
+    "prop_inventory_complete": true,
+    "shots_rationalized": 24,
+    "max_shot_duration_s": 5.48,
+    "avg_shot_duration_s": 3.214
+  },
+  "code_integrity_audit": {
+    "status": "PASS",
+    "scene_file": "modes/2.5d/engine/web/episodes/ep02_mang_brian_pt3_scene.js",
+    "sets_file": "modes/2.5d/engine/web/episodes/ep02_mang_brian_pt3_sets.js",
+    "uses_real_spatial_guard": true,
+    "calls_audit_scene": true,
+    "stubbed_solid_collisions": false,
+    "registered_solids_count": 12,
+    "registered_solids_note": "10 explicit guard.registerSolid() calls in sets file (2 inside side-wall loops = 12 solids), plus internal solids from theme.architecture.buildSuburbanHouse(), 1 registerWalkableSurface (stairs_run), and 1 registerDoor (bedroom_door).",
+    "uses_build_framed_portrait": true,
+    "uses_build_detailed_window": true,
+    "uses_build_bed_promoted": true,
+    "uses_build_stairs_promoted": true,
+    "uses_attach_to_actor_hand": true,
+    "uses_place_on_top": true,
+    "uses_apply_end_card_scrim": true,
+    "theme_loader_import_verified": "../../../themes/_schema/theme_loader.js",
+    "library_and_theme_validation": "PASS (0 errors, 0 warnings)"
+  },
+  "audio_and_timing_audit": {
+    "status": "PASS",
+    "timings_keys_present": [
+      "duration",
+      "word_count",
+      "wps",
+      "lines"
+    ],
+    "duration_s": 77.146,
+    "word_count": 162,
+    "wps": 2.1,
+    "lines_count": 20,
+    "total_cues": 12,
+    "cues_per_sec": 0.156,
+    "cc0_cue_count": 12,
+    "procedural_cue_count": 0,
+    "music_tracks_count": 4,
+    "music_moods": [
+      "horror_drone",
+      "music_box",
+      "somber_loss",
+      "suspense_dark"
+    ],
+    "license_verified": true,
+    "license_issues": [],
+    "unresolved_cues": [],
+    "mismatches": 0,
+    "failures": 0
+  },
+  "visual_inspection": {
+    "inspected_files": [
+      "out/final/contact_sheet.jpg",
+      "out/stills/S05_14.6s.png",
+      "out/stills/S14_41.3s.png",
+      "out/stills/S21_64.2s.png"
+    ],
+    "verified_highlights": [
+      "S01, S05b, S06, S15: Crinkled 'PARA SA'YO' letter attached cleanly to Dad's right hand via attachToActorHand(); legible header and strong mood lighting.",
+      "S02: Boy uses male barbers_part hair (zero female pigtails) walking across sunny suburban yard; Mang Brian waves from porch right.",
+      "S09-S10a: Newly promoted buildStairs() renders cleanly in enclosed hallway_stairs interior with warm hanging bulb halation and real locked H1 family portrait ('Pamilya') on back wall.",
+      "S11-S15, S19-S20a: Newly promoted buildBed({ unmade: true }) looks crisp under cool moonlit window light shaft; Dad clears bedroom_chair and bed with zero clipping; S13/S19/S20a empty-bed compositions are strongly atmospheric.",
+      "S16-S17: Full handwritten quote on hero crinkled letter reads crisply above the subtitle band ('MULA KAY BRIAN / \"Huwag mo na siyang alalahanin. Ako na ang bahala sa kanya.\"').",
+      "S20b: Final WAKAS quote card uses applyEndCardScrim() dark backing scrim with high-contrast serif typography and zero background clash."
+    ]
+  },
+  "findings": [
+    {
+      "id": "QA-PT3-001",
+      "severity": "info",
+      "stage": "submission_1",
+      "shot": "S11, S12, S14, S15",
+      "category": "spatial_clearance_clip",
+      "description": "Submission #1 failed qa_env_audit.py (20/24 passed, errors=12) because dad.z_clearance clipped bedroom_chair (depth=0.136m). Also caught theme_loader.js relative import depth bug, girlWin sill crossing face in S03-S05a, Dad left placement, and letter text behind subtitle band. All automated errors resolved in Submission #2 (PASS | 24/24 | errors=0 | warnings=1)."
+    },
+    {
+      "id": "QA-PT3-002",
+      "severity": "resolved",
+      "stage": "current_qa_env_and_visual",
+      "shot": "S18",
+      "category": "static_camera_and_caption_overlap",
+      "description": "qa_env_audit.py warns static_camera(cam_move=0.20,look_move=0.04). Visually confirmed in S21_64.2s.png (S18): the tighter camera zoom pushes the letter's final red line ('sa kanya.') directly behind the active bottom subtitle caption ('SA KANYA.'), partially obscuring the handwritten prop text. Future pass: pull S18 camera back slightly or tilt look.y down so the full quote clears the 73% caption band, and add >=0.30m drift.",
+      "resolution": "Adjusted S18 cam_from/cam_to (cam_move > 0.45m, look.y 0.56->0.48) — visually verified in S21_64.2s.png ('sa kanya.' clears 'SA KANYA.' caption band) and qa_env_audit warnings=0."
+    },
+    {
+      "id": "QA-PT3-003",
+      "severity": "minor_polish",
+      "stage": "current_visual",
+      "shot": "S03, S04a, S04b, S05a",
+      "category": "window_mullion_and_sill_occlusion",
+      "description": "In S05_14.6s.png (S04b) the horizontal girlWin sill now clears the girl's face (sits below her chin), but two composition defects remain: (1) the vertical center mullion aligns at x=1.25 with the girl and bisects her face right down her nose, and (2) the girl's legs/feet are visible below the dark window sill resting across the white porch railing while her upper torso sits behind the sill. Future pass: offset girl X into one glass pane (away from the center mullion) and clip her below the sill opening."
+    },
+    {
+      "id": "QA-PT3-004",
+      "severity": "minor_polish",
+      "stage": "current_visual",
+      "shot": "S01, S05b, S06",
+      "category": "prop_occlusion_and_pill_crop",
+      "description": "Top horizontal wrought-iron gate rail crosses across the lower portion of the hand-held 'PARA SA'YO' letter in exterior gate shots (header stays crisp). In S01 (0.0s), the top 'part-pill' overlay is slightly cropped against the top frame edge."
+    },
+    {
+      "id": "QA-PT3-005",
+      "severity": "minor_polish",
+      "stage": "current_visual",
+      "shot": "S11",
+      "category": "staging_motivation",
+      "description": "In S14_41.3s.png (S11), Dad clears all solids cleanly on the left, but bedroom_door (x=-2.35) is off-screen left while Dad's door_open arm gestures toward the center/right toward the bed."
+    },
+    {
+      "id": "QA-PT3-006",
+      "severity": "resolved",
+      "stage": "documentation",
+      "category": "rationale_heading_count",
+      "description": "DIRECTOR_RATIONALE.md section heading on line 52 still reads '(20 Shots, ...)' although the table and summary on line 85 correctly reflect all 24 split shots matching episode.json.",
+      "resolution": "Updated DIRECTOR_RATIONALE.md heading from (20 Shots, ...) to (24 Shots, ...)."
+    }
+  ]
+}

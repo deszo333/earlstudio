@@ -746,3 +746,114 @@ export function buildWroughtIronGate({
   grp.userData = { pillarL, pillarR, capR, railTopY };
   return grp;
 }
+
+/**
+ * Reusable PBR bedroom bed (frame, headboard, footboard, mattress, blanket, pillow).
+ * Exposes `userData.surfaceY` for spatial_guard_25d.placeOnTop() / snapPropToSupport().
+ */
+export function buildBed({
+  w = 1.48,
+  l = 2.05,
+  h = 0.54,
+  frameHex = 0x5c3c24,
+  blanketHex = '#6d8299',
+  pillowHex = '#f1ece2',
+  unmade = false,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'bed_25d';
+  const wood = makeWoodMat(frameHex, 1.5, 1.5);
+
+  const base = new THREE.Mesh(new RoundedBoxGeometry(w, 0.24, l, 2, 0.02), wood);
+  base.position.y = 0.24; base.castShadow = true; base.receiveShadow = true; grp.add(base);
+  const hb = new THREE.Mesh(new RoundedBoxGeometry(w + 0.06, 0.96, 0.10, 2, 0.02), wood);
+  hb.position.set(0, 0.56, -l * 0.5 + 0.04); hb.castShadow = true; hb.receiveShadow = true; grp.add(hb);
+  const fb = new THREE.Mesh(new RoundedBoxGeometry(w + 0.06, 0.42, 0.08, 2, 0.02), wood);
+  fb.position.set(0, 0.29, l * 0.5 - 0.04); fb.castShadow = true; grp.add(fb);
+
+  const mattMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#ebe6dc'; ctx.fillRect(0, 0, cw, ch);
+    ctx.strokeStyle = 'rgba(130,120,108,0.22)'; ctx.lineWidth = 4;
+    for (let y = 32; y < ch; y += 44) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(cw, y); ctx.stroke(); }
+  }, { w: 256, h: 256, roughness: 0.92, bumpScale: 0.015 });
+  const matt = new THREE.Mesh(new RoundedBoxGeometry(w - 0.08, 0.22, l - 0.14, 2, 0.04), mattMat);
+  matt.position.y = h - 0.08; matt.castShadow = true; matt.receiveShadow = true; grp.add(matt);
+
+  const blMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = blanketHex; ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    for (let i = 0; i < 6; i++) ctx.fillRect(0, i * 44, cw, 16);
+    ctx.fillStyle = 'rgba(0,0,0,0.12)';
+    for (let i = 0; i < 160; i++) ctx.fillRect((i * 59) % cw, (i * 83) % ch, 18, 4);
+  }, { w: 256, h: 256, roughness: 0.94, bumpScale: 0.024 });
+  const blanket = new THREE.Mesh(new RoundedBoxGeometry(w + 0.02, 0.09, l * (unmade ? 0.56 : 0.72), 3, 0.03), blMat);
+  blanket.position.set(unmade ? 0.07 : 0, h + 0.03, l * (unmade ? 0.18 : 0.11));
+  blanket.rotation.y = unmade ? -0.14 : 0;
+  blanket.rotation.x = unmade ? 0.04 : 0;
+  blanket.castShadow = true; blanket.receiveShadow = true;
+  grp.add(blanket);
+
+  const pilMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = pillowHex; ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(120,112,102,0.12)';
+    for (let i = 0; i < 60; i++) ctx.fillRect((i * 41) % cw, (i * 67) % ch, 16, 4);
+  }, { w: 128, h: 128, roughness: 0.94, bumpScale: 0.014 });
+  const pillow = new THREE.Mesh(new RoundedBoxGeometry(w * 0.52, 0.14, 0.42, 3, 0.06), pilMat);
+  pillow.position.set(unmade ? -0.14 : 0, h + 0.08, -l * 0.31);
+  pillow.rotation.y = unmade ? 0.18 : 0;
+  pillow.castShadow = true; grp.add(pillow);
+
+  grp.userData.surfaceY = h + 0.04;
+  return grp;
+}
+
+/**
+ * Reusable PBR indoor wooden staircase (risers, treads, handrail & balusters).
+ * Exposes `userData.topY` and `userData.totalRun`.
+ */
+export function buildStairs({
+  steps = 8,
+  width = 1.65,
+  stepH = 0.24,
+  stepD = 0.32,
+  woodHex = 0x5c3c24,
+  railSide = 'left',
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'stairs_25d';
+  const treadMat = makeWoodMat(woodHex, 1.5, 1.0);
+  const riserMat = makeWoodMat(woodHex - 0x0e0a07, 1.5, 1.0);
+  const totalH = steps * stepH;
+  const totalRun = steps * stepD;
+
+  for (let i = 0; i < steps; i++) {
+    const sy = (i + 1) * stepH;
+    const sz = -i * stepD;
+    const riser = new THREE.Mesh(new THREE.BoxGeometry(width, sy, stepD), riserMat);
+    riser.position.set(0, sy * 0.5, sz);
+    riser.castShadow = true; riser.receiveShadow = true;
+    grp.add(riser);
+    const tread = new THREE.Mesh(new RoundedBoxGeometry(width + 0.06, 0.045, stepD + 0.06, 1, 0.01), treadMat);
+    tread.position.set(0, sy + 0.015, sz + 0.02);
+    tread.castShadow = true; tread.receiveShadow = true;
+    grp.add(tread);
+  }
+
+  const rx = railSide === 'left' ? -width * 0.46 : width * 0.46;
+  for (let i = 0; i <= steps; i += 2) {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.92, 0.065), riserMat);
+    post.position.set(rx, i * stepH + 0.46, -i * stepD + stepD * 0.4);
+    post.castShadow = true;
+    grp.add(post);
+  }
+  const railLen = Math.hypot(totalRun, totalH) + 0.2;
+  const rail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.07, railLen), treadMat);
+  rail.position.set(rx, totalH * 0.5 + 0.92, -totalRun * 0.5 + stepD * 0.4);
+  rail.rotation.x = Math.atan2(totalH, totalRun);
+  rail.castShadow = true;
+  grp.add(rail);
+
+  grp.userData.topY = totalH;
+  grp.userData.totalRun = totalRun;
+  return grp;
+}

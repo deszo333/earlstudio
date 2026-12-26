@@ -12,8 +12,8 @@
 
 | Metric | Count | Notes |
 | :--- | :---: | :--- |
-| **Total Recorded Failures** | **`10`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) |
-| **2.5D Failures** | **`8`** | `F-001`, `F-002`, `F-003`, `F-006`, `F-007`, `F-008`, `F-009`, `F-010` |
+| **Total Recorded Failures** | **`11`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) + `F-011` (EP02 Pt 3) |
+| **2.5D Failures** | **`9`** | `F-001`, `F-002`, `F-003`, `F-006`, `F-007`, `F-008`, `F-009`, `F-010`, `F-011` |
 | **Pipeline / Shared Failures** | **`2`** | `F-004`, `F-005` |
 | **3D Failures (Pre-Ledger Archive)** | *see `DECISIONS.md`* | Earlier 3D `C+` lessons distilled in `design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` |
 | **Target For Next Part (Submission #1)** | **`0`** | **Every defect or polish pass = `+1` failure logged here** |
@@ -134,6 +134,17 @@ Before writing **any** scene code, set file, prop texture, or `episode.json` for
   5. `modes/2.5d/themes/` & `engine/validate_themes.py` (`42494cf`): DRY parametric Theme Pack system (`ph_suburban_home`, `ph_barrio_dusk`) auto-building E3 architectural facades (porch columns, railings, wainscot, gutter, shutters, recessed doors, walkable porches) + automated CC0 audio & schema validator.
   6. `engine/qa_env_audit.py` (`165feb5` + v3 audit fix): hard gates `ACTOR_SUNKEN`, `DOOR_NO_RECESS`, `CRUSHED_BLACK_FRAME`, and warnings `ACTOR_OCCLUDING_WALKER`, `LOW_CONTRAST_WASH` — all verified via 8/8 adversarial negative tests + EP02 Pt 2 before/after inspection (`0be3cd9`).
 - **Rule Location:** `modes/2.5d/design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` §11; `modes/2.5d/design-system/ORCHESTRATOR_QA_PROTOCOL.md` checklist #10.
+
+### `F-011` — Relative Import Depth Bug, `bedroom_chair` Z-Clearance Clip & Window-Sill/Letter Subtitle Framing on EP02 Part 3 Submission #1
+- **Date:** `2026-12-26` | **Mode:** `2.5D` | **Episode:** `ep02-mang-brian` | **Part:** `Pt 3` | **Status:** `Fixed & Re-Verified`
+- **Exact Oversight:**
+  1. **Wrong relative import depth (`theme_loader.js`):** Initial `ep02_mang_brian_pt3_sets.js` imported `'../../themes/_schema/theme_loader.js'` (2 levels up) instead of `'../../../themes/_schema/theme_loader.js'` (3 levels up), causing a browser 404 / `window.loadEpisodeData is not a function` on first stills build.
+  2. **`bedroom_chair` solid z-clearance collision:** Submission #1 `qa_env_audit.py` failed `20/24` (`errors=12`) because `dad.z_clearance` clipped `bedroom_chair` (`depth=0.136m`) in `S11`, `S12`, `S14`, `S15`.
+  3. **Framing polish items caught on visual inspection:** `girlWin` sill crossed the quiet daughter's face in `S03`–`S05a`; Dad stood slightly off-center left in `S11`–`S15`; crinkled letter quote sat behind the `73%` subtitle band in `S16`–`S18`.
+- **Evidence:** `task-2392` browser 404 log; `task-2402` `qa_env_audit.py` Submission #1 (`20/24`, `errors=12`, `SOLID_COLLISION: dad.z_clearance clips bedroom_chair`); `modes/2.5d/engine/web/episodes/ep02_mang_brian_pt3_sets.js`; `modes/2.5d/stories/ep02-mang-brian/pt3/episode.json`.
+- **Why It Was Overlooked:** Counted relative parent directories from `engine/web/` instead of `engine/web/episodes/` when importing `theme_loader.js`, placed `bedroom_chair` at `(-1.35, 0, -1.05)` without checking the `dad` clearance slab (`z=-0.22`), and didn't pre-project the `73%` subtitle safe band over the tilted letter plane before the first stills render.
+- **Permanent Prevention:** Always import Theme Packs from `modes/2.5d/engine/web/episodes/*.js` via `'../../../themes/_schema/theme_loader.js'`, run a quick z-clearance check (`|z_actor - z_prop| >= 0.45m` when x-extents overlap) before first build, and frame tilted hero text/letter props with their bottom line above `~68%` viewport Y.
+- **Rule Location:** `modes/2.5d/stories/ep02-mang-brian/pt3/qa_scorecard.json`.
 
 ---
 

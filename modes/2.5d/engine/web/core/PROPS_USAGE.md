@@ -24,6 +24,8 @@ import {
   buildMailbox,
   buildReadableProp,
   makeYardPhotoBackdrop,
+  buildBed,
+  buildStairs,
 } from '../core/props_25d_kit.js';
 ```
 
@@ -32,6 +34,8 @@ import {
 | Export | Tags | Key Parameters & Defaults | Notes |
 | :--- | :--- | :--- | :--- |
 | `buildFramedPortrait(opts)` | `interior`, `portrait`, `hero` | `{ w=0.72, h=0.54, tiltX=0, titleText='', subjects=[], drawBackdrop=null }` | Uses real `drawLocked25DPortrait()` (`F-001` compliant); tags `portraitProp.usesLockedCutout = true` |
+| `buildBed(opts)` | `interior`, `furniture`, `solid` | `{ w=1.48, l=2.05, h=0.54, frameHex=0x5c3c24, blanketHex='#6d8299', pillowHex='#f1ece2', unmade=false }` | Textured bedroom bed w/ rumpled unmade variant & `surfaceY` |
+| `buildStairs(opts)` | `interior`, `architecture`, `solid` | `{ steps=8, width=1.65, stepH=0.24, stepD=0.32, woodHex=0x5c3c24, railSide='left' }` | Indoor wooden staircase w/ risers, treads, handrail & `topY` |
 | `makeYardPhotoBackdrop(ctx, w, h)` | `portrait`, `backdrop` | Callback for `buildFramedPortrait({ drawBackdrop })` | Sunny PH sky + lawn + house backdrop |
 | `buildDetailedWindow(opts)` | `architecture`, `window` | `{ w=1.75, h=1.45, curtainBase='#e9e4d9', curtainStripe='#8ab0c9', lace=false, glassAlpha=0.55 }` | Guarantees `curtainZ >= mullionFrontZ + 0.025` (`F-007`); exposes `userData.curtains` |
 | `buildMissingCurtainWindow(opts)` | `architecture`, `window`, `horror` | `{ w=1.92, h=1.56, missingSide='right', curtainBase='#ddd6c8', lace=true }` | Bare curtain rod + brass rings + black glass void; exposes `userData.remainingCurtain` |

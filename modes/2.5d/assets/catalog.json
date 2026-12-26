@@ -8,7 +8,7 @@
   },
   "counts": {
     "themes": 2,
-    "cross_theme_props": 18,
+    "cross_theme_props": 20,
     "character_presets": 14,
     "hairstyles": 12,
     "outfits": 13,
@@ -130,6 +130,12 @@
       "path": "modes/2.5d/engine/web/core/props_25d_kit.js",
       "exports": [
         {
+          "name": "buildBed",
+          "kind": "function",
+          "params": "{ w = 1.48, l = 2.05, h = 0.54, frameHex = 0x5c3c24, blanketH...",
+          "doc": "Reusable PBR bedroom bed (frame, headboard, footboard, mattress, blanket, pillow)."
+        },
+        {
           "name": "buildChair",
           "kind": "function",
           "params": "{ seatH = 0.52, woodHex = 0x5c3c24 } = {}",
@@ -194,6 +200,12 @@
           "kind": "function",
           "params": "{ scale = 1.0, flowerHex = null, baseHex = '#264f22', lightHe...",
           "doc": "Reusable textured garden shrub / bush cluster with optional tropical blossoms."
+        },
+        {
+          "name": "buildStairs",
+          "kind": "function",
+          "params": "{ steps = 8, width = 1.65, stepH = 0.24, stepD = 0.32, woodHe...",
+          "doc": "Reusable PBR indoor wooden staircase (risers, treads, handrail & balusters)."
         },
         {
           "name": "buildSteamingMug",
