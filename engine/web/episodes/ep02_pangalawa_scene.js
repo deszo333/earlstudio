@@ -85,8 +85,18 @@ const H = 1920;
 
 const canvas = document.getElementById('gl');
 const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, preserveDrawingBuffer: true });
-renderer.setSize(W, H, false);
+const _urlScale = parseFloat(new URLSearchParams(window.location.search).get('scale') || '1');
+let renderScale = Number.isFinite(_urlScale) ? Math.min(1.0, Math.max(0.4, _urlScale)) : 1.0;
+renderer.setSize(Math.round(W * renderScale), Math.round(H * renderScale), false);
 renderer.setPixelRatio(1);
+window.setRenderScale = (s) => {
+  const ns = Math.min(1.0, Math.max(0.4, Number(s) || 1.0));
+  if (Math.abs(ns - renderScale) > 1e-4) {
+    renderScale = ns;
+    renderer.setSize(Math.round(W * renderScale), Math.round(H * renderScale), false);
+  }
+  return { width: canvas.width, height: canvas.height, scale: renderScale };
+};
 renderer.shadowMap.enabled = true;
 renderer.shadowMap.type = THREE.PCFSoftShadowMap;
 renderer.toneMapping = THREE.ACESFilmicToneMapping;

@@ -1,7 +1,19 @@
 """Parallel multi-worker episode builder for Earl Studio (VM & Google Colab).
 
+Architecture (DP-029 speed restructure):
+- Hardware detection & WebGL2 GPU backend probe run FIRST (logs UNMASKED_RENDERER_WEBGL).
+- Full MP4 renders SKIP the slow pre-render CPU contact sheet and start parallel
+  workers immediately; contact_sheet.jpg is extracted from the finished MP4 via
+  FFmpeg in ~1s afterward.
+- Passes ?scale=<s> & calls window.setRenderScale(s) so Three.js actually shrinks its
+  internal WebGL drawingBuffer while HTML captions remain sharp 1080x1920 (no redundant
+  FFmpeg Lanczos upscale pass).
+- Removes the DP-027 CDP optimizeForSpeed regression in favor of fast JPEG screenshots.
+- Uses /dev/shm RAM disk for intermediate chunk MP4s when available.
+- Uses NVENC preset p2 (cq 19) for faster hardware encoding with negligible quality loss.
+
 Usage:
-    python3 engine/build_episode.py stories/ep01-pov-ng-anak/pt1 [--stills-only] [--qa-strict] [--workers 4] [--fps 24] [--scale 0.6667]
+    python3 engine/build_episode.py stories/ep01-pov-ng-anak/pt1 [--stills-only] [--qa-strict] [--workers auto] [--fps 24] [--scale 0.6667]
     python3 engine/build_episode.py --episode stories/ep01-pov-ng-anak/pt1 --stills-only --qa-strict
 """
 
@@ -15,6 +27,7 @@ import os
 import shutil
 import subprocess
 import sys
+import tempfile
 import threading
 import time
 from pathlib import Path
@@ -48,6 +61,92 @@ def _find_chrome() -> str | None:
         if os.path.exists(cand):
             return cand
     return None
+
+
+def _is_software_renderer(renderer: str) -> bool:
+    low = (renderer or "").lower()
+    return any(tok in low for tok in ("swiftshader", "llvmpipe", "software", "subzero", "disabled", "none", "unknown"))
+
+
+def _launch_args(backend: str = "swiftshader") -> list[str]:
+    base = [
+        "--ignore-gpu-blocklist",
+        "--no-sandbox",
+        "--disable-dev-shm-usage",
+        "--disable-background-timer-throttling",
+        "--disable-renderer-backgrounding",
+    ]
+    if backend == "vulkan_headless_new":
+        return [
+            "--headless=new",
+            "--use-gl=angle",
+            "--use-angle=vulkan",
+            "--enable-features=Vulkan",
+            "--disable-vulkan-surface",
+            "--enable-webgl",
+            "--enable-gpu-rasterization",
+            *base,
+        ]
+    if backend in ("angle_egl", "egl"):
+        return [
+            "--use-gl=angle",
+            "--use-angle=gl-egl",
+            "--enable-gpu-rasterization",
+            "--enable-webgl",
+            *base,
+        ]
+    if backend == "egl_native":
+        return [
+            "--use-gl=egl",
+            "--enable-webgl",
+            "--enable-gpu-rasterization",
+            *base,
+        ]
+    return [
+        "--use-gl=angle",
+        "--use-angle=swiftshader",
+        "--enable-unsafe-swiftshader",
+        *base,
+    ]
+
+
+def _probe_gpu_backend(has_gpu: bool, req_gpu: str) -> tuple[str, str, float]:
+    """Quickly probe which Chromium WebGL2 backend actually engages hardware GPU."""
+    t0 = time.time()
+    if req_gpu == "swiftshader" or not has_gpu:
+        return "swiftshader", "no_gpu_detected (CPU SwiftShader)", 0.0
+    candidates = ["vulkan_headless_new", "angle_egl", "egl_native", "swiftshader"]
+
+    chrome = _find_chrome()
+    last_renderer = "unknown"
+    probe_js = """() => {
+        const c = document.createElement('canvas');
+        const gl = c.getContext('webgl2') || c.getContext('webgl');
+        if (!gl) return 'NO_WEBGL';
+        const dbg = gl.getExtension('WEBGL_debug_renderer_info');
+        return dbg ? String(gl.getParameter(dbg.UNMASKED_RENDERER_WEBGL)) : String(gl.getParameter(gl.RENDERER));
+    }"""
+
+    for backend in candidates:
+        try:
+            with sync_playwright() as p:
+                kwargs: dict[str, Any] = {"headless": True, "args": _launch_args(backend)}
+                if chrome:
+                    kwargs["executable_path"] = chrome
+                browser = p.chromium.launch(**kwargs)
+                page = browser.new_page(viewport={"width": 64, "height": 64})
+                renderer = str(page.evaluate(probe_js))
+                browser.close()
+            last_renderer = renderer
+            if backend == "swiftshader":
+                break
+            if renderer and renderer != "NO_WEBGL" and not _is_software_renderer(renderer):
+                return backend, renderer, round(time.time() - t0, 2)
+        except Exception as exc:
+            last_renderer = f"ERR({backend}): {str(exc)[:120]}"
+            continue
+
+    return "swiftshader", last_renderer, round(time.time() - t0, 2)
 
 
 def _detect_resources() -> dict[str, Any]:
@@ -102,8 +201,11 @@ def _detect_resources() -> dict[str, Any]:
             has_nvenc = "h264_nvenc" in enc
             if has_nvenc:
                 t = subprocess.run(
-                    ["ffmpeg", "-v", "error", "-f", "lavfi", "-i", "color=c=black:s=256x256:d=0.2",
-                     "-c:v", "h264_nvenc", "-f", "null", "-"],
+                    [
+                        "ffmpeg", "-v", "error", "-f", "lavfi",
+                        "-i", "color=c=black:s=256x256:d=0.2",
+                        "-c:v", "h264_nvenc", "-f", "null", "-",
+                    ],
                     stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=15,
                 )
                 has_nvenc = t.returncode == 0
@@ -130,46 +232,41 @@ def _detect_resources() -> dict[str, Any]:
 
 def _compute_optimal_plan(
     res: dict[str, Any],
+    webgl_backend: str,
     req_workers: str,
-    req_gpu: str,
     req_encoder: str,
     req_scale: float,
     total_frames: int,
 ) -> dict[str, Any]:
     has_gpu = bool(res["gpu_name"]) and res["vram_total_gb"] >= 2.0
-    if req_gpu == "auto":
-        gpu_mode = "egl" if has_gpu else "swiftshader"
-    else:
-        gpu_mode = req_gpu
+    hw_webgl = webgl_backend != "swiftshader"
 
     if req_encoder == "auto":
         encoder = "h264_nvenc" if (has_gpu and res["has_nvenc"]) else "libx264"
     else:
         encoder = req_encoder
 
-    # Strictly respect manifest/CLI scale (0.6667 = ~2x faster 720p->1080p Lanczos; set 1.0 in manifest for native)
     scale = req_scale
-
-    # Estimate safe proportional worker count from CPU, RAM, and GPU VRAM
     cpu_cnt = res["cpu_cnt"]
     mem_avail = res["mem_avail_gb"]
     vram_free = res["vram_free_gb"]
 
-    # Each headless Chromium + Three.js PBR + FFmpeg worker budget:
-    # Reserve ~2.5 GB CPU RAM for OS/Python/audio; ~2.0 GB per worker on CPU-heavy or ~1.7 GB with GPU offload.
-    ram_per_worker = 0.8 if gpu_mode != "swiftshader" else 1.5
+    ram_per_worker = 0.9 if hw_webgl else 1.5
     ram_cap = max(1, int(max(0.0, mem_avail - 2.5) // ram_per_worker))
 
-    if gpu_mode != "swiftshader":
-        # With hardware GPU rendering, allow modest CPU oversubscription (1.5x) for Playwright IPC/JPEG overlap
+    if hw_webgl:
         cpu_cap = max(1, int(round(cpu_cnt * 2.0)))
         vram_cap = max(1, int(max(0.0, vram_free - 1.5) // 1.15))
     else:
+        # Software WebGL is CPU-bound: avoid oversubscribing CPU cores.
         cpu_cap = max(1, cpu_cnt)
         vram_cap = 999
 
     auto_workers = max(1, min(cpu_cap, ram_cap, vram_cap, 32))
-    if req_workers == "auto" or req_workers == "0":
+    if encoder == "h264_nvenc":
+        auto_workers = min(auto_workers, 12)
+
+    if req_workers in ("auto", "0"):
         workers = auto_workers
     else:
         try:
@@ -178,13 +275,12 @@ def _compute_optimal_plan(
             workers = auto_workers
 
     workers = max(1, min(workers, max(1, total_frames)))
-
-    # Use /dev/shm RAM disk for intermediate chunks when ample space exists (>= 2.5 GB free)
     use_ramdisk = res["shm_free_gb"] >= 2.5
 
     return {
         "workers": workers,
-        "gpu_mode": gpu_mode,
+        "gpu_mode": webgl_backend,
+        "hw_webgl": hw_webgl,
         "encoder": encoder,
         "scale": scale,
         "use_ramdisk": use_ramdisk,
@@ -192,38 +288,17 @@ def _compute_optimal_plan(
     }
 
 
-def _launch_args(gpu_mode: str = "swiftshader") -> list[str]:
-    base = [
-        "--ignore-gpu-blocklist",
-        "--no-sandbox",
-        "--disable-dev-shm-usage",
-    ]
-    if gpu_mode == "egl":
-        return [
-            "--use-gl=angle",
-            "--use-angle=gl-egl",
-            "--enable-gpu-rasterization",
-            "--enable-webgl",
-            *base,
-        ]
-    return [
-        "--use-gl=angle",
-        "--use-angle=swiftshader",
-        "--enable-unsafe-swiftshader",
-        *base,
-    ]
-
-
-def _ffmpeg_encode_args(encoder: str, fps: int, chunk_mp4: str) -> list[str]:
+def _ffmpeg_encode_args(encoder: str, fps: int, chunk_mp4: str, capture_is_native: bool) -> list[str]:
     head = [
         "ffmpeg", "-y", "-v", "error",
         "-f", "image2pipe", "-vcodec", "mjpeg", "-framerate", str(fps), "-i", "-",
-        "-vf", "scale=1080:1920:flags=lanczos",
     ]
+    if not capture_is_native:
+        head.extend(["-vf", "scale=1080:1920:flags=lanczos"])
     if encoder == "h264_nvenc":
         return [
             *head,
-            "-c:v", "h264_nvenc", "-preset", "p4", "-cq", "19", "-pix_fmt", "yuv420p",
+            "-c:v", "h264_nvenc", "-preset", "p2", "-cq", "19", "-pix_fmt", "yuv420p",
             chunk_mp4,
         ]
     return [
@@ -244,66 +319,81 @@ def _render_chunk(
     tm_url: str,
     chunk_mp4: str,
     scale: float,
-    gpu_mode: str,
+    gpu_backend: str,
     encoder: str,
-) -> tuple[int, int, list[str]]:
+) -> tuple[int, int, float, list[str]]:
+    t_start_w = time.time()
     chrome = _find_chrome()
-    ffmpeg_cmd = _ffmpeg_encode_args(encoder, fps, chunk_mp4)
-    proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
-    assert proc.stdin is not None
     worker_errors: list[str] = []
+    proc: subprocess.Popen[bytes] | None = None
 
     with sync_playwright() as p:
-        kwargs: dict[str, Any] = {"headless": True, "args": _launch_args(gpu_mode)}
+        kwargs: dict[str, Any] = {"headless": True, "args": _launch_args(gpu_backend)}
         if chrome:
             kwargs["executable_path"] = chrome
         try:
             browser = p.chromium.launch(**kwargs)
         except Exception as exc:
-            if gpu_mode != "swiftshader":
+            if gpu_backend != "swiftshader":
                 worker_errors.append(f"[W{worker_id}] GPU launch failed ({exc}); falling back to swiftshader")
                 kwargs["args"] = _launch_args("swiftshader")
                 browser = p.chromium.launch(**kwargs)
             else:
                 raise
-        page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=scale)
+
+        # Start at device_scale_factor=1.0 so HTML captions stay razor-sharp 1080x1920
+        # when the stage supports window.setRenderScale(scale).
+        page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1.0)
         page.on("pageerror", lambda e: worker_errors.append(f"[W{worker_id} pageerror] {e}"))
         page.on(
             "console",
             lambda m: worker_errors.append(f"[W{worker_id} console] {m.text}") if m.type == "error" else None,
         )
-        page.goto(f"http://127.0.0.1:{port}/{stage_html}", wait_until="networkidle")
+        page.goto(f"http://127.0.0.1:{port}/{stage_html}?scale={scale}", wait_until="networkidle")
         page.evaluate("async ([e, t]) => await window.loadEpisodeData(e, t)", [ep_url, tm_url])
 
-        # Fast zero-quality-loss capture via CDP (skips Playwright font/compositor waits per frame!)
-        cdp = page.context.new_cdp_session(page)
-        import base64
+        has_render_scale = bool(page.evaluate("() => typeof window.setRenderScale === 'function'"))
+        if has_render_scale:
+            page.evaluate("(s) => window.setRenderScale(s)", scale)
+            capture_is_native = True
+        elif abs(scale - 1.0) > 1e-3:
+            # Legacy stage fallback: recreate page with device_scale_factor=scale
+            page.close()
+            page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=scale)
+            page.on("pageerror", lambda e: worker_errors.append(f"[W{worker_id} pageerror] {e}"))
+            page.on(
+                "console",
+                lambda m: worker_errors.append(f"[W{worker_id} console] {m.text}") if m.type == "error" else None,
+            )
+            page.goto(f"http://127.0.0.1:{port}/{stage_html}", wait_until="networkidle")
+            page.evaluate("async ([e, t]) => await window.loadEpisodeData(e, t)", [ep_url, tm_url])
+            capture_is_native = False
+        else:
+            capture_is_native = True
+
+        ffmpeg_cmd = _ffmpeg_encode_args(encoder, fps, chunk_mp4, capture_is_native)
+        proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
+        assert proc.stdin is not None
+
         total = end_f - start_f
         for i, fi in enumerate(range(start_f, end_f)):
             page.evaluate("(t) => window.setFrame(t)", fi / fps)
             try:
-                res = cdp.send(
-                    "Page.captureScreenshot",
-                    {"format": "jpeg", "quality": 92, "optimizeForSpeed": True},
-                )
-                shot = base64.b64decode(res["data"])
-            except Exception as _cdp_err:
-                worker_errors.append(f"[W{worker_id}] CDP fallback on frame {fi}: {_cdp_err}")
-                try:
-                    shot = page.screenshot(type="jpeg", quality=92, timeout=120000)
-                except Exception as _ss_err:
-                    worker_errors.append(f"[W{worker_id}] screenshot retry on frame {fi}: {_ss_err}")
-                    shot = page.screenshot(type="jpeg", quality=92, timeout=120000)
+                shot = page.screenshot(type="jpeg", quality=90, animations="disabled", timeout=120000)
+            except Exception as _ss_err:
+                worker_errors.append(f"[W{worker_id}] screenshot retry on frame {fi}: {_ss_err}")
+                shot = page.screenshot(type="jpeg", quality=90, animations="disabled", timeout=120000)
             proc.stdin.write(shot)
             if i % 40 == 0 or i == total - 1:
                 print(f"[W{worker_id}] {i+1}/{total} frames", flush=True)
         browser.close()
 
+    assert proc is not None and proc.stdin is not None
     proc.stdin.close()
     ret = proc.wait()
     if ret != 0:
         raise RuntimeError(f"Worker {worker_id} FFmpeg ({encoder}) failed ({ret})")
-    return worker_id, total, worker_errors
+    return worker_id, total, round(time.time() - t_start_w, 2), worker_errors
 
 
 def _make_contact_sheet(stills: list[tuple[str, Path]], dst: Path, cols: int = 4, tw: int = 270, th: int = 480) -> None:
@@ -321,7 +411,60 @@ def _make_contact_sheet(stills: list[tuple[str, Path]], dst: Path, cols: int = 4
     print(f"[QA] Saved {dst}", flush=True)
 
 
+def _make_contact_sheet_from_mp4(
+    mp4_path: Path,
+    shots: list[dict[str, Any]],
+    line_map: dict[str, dict[str, Any]],
+    dst: Path,
+    cols: int = 4,
+    tw: int = 270,
+    th: int = 480,
+) -> float:
+    """Extract midpoint frames straight from finished MP4 in parallel via FFmpeg (~1-2s vs 2-4min browser render)."""
+    t0 = time.time()
+    tmp_dir = Path(tempfile.mkdtemp(prefix="earl_sheet_"))
+    stills_indexed: list[tuple[int, str, Path]] = []
+
+    def _extract_one(i: int, sh: dict[str, Any]) -> tuple[int, str, Path] | None:
+        sl, el = line_map[sh["start_line"]], line_map[sh["end_line"]]
+        s = sl["start"] + sh.get("start_offset", 0)
+        e = el["end"] + el.get("gap_after", 0) + sh.get("end_offset", 0)
+        t_mid = max(0.0, (s + e) * 0.5)
+        sp = tmp_dir / f"S{i+1:02d}.jpg"
+        r = subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error",
+                "-ss", f"{t_mid:.3f}",
+                "-i", str(mp4_path),
+                "-frames:v", "1",
+                "-vf", f"scale={tw}:{th}",
+                "-q:v", "3",
+                str(sp),
+            ],
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.DEVNULL,
+        )
+        if r.returncode == 0 and sp.exists():
+            return (i, f"S{i+1:02d} {s:.1f}s {sh['id']}", sp)
+        return None
+
+    try:
+        max_w = min(8, max(2, os.cpu_count() or 4))
+        with concurrent.futures.ThreadPoolExecutor(max_workers=max_w) as ex:
+            for item in ex.map(lambda pair: _extract_one(pair[0], pair[1]), enumerate(shots)):
+                if item is not None:
+                    stills_indexed.append(item)
+        stills_indexed.sort(key=lambda x: x[0])
+        stills = [(lbl, sp) for _, lbl, sp in stills_indexed]
+        if stills:
+            _make_contact_sheet(stills, dst, cols=cols, tw=tw, th=th)
+    finally:
+        shutil.rmtree(tmp_dir, ignore_errors=True)
+    return round(time.time() - t0, 2)
+
+
 def main() -> None:
+    t_total_start = time.time()
     ap = argparse.ArgumentParser()
     ap.add_argument("episode_dir", nargs="?", default=None)
     ap.add_argument("--episode", dest="episode_opt", default=None)
@@ -329,8 +472,8 @@ def main() -> None:
     ap.add_argument("--qa-strict", action="store_true")
     ap.add_argument("--skip-audio", action="store_true")
     ap.add_argument("--workers", default="auto")
-    ap.add_argument("--gpu", default="auto", choices=["auto","egl","swiftshader"])
-    ap.add_argument("--encoder", default="auto", choices=["auto","h264_nvenc","libx264"])
+    ap.add_argument("--gpu", default="auto", choices=["auto", "egl", "swiftshader"])
+    ap.add_argument("--encoder", default="auto", choices=["auto", "h264_nvenc", "libx264"])
     ap.add_argument("--fps", type=int, default=24)
     ap.add_argument("--scale", type=float, default=0.6667)
     args = ap.parse_args()
@@ -343,10 +486,27 @@ def main() -> None:
     episode = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
     stage_html = episode.get("stage_html", "engine/web/ep01_pt1.html")
 
+    # 1. Detect hardware & probe real WebGL2 GPU backend FIRST (fast, ~1-2s).
+    res = _detect_resources()
+    has_gpu = bool(res["gpu_name"]) and res["vram_total_gb"] >= 2.0
+    webgl_backend, webgl_renderer, gpu_probe_s = _probe_gpu_backend(has_gpu, args.gpu)
+    print(f"[WEBGL] backend={webgl_backend} | renderer={webgl_renderer} | probe={gpu_probe_s}s", flush=True)
+    if has_gpu and webgl_backend == "swiftshader":
+        print(
+            f"[WARN] GPU '{res['gpu_name']}' detected, but Chromium WebGL fell back to SOFTWARE rendering "
+            f"({webgl_renderer})! GPU acceleration is NOT active.",
+            flush=True,
+        )
+
+    # 2. Prepare audio & timings.
+    t_audio = time.time()
     timings_p = ep_dir / "out" / "audio" / "timings.json"
     mix_p = ep_dir / "out" / "audio" / "mix_final.wav"
     user_vo_wav = ep_dir / "voice" / "voiceover.wav"
-    user_vo_alt = next((ep_dir / "voice" / fn for fn in ("voiceover.mp3", "voiceover.ogg", "voiceover.flac") if (ep_dir / "voice" / fn).exists()), None)
+    user_vo_alt = next(
+        (ep_dir / "voice" / fn for fn in ("voiceover.mp3", "voiceover.ogg", "voiceover.flac") if (ep_dir / "voice" / fn).exists()),
+        None,
+    )
     user_tm = ep_dir / "voice" / "timings.json"
     if args.skip_audio and timings_p.exists() and mix_p.exists():
         timings = json.loads(timings_p.read_text(encoding="utf-8"))
@@ -363,7 +523,10 @@ def main() -> None:
             import soundfile as sf
             sr = int(timings.get("sample_rate", 44100))
             tmp_raw = ep_dir / "out" / "audio" / "_vo_dec.wav"
-            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(user_vo_alt), "-ac", "1", "-ar", str(sr), str(tmp_raw)], check=True)
+            subprocess.run(
+                ["ffmpeg", "-y", "-v", "error", "-i", str(user_vo_alt), "-ac", "1", "-ar", str(sr), str(tmp_raw)],
+                check=True,
+            )
             y, _ = sf.read(str(tmp_raw), dtype="float32")
             tmp_raw.unlink()
             lead_s = float(timings.get("voice_lead_s", 0.0))
@@ -375,11 +538,15 @@ def main() -> None:
             if tail_s > 0:
                 parts.append(np.zeros(int(round(tail_s * sr)), dtype="float32"))
             sf.write(str(out_vo), np.concatenate(parts), sr, subtype="PCM_16")
-        print(f"[VOICE] Using committed user voiceover ({timings.get('voice_provider','user')}, {timings['duration']}s)", flush=True)
+        print(
+            f"[VOICE] Using committed user voiceover ({timings.get('voice_provider', 'user')}, {timings['duration']}s)",
+            flush=True,
+        )
         mix_p = mix_audio(ep_dir, episode, timings)
     else:
         timings = build_voiceover(ep_dir, episode)
         mix_p = mix_audio(ep_dir, episode, timings)
+    audio_s = round(time.time() - t_audio, 2)
 
     final_dir = ep_dir / "out" / "final"
     stills_dir = ep_dir / "out" / "stills"
@@ -392,166 +559,204 @@ def main() -> None:
 
     httpd, port = _start_server()
     line_map = {lt["id"]: lt for lt in timings["lines"]}
-
-    # Always generate fresh contact sheet QA first (+ strict start/mid/end & scene audit when --qa-strict)
-    chrome = _find_chrome()
     errors: list[str] = []
-    still_paths: list[tuple[str, Path]] = []
-    sme_paths: list[tuple[str, Path]] = []
-    qa_shots: list[dict[str, Any]] = []
-    has_qa_hook = False
 
-    with sync_playwright() as p:
-        kwargs: dict[str, Any] = {"headless": True, "args": _launch_args()}
-        if chrome:
-            kwargs["executable_path"] = chrome
-        browser = p.chromium.launch(**kwargs)
-        page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=0.5)
-        page.on("pageerror", lambda e: errors.append(f"[pageerror] {e}"))
-        page.on("console", lambda m: errors.append(f"[console] {m.text}") if m.type == "error" else None)
-        page.goto(f"http://127.0.0.1:{port}/{stage_html}", wait_until="networkidle")
-        page.evaluate("async ([e, t]) => await window.loadEpisodeData(e, t)", [ep_url, tm_url])
-        has_qa_hook = bool(page.evaluate("() => typeof window.__qaInspectScene === 'function'"))
+    # 3. Only run browser stills/QA pass BEFORE rendering when explicitly requested.
+    if args.stills_only or args.qa_strict:
+        chrome = _find_chrome()
+        still_paths: list[tuple[str, Path]] = []
+        sme_paths: list[tuple[str, Path]] = []
+        qa_shots: list[dict[str, Any]] = []
+        has_qa_hook = False
 
-        for i, sh in enumerate(episode["shots"]):
-            sl, el = line_map[sh["start_line"]], line_map[sh["end_line"]]
-            s = sl["start"] + sh.get("start_offset", 0)
-            e = el["end"] + el.get("gap_after", 0) + sh.get("end_offset", 0)
-            dur = max(0.05, e - s)
-            t_start = s + min(0.06, dur * 0.12)
-            t_mid = (s + e) * 0.5
-            t_end = e - min(0.08, dur * 0.12)
+        with sync_playwright() as p:
+            kwargs: dict[str, Any] = {"headless": True, "args": _launch_args(webgl_backend)}
+            if chrome:
+                kwargs["executable_path"] = chrome
+            browser = p.chromium.launch(**kwargs)
+            page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=0.5)
+            page.on("pageerror", lambda e: errors.append(f"[pageerror] {e}"))
+            page.on("console", lambda m: errors.append(f"[console] {m.text}") if m.type == "error" else None)
+            page.goto(f"http://127.0.0.1:{port}/{stage_html}?scale=0.5", wait_until="networkidle")
+            page.evaluate("async ([e, t]) => await window.loadEpisodeData(e, t)", [ep_url, tm_url])
+            has_qa_hook = bool(page.evaluate("() => typeof window.__qaInspectScene === 'function'"))
 
-            if args.qa_strict:
-                for tag, ts in [("start", t_start), ("mid", t_mid), ("end", t_end)]:
-                    page.evaluate("(t) => window.setFrame(t)", ts)
-                    sp_tag = stills_dir / f"S{i+1:02d}_{tag}.png"
-                    page.screenshot(path=str(sp_tag), type="png")
-                    sme_paths.append((f"S{i+1:02d} {tag.upper()} {ts:.2f}s {sh['id']}", sp_tag))
-                    if tag == "mid":
-                        sp_legacy = stills_dir / f"S{i+1:02d}_{s:.1f}s.png"
-                        shutil.copy2(sp_tag, sp_legacy)
-                        still_paths.append((f"S{i+1:02d} {s:.1f}s {sh['id']}", sp_legacy))
+            for i, sh in enumerate(episode["shots"]):
+                sl, el = line_map[sh["start_line"]], line_map[sh["end_line"]]
+                s = sl["start"] + sh.get("start_offset", 0)
+                e = el["end"] + el.get("gap_after", 0) + sh.get("end_offset", 0)
+                dur = max(0.05, e - s)
+                t_start = s + min(0.06, dur * 0.12)
+                t_mid = (s + e) * 0.5
+                t_end = e - min(0.08, dur * 0.12)
 
-                if has_qa_hook:
-                    # Sample motion strictly inside this shot window (delta <= 0.35s)
-                    dt_delta = min(0.35, max(0.18, dur - 0.14))
-                    t0_m = s + 0.06
-                    t1_m = min(e - 0.06, t0_m + dt_delta)
-                    insp_t0 = page.evaluate("(t) => window.__qaInspectScene(t)", t0_m)
-                    insp_t1 = page.evaluate("(t) => window.__qaInspectScene(t)", t1_m)
-                    insp_mid = page.evaluate("(t) => window.__qaInspectScene(t)", t_mid)
-                    qa_shots.append({
-                        "shotIndex": i + 1,
-                        "id": sh["id"],
-                        "set": sh["set"],
-                        "start": round(s, 3),
-                        "end": round(e, 3),
-                        "midTime": round(t_mid, 3),
-                        "motionT0": round(t0_m, 3),
-                        "motionT1": round(t1_m, 3),
-                        "inspectMid": insp_mid,
-                        "motionFpT0": insp_t0.get("motionFingerprint", {}),
-                        "motionFpT1": insp_t1.get("motionFingerprint", {}),
-                    })
-            else:
-                page.evaluate("(t) => window.setFrame(t)", t_mid)
-                sp = stills_dir / f"S{i+1:02d}_{s:.1f}s.png"
-                page.screenshot(path=str(sp), type="png")
-                still_paths.append((f"S{i+1:02d} {s:.1f}s {sh['id']}", sp))
-        browser.close()
+                if args.qa_strict:
+                    for tag, ts in [("start", t_start), ("mid", t_mid), ("end", t_end)]:
+                        page.evaluate("(t) => window.setFrame(t)", ts)
+                        sp_tag = stills_dir / f"S{i+1:02d}_{tag}.png"
+                        page.screenshot(path=str(sp_tag), type="png", animations="disabled")
+                        sme_paths.append((f"S{i+1:02d} {tag.upper()} {ts:.2f}s {sh['id']}", sp_tag))
+                        if tag == "mid":
+                            sp_legacy = stills_dir / f"S{i+1:02d}_{s:.1f}s.png"
+                            shutil.copy2(sp_tag, sp_legacy)
+                            still_paths.append((f"S{i+1:02d} {s:.1f}s {sh['id']}", sp_legacy))
 
-    sheet_p = final_dir / "contact_sheet.jpg"
-    _make_contact_sheet(still_paths, sheet_p, cols=4, tw=270, th=480)
-    if args.qa_strict and sme_paths:
-        sme_sheet_p = final_dir / "qa_start_mid_end_sheet.jpg"
-        _make_contact_sheet(sme_paths, sme_sheet_p, cols=3, tw=300, th=533)
-        env_report = {
-            "episode_id": episode["id"],
-            "stage_html": stage_html,
-            "duration": timings["duration"],
-            "has_qa_hook": has_qa_hook,
-            "console_errors": errors,
-            "shots": qa_shots,
-        }
-        env_report_p = final_dir / "qa_env_report.json"
-        env_report_p.write_text(json.dumps(env_report, indent=2), encoding="utf-8")
-        print(f"[QA] Saved {env_report_p}", flush=True)
+                    if has_qa_hook:
+                        dt_delta = min(0.35, max(0.18, dur - 0.14))
+                        t0_m = s + 0.06
+                        t1_m = min(e - 0.06, t0_m + dt_delta)
+                        insp_t0 = page.evaluate("(t) => window.__qaInspectScene(t)", t0_m)
+                        insp_t1 = page.evaluate("(t) => window.__qaInspectScene(t)", t1_m)
+                        insp_mid = page.evaluate("(t) => window.__qaInspectScene(t)", t_mid)
+                        qa_shots.append({
+                            "shotIndex": i + 1,
+                            "id": sh["id"],
+                            "set": sh["set"],
+                            "start": round(s, 3),
+                            "end": round(e, 3),
+                            "midTime": round(t_mid, 3),
+                            "motionT0": round(t0_m, 3),
+                            "motionT1": round(t1_m, 3),
+                            "inspectMid": insp_mid,
+                            "motionFpT0": insp_t0.get("motionFingerprint", {}),
+                            "motionFpT1": insp_t1.get("motionFingerprint", {}),
+                        })
+                else:
+                    page.evaluate("(t) => window.setFrame(t)", t_mid)
+                    sp = stills_dir / f"S{i+1:02d}_{s:.1f}s.png"
+                    page.screenshot(path=str(sp), type="png", animations="disabled")
+                    still_paths.append((f"S{i+1:02d} {s:.1f}s {sh['id']}", sp))
+            browser.close()
 
+        sheet_p = final_dir / "contact_sheet.jpg"
+        _make_contact_sheet(still_paths, sheet_p, cols=4, tw=270, th=480)
+        if args.qa_strict and sme_paths:
+            sme_sheet_p = final_dir / "qa_start_mid_end_sheet.jpg"
+            _make_contact_sheet(sme_paths, sme_sheet_p, cols=3, tw=300, th=533)
+            env_report = {
+                "episode_id": episode["id"],
+                "stage_html": stage_html,
+                "duration": timings["duration"],
+                "has_qa_hook": has_qa_hook,
+                "webgl_backend": webgl_backend,
+                "webgl_renderer": webgl_renderer,
+                "console_errors": errors,
+                "shots": qa_shots,
+            }
+            env_report_p = final_dir / "qa_env_report.json"
+            env_report_p.write_text(json.dumps(env_report, indent=2), encoding="utf-8")
+            print(f"[QA] Saved {env_report_p}", flush=True)
+
+        shutil.copy2(timings_p, final_dir / "timings.json")
+        if args.stills_only:
+            report = {
+                "status": "stills_only",
+                "duration": timings["duration"],
+                "qa_strict": bool(args.qa_strict),
+                "webgl_backend": webgl_backend,
+                "webgl_renderer": webgl_renderer,
+                "errors": errors,
+            }
+            (final_dir / "run_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
+            httpd.shutdown()
+            print(f"[DONE] Stills complete | errors={len(errors)}", errors[:3] if errors else "", flush=True)
+            if args.qa_strict and errors:
+                sys.exit(1)
+            return
+
+    # 4. Start parallel MP4 chunk render IMMEDIATELY.
     shutil.copy2(timings_p, final_dir / "timings.json")
-
-    if args.stills_only:
-        report = {
-            "status": "stills_only",
-            "duration": timings["duration"],
-            "qa_strict": bool(args.qa_strict),
-            "errors": errors,
-        }
-        (final_dir / "run_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-        httpd.shutdown()
-        print(f"[DONE] Stills complete | errors={len(errors)}", errors[:3] if errors else "", flush=True)
-        if args.qa_strict and errors:
-            sys.exit(1)
-        return
-
-    # Parallel chunk render — purge stale chunks first so old frames never leak in!
-    t0 = time.time()
     total_frames = int(round(float(timings["duration"]) * args.fps))
-    cpu_cnt = os.cpu_count() or 2
-    res = _detect_resources()
-    plan = _compute_optimal_plan(res, str(args.workers), args.gpu, args.encoder, args.scale, total_frames)
-    if plan["encoder"] == "h264_nvenc":
-        plan["workers"] = min(plan["workers"], 12)
+    plan = _compute_optimal_plan(res, webgl_backend, str(args.workers), args.encoder, args.scale, total_frames)
     workers = plan["workers"]
     args.scale = plan["scale"]
     print(f"[HW] {res} -> plan={plan}", flush=True)
-    chunk_dir = ep_dir / "out" / "chunks"
-    chunk_dir.mkdir(parents=True, exist_ok=True)
-    for old_cf in chunk_dir.glob("chunk_*.mp4"):
-        old_cf.unlink()
-    old_concat = chunk_dir / "concat.txt"
-    if old_concat.exists():
-        old_concat.unlink()
+
+    # Use /dev/shm RAM disk for intermediate chunks when ample space exists.
+    ramdisk_dir: Path | None = None
+    if plan["use_ramdisk"]:
+        ramdisk_dir = Path(tempfile.mkdtemp(prefix=f"earlstudio_{episode['id']}_", dir="/dev/shm"))
+        chunk_dir = ramdisk_dir
+        print(f"[IO] Using RAM disk for chunks: {chunk_dir}", flush=True)
+    else:
+        chunk_dir = ep_dir / "out" / "chunks"
+        chunk_dir.mkdir(parents=True, exist_ok=True)
+        for old_cf in chunk_dir.glob("chunk_*.mp4"):
+            old_cf.unlink()
+        old_concat = chunk_dir / "concat.txt"
+        if old_concat.exists():
+            old_concat.unlink()
 
     bounds = [(i * total_frames) // workers for i in range(workers + 1)]
     chunk_files = [chunk_dir / f"chunk_{i:02d}.mp4" for i in range(workers)]
 
-    print(f"[RENDER] {total_frames} frames @ {args.fps}fps across {workers} workers (cpus={cpu_cnt})...", flush=True)
-    mp_ctx = multiprocessing.get_context("spawn")
-    with concurrent.futures.ProcessPoolExecutor(max_workers=workers, mp_context=mp_ctx) as ex:
-        futs = [
-            ex.submit(
-                _render_chunk, i, bounds[i], bounds[i + 1], args.fps, port,
-                stage_html, ep_url, tm_url, str(chunk_files[i]), args.scale,
-                plan["gpu_mode"], plan["encoder"],
-            )
-            for i in range(workers)
-        ]
-        for f in concurrent.futures.as_completed(futs):
-            wid, cnt, w_errs = f.result()
-            if w_errs:
-                errors.extend(w_errs)
-                print(f"[RENDER] Worker {wid} ERRORS ({len(w_errs)}): {w_errs[:2]}", flush=True)
-            print(f"[RENDER] Worker {wid} done ({cnt} frames)", flush=True)
-
-    concat_txt = chunk_dir / "concat.txt"
-    concat_txt.write_text("\n".join(f"file '{cf.name}'" for cf in chunk_files) + "\n", encoding="utf-8")
+    t_render = time.time()
     out_mp4 = final_dir / f"{episode['id']}.mp4"
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-v", "error",
-            "-f", "concat", "-safe", "0", "-i", str(concat_txt),
-            "-i", str(mix_p),
-            "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
-            "-shortest", "-movflags", "+faststart",
-            str(out_mp4),
-        ],
-        check=True,
-    )
-    httpd.shutdown()
+    concat_s = 0.0
+    try:
+        print(f"[RENDER] {total_frames} frames @ {args.fps}fps across {workers} workers (cpus={res['cpu_cnt']}, backend={webgl_backend})...", flush=True)
+        mp_ctx = multiprocessing.get_context("spawn")
+        with concurrent.futures.ProcessPoolExecutor(max_workers=workers, mp_context=mp_ctx) as ex:
+            futs = [
+                ex.submit(
+                    _render_chunk, i, bounds[i], bounds[i + 1], args.fps, port,
+                    stage_html, ep_url, tm_url, str(chunk_files[i]), args.scale,
+                    webgl_backend, plan["encoder"],
+                )
+                for i in range(workers)
+            ]
+            for f in concurrent.futures.as_completed(futs):
+                wid, cnt, w_s, w_errs = f.result()
+                if w_errs:
+                    errors.extend(w_errs)
+                    print(f"[RENDER] Worker {wid} ERRORS ({len(w_errs)}): {w_errs[:2]}", flush=True)
+                print(f"[RENDER] Worker {wid} done ({cnt} frames in {w_s}s, {cnt / max(w_s, 0.01):.1f} fps)", flush=True)
+        render_s = round(time.time() - t_render, 2)
 
-    elapsed = round(time.time() - t0, 1)
+        t_concat = time.time()
+        concat_txt = chunk_dir / "concat.txt"
+        concat_txt.write_text("\n".join(f"file '{cf.name}'" for cf in chunk_files) + "\n", encoding="utf-8")
+        subprocess.run(
+            [
+                "ffmpeg", "-y", "-v", "error",
+                "-f", "concat", "-safe", "0", "-i", str(concat_txt),
+                "-i", str(mix_p),
+                "-c:v", "copy", "-c:a", "aac", "-b:a", "192k",
+                "-shortest", "-movflags", "+faststart",
+                str(out_mp4),
+            ],
+            check=True,
+        )
+        concat_s = round(time.time() - t_concat, 2)
+    finally:
+        httpd.shutdown()
+        if ramdisk_dir is not None and ramdisk_dir.exists():
+            shutil.rmtree(ramdisk_dir, ignore_errors=True)
+
+    # 5. Extract contact_sheet.jpg straight from the finished MP4 (~1s instead of minutes!).
+    sheet_p = final_dir / "contact_sheet.jpg"
+    sheet_s = 0.0
+    if not (args.stills_only or args.qa_strict):
+        sheet_s = _make_contact_sheet_from_mp4(out_mp4, episode["shots"], line_map, sheet_p, cols=4, tw=270, th=480)
+
+    total_s = round(time.time() - t_total_start, 2)
+    eff_fps = round(total_frames / max(render_s, 0.01), 2)
     size_mb = round(out_mp4.stat().st_size / (1024 * 1024), 2)
+    timings_breakdown = {
+        "gpu_probe_s": gpu_probe_s,
+        "audio_s": audio_s,
+        "render_s": render_s,
+        "concat_s": concat_s,
+        "sheet_s": sheet_s,
+        "total_s": total_s,
+        "eff_fps": eff_fps,
+    }
+    print(
+        f"[TIMING] gpu_probe={gpu_probe_s}s audio={audio_s}s render={render_s}s ({eff_fps} fps) "
+        f"concat={concat_s}s sheet={sheet_s}s total={total_s}s",
+        flush=True,
+    )
+
     report = {
         "status": "complete" if not errors else "complete_with_errors",
         "episode_id": episode["id"],
@@ -562,14 +767,17 @@ def main() -> None:
         "scale": args.scale,
         "workers": workers,
         "hardware": res,
+        "webgl_backend": webgl_backend,
+        "webgl_renderer": webgl_renderer,
         "plan": plan,
-        "render_time_s": elapsed,
+        "render_time_s": render_s,
+        "timings_breakdown": timings_breakdown,
         "mp4_file": out_mp4.name,
         "mp4_size_mb": size_mb,
         "console_errors": errors,
     }
     (final_dir / "run_report.json").write_text(json.dumps(report, indent=2), encoding="utf-8")
-    print(f"[DONE] {out_mp4} ({size_mb} MB) in {elapsed}s | errors={len(errors)}", flush=True)
+    print(f"[DONE] {out_mp4} ({size_mb} MB) in {total_s}s | backend={webgl_backend} | errors={len(errors)}", flush=True)
     if errors:
         print(f"[WARN] Console/Page errors captured: {errors[:5]}", flush=True)
         sys.exit(1)

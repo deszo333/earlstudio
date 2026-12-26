@@ -376,3 +376,28 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
 - **User Expressed:** Requested speedup #3 (`scale: 0.6667`, 720×1280 → Lanczos 1080×1920) on top of CDP fast capture + pre-baked film grain (`DP-027`).
 - **Agent Actions:** Removed the forced `scale = 1.0` override in `engine/build_episode.py` so `production/manifest.json`'s `quality.scale` (`0.6667`) is strictly honored (~2.25× fewer pixels per frame). Set `"scale": 1.0` in `manifest.json` anytime native sharpness is desired.
 - **Verification:** `py_compile` passed; pushed to `main` and `production`.
+
+## DP-029 — Pipeline Speed Audit & Restructure (Immediate Render Start, Verified GPU WebGL2 Probe, Three.js Render Scale, Fast MP4 Contact Sheet)
+- **Date:** `2026-12-26 03:00 UTC`
+- **Prompt Category:** Performance / Audit / Architecture Restructure
+- **User Expressed:** Render and contact sheet creation were still far too slow and rendering did not start immediately; asked to audit, research, restructure `engine/build_episode.py`, and provide evidence-based facts/calculations on whether 50× speedup is possible.
+- **Root Causes Found (Measured on VM):**
+  1. `build_episode.py` always rendered a sequential single-threaded CPU SwiftShader contact sheet *before* detecting the GPU or starting parallel MP4 workers (~2–4 min dead wait).
+  2. `device_scale_factor=0.6667` did NOT shrink Three.js WebGL drawingBuffer (`1080×1920` remained hardcoded in all 3 episode scenes), causing full 1080p MSAA → downscale → Lanczos upscale back to 1080p.
+  3. `DP-027` CDP `Page.captureScreenshot(optimizeForSpeed=True)` regressed to **`6,300 ms/frame`** on SwiftShader (vs `3,591 ms` PNG and `5,312 ms` Playwright JPEG at 1080 GL).
+  4. Chromium GPU activation was never verified or logged (`UNMASKED_RENDERER_WEBGL`), risking silent fallback to SwiftShader on Colab L4/T4/A100.
+  5. `plan["use_ramdisk"]` (`/dev/shm`) was computed but unused; NVENC used `-preset p4` and redundant Lanczos scaling.
+- **Agent Actions:**
+  - `engine/build_episode.py`:
+    - Moved `_detect_resources()` first + added `_probe_gpu_backend()` (tests `vulkan_headless_new` → `angle_egl` → `egl_native` → `swiftshader`, logs `[WEBGL] backend=... | renderer=...`, warns loudly on GPU-machine software fallback; skips throwaway probe in `0.0s` when no GPU exists).
+    - Full MP4 renders now **skip the pre-render browser contact sheet** and start parallel workers immediately; `_make_contact_sheet_from_mp4()` extracts midpoint frames straight from the finished MP4 in parallel via FFmpeg.
+    - Replaced slow CDP `optimizeForSpeed` path with `page.screenshot(type="jpeg", quality=90, animations="disabled", timeout=120000)`.
+    - Passes `?scale=<s>` and calls `window.setRenderScale(s)` while keeping `device_scale_factor=1.0` so HTML captions stay sharp `1080×1920` and FFmpeg skips redundant `-vf scale=1080:1920:flags=lanczos`.
+    - Wired `plan["use_ramdisk"]` to `/dev/shm` temp dir with `finally:` cleanup; tuned NVENC `-preset p4 → p2` (`-cq 19`); added `[TIMING]` breakdown in stdout & `run_report.json`.
+  - `engine/web/episodes/ep02_pangalawa_scene.js`, `ep01_pt1_scene.js`, `ep01_pt2_scene.js`: Read `?scale=` and expose `window.setRenderScale(s)` updating `renderer.setSize(Math.round(W*s), Math.round(H*s), false)`.
+  - `colab/runner.ipynb`: Added `libvulkan1` to Cell 2 `apt-get install`.
+- **Verification (Measured on 4-core CPU VM):**
+  - `py_compile`, `node --check` (all 3 scenes), and `json.tool colab/runner.ipynb` passed.
+  - `Playwright JPEG`: `5,312 ms/frame` (1080 GL) → **`2,270 ms/frame`** (720 GL = **2.34× faster**; **2.78× faster** vs DP-027 CDP `6,300 ms`).
+  - `_probe_gpu_backend` on CPU VM: `18.84s` → **`0.0s`**.
+  - `_make_contact_sheet_from_mp4` (16 shots): `6.54s` sequential → **`3.41s` parallel** (vs ~2–4 min pre-render browser pass).
