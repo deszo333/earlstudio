@@ -324,3 +324,20 @@ Added 31 CC0 packs via `tools/ingest_freesound.py` (18 `people/*` vocal/reaction
   - `engine/web/core/story_fx.js`: Added 4 reusable atmospheric/storytelling primitives (`buildLightSweepSystem`, `buildSteamSystem`, `buildCandleFlickerLight`, `buildStoryClock`).
   - Documented full toolkit + Hero-Set (`single_location: true`) rule in `design-system/ONE_SHOT_EPISODE_BLUEPRINT.md` (Section 1.6), `design-system/guides/ANIMATION_AND_ACTING_GUIDE.md`, and `AGENT_RULES.md`.
 - **Verification:** Syntax check across all edited JS modules + Playwright headless unit/regression verification on EP01 Part 1 (`--stills-only --qa-strict` + `qa_env_audit.py` PASS 16/16).
+
+## DP-024 — EP02 (*"Pangalawa Pero Panganay"*) Complete Episode Build (ElevenLabs Female VO + 33/33 QA PASS)
+- **Date:** 2026-12-26 02:12 UTC
+- **Prompt Category:** New Episode / Full Production (`/goal`)
+- **User Expressed:** Uploaded ElevenLabs female voiceover (`Trisha`, `99.55s`) for the r/PanganaySupportGroup breadwinner story and asked for a complete episode.
+- **Agent Actions:**
+  - Transcribed/aligned **249 words** across **32 lines** (`103.27s` total incl. `0.12s` lead + `3.60s` Final Card tail) with `faster-whisper` (`small`, Tagalog); committed `stories/ep02-pangalawa-pero-panganay/voice/{voiceover.mp3,timings.json}`.
+  - Updated `engine/build_episode.py` to auto-decode committed `voiceover.mp3/ogg/flac` with `voice_lead_s`/`voice_tail_s` padding so Colab never overwrites user voiceovers.
+  - Added `morning_birds`, `spoon_clink`, and `transfer_whoosh` CC0 mappings to `assets/audio/cue_map.json`.
+  - Added `'long'` alias and reusable `'bun'` hairstyle to `engine/web/archetypes/r6_v4.js`.
+  - Created `engine/web/ep02_pangalawa.html` (locked `earl_bold_gold_pop` subtitles + serif Final Card), `engine/web/episodes/ep02_pangalawa_scene.js` (6 bespoke PBR sets, female protagonist with long hair & outfit progression, `nanay` bun+dress, `₱243.50`/Insufficient phone alert, floral oilcloth dining table + burnt-edge egg/rice + steam + sliding envelope, work desk + steaming mug + balm + payday calendar + arcing bank transfer cards, living room sneakers/bags, rainy jalousie window + headlight sweep + crossed-out notebook + mirror frame, golden sunrise + face-down phone + opening sash window), and `stories/ep02-pangalawa-pero-panganay/episode.json` (33 shots, 16 unique actions).
+  - Visually inspected v1 & v2 33-shot contact sheets; fixed female hair/outfits, living room doorway occlusion (`S16`/`S17`/`S20`), `<=14`-char caption edge clipping, foreground phone insert (`S02`), bedroom desk clearing, `S06` pose, `S17` framing, and `S28` mirror alignment.
+  - Queued `production/manifest.json` for `ep02-pangalawa-pero-panganay-elevenlabs`.
+- **Verification:**
+  - `qa_audio_audit.py`: **`PASS`** (`103.27s`, `31` cues, `29` CC0 + `2` fallback, `license_verified: true`, `0` failures).
+  - `qa_env_audit.py` (with DP-022 Anti-C+ Craft Gates): **`PASS 33/33 | errors=0 | warnings=0`** (`max_shot 3.96s`, `avg 3.13s`, `16` unique actions, `0.0%` generic poses, `0` treadmills, `6` sets).
+  - `build_episode.py --stills-only`: **`errors=0`**.

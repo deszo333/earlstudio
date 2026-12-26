@@ -715,8 +715,8 @@ function addHairStyle(headPivot, hairPivot, hairStyle, radius, height, hairMat, 
     tuft.rotation.x = -0.14;
     staticG.add(crown, back);
     bounceG.add(tuft);
-  } else if (hairStyle === 'long_hair') {
-    // Flowing long matte hair framing sides & back (Babae / Older Sister) — tapered locks & contoured bangs!
+  } else if (hairStyle === 'long_hair' || hairStyle === 'long') {
+    // Flowing long matte hair framing sides & back (Babae / Female Protagonist / Older Sister) — tapered locks & contoured bangs!
     const crown = new THREE.Mesh(
       new THREE.SphereGeometry(radius * 1.08, 28, 16, 0, Math.PI * 2, 0, Math.PI * 0.52),
       hairMat,
@@ -742,6 +742,30 @@ function addHairStyle(headPivot, hairPivot, hairStyle, radius, height, hairMat, 
     bangs.rotation.set(0.08, 0.06, 0.08);
     staticG.add(crown);
     bounceG.add(backDrape, bangs);
+  } else if (hairStyle === 'bun') {
+    // Classic neat Filipino Mom / Lola top-back bun with matte hair tie (zero cap!)
+    const crown = new THREE.Mesh(
+      new THREE.SphereGeometry(radius * 1.08, 28, 16, 0, Math.PI * 2, 0, Math.PI * 0.52),
+      hairMat,
+    );
+    crown.position.set(0, height * 0.23, -0.012);
+    crown.scale.set(1.06, 0.74, 1.07);
+    const back = new THREE.Mesh(
+      new THREE.CylinderGeometry(radius * 1.065, radius * 1.04, height * 0.56, 22, 1, false, Math.PI * 0.48, Math.PI * 1.04),
+      hairMat,
+    );
+    back.position.set(0, height * 0.08, 0);
+    const bunBall = new THREE.Mesh(new THREE.SphereGeometry(radius * 0.56, 18, 14), hairMat);
+    bunBall.position.set(0, height * 0.48, -radius * 0.62);
+    bunBall.scale.set(1.06, 0.92, 0.96);
+    const tie = new THREE.Mesh(
+      new THREE.TorusGeometry(radius * 0.42, 0.045, 8, 18),
+      matteMat({ color: '#9f1239', roughness: 0.90 }),
+    );
+    tie.position.set(0, height * 0.44, -radius * 0.48);
+    tie.rotation.x = Math.PI * 0.36;
+    staticG.add(crown, back);
+    bounceG.add(bunBall, tie);
   } else if (hairStyle === 'pigtails') {
     // Cute schoolgirl bob + twin bouncy pigtails (Younger Sister)
     const crown = new THREE.Mesh(

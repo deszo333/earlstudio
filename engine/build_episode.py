@@ -336,16 +336,36 @@ def main() -> None:
 
     timings_p = ep_dir / "out" / "audio" / "timings.json"
     mix_p = ep_dir / "out" / "audio" / "mix_final.wav"
-    user_vo = ep_dir / "voice" / "voiceover.wav"
+    user_vo_wav = ep_dir / "voice" / "voiceover.wav"
+    user_vo_alt = next((ep_dir / "voice" / fn for fn in ("voiceover.mp3", "voiceover.ogg", "voiceover.flac") if (ep_dir / "voice" / fn).exists()), None)
     user_tm = ep_dir / "voice" / "timings.json"
     if args.skip_audio and timings_p.exists() and mix_p.exists():
         timings = json.loads(timings_p.read_text(encoding="utf-8"))
         print("[SKIP] Reusing audio & timings", flush=True)
-    elif user_vo.exists() and user_tm.exists():
+    elif (user_vo_wav.exists() or user_vo_alt is not None) and user_tm.exists():
         (ep_dir / "out" / "audio").mkdir(parents=True, exist_ok=True)
-        shutil.copy2(user_vo, ep_dir / "out" / "audio" / "voiceover.wav")
         shutil.copy2(user_tm, timings_p)
         timings = json.loads(timings_p.read_text(encoding="utf-8"))
+        out_vo = ep_dir / "out" / "audio" / "voiceover.wav"
+        if user_vo_wav.exists():
+            shutil.copy2(user_vo_wav, out_vo)
+        else:
+            import numpy as np
+            import soundfile as sf
+            sr = int(timings.get("sample_rate", 44100))
+            tmp_raw = ep_dir / "out" / "audio" / "_vo_dec.wav"
+            subprocess.run(["ffmpeg", "-y", "-v", "error", "-i", str(user_vo_alt), "-ac", "1", "-ar", str(sr), str(tmp_raw)], check=True)
+            y, _ = sf.read(str(tmp_raw), dtype="float32")
+            tmp_raw.unlink()
+            lead_s = float(timings.get("voice_lead_s", 0.0))
+            tail_s = float(timings.get("voice_tail_s", 0.0))
+            parts = []
+            if lead_s > 0:
+                parts.append(np.zeros(int(round(lead_s * sr)), dtype="float32"))
+            parts.append(y)
+            if tail_s > 0:
+                parts.append(np.zeros(int(round(tail_s * sr)), dtype="float32"))
+            sf.write(str(out_vo), np.concatenate(parts), sr, subtype="PCM_16")
         print(f"[VOICE] Using committed user voiceover ({timings.get('voice_provider','user')}, {timings['duration']}s)", flush=True)
         mix_p = mix_audio(ep_dir, episode, timings)
     else:

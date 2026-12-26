@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Earl Studio — EP02: Pangalawa Pero Panganay</title>
+  <link rel="icon" href="data:," />
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      width: 1080px;
+      height: 1920px;
+      overflow: hidden;
+      background: #0c0f18;
+      font-family: "DejaVu Sans", "Arial Black", system-ui, sans-serif;
+    }
+    #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+    canvas#gl { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+    #vignette {
+      position: absolute; inset: 0; pointer-events: none;
+      background: radial-gradient(circle at 50% 44%, rgba(0,0,0,0) 56%, rgba(6,10,20,0.42) 100%);
+    }
+    #grade {
+      position: absolute; inset: 0; pointer-events: none;
+      mix-blend-mode: soft-light;
+      opacity: 0.24;
+      background: transparent;
+    }
+    #halation {
+      position: absolute; inset: 0; pointer-events: none;
+      mix-blend-mode: screen;
+      opacity: 0.16;
+      background: radial-gradient(circle at 50% 34%, rgba(255,214,150,0.42) 0%, rgba(255,190,120,0.12) 32%, rgba(0,0,0,0) 68%);
+    }
+    canvas#film-grain {
+      position: absolute; inset: 0; width: 1080px; height: 1920px;
+      pointer-events: none;
+      opacity: 0.032;
+      mix-blend-mode: overlay;
+    }
+    #cut-flash {
+      position: absolute; inset: 0; pointer-events: none;
+      background: #060912;
+      opacity: 0;
+    }
+    #blackout { position: absolute; inset: 0; background: #05070d; pointer-events: none; opacity: 0; }
+    /* Locked earl_bold_gold_pop subtitle style (assets/subtitles/styles.json) */
+    #caption-wrap {
+      position: absolute;
+      left: 48px; right: 48px;
+      top: 73%;
+      transform: translateY(-50%);
+      transform-origin: center center;
+      display: flex;
+      flex-wrap: nowrap;
+      justify-content: center;
+      align-items: center;
+      gap: 32px;
+      pointer-events: none;
+      text-align: center;
+      white-space: nowrap;
+    }
+    .cap-word {
+      display: inline-block;
+      font-family: "Montserrat Black", "Arial Black", "DejaVu Sans", sans-serif;
+      font-size: 78px;
+      font-weight: 900;
+      letter-spacing: 0px;
+      line-height: 1.05;
+      color: #ffffff;
+      text-transform: uppercase;
+      -webkit-text-stroke: 14px #0b0b0f;
+      paint-order: stroke fill;
+      filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.55));
+      transform-origin: center center;
+    }
+    .cap-word.active { color: #ffd83d; transform: scale(1.06); }
+    .cap-word.danger.active { color: #ff4d3d; }
+    #part-badge {
+      position: absolute;
+      top: 118px; left: 50%; transform: translateX(-50%);
+      padding: 12px 30px; border-radius: 999px;
+      background: rgba(12, 15, 24, 0.80);
+      border: 3px solid rgba(255, 216, 61, 0.9);
+      color: #ffd83d; font-size: 30px; font-weight: 900;
+      letter-spacing: 2px; text-transform: uppercase;
+      pointer-events: none; white-space: nowrap; opacity: 0;
+    }
+    /* Crisp cinematic Final Card overlay (Scene 5 ending) */
+    #final-card {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      padding: 96px 84px;
+      text-align: center;
+      background: radial-gradient(circle at 50% 42%, rgba(22, 24, 30, 0.86) 0%, rgba(11, 13, 18, 0.97) 75%);
+      pointer-events: none;
+      opacity: 0;
+    }
+    #final-card .fc-quote {
+      font-family: "Georgia", "DejaVu Serif", serif;
+      font-size: 64px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: #f8f5ee;
+      letter-spacing: 0.4px;
+      text-shadow: 0 6px 26px rgba(0, 0, 0, 0.65);
+      max-width: 880px;
+    }
+    #final-card .fc-rule {
+      width: 140px;
+      height: 3px;
+      margin: 44px auto 34px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, rgba(255,216,61,0) 0%, rgba(255,216,61,0.9) 50%, rgba(255,216,61,0) 100%);
+    }
+    #final-card .fc-source {
+      font-family: "DejaVu Sans", system-ui, sans-serif;
+      font-size: 28px;
+      font-weight: 600;
+      line-height: 1.48;
+      color: rgba(226, 232, 240, 0.78);
+      max-width: 820px;
+    }
+  </style>
+</head>
+<body>
+  <div id="stage">
+    <canvas id="gl" width="1080" height="1920"></canvas>
+    <div id="halation"></div>
+    <div id="grade"></div>
+    <div id="vignette"></div>
+    <canvas id="film-grain" width="270" height="480"></canvas>
+    <div id="part-badge">PANGALAWA PERO PANGANAY</div>
+    <div id="cut-flash"></div>
+    <div id="blackout"></div>
+    <div id="final-card">
+      <div class="fc-quote">“Hindi ka masamang anak kung napagod ka na.”</div>
+      <div class="fc-rule"></div>
+      <div class="fc-source">Source: r/PanganaySupportGroup — “Second Child, But Treated Like the Eldest — Former Breadwinner”</div>
+    </div>
+    <div id="caption-wrap"></div>
+  </div>
+  <script type="module" src="./episodes/ep02_pangalawa_scene.js"></script>
+</body>
+</html>

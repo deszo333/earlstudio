@@ -1,0 +1,2355 @@
+{
+  "id": "ep02-pangalawa-pero-panganay",
+  "title": "Pangalawa Pero Panganay — Second Child, Treated Like the Eldest",
+  "stage_html": "engine/web/ep02_pangalawa.html",
+  "tail_hold": 0.0,
+  "audio": {
+    "music_track": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
+    "music_db_speech": -23.5,
+    "music_db_gap": -18.5,
+    "ambience_db": -27.5
+  },
+  "keywords": {
+    "danger": [
+      "BINAGSAK",
+      "MASAKIT",
+      "SINASAYANG",
+      "KASALANAN",
+      "MADAMOT",
+      "WALA",
+      "PAGOD"
+    ],
+    "accent": [
+      "PANGANAY",
+      "PANGALAWA",
+      "DEFAULT",
+      "SAHOD",
+      "HANGIN",
+      "SALAMIN",
+      "IPON",
+      "REALIZE",
+      "SARILI",
+      "INAALAGAAN"
+    ]
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "speaker": "narrator",
+      "text": "Sabi nila, kapag panganay ka, automatic",
+      "display_text": "Sabi nila, kapag panganay ka, automatic"
+    },
+    {
+      "id": "L02",
+      "speaker": "narrator",
+      "text": "daw na ikaw ang sasalo ng lahat.",
+      "display_text": "daw na ikaw ang sasalo ng lahat."
+    },
+    {
+      "id": "L03",
+      "speaker": "narrator",
+      "text": "Pero paano kung pangalawa ka lang...",
+      "display_text": "Pero paano kung pangalawa ka lang..."
+    },
+    {
+      "id": "L04",
+      "speaker": "narrator",
+      "text": "pero sa'yo pa rin binagsak yung buong pamilya?",
+      "display_text": "pero sa'yo pa rin binagsak yung buong pamilya?"
+    },
+    {
+      "id": "L05",
+      "speaker": "narrator",
+      "text": "Hindi naman ako yung unang pinanganak.",
+      "display_text": "Hindi naman ako yung unang pinanganak."
+    },
+    {
+      "id": "L06",
+      "speaker": "narrator",
+      "text": "May mas matanda sa'kin.",
+      "display_text": "May mas matanda sa'kin."
+    },
+    {
+      "id": "L07",
+      "speaker": "narrator",
+      "text": "May mas bata din.",
+      "display_text": "May mas bata din."
+    },
+    {
+      "id": "L08",
+      "speaker": "narrator",
+      "text": "Pero ewan ko ba kung kailan nagsimula—",
+      "display_text": "Pero ewan ko ba kung kailan nagsimula—"
+    },
+    {
+      "id": "L09",
+      "speaker": "narrator",
+      "text": "bigla na lang akong naging 'default person' sa bahay.",
+      "display_text": "bigla na lang akong naging 'default person' sa bahay."
+    },
+    {
+      "id": "L10",
+      "speaker": "narrator",
+      "text": "Kapag may bill na dumating, sa'kin tinatanong.",
+      "display_text": "Kapag may bill na dumating, sa'kin tinatanong."
+    },
+    {
+      "id": "L11",
+      "speaker": "narrator",
+      "text": "Kapag kulang yung bigas, sa'kin tumitingin.",
+      "display_text": "Kapag kulang yung bigas, sa'kin tumitingin."
+    },
+    {
+      "id": "L12",
+      "speaker": "narrator",
+      "text": "Kapag may kailangan sa school, pangalan ko agad yung tinatawag.",
+      "display_text": "Kapag may kailangan sa school, pangalan ko agad yung tinatawag."
+    },
+    {
+      "id": "L13",
+      "speaker": "narrator",
+      "text": "At ang pinaka-masakit? Hindi naman ako mayaman.",
+      "display_text": "At ang pinaka-masakit? Hindi naman ako mayaman."
+    },
+    {
+      "id": "L14",
+      "speaker": "narrator",
+      "text": "Bawat sahod ko, hindi ko na halos nakikita.",
+      "display_text": "Bawat sahod ko, hindi ko na halos nakikita."
+    },
+    {
+      "id": "L15",
+      "speaker": "narrator",
+      "text": "Dumadaan lang sa account ko, parang hangin.",
+      "display_text": "Dumadaan lang sa account ko, parang hangin."
+    },
+    {
+      "id": "L16",
+      "speaker": "narrator",
+      "text": "Tapos yung mga tinutulungan ko? Hindi nagtatrabaho.",
+      "display_text": "Tapos yung mga tinutulungan ko? Hindi nagtatrabaho."
+    },
+    {
+      "id": "L17",
+      "speaker": "narrator",
+      "text": "Yung mga oportunidad na sana pinaghirapan ko para sa kanila,",
+      "display_text": "Yung mga oportunidad na sana pinaghirapan ko para sa kanila,"
+    },
+    {
+      "id": "L18",
+      "speaker": "narrator",
+      "text": "sinasayang lang. Pero alam mo kung ano yung iniisip ko dati?",
+      "display_text": "sinasayang lang. Pero alam mo kung ano yung iniisip ko dati?"
+    },
+    {
+      "id": "L19",
+      "speaker": "narrator",
+      "text": "\"Okay lang. Tiis muna.\"",
+      "display_text": "\"Okay lang. Tiis muna.\""
+    },
+    {
+      "id": "L20",
+      "speaker": "narrator",
+      "text": "\"Baka kapag tinulungan ko pa sila nang konti, magbabago rin.\"",
+      "display_text": "\"Baka kapag tinulungan ko pa sila nang konti, magbabago rin.\""
+    },
+    {
+      "id": "L21",
+      "speaker": "narrator",
+      "text": "\"Baka ako lang yung kailangan para maligtas silang lahat.\"",
+      "display_text": "\"Baka ako lang yung kailangan para maligtas silang lahat.\""
+    },
+    {
+      "id": "L22",
+      "speaker": "narrator",
+      "text": "Ilang taon akong naniwala sa kasinungalingang 'yon.",
+      "display_text": "Ilang taon akong naniwala sa kasinungalingang 'yon."
+    },
+    {
+      "id": "L23",
+      "speaker": "narrator",
+      "text": "Na kasalanan ko kapag hindi ko sila nasalo.",
+      "display_text": "Na kasalanan ko kapag hindi ko sila nasalo."
+    },
+    {
+      "id": "L24",
+      "speaker": "narrator",
+      "text": "Na kapag sinabi kong 'hindi ko na kaya,' madamot ako.",
+      "display_text": "Na kapag sinabi kong 'hindi ko na kaya,' madamot ako."
+    },
+    {
+      "id": "L25",
+      "speaker": "narrator",
+      "text": "Hanggang sa isang gabi, napatingin ako sa sarili ko sa salamin.",
+      "display_text": "Hanggang sa isang gabi, napatingin ako sa sarili ko sa salamin."
+    },
+    {
+      "id": "L26",
+      "speaker": "narrator",
+      "text": "Wala akong ipon. Pagod yung katawan ko.",
+      "display_text": "Wala akong ipon. Pagod yung katawan ko."
+    },
+    {
+      "id": "L27",
+      "speaker": "narrator",
+      "text": "At wala man lang ni isang nagtanong kung kumain na ba ako,",
+      "display_text": "At wala man lang ni isang nagtanong kung kumain na ba ako,"
+    },
+    {
+      "id": "L28",
+      "speaker": "narrator",
+      "text": "o kung okay pa ba ako.",
+      "display_text": "o kung okay pa ba ako."
+    },
+    {
+      "id": "L29",
+      "speaker": "narrator",
+      "text": "Doon ko na-realize... hindi ko trabaho na iligtas yung",
+      "display_text": "Doon ko na-realize... hindi ko trabaho na iligtas yung"
+    },
+    {
+      "id": "L30",
+      "speaker": "narrator",
+      "text": "mga taong ayaw namang tulungan yung sarili nila.",
+      "display_text": "mga taong ayaw namang tulungan yung sarili nila."
+    },
+    {
+      "id": "L31",
+      "speaker": "narrator",
+      "text": "Mahal ko sila, oo. Pero ngayon,",
+      "display_text": "Mahal ko sila, oo. Pero ngayon,"
+    },
+    {
+      "id": "L32",
+      "speaker": "narrator",
+      "text": "pinipili ko nang isama yung sarili ko sa mga taong inaalagaan ko.",
+      "display_text": "pinipili ko nang isama yung sarili ko sa mga taong inaalagaan ko."
+    }
+  ],
+  "sfx_cues": [],
+  "shots": [
+    {
+      "id": "S01_dark_bedroom_hook",
+      "start_line": "L01",
+      "end_line": "L01",
+      "set": "bedroom_night",
+      "mood": "night_blue",
+      "ambience": "house_interior",
+      "music_mood": "melancholy",
+      "fov": 54,
+      "clock": [
+        1,
+        30
+      ],
+      "phone_mode": "balance_low",
+      "cam_from": {
+        "pos": [
+          0.15,
+          1.92,
+          2.55
+        ],
+        "look": [
+          -0.05,
+          1.48,
+          -1.15
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          0.05,
+          1.84,
+          2.15
+        ],
+        "look": [
+          -0.05,
+          1.46,
+          -1.15
+        ]
+      },
+      "actors": {
+        "narrator_home": {
+          "pos": [
+            -0.08,
+            0.0,
+            -1.15
+          ],
+          "rot_y": 0.08,
+          "face": "exhausted",
+          "action": "sit_wait",
+          "seatDrop": -0.42,
+          "handsOnTable": true,
+          "speak": true
+        }
+      },
+      "sfx_cues": []
+    },
+    {
+      "id": "S02_phone_alert_cu",
+      "start_line": "L02",
+      "end_line": "L02",
+      "set": "bedroom_night",
+      "mood": "night_blue",
+      "ambience": "house_interior",
+      "music_mood": "melancholy",
+      "fov": 52,
+      "clock": [
+        1,
+        30
+      ],
+      "phone_mode": "insufficient_alert",
+      "show_phone_hero": true,
+      "cam_from": {
+        "pos": [
+          -1.35,
+          1.9,
+          4.02
+        ],
+        "look": [
+          0.02,
+          1.42,
+          -0.92
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -0.88,
+          1.8,
+          3.33
+        ],
+        "look": [
+          0.06,
+          1.4,
+          -0.92
+        ]
+      },
+      "actors": {
+        "narrator_home": {
+          "pos": [
+            -0.12,
+            0.0,
+            -1.15
+          ],
+          "rot_y": 0.14,
+          "face": "exhausted",
+          "faceFade": {
+            "to": "sad",
+            "start_u": 0.35,
+            "end_u": 0.88
+          },
+          "action": "head_turn_react",
+          "seated": true,
+          "seatDrop": -0.42,
+          "reactAt": 0.25,
+          "fromYaw": 0.05,
+          "toYaw": -0.18,
+          "fromPitch": 0.22,
+          "toPitch": 0.12,
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "phone_chime",
+          "offset": 0.35,
+          "gain": 0.26,
+          "pan": 0.12
+        }
+      ]
+    },
+    {
+      "id": "S03_fan_shadow_profile",
+      "start_line": "L03",
+      "end_line": "L03",
+      "set": "bedroom_night",
+      "mood": "night_blue",
+      "ambience": "house_interior",
+      "music_mood": "melancholy",
+      "fov": 56,
+      "clock": [
+        1,
+        31
+      ],
+      "phone_mode": "insufficient_alert",
+      "cam_from": {
+        "pos": [
+          1.85,
+          1.88,
+          1.65
+        ],
+        "look": [
+          -0.08,
+          1.48,
+          -1.1
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          1.55,
+          1.98,
+          1.25
+        ],
+        "look": [
+          -0.08,
+          1.52,
+          -1.1
+        ]
+      },
+      "actors": {
+        "narrator_home": {
+          "pos": [
+            -0.08,
+            0.0,
+            -1.15
+          ],
+          "rot_y": 0.32,
+          "face": "sad",
+          "action": "think_worry",
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "sigh",
+          "offset": 0.45,
+          "gain": 0.22,
+          "pan": 0.0
+        }
+      ]
+    },
+    {
+      "id": "S04_weight_of_family",
+      "start_line": "L04",
+      "end_line": "L04",
+      "set": "bedroom_night",
+      "mood": "night_blue",
+      "ambience": "house_interior",
+      "music_mood": "melancholy",
+      "fov": 58,
+      "clock": [
+        1,
+        31
+      ],
+      "phone_mode": "insufficient_alert",
+      "cam_from": {
+        "pos": [
+          -0.33,
+          1.95,
+          3.82
+        ],
+        "look": [
+          -0.05,
+          1.5,
+          -1.15
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -0.12,
+          1.83,
+          3.09
+        ],
+        "look": [
+          -0.05,
+          1.46,
+          -1.15
+        ]
+      },
+      "actors": {
+        "narrator_home": {
+          "pos": [
+            -0.08,
+            0.0,
+            -1.15
+          ],
+          "rot_y": 0.02,
+          "face": "sad",
+          "faceFade": {
+            "to": "heartbroken",
+            "start_u": 0.4,
+            "end_u": 0.92
+          },
+          "action": "slump_sway",
+          "speed": 0.75,
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "heartbeat",
+          "offset": 0.6,
+          "gain": 0.2,
+          "pan": 0.0
+        }
+      ]
+    },
+    {
+      "id": "S05_dining_rice_egg",
+      "start_line": "L05",
+      "end_line": "L05",
+      "set": "dining_flashback",
+      "mood": "warm_flashback",
+      "ambience": "house_interior",
+      "music_mood": "melancholy",
+      "fov": 54,
+      "show_dining_steam": true,
+      "cam_from": {
+        "pos": [
+          0.1,
+          1.72,
+          2.35
+        ],
+        "look": [
+          -0.1,
+          1.24,
+          -0.85
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -0.15,
+          1.66,
+          1.92
+        ],
+        "look": [
+          -0.12,
+          1.24,
+          -0.85
+        ]
+      },
+      "actors": {
+        "narrator_work": {
+          "pos": [
+            -0.15,
+            0.0,
+            -1.25
+          ],
+          "rot_y": 0.05,
+          "face": "sad",
+          "action": "sit_wait",
+          "seatDrop": -0.5,
+          "handsOnTable": true,
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "spoon_clink",
+          "offset": 0.5,
+          "gain": 0.24,
+          "pan": -0.15
+        }
+      ]
+    },
+    {
+      "id": "S06_eldest_laughing",
+      "start_line": "L06",
+      "end_line": "L06",
+      "set": "dining_flashback",
+      "mood": "warm_flashback",
+      "ambience": "house_interior",
+      "music_mood": "melancholy",
+      "fov": 60,
+      "show_dining_steam": true,
+      "cam_from": {
+        "pos": [
+          -0.35,
+          1.85,
+          3.65
+        ],
+        "look": [
+          1.05,
+          1.48,
+          -0.85
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -0.05,
+          1.82,
+          3.15
+        ],
+        "look": [
+          1.05,
+          1.48,
+          -0.85
+        ]
+      },
+      "actors": {
+        "eldest": {
+          "pos": [
+            1.05,
+            0.0,
+            -0.85
+          ],
+          "rot_y": -0.45,
+          "face": "laugh",
+          "action": "sit_wait",
+          "speak": false,
+          "seatDrop": -0.48,
+          "handsOnTable": true
+        }
+      },
+      "sfx_cues": []
+    },
+    {
+      "id": "S07_younger_siblings",
+      "start_line": "L07",
+      "end_line": "L07",
+      "set": "dining_flashback",
+      "mood": "warm_flashback",
+      "ambience": "house_interior",
+      "music_mood": "melancholy",
+      "fov": 60,
+      "show_dining_steam": true,
+      "cam_from": {
+        "pos": [
+          2.0,
+          1.9,
+          4.02
+        ],
+        "look": [
+          -0.35,
+          1.32,
+          -0.95
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          1.42,
+          1.82,
+          3.47
+        ],
+        "look": [
+          -0.3,
+          1.32,
+          -0.95
+        ]
+      },
+      "actors": {
+        "younger1": {
+          "pos": [
+            -0.95,
+            0.0,
+            -0.95
+          ],
+          "rot_y": 0.3,
+          "face": "happy",
+          "action": "shop_admire",
+          "speak": false
+        },
+        "younger2": {
+          "pos": [
+            0.25,
+            0.0,
+            -1.05
+          ],
+          "rot_y": -0.2,
+          "face": "happy",
+          "action": "study_write",
+          "speak": false
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "spoon_clink",
+          "offset": 0.4,
+          "gain": 0.22,
+          "pan": 0.25
+        }
+      ]
+    },
+    {
+      "id": "S08_serving_the_table",
+      "start_line": "L08",
+      "end_line": "L08",
+      "set": "dining_flashback",
+      "mood": "warm_flashback",
+      "ambience": "house_interior",
+      "music_mood": "melancholy",
+      "fov": 60,
+      "show_dining_steam": true,
+      "cam_from": {
+        "pos": [
+          -2.35,
+          2.15,
+          3.35
+        ],
+        "look": [
+          0.15,
+          1.35,
+          -0.95
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -1.85,
+          2.05,
+          2.95
+        ],
+        "look": [
+          0.1,
+          1.35,
+          -0.95
+        ]
+      },
+      "actors": {
+        "narrator_work": {
+          "pos": [
+            -1.75,
+            0.0,
+            -0.85
+          ],
+          "to": [
+            -0.15,
+            0.0,
+            -0.85
+          ],
+          "rot_y": 1.35,
+          "face": "exhausted",
+          "action": "carry_place",
+          "placeAt": 0.62,
+          "speak": true
+        },
+        "eldest": {
+          "pos": [
+            1.25,
+            0.0,
+            -1.15
+          ],
+          "rot_y": -0.55,
+          "face": "smug",
+          "action": "sit_wait",
+          "seatDrop": -0.5,
+          "handsOnTable": true,
+          "speak": false
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "footstep_wood",
+          "offset": 0.25,
+          "gain": 0.22,
+          "pan": -0.35
+        },
+        {
+          "type": "book_thud",
+          "offset": 1.65,
+          "gain": 0.2,
+          "pan": 0.0
+        }
+      ]
+    },
+    {
+      "id": "S09_default_person_cu",
+      "start_line": "L09",
+      "end_line": "L09",
+      "set": "dining_flashback",
+      "mood": "warm_flashback",
+      "ambience": "house_interior",
+      "music_mood": "melancholy",
+      "fov": 56,
+      "show_dining_steam": true,
+      "cam_from": {
+        "pos": [
+          0.49,
+          1.84,
+          3.21
+        ],
+        "look": [
+          -0.1,
+          1.42,
+          -1.15
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          0.16,
+          1.77,
+          2.64
+        ],
+        "look": [
+          -0.1,
+          1.42,
+          -1.15
+        ]
+      },
+      "actors": {
+        "narrator_work": {
+          "pos": [
+            -0.12,
+            0.0,
+            -1.2
+          ],
+          "rot_y": 0.08,
+          "face": "exhausted",
+          "faceFade": {
+            "to": "sad",
+            "start_u": 0.45,
+            "end_u": 0.92
+          },
+          "action": "think_worry",
+          "speak": true
+        }
+      },
+      "sfx_cues": []
+    },
+    {
+      "id": "S10_bill_handed_to_her",
+      "start_line": "L10",
+      "end_line": "L10",
+      "set": "dining_flashback",
+      "mood": "warm_flashback",
+      "ambience": "house_interior",
+      "music_mood": "melancholy",
+      "fov": 62,
+      "show_bill_prop": true,
+      "cam_from": {
+        "pos": [
+          0.21,
+          2.03,
+          5.0
+        ],
+        "look": [
+          0.05,
+          1.48,
+          -1.0
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          0.52,
+          1.96,
+          4.81
+        ],
+        "look": [
+          0.05,
+          1.48,
+          -1.0
+        ]
+      },
+      "actors": {
+        "nanay": {
+          "pos": [
+            -1.08,
+            0.0,
+            -0.95
+          ],
+          "rot_y": 0.95,
+          "face": "guilty",
+          "action": "pawn_handover",
+          "speak": false
+        },
+        "narrator_work": {
+          "pos": [
+            0.85,
+            0.0,
+            -1.05
+          ],
+          "rot_y": -0.82,
+          "face": "sad",
+          "action": "head_turn_react",
+          "reactAt": 0.28,
+          "fromYaw": 0.22,
+          "toYaw": -0.2,
+          "fromPitch": 0.16,
+          "toPitch": 0.02,
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "cloth_rustle",
+          "offset": 0.7,
+          "gain": 0.24,
+          "pan": -0.2
+        }
+      ]
+    },
+    {
+      "id": "S11_all_eyes_on_her",
+      "start_line": "L11",
+      "end_line": "L11",
+      "set": "dining_flashback",
+      "mood": "warm_flashback",
+      "ambience": "house_interior",
+      "music_mood": "melancholy",
+      "fov": 58,
+      "show_dining_steam": true,
+      "cam_from": {
+        "pos": [
+          0.07,
+          2.17,
+          5.0
+        ],
+        "look": [
+          0.0,
+          1.42,
+          -1.05
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -0.37,
+          2.07,
+          5.0
+        ],
+        "look": [
+          0.0,
+          1.42,
+          -1.05
+        ]
+      },
+      "actors": {
+        "eldest": {
+          "pos": [
+            -1.25,
+            0.0,
+            -1.1
+          ],
+          "rot_y": 0.45,
+          "face": "neutral",
+          "action": "head_turn_react",
+          "seated": true,
+          "seatDrop": -0.5,
+          "reactAt": 0.3,
+          "fromYaw": -0.25,
+          "toYaw": 0.52,
+          "speak": false
+        },
+        "narrator_work": {
+          "pos": [
+            0.02,
+            0.0,
+            -1.25
+          ],
+          "rot_y": 0.0,
+          "face": "guilty",
+          "action": "sit_wait",
+          "seatDrop": -0.5,
+          "handsOnTable": true,
+          "speak": true
+        },
+        "younger1": {
+          "pos": [
+            1.22,
+            0.0,
+            -1.05
+          ],
+          "rot_y": -0.45,
+          "face": "sad",
+          "action": "head_turn_react",
+          "seated": true,
+          "seatDrop": -0.5,
+          "reactAt": 0.36,
+          "fromYaw": 0.25,
+          "toYaw": -0.52,
+          "speak": false
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "spoon_clink",
+          "offset": 0.3,
+          "gain": 0.2,
+          "pan": 0.15
+        }
+      ]
+    },
+    {
+      "id": "S12_envelope_slides",
+      "start_line": "L12",
+      "end_line": "L12",
+      "set": "dining_flashback",
+      "mood": "warm_flashback",
+      "ambience": "house_interior",
+      "music_mood": "melancholy",
+      "fov": 62,
+      "show_envelope_slide": true,
+      "cam_from": {
+        "pos": [
+          0.46,
+          2.04,
+          5.0
+        ],
+        "look": [
+          0.0,
+          1.25,
+          -0.75
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -0.5,
+          1.91,
+          5.0
+        ],
+        "look": [
+          0.15,
+          1.25,
+          -0.75
+        ]
+      },
+      "actors": {
+        "narrator_work": {
+          "pos": [
+            -0.92,
+            0.0,
+            -1.0
+          ],
+          "rot_y": 0.78,
+          "face": "sad",
+          "action": "pawn_handover",
+          "speak": true
+        },
+        "younger1": {
+          "pos": [
+            0.92,
+            0.0,
+            -0.95
+          ],
+          "rot_y": -0.78,
+          "face": "happy",
+          "action": "shop_admire",
+          "speak": false
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "cloth_rustle",
+          "offset": 1.15,
+          "gain": 0.26,
+          "pan": 0.15
+        }
+      ]
+    },
+    {
+      "id": "S13_late_night_desk",
+      "start_line": "L13",
+      "end_line": "L13",
+      "set": "work_desk",
+      "mood": "desk_cool",
+      "ambience": "office_workplace",
+      "music_mood": "grinding",
+      "fov": 60,
+      "show_desk_steam": true,
+      "cam_from": {
+        "pos": [
+          -1.56,
+          2.0,
+          3.06
+        ],
+        "look": [
+          0.0,
+          1.38,
+          -1.0
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -1.06,
+          1.91,
+          2.53
+        ],
+        "look": [
+          0.0,
+          1.36,
+          -1.0
+        ]
+      },
+      "actors": {
+        "narrator_work": {
+          "pos": [
+            0.0,
+            0.0,
+            -1.15
+          ],
+          "rot_y": -0.15,
+          "face": "exhausted",
+          "action": "work_type",
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "keyboard_typing",
+          "offset": 0.3,
+          "gain": 0.22,
+          "pan": 0.0
+        }
+      ]
+    },
+    {
+      "id": "S14_transfers_meralco_tubig",
+      "start_line": "L14",
+      "end_line": "L14",
+      "set": "work_desk",
+      "mood": "desk_cool",
+      "ambience": "office_workplace",
+      "music_mood": "grinding",
+      "fov": 58,
+      "show_desk_steam": true,
+      "transfer_wave": 1,
+      "cam_from": {
+        "pos": [
+          1.56,
+          1.97,
+          3.14
+        ],
+        "look": [
+          0.0,
+          1.42,
+          -0.95
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          1.01,
+          2.05,
+          2.61
+        ],
+        "look": [
+          0.05,
+          1.48,
+          -0.95
+        ]
+      },
+      "actors": {
+        "narrator_work": {
+          "pos": [
+            -0.08,
+            0.0,
+            -1.18
+          ],
+          "rot_y": 0.12,
+          "face": "sad",
+          "action": "work_type",
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "transfer_whoosh",
+          "offset": 0.65,
+          "gain": 0.24,
+          "pan": -0.25
+        },
+        {
+          "type": "transfer_whoosh",
+          "offset": 1.65,
+          "gain": 0.24,
+          "pan": 0.25
+        }
+      ]
+    },
+    {
+      "id": "S15_transfers_like_wind",
+      "start_line": "L15",
+      "end_line": "L15",
+      "set": "work_desk",
+      "mood": "desk_cool",
+      "ambience": "office_workplace",
+      "music_mood": "grinding",
+      "fov": 60,
+      "show_desk_steam": true,
+      "transfer_wave": 2,
+      "cam_from": {
+        "pos": [
+          0.16,
+          2.0,
+          3.48
+        ],
+        "look": [
+          0.0,
+          1.48,
+          -1.05
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -0.2,
+          2.07,
+          2.87
+        ],
+        "look": [
+          0.0,
+          1.52,
+          -1.05
+        ]
+      },
+      "actors": {
+        "narrator_work": {
+          "pos": [
+            0.0,
+            0.0,
+            -1.18
+          ],
+          "rot_y": 0.0,
+          "face": "sad",
+          "faceFade": {
+            "to": "exhausted",
+            "start_u": 0.4,
+            "end_u": 0.9
+          },
+          "action": "slump_sway",
+          "speed": 0.7,
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "transfer_whoosh",
+          "offset": 0.55,
+          "gain": 0.22,
+          "pan": 0.18
+        },
+        {
+          "type": "sigh",
+          "offset": 1.75,
+          "gain": 0.22,
+          "pan": 0.0
+        }
+      ]
+    },
+    {
+      "id": "S16_siblings_sneakers",
+      "start_line": "L16",
+      "end_line": "L16",
+      "set": "living_room",
+      "mood": "warm_bright",
+      "ambience": "house_interior",
+      "music_mood": "grinding",
+      "fov": 66,
+      "show_living_loot": true,
+      "cam_from": {
+        "pos": [
+          1.55,
+          2.02,
+          0.22
+        ],
+        "look": [
+          0.0,
+          1.38,
+          -4.1
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          1.05,
+          1.94,
+          -0.05
+        ],
+        "look": [
+          0.15,
+          1.38,
+          -4.1
+        ]
+      },
+      "actors": {
+        "eldest": {
+          "pos": [
+            -1.25,
+            0.0,
+            -3.95
+          ],
+          "to": [
+            0.85,
+            0.0,
+            -3.95
+          ],
+          "rot_y": 1.35,
+          "face": "smug",
+          "action": "shop_walk",
+          "speed": 1.15,
+          "speak": false
+        },
+        "younger2": {
+          "pos": [
+            0.85,
+            0.0,
+            -4.55
+          ],
+          "rot_y": -0.35,
+          "face": "happy",
+          "action": "sit_wait",
+          "seatDrop": -0.45,
+          "handsOnTable": false,
+          "speak": false
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "footstep_tile",
+          "offset": 0.5,
+          "gain": 0.22,
+          "pan": -0.25
+        },
+        {
+          "type": "bag_crinkle",
+          "offset": 1.45,
+          "gain": 0.24,
+          "pan": 0.2
+        }
+      ]
+    },
+    {
+      "id": "S17_unboxing_shopping_bags",
+      "start_line": "L17",
+      "end_line": "L17",
+      "set": "living_room",
+      "mood": "warm_bright",
+      "ambience": "house_interior",
+      "music_mood": "grinding",
+      "fov": 68,
+      "show_living_loot": true,
+      "cam_from": {
+        "pos": [
+          0.05,
+          1.98,
+          0.35
+        ],
+        "look": [
+          0.05,
+          1.38,
+          -4.2
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          0.25,
+          1.92,
+          0.08
+        ],
+        "look": [
+          0.05,
+          1.38,
+          -4.2
+        ]
+      },
+      "actors": {
+        "eldest": {
+          "pos": [
+            -0.42,
+            0.0,
+            -4.2
+          ],
+          "rot_y": 0.2,
+          "face": "laugh",
+          "action": "spin_twirl",
+          "turns": 1.0,
+          "dir": 1,
+          "speak": false
+        },
+        "younger2": {
+          "pos": [
+            0.72,
+            0.0,
+            -4.28
+          ],
+          "rot_y": -0.25,
+          "face": "happy",
+          "action": "shop_admire",
+          "speak": false
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "bag_crinkle",
+          "offset": 0.7,
+          "gain": 0.24,
+          "pan": 0.25
+        }
+      ]
+    },
+    {
+      "id": "S18_back_to_hunched_desk",
+      "start_line": "L18",
+      "end_line": "L18",
+      "set": "work_desk",
+      "mood": "desk_cool",
+      "ambience": "office_workplace",
+      "music_mood": "melancholy",
+      "fov": 58,
+      "show_desk_steam": true,
+      "cam_from": {
+        "pos": [
+          -1.23,
+          1.97,
+          3.26
+        ],
+        "look": [
+          0.0,
+          1.44,
+          -1.12
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -0.72,
+          1.92,
+          2.7
+        ],
+        "look": [
+          0.0,
+          1.44,
+          -1.12
+        ]
+      },
+      "actors": {
+        "narrator_work": {
+          "pos": [
+            0.0,
+            0.0,
+            -1.18
+          ],
+          "rot_y": -0.08,
+          "face": "sad",
+          "action": "work_type",
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "keyboard_typing",
+          "offset": 0.5,
+          "gain": 0.18,
+          "pan": 0.0
+        }
+      ]
+    },
+    {
+      "id": "S19_okay_lang_tiis_muna",
+      "start_line": "L19",
+      "end_line": "L19",
+      "set": "work_desk",
+      "mood": "desk_cool",
+      "ambience": "office_workplace",
+      "music_mood": "melancholy",
+      "fov": 54,
+      "show_desk_steam": true,
+      "cam_from": {
+        "pos": [
+          0.66,
+          1.88,
+          3.86
+        ],
+        "look": [
+          0.0,
+          1.5,
+          -1.15
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          0.28,
+          1.82,
+          3.27
+        ],
+        "look": [
+          0.0,
+          1.5,
+          -1.15
+        ]
+      },
+      "actors": {
+        "narrator_work": {
+          "pos": [
+            0.0,
+            0.0,
+            -1.18
+          ],
+          "rot_y": 0.1,
+          "face": "hopeful",
+          "action": "fix_hair",
+          "speak": true
+        }
+      },
+      "sfx_cues": []
+    },
+    {
+      "id": "S20_bringing_groceries_home",
+      "start_line": "L20",
+      "end_line": "L20",
+      "set": "living_room",
+      "mood": "warm_dim",
+      "ambience": "house_interior",
+      "music_mood": "melancholy",
+      "fov": 64,
+      "show_living_loot": true,
+      "cam_from": {
+        "pos": [
+          -1.65,
+          1.98,
+          0.1
+        ],
+        "look": [
+          0.1,
+          1.38,
+          -2.95
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -1.15,
+          1.9,
+          -0.22
+        ],
+        "look": [
+          0.15,
+          1.38,
+          -2.95
+        ]
+      },
+      "actors": {
+        "narrator_work": {
+          "pos": [
+            -1.45,
+            0.0,
+            -2.85
+          ],
+          "to": [
+            0.45,
+            0.0,
+            -2.85
+          ],
+          "rot_y": 1.35,
+          "face": "hopeful",
+          "action": "carry_place",
+          "placeAt": 0.65,
+          "speak": true
+        },
+        "younger1": {
+          "pos": [
+            1.18,
+            0.0,
+            -3.45
+          ],
+          "rot_y": -0.55,
+          "face": "neutral",
+          "action": "sit_wait",
+          "seatDrop": -0.45,
+          "handsOnTable": false,
+          "speak": false
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "footstep_tile",
+          "offset": 0.35,
+          "gain": 0.22,
+          "pan": -0.3
+        },
+        {
+          "type": "bag_crinkle",
+          "offset": 2.05,
+          "gain": 0.22,
+          "pan": 0.05
+        }
+      ]
+    },
+    {
+      "id": "S21_trying_to_save_everyone",
+      "start_line": "L21",
+      "end_line": "L21",
+      "set": "work_desk",
+      "mood": "desk_cool",
+      "ambience": "office_workplace",
+      "music_mood": "melancholy",
+      "fov": 56,
+      "show_desk_steam": true,
+      "cam_from": {
+        "pos": [
+          -0.44,
+          1.77,
+          3.73
+        ],
+        "look": [
+          0.0,
+          1.5,
+          -1.15
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          0.07,
+          1.73,
+          3.1
+        ],
+        "look": [
+          0.0,
+          1.48,
+          -1.15
+        ]
+      },
+      "actors": {
+        "narrator_work": {
+          "pos": [
+            0.0,
+            0.0,
+            -1.18
+          ],
+          "rot_y": 0.0,
+          "face": "hopeful",
+          "faceFade": {
+            "to": "exhausted",
+            "start_u": 0.45,
+            "end_u": 0.92
+          },
+          "action": "study_write",
+          "speak": true
+        }
+      },
+      "sfx_cues": []
+    },
+    {
+      "id": "S22_rain_jalousie_headlights",
+      "start_line": "L22",
+      "end_line": "L22",
+      "set": "bedroom_rain_mirror",
+      "mood": "rain_night",
+      "ambience": "street_night",
+      "music_mood": "somber_loss",
+      "fov": 56,
+      "clock": [
+        11,
+        45
+      ],
+      "trigger_headlight": true,
+      "cam_from": {
+        "pos": [
+          1.55,
+          1.88,
+          2.25
+        ],
+        "look": [
+          -0.25,
+          1.5,
+          -1.25
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          1.15,
+          1.82,
+          1.85
+        ],
+        "look": [
+          -0.3,
+          1.5,
+          -1.25
+        ]
+      },
+      "actors": {
+        "narrator_home": {
+          "pos": [
+            -0.25,
+            0.0,
+            -1.15
+          ],
+          "rot_y": 0.45,
+          "face": "sad",
+          "action": "head_turn_react",
+          "reactAt": 0.3,
+          "fromYaw": 0.15,
+          "toYaw": -0.45,
+          "fromPitch": 0.18,
+          "toPitch": -0.02,
+          "speak": true
+        }
+      },
+      "sfx_cues": []
+    },
+    {
+      "id": "S23_crossed_out_notebook",
+      "start_line": "L23",
+      "end_line": "L23",
+      "set": "bedroom_rain_mirror",
+      "mood": "rain_night",
+      "ambience": "street_night",
+      "music_mood": "somber_loss",
+      "fov": 56,
+      "clock": [
+        11,
+        45
+      ],
+      "show_notebook_hero": true,
+      "cam_from": {
+        "pos": [
+          -1.01,
+          1.75,
+          3.76
+        ],
+        "look": [
+          0.05,
+          1.25,
+          -0.95
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -0.56,
+          1.67,
+          3.05
+        ],
+        "look": [
+          0.05,
+          1.22,
+          -0.95
+        ]
+      },
+      "actors": {
+        "narrator_home": {
+          "pos": [
+            -0.15,
+            0.0,
+            -1.25
+          ],
+          "rot_y": 0.12,
+          "face": "guilty",
+          "action": "sit_wait",
+          "seatDrop": -0.46,
+          "handsOnTable": true,
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "cloth_rustle",
+          "offset": 0.55,
+          "gain": 0.18,
+          "pan": 0.0
+        }
+      ]
+    },
+    {
+      "id": "S24_hindi_ko_na_kaya",
+      "start_line": "L24",
+      "end_line": "L24",
+      "set": "bedroom_rain_mirror",
+      "mood": "rain_night",
+      "ambience": "street_night",
+      "music_mood": "somber_loss",
+      "fov": 56,
+      "clock": [
+        11,
+        46
+      ],
+      "show_notebook_hero": true,
+      "cam_from": {
+        "pos": [
+          0.61,
+          1.84,
+          4.38
+        ],
+        "look": [
+          -0.1,
+          1.22,
+          -1.15
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          0.25,
+          1.67,
+          3.59
+        ],
+        "look": [
+          -0.1,
+          1.12,
+          -1.15
+        ]
+      },
+      "actors": {
+        "narrator_home": {
+          "pos": [
+            -0.1,
+            0.0,
+            -1.15
+          ],
+          "rot_y": 0.08,
+          "face": "crying",
+          "action": "crouch_cry",
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "sigh",
+          "offset": 0.9,
+          "gain": 0.24,
+          "pan": 0.0
+        }
+      ]
+    },
+    {
+      "id": "S25_walk_to_mirror",
+      "start_line": "L25",
+      "end_line": "L25",
+      "set": "bedroom_rain_mirror",
+      "mood": "rain_night",
+      "ambience": "street_night",
+      "music_mood": "somber_loss",
+      "fov": 58,
+      "clock": [
+        11,
+        46
+      ],
+      "cam_from": {
+        "pos": [
+          -2.25,
+          1.98,
+          2.65
+        ],
+        "look": [
+          0.35,
+          1.45,
+          -1.35
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -1.65,
+          1.9,
+          2.25
+        ],
+        "look": [
+          0.55,
+          1.45,
+          -1.45
+        ]
+      },
+      "actors": {
+        "narrator_home": {
+          "pos": [
+            -1.25,
+            0.0,
+            -0.85
+          ],
+          "to": [
+            0.55,
+            0.0,
+            -1.35
+          ],
+          "rot_y": 1.25,
+          "face": "exhausted",
+          "action": "walk_sad",
+          "speed": 0.95,
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "footstep_wood",
+          "offset": 0.45,
+          "gain": 0.22,
+          "pan": -0.25
+        },
+        {
+          "type": "footstep_wood",
+          "offset": 1.75,
+          "gain": 0.22,
+          "pan": 0.1
+        }
+      ]
+    },
+    {
+      "id": "S26_mirror_reflection_wide",
+      "start_line": "L26",
+      "end_line": "L26",
+      "set": "bedroom_rain_mirror",
+      "mood": "rain_night",
+      "ambience": "street_night",
+      "music_mood": "somber_loss",
+      "fov": 52,
+      "clock": [
+        11,
+        47
+      ],
+      "show_mirror_scene": true,
+      "cam_from": {
+        "pos": [
+          -0.35,
+          1.76,
+          1.95
+        ],
+        "look": [
+          0.05,
+          1.56,
+          -1.65
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -0.15,
+          1.72,
+          1.58
+        ],
+        "look": [
+          0.05,
+          1.56,
+          -1.65
+        ]
+      },
+      "actors": {
+        "narrator_mirror": {
+          "pos": [
+            0.05,
+            0.0,
+            -1.95
+          ],
+          "rot_y": 0.0,
+          "face": "exhausted",
+          "faceFade": {
+            "to": "heartbroken",
+            "start_u": 0.35,
+            "end_u": 0.9
+          },
+          "action": "slump_sway",
+          "speed": 0.65,
+          "speak": true
+        }
+      },
+      "sfx_cues": []
+    },
+    {
+      "id": "S27_mirror_hollow_eyes_cu",
+      "start_line": "L27",
+      "end_line": "L27",
+      "set": "bedroom_rain_mirror",
+      "mood": "rain_night",
+      "ambience": "street_night",
+      "music_mood": "somber_loss",
+      "fov": 50,
+      "clock": [
+        11,
+        47
+      ],
+      "show_mirror_scene": true,
+      "cam_from": {
+        "pos": [
+          0.24,
+          1.75,
+          3.08
+        ],
+        "look": [
+          0.05,
+          1.58,
+          -1.95
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          0.05,
+          1.7,
+          2.54
+        ],
+        "look": [
+          0.05,
+          1.58,
+          -1.95
+        ]
+      },
+      "actors": {
+        "narrator_mirror": {
+          "pos": [
+            0.05,
+            0.0,
+            -1.95
+          ],
+          "rot_y": 0.02,
+          "face": "heartbroken",
+          "action": "think_worry",
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "heartbeat",
+          "offset": 0.65,
+          "gain": 0.18,
+          "pan": 0.0
+        }
+      ]
+    },
+    {
+      "id": "S28_okay_pa_ba_ako",
+      "start_line": "L28",
+      "end_line": "L28",
+      "set": "bedroom_rain_mirror",
+      "mood": "rain_night",
+      "ambience": "street_night",
+      "music_mood": "somber_loss",
+      "fov": 52,
+      "clock": [
+        11,
+        48
+      ],
+      "show_mirror_scene": true,
+      "cam_from": {
+        "pos": [
+          -0.23,
+          1.69,
+          3.44
+        ],
+        "look": [
+          0.05,
+          1.52,
+          -1.95
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -0.1,
+          1.67,
+          3.88
+        ],
+        "look": [
+          0.05,
+          1.52,
+          -1.95
+        ]
+      },
+      "actors": {
+        "narrator_mirror": {
+          "pos": [
+            0.05,
+            0.0,
+            -1.95
+          ],
+          "rot_y": -0.04,
+          "face": "heartbroken",
+          "faceFade": {
+            "to": "sad",
+            "start_u": 0.45,
+            "end_u": 0.95
+          },
+          "action": "head_turn_react",
+          "side": 1,
+          "speak": true,
+          "reactAt": 0.25,
+          "fromYaw": -0.1,
+          "toYaw": 0.04,
+          "fromPitch": 0.14,
+          "toPitch": -0.02
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "sigh",
+          "offset": 0.85,
+          "gain": 0.22,
+          "pan": 0.0
+        }
+      ]
+    },
+    {
+      "id": "S29_golden_dawn_rays",
+      "start_line": "L29",
+      "end_line": "L29",
+      "set": "bedroom_dawn",
+      "mood": "golden_dawn",
+      "ambience": "morning_birds",
+      "music_mood": "warm_hope",
+      "fov": 56,
+      "clock": [
+        6,
+        15
+      ],
+      "trigger_sunbeam": true,
+      "cam_from": {
+        "pos": [
+          1.45,
+          1.94,
+          2.45
+        ],
+        "look": [
+          -0.1,
+          1.5,
+          -1.15
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          0.85,
+          1.88,
+          1.95
+        ],
+        "look": [
+          -0.1,
+          1.5,
+          -1.15
+        ]
+      },
+      "actors": {
+        "narrator_home": {
+          "pos": [
+            -0.1,
+            0.0,
+            -1.15
+          ],
+          "rot_y": 0.18,
+          "face": "sad",
+          "faceFade": {
+            "to": "neutral",
+            "start_u": 0.3,
+            "end_u": 0.88
+          },
+          "action": "head_turn_react",
+          "reactAt": 0.25,
+          "fromYaw": -0.25,
+          "toYaw": 0.3,
+          "fromPitch": 0.18,
+          "toPitch": -0.06,
+          "speak": true
+        }
+      },
+      "sfx_cues": []
+    },
+    {
+      "id": "S30_phone_facedown",
+      "start_line": "L30",
+      "end_line": "L30",
+      "set": "bedroom_dawn",
+      "mood": "golden_dawn",
+      "ambience": "morning_birds",
+      "music_mood": "warm_hope",
+      "fov": 56,
+      "clock": [
+        6,
+        15
+      ],
+      "show_phone_facedown": true,
+      "cam_from": {
+        "pos": [
+          -1.47,
+          1.95,
+          3.61
+        ],
+        "look": [
+          0.05,
+          1.32,
+          -0.95
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -0.86,
+          1.83,
+          2.96
+        ],
+        "look": [
+          0.05,
+          1.28,
+          -0.95
+        ]
+      },
+      "actors": {
+        "narrator_home": {
+          "pos": [
+            -0.08,
+            0.0,
+            -1.18
+          ],
+          "rot_y": 0.1,
+          "face": "determined",
+          "action": "carry_place",
+          "placeAt": 0.5,
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "laptop_slide",
+          "offset": 1.35,
+          "gain": 0.28,
+          "pan": 0.05
+        }
+      ]
+    },
+    {
+      "id": "S31_walk_to_sunlit_window",
+      "start_line": "L31",
+      "end_line": "L31",
+      "set": "bedroom_dawn",
+      "mood": "golden_dawn",
+      "ambience": "morning_birds",
+      "music_mood": "warm_hope",
+      "fov": 58,
+      "clock": [
+        6,
+        16
+      ],
+      "cam_from": {
+        "pos": [
+          2.25,
+          1.98,
+          2.85
+        ],
+        "look": [
+          -0.1,
+          1.48,
+          -1.15
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          1.65,
+          1.9,
+          2.45
+        ],
+        "look": [
+          0.25,
+          1.48,
+          -1.25
+        ]
+      },
+      "actors": {
+        "narrator_home": {
+          "pos": [
+            -1.45,
+            0.0,
+            -0.85
+          ],
+          "to": [
+            0.55,
+            0.0,
+            -1.35
+          ],
+          "rot_y": 1.25,
+          "face": "neutral",
+          "faceFade": {
+            "to": "hopeful",
+            "start_u": 0.45,
+            "end_u": 0.95
+          },
+          "action": "walk",
+          "speed": 1.0,
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "footstep_wood",
+          "offset": 0.4,
+          "gain": 0.22,
+          "pan": -0.25
+        },
+        {
+          "type": "footstep_wood",
+          "offset": 1.35,
+          "gain": 0.22,
+          "pan": 0.1
+        }
+      ]
+    },
+    {
+      "id": "S32_open_window_breeze",
+      "start_line": "L32",
+      "end_line": "L32",
+      "end_offset": -3.79,
+      "set": "bedroom_dawn",
+      "mood": "golden_dawn",
+      "ambience": "morning_birds",
+      "music_mood": "warm_hope",
+      "fov": 58,
+      "clock": [
+        6,
+        16
+      ],
+      "open_sash_window": true,
+      "trigger_sunbeam": true,
+      "cam_from": {
+        "pos": [
+          -1.01,
+          1.92,
+          3.39
+        ],
+        "look": [
+          0.05,
+          1.52,
+          -1.3
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          -0.35,
+          1.86,
+          2.69
+        ],
+        "look": [
+          0.05,
+          1.54,
+          -1.3
+        ]
+      },
+      "actors": {
+        "narrator_home": {
+          "pos": [
+            0.02,
+            0.0,
+            -1.3
+          ],
+          "rot_y": 0.15,
+          "face": "neutral",
+          "faceFade": {
+            "to": "hopeful",
+            "start_u": 0.28,
+            "end_u": 0.85
+          },
+          "action": "open_door",
+          "side": 1,
+          "speak": true
+        }
+      },
+      "sfx_cues": [
+        {
+          "type": "door_open",
+          "offset": 0.75,
+          "gain": 0.24,
+          "pan": 0.0
+        }
+      ]
+    },
+    {
+      "id": "S33_final_card",
+      "start_line": "L32",
+      "end_line": "L32",
+      "start_offset": 3.78,
+      "set": "bedroom_dawn",
+      "mood": "golden_dawn",
+      "ambience": "morning_birds",
+      "music_mood": "warm_hope",
+      "fov": 54,
+      "clock": [
+        6,
+        17
+      ],
+      "final_card": true,
+      "cam_from": {
+        "pos": [
+          0.0,
+          1.85,
+          2.35
+        ],
+        "look": [
+          0.0,
+          1.58,
+          -1.3
+        ]
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          1.92,
+          2.65
+        ],
+        "look": [
+          0.0,
+          1.62,
+          -1.3
+        ]
+      },
+      "actors": {},
+      "sfx_cues": []
+    }
+  ]
+}

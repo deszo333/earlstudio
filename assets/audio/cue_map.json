@@ -87,6 +87,11 @@
       "file": "assets/audio/ambience/crickets_night/crickets_1.mp3",
       "gain": 0.38,
       "lp_hz": 3600
+    },
+    "morning_birds": {
+      "file": "assets/audio/ambience/morning/amb_morning_0.ogg",
+      "gain": 0.42,
+      "lp_hz": 5400
     }
   },
   "sfx": {
@@ -265,6 +270,26 @@
       "max_dur": 1.25,
       "gain": 0.62,
       "lp_hz": 3400,
+      "trim_silence": true
+    },
+    "spoon_clink": {
+      "variants": [
+        "assets/audio/sfx/metal_impacts/clink1_0.wav",
+        "assets/audio/sfx/metal_impacts/clink2.wav"
+      ],
+      "max_dur": 0.42,
+      "gain": 0.42,
+      "lp_hz": 5200,
+      "trim_silence": true
+    },
+    "transfer_whoosh": {
+      "variants": [
+        "assets/audio/sfx/throwing_whoosh/419341_swoosh_ogg.ogg",
+        "assets/audio/sfx/throwing_whoosh/684459_whoosh_wav.ogg"
+      ],
+      "max_dur": 0.55,
+      "gain": 0.46,
+      "lp_hz": 3600,
       "trim_silence": true
     }
   }
