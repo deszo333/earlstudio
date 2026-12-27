@@ -1,0 +1,26 @@
+{
+  "episode_id": "ep03-ang-mantsa-sa-kisame-pt2-25d",
+  "part": "pt2",
+  "date": "2026-12-27",
+  "engine_version": "2.5d-v5.1",
+  "first_pass_verdict": "FAIL",
+  "final_verdict": "PASS",
+  "final_grade": "A",
+  "creator_failures_logged": ["F-024"],
+  "failure_ledger_total": 24,
+  "polish_iterations_required": 1,
+  "automated_qa": {
+    "qa_env_audit": "PASS (29/29 shots, 0 errors, 0 warnings)",
+    "validate_library": "PASS (0 errors, 0 warnings)",
+    "catalog_fresh": true,
+    "negative_gates": "22/22 PASS + 1 clean control",
+    "captions_off_story_sync": "PASS (12/12 key beats inspected visually)",
+    "end_card": "REMOVED (straight stop per user directive)"
+  },
+  "submission_1_findings_fixed": [
+    "S12-S13: biscuitTin/breadBag on kitchen_hero_counter occluded shorter kid_narrator face -> shifted props right & bumped kid scale to 1.08",
+    "S05-S06: sleepingLayer stayed visible behind awake standing kid_narrator -> toggled hidden when kid_narrator actor is present",
+    "S17/S22: macroBolt dark iron blended into dark timber -> honey-oak board, brushed-steel bolt albedo & dedicated front work-key light",
+    "Pt 1 S29: tight zoom clipped 'P' in 'Peb. 2005' -> pulled cam_to back (z=1.50, fov=41); cleared hidden DOM Abangan text"
+  ]
+}

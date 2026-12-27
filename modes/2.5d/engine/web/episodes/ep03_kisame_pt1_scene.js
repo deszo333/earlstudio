@@ -64,11 +64,8 @@ createEpisodeRuntime25D({
     'flashlight', 'lumang', 'napahinto', 'drawing', 'natutulog', 'kinilabutan',
     'gumuhit', 'pababa', 'nanginig', 'palinaw', 'palapit', 'guhit',
   ],
-  endCard: {
-    kicker: 'Abangan · Part 2',
-    quote: '“Palinaw nang palinaw… at palapit nang palapit kay Tatay.”',
-    credit: 'Ang Mantsa sa Kisame · Earl Studio',
-  },
+  // Straight stop per user directive (no "Abangan" end card!)
+  endCard: null,
 
   buildSets: (guard) => ({
     ancestral_living_room: buildAncestralLivingRoomSet(guard),

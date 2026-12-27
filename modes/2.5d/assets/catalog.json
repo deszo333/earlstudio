@@ -8,7 +8,7 @@
   },
   "counts": {
     "themes": 2,
-    "cross_theme_props": 34,
+    "cross_theme_props": 41,
     "character_presets": 14,
     "hairstyles": 12,
     "outfits": 13,
@@ -16,9 +16,9 @@
     "hand_shapes": 7,
     "lighting_presets": 6,
     "staging_recipes": 6,
-    "audio_music": 17,
+    "audio_music": 19,
     "audio_ambience": 17,
-    "audio_sfx": 66
+    "audio_sfx": 80
   },
   "themes": {
     "ph_barrio_dusk": {
@@ -138,10 +138,22 @@
           "doc": "Reusable PBR bedroom bed (frame, headboard, footboard, mattress, blanket, pillow)."
         },
         {
+          "name": "buildBiscuitTin",
+          "kind": "function",
+          "params": "{ w = 0.28, h = 0.22, d = 0.24, tinHex = '#9e2a2b', accentHex...",
+          "doc": "Reusable Vintage Square PH Biscuit Tin (`biskwit`) with optional open lid & scattered crackers."
+        },
+        {
           "name": "buildCeilingCrackPovFrame",
           "kind": "function",
           "params": "{ woodHex = 0x1a120d, slats = null, } = {}",
           "doc": "Reusable Foreground Overhead Wooden Ceiling-Crack / Vent Slat Frame (Engine v5 — promoted from EP03!)."
+        },
+        {
+          "name": "buildCeilingFan",
+          "kind": "function",
+          "params": "{ blades = 3, span = 1.24, dropH = 0.42, bladeHex = '#6c5a46'...",
+          "doc": "Reusable Animated Spinning PH Bedroom Ceiling Fan (EP03 Pt 2+ / domestic interiors)."
         },
         {
           "name": "buildCeilingHatch",
@@ -216,6 +228,12 @@
           "doc": "Reusable house-number or name plaque with framed metal/enamel border."
         },
         {
+          "name": "buildInsulationRoll",
+          "kind": "function",
+          "params": "{ length = 0.88, radius = 0.21, foamHex = '#d89a9e', wrapHex ...",
+          "doc": "Reusable Thick Rolled Insulation Foam Bundle (handheld two-hand carry prop)."
+        },
+        {
           "name": "buildJalousieWindow",
           "kind": "function",
           "params": "{ w = 1.56, h = 1.44, frameHex = 0x523622, slats = 10, skyHex...",
@@ -226,6 +244,12 @@
           "kind": "function",
           "params": "{ postH = 1.15, boxHex = 0x3b4856 } = {}",
           "doc": ""
+        },
+        {
+          "name": "buildMetalSlideBolt",
+          "kind": "function",
+          "params": "{ scale = 1.0, plateHex = 0x3b4048, boltHex = 0x5c6470, open ...",
+          "doc": "Reusable Heavy Dark-Iron Sliding Barrel Bolt Lock (for ceiling hatches, doors, sheds)."
         },
         {
           "name": "buildMissingCurtainWindow",
@@ -252,10 +276,22 @@
           "doc": "Reusable Exposed Pitched Timber Roof Trusses & Collar Beams (Engine v5 — promoted from EP03!)."
         },
         {
+          "name": "buildPowerDrill",
+          "kind": "function",
+          "params": "{ length = 0.26, bodyHex = 0xd99b26, } = {}",
+          "doc": "Reusable Handheld Cordless Power Drill (grip-socket attached via `attachToActorHand`)."
+        },
+        {
           "name": "buildReadableProp",
           "kind": "function",
           "params": "{ kind = 'letter', title = 'PAALALA', body = 'Mag-ingat sa ga...",
           "doc": "Reusable readable handheld story props: 'letter' | 'phone' | 'id_card' | 'note'."
+        },
+        {
+          "name": "buildRoastChickenPlatter",
+          "kind": "function",
+          "params": "{ radius = 0.28, halfMissing = true, plateHex = '#e6dfd3', } ...",
+          "doc": "Reusable Ceramic Platter with Golden-Brown PH Roast Chicken (`litsong manok`) —"
         },
         {
           "name": "buildShrub",
@@ -304,6 +340,12 @@
           "kind": "function",
           "params": "{ w = 1.20, h = 0.88, d = 0.78, woodHex = 0x6b442a, runner = ...",
           "doc": ""
+        },
+        {
+          "name": "buildTornBreadBag",
+          "kind": "function",
+          "params": "{ w = 0.30, h = 0.16, d = 0.18, bagHex = '#e8dec8', } = {}",
+          "doc": "Reusable Half-Empty Torn Plastic PH Sliced Bread Bag (`tasty`)."
         },
         {
           "name": "buildWateringCan",
@@ -1136,9 +1178,11 @@
       "chill",
       "contemplation",
       "courtroom_tense",
+      "dark_reveal",
       "default",
       "grinding",
       "horror_drone",
+      "horror_eerie",
       "melancholy",
       "music_box",
       "omen",
@@ -1173,18 +1217,22 @@
     "sfx": [
       "bag_crinkle",
       "book_thud",
+      "ceramic_plate_alt",
       "ceramic_plate_clink",
+      "ceramic_plate_set",
       "clock_tick",
       "cloth_rustle",
       "coin_jingle",
       "cup_saucer_clink",
       "door_creak",
       "door_latch",
+      "door_latch_close",
       "door_open",
       "door_slam",
       "duffel_thump",
       "eerie_drone",
       "eerie_string",
+      "eerie_whisper_swell",
       "flashlight_click",
       "floorboard_creak",
       "fluorescent_flicker",
@@ -1198,20 +1246,25 @@
       "ghost_wind",
       "hatch_open",
       "heartbeat",
+      "heartbeat_alt",
       "heartbeat_deep",
       "horror_accent",
       "horror_breathing",
       "horror_door_slam",
+      "horror_drone_alt",
       "horror_gasp",
       "horror_hit",
       "horror_riser",
       "horror_stab",
       "jumpscare",
+      "kitchen_tap",
       "ladder_climb",
+      "ladder_climb_alt",
       "laptop_slide",
       "lighter_click",
       "metal_bolt_snap",
       "overhead_scratch",
+      "overhead_scratch_alt",
       "packing_tape",
       "page_flip",
       "page_flip_rapid",
@@ -1233,9 +1286,14 @@
       "sub_boom",
       "tape_stop",
       "transfer_whoosh",
+      "wall_clock_tick",
+      "water_drip_alt",
+      "water_drip_sink",
       "water_drop",
       "wind_gust",
       "wood_crack",
+      "wood_knock_thud",
+      "wood_stairs_alt",
       "wood_stairs_steps"
     ]
   }

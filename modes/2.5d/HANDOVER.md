@@ -1,10 +1,10 @@
 # Earl Studio (2.5D Mode) — Live Agent Handover State
 
-> **Last Updated:** `2026-12-27` (**2.5D Engine v5.1 Generalization Cleanup (`DP25-014`)** — Shared `core/runtime_25d.js` + `stage_25d.html?scene=<mod>` + `stage_25d.css`, `buildInteriorRoomShell()` in `theme_engine.js` (+ `buildSuburbanInterior` / `buildBarrioInterior`), `34` cross-theme props, automatic dark-room fill caps in `applyE3LightingPreset()`, tightened `<= 0.14m` / `<= 0.09m` palm-to-prop Box3 socket gate, permanent `tests/test_engine_v5_qa_gates.py` (`22/22` negative + control PASS) wired into `validate_library.py`, full studio regression **`84/84` shots PASS across 4 episodes, 0 errors, 0 warnings**; paused on local `main` awaiting user eyes-on QA before pushing)
-> **Current Gate:** **`LOCAL MAIN PAUSED FOR USER EYES-ON VISUAL QA OF REBUILT EP03 PART 1 (DO NOT PUSH UNTIL APPROVED)`**
+> **Last Updated:** `2026-12-27` (**EP03 Part 2 "Mga Daga sa Kisame" + Kaino 492-Track CC0 Music Library (`DP25-015`)** — Built Pt 2 (`77.087s`, `29/29 PASS, 0 err, 0 warn`), promoted `7` new props (`41` total), removed `"Abangan"` end cards from Pt 1 & Pt 2 (straight stop), de-duplicated **19/19 unique CC0 music tracks** + indexed **492** Kaino CC0 music tracks + added **14** new Kaino SFX (`80` total); awaiting Part 3 build)
+> **Current Gate:** **`EP03 PART 2 READY FOR COLAB 24FPS RENDER (production/manifest.json -> ep03-ang-mantsa-sa-kisame-pt2-25d-v1)`**
 > **Turn-1 Resource Map:** **[`modes/2.5d/RESOURCE_CATALOG.md`](./RESOURCE_CATALOG.md)** (`catalog.json` + `engine/query_catalog.py`)
 > **Locked Visual Stack:** **`H1_p1p4_bold`** (People + `drawLocked25DPortrait`) + **`E3_cinematic_mood_25d`** (Environment)
-> **Live Failure Ledger Count:** **`23`** (`FAILURE_LEDGER.md` — `F-001`–`F-023`)
+> **Live Failure Ledger Count:** **`24`** (`FAILURE_LEDGER.md` — `F-001`–`F-024`)
 
 ## Reusable 2.5D Engine v5 Core Modules & Self-Growing Library
 | Module / Tool | Purpose |
@@ -28,9 +28,10 @@
 | `ep02-mang-brian/pt1` | **`upgraded_v2_pass`** | `44.196s` / 14 shots (5 sets) | **PASS** `qa_env_audit` (`14/14, errors=0, warnings=0, solidGuardActive=true`), regression re-verified on v3 |
 | `ep02-mang-brian/pt2` | **`regression_v5_pass`** | `76.816s` / 22 shots (5 sets) | **PASS** `qa_env_audit` (`22/22, 0 err, 0 warn` on Engine v5 — tightened hand socket + fixed `buildSteamingMug()` grounding!) |
 | `ep02-mang-brian/pt3` | **`regression_v5_pass`** | `77.146s` / 24 shots (5 sets) | **PASS** `qa_env_audit` (`24/24, 0 err, 0 warn` on Engine v5 — tightened hand socket!), `qa_audio_audit` (`12/12` CC0 SFX, `license_ok=True`) |
-| `ep03-ang-mantsa-sa-kisame/pt1` | **`v5_forensic_100_pass`** | `82.266s` / 29 shots (6 sets) | **PASS** `qa_env_audit` (`29/29, 0 err, 0 warn`), `validate_library.py --audit-episode` (`0 err, 0 trapped`), 21/21 negative gates PASS, ALL 32 forensic timestamps + 12-frame Captions-OFF `S01`–`S10` Story-Sync visually verified clean |
+| `ep03-ang-mantsa-sa-kisame/pt1` | **`v51_no_abangan_pass`** | `82.266s` / 29 shots (6 sets) | **PASS** `qa_env_audit` (`29/29, 0 err, 1 warn`), straight stop (NO `"Abangan"` card), `"Peb. 2005"` date margin fixed |
+| `ep03-ang-mantsa-sa-kisame/pt2` | **`v51_grade_a_pass`** | `77.087s` / 29 shots (5 sets) | **PASS** `qa_env_audit` (`29/29, 0 err, 0 warn`), `validate_library` (`0 err`), `F-024` fixed & visually verified (29-shot contact + 12-beat Captions-OFF Story-Sync), straight stop |
 | `stress-test-25d` | **`regression_v5_pass`** | `28.5s` / 9 shots (7 sets) | **PASS** `qa_env_audit` (`9/9, errors=0, warnings=0` on Engine v5), both Theme Packs + elevation + doorway exit verified |
 
 ## Next Step
-- **PAUSE BEFORE PUSHING:** Present rebuilt EP03 Part 1 visual QA sheets (Sheet A, Sheet B, Sheet C Captions-OFF) for independent eyes-on review; push to `origin` and begin approved Path 1 Engine v6 (`GLTFLoader` + `<= 1K` CC0 `.glb` props & ambientCG PBR maps; staying on Three.js, rejecting Godot/Blender/Rive) only after user sign-off.
-- Studio library now holds **`34` promoted cross-theme props**, **`5` dedicated Engine v5 core subsystems (incl. shared `runtime_25d.js` + `stage_25d.html`)**, **`14` character presets**, **`2` Theme Packs (exteriors + interiors)**, **`6` staging recipes**, **`22` permanent adversarial QA gate tests**, and **`100` wired CC0 audio cues + `1,397` beat-indexed Kaino CC0 SFX**.
+- Render **EP03 Part 2: Mga Daga sa Kisame** on Colab (`production/manifest.json` -> `ep03-ang-mantsa-sa-kisame-pt2-25d-v1`), then build **EP03 Part 3: Ang Plato ng Sandwich** (MP3 already uploaded!) on Engine v5.1 with straight stop.
+- Studio library now holds **`41` promoted cross-theme props**, **`5` dedicated Engine v5 core subsystems (incl. shared `runtime_25d.js` + `stage_25d.html`)**, **`14` character presets**, **`2` Theme Packs**, **`6` staging recipes**, **`22` permanent adversarial QA gate tests**, **`19/19` unique CC0 music tracks (`492` Kaino indexed!)**, and **`80` wired CC0 SFX (`1,397` Kaino indexed)**.

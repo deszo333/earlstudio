@@ -12,8 +12,8 @@
 
 | Metric | Count | Notes |
 | :--- | :---: | :--- |
-| **Total Recorded Failures** | **`23`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) + `F-011`–`F-012` (EP02 Pt 3) + `F-013`–`F-023` (EP03 Pt 1 Forensic Audit) |
-| **2.5D Failures** | **`21`** | `F-001`, `F-002`, `F-003`, `F-006`–`F-023` |
+| **Total Recorded Failures** | **`24`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) + `F-011`–`F-012` (EP02 Pt 3) + `F-013`–`F-023` (EP03 Pt 1 Forensic Audit) + `F-024` (EP03 Pt 2 Role 2 Visual QA) |
+| **2.5D Failures** | **`22`** | `F-001`, `F-002`, `F-003`, `F-006`–`F-024` |
 | **Pipeline / Shared Failures** | **`2`** | `F-004`, `F-005` |
 | **3D Failures (Pre-Ledger Archive)** | *see `DECISIONS.md`* | Earlier 3D `C+` lessons distilled in `design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` |
 | **Target For Next Part (Submission #1)** | **`0`** | **Every defect or polish pass = `+1` failure logged here** |
@@ -248,6 +248,14 @@ Before writing **any** scene code, set file, prop texture, or `episode.json` for
 - **Why It Was Overlooked:** `cutout_people_v2_ph.js` lacked true 3/4 facial parallax (far-ear tuck + far-eye foreshortening), world-vector deictic IK (`pointVec`, `lookY`), and hand-to-face exclusion guards.
 - **Permanent Prevention (Engine v5):** Upgraded `cutout_people_v2_ph.js` with 3/4 directional walk profile, `computeAimVectorToTarget()` + `pointVec` / `lookY` deictic IK (`point_up`, `reach_up`, `hold_two_hands`, `gasp_recoil`), and automatic `hold_face` goggles block + hard QA gates `MISDIRECTED_POINTING` (`dot < 0.80` or pointing at co-actor) & `HAND_FACE_GOGGLES_POSE`.
 - **Rule Location:** `modes/2.5d/engine/web/core/cutout_people_v2_ph.js`; `modes/2.5d/engine/web/core/spatial_guard_25d.js`; `engine/qa_env_audit.py`.
+
+### `F-024` — Foreground Food Prop Occluding Child Face, Bed Clone & Dark-on-Dark Bolt Macro (EP03 Pt 2 Submission #1)
+- **Date:** `2026-12-27` | **Mode:** `2.5D` | **Episode:** `ep03-ang-mantsa-sa-kisame` | **Part:** `Pt 2` | **Status:** `Fixed & Re-Verified`
+- **Exact Oversight:** Despite `qa_env_audit.py` passing `29/29 (0 err, 0 warn)`, eyes-on Role 2 visual inspection caught 4 real flaws: (1) `biscuitTin`/`breadBag` on `kitchen_hero_counter` sat directly in front of shorter `kid_narrator`'s face in `S12–S13`; (2) `sleepingLayer` stayed visible on the bed behind awake standing `kid_narrator` in `S05–S06` (visual clone); (3) dark iron `macroBolt` blended into dark timber in `S17`/`S22`; (4) Pt 1 `S29` tight zoom clipped `"P"` in `"Peb. 2005"`.
+- **Evidence:** `ep03_kisame_pt2_sets.js` (`kitchen_hero_counter`, `child_bedroom_night`, `hatch_bolt_macro`); `pt2_sheet_A_S01_S15.jpg` (`S05`, `S06`, `S12`, `S13`), `pt2_sheet_B_S16_S29.jpg` (`S17`, `S22`), `pt1_S29_no_abangan.jpg`.
+- **Why It Was Overlooked:** Automated spatial/frustum QA verifies actor-solid Box3 clearance and rim contrast, not foreground tabletop prop sightline occlusion for shorter child actors or duplicate `sleepingLayer` cutouts behind awake characters.
+- **Permanent Prevention:** Always visually inspect contact sheets AND Captions-OFF Story-Sync frames (especially child actors behind tables/counters); hide `sleepingLayer` whenever that character stands awake in the same bedroom; light metallic macro props with brushed-steel albedo + dedicated front work-key light.
+- **Rule Location:** Fixed in `ep03_kisame_pt2_sets.js`, `ep03_kisame_pt2_scene.js`, `ep03-ang-mantsa-sa-kisame/pt1/episode.json`, and `ep03-ang-mantsa-sa-kisame/pt2/episode.json`.
 
 ---
 

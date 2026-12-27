@@ -69,6 +69,13 @@ import {
 | `buildFloorEntryHatch(opts)` | `interior`, `architecture`, `horror` | `{ w=1.24, d=1.12, lidSide='left', withUpLight=true, withShaft=true }` | Reciprocal open attic floor hatch w/ hinged lid, peeking ladder rails, warm spill decal & motivated up-light (`F-014`) |
 | `buildPitchedAtticTrusses(opts)` | `interior`, `architecture`, `horror` | `{ zPositions=[-3.6,-2,-0.4,1.2], spanWidth=9.2, tieY=3.65 }` | Exposed dark timber collar beams & pitched roof rafters for attics, lofts & barns |
 | `buildCeilingCrackPovFrame(opts)` | `interior`, `architecture`, `horror` | `{ woodHex=0x1a120d, slats=null }` | Foreground overhead dark wooden ceiling-crack/vent slats framing steep ~70deg top-down POV cameras |
+| `buildCeilingFan(opts)` | `interior`, `ph`, `animated` | `{ blades=3, span=1.24, dropH=0.42, bladeHex='#6c5a46' }` | Spinning PH bedroom ceiling fan with pure `t`-driven `userData.update(t, speed)` |
+| `buildTornBreadBag(opts)` | `kitchen`, `food`, `prop` | `{ w=0.30, h=0.16, d=0.18, bagHex='#e8dec8' }` | Crinkled translucent Pinoy `tasty` bread bag with stray fallen slices & `surfaceY` |
+| `buildBiscuitTin(opts)` | `kitchen`, `food`, `prop` | `{ w=0.28, h=0.22, d=0.24, tinHex='#9e2a2b', lidOpen=true }` | Vintage square PH `biskwit` tin with open lid, inner stack & crumbs |
+| `buildRoastChickenPlatter(opts)` | `kitchen`, `food`, `hero` | `{ radius=0.28, halfMissing=true, plateHex='#e6dfd3' }` | Ceramic platter + banana leaf + golden `litsong manok` with carved missing half |
+| `buildInsulationRoll(opts)` | `handheld`, `construction`, `prop` | `{ length=0.88, radius=0.21, foamHex='#d89a9e' }` | Thick rolled pink foam insulation bundle for two-hand carry beats |
+| `buildMetalSlideBolt(opts)` | `hardware`, `horror`, `hero` | `{ scale=1.0, plateHex=0x3b4048, open=true }` | Heavy iron sliding barrel bolt w/ screw plates & animated `userData.setLocked(0..1)` |
+| `buildPowerDrill(opts)` | `handheld`, `tool`, `prop` | `{ length=0.26, bodyHex=0xd99b26 }` | Cordless power drill w/ battery pack, chuck & steel bit for `attachToActorHand()` |
 
 ## Copy-Paste Example
 ```js

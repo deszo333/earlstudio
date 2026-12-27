@@ -2,34 +2,34 @@
   "_comment": "Curated CC0 audio cue map for Earl Studio (relaxed & fitting default). Procedural synthesis is fallback only.",
   "music": {
     "default": {
-      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
-      "gain": 0.95,
-      "lp_hz": 4800
+      "file": "assets/audio/kaino/music/solo-piano-03.mp3",
+      "gain": 0.9,
+      "lp_hz": 5000
     },
     "tense_memory": {
-      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
-      "gain": 0.95,
-      "lp_hz": 4800
+      "file": "assets/audio/kaino/music/solo-piano-09.mp3",
+      "gain": 0.9,
+      "lp_hz": 5000
     },
     "melancholy": {
-      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
-      "gain": 0.95,
-      "lp_hz": 4800
+      "file": "assets/audio/kaino/music/solo-piano-01.mp3",
+      "gain": 0.9,
+      "lp_hz": 5000
     },
     "time_skip": {
-      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
-      "gain": 0.95,
-      "lp_hz": 4800
+      "file": "assets/audio/kaino/music/ambient-03.mp3",
+      "gain": 0.9,
+      "lp_hz": 5000
     },
     "grinding": {
-      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
-      "gain": 0.92,
-      "lp_hz": 4600
+      "file": "assets/audio/kaino/music/lofi-hip-hop-03.mp3",
+      "gain": 0.9,
+      "lp_hz": 5000
     },
     "warm_hope": {
-      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
-      "gain": 0.95,
-      "lp_hz": 5200
+      "file": "assets/audio/kaino/music/acoustic-folk-01.mp3",
+      "gain": 0.9,
+      "lp_hz": 5000
     },
     "somber_loss": {
       "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
@@ -37,24 +37,24 @@
       "lp_hz": 4800
     },
     "payday_bright": {
-      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
-      "gain": 0.95,
-      "lp_hz": 5200
+      "file": "assets/audio/kaino/music/creator-explainer-03.mp3",
+      "gain": 0.9,
+      "lp_hz": 5000
     },
     "omen": {
-      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
-      "gain": 0.95,
+      "file": "assets/audio/kaino/music/dark-ambient-03.mp3",
+      "gain": 0.9,
       "lp_hz": 4600
     },
     "rage": {
-      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
-      "gain": 1.0,
-      "lp_hz": 5000
+      "file": "assets/audio/kaino/music/suspense-05.mp3",
+      "gain": 0.9,
+      "lp_hz": 4600
     },
     "tragic_cliff": {
-      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
-      "gain": 0.95,
-      "lp_hz": 4500
+      "file": "assets/audio/kaino/music/game-dungeon-03.mp3",
+      "gain": 0.9,
+      "lp_hz": 4600
     },
     "contemplation": {
       "file": "assets/audio/music/sad_contemplation/contemplation.mp3",
@@ -85,6 +85,16 @@
       "file": "assets/audio/music/suspense_darkest_hour/darkest_20hour_0.mp3",
       "gain": 0.88,
       "lp_hz": 4400
+    },
+    "horror_eerie": {
+      "file": "assets/audio/kaino/music/suspense-01.mp3",
+      "gain": 0.9,
+      "lp_hz": 4600
+    },
+    "dark_reveal": {
+      "file": "assets/audio/kaino/music/game-stealth-07.mp3",
+      "gain": 0.9,
+      "lp_hz": 4600
     }
   },
   "ambience": {
@@ -767,6 +777,76 @@
       "gain": 0.74,
       "lp_hz": 4200,
       "trim_silence": true
+    },
+    "water_drip_sink": {
+      "file": "assets/audio/kaino/nature_and_weather/nat-drip-01.mp3",
+      "gain": 0.5,
+      "lp_hz": 4400
+    },
+    "water_drip_alt": {
+      "file": "assets/audio/kaino/nature_and_weather/nat-drip-02.mp3",
+      "gain": 0.48,
+      "lp_hz": 4400
+    },
+    "ceramic_plate_set": {
+      "file": "assets/audio/kaino/impacts/impact-plate-01.mp3",
+      "gain": 0.46,
+      "lp_hz": 4600
+    },
+    "ceramic_plate_alt": {
+      "file": "assets/audio/kaino/impacts/impact-plate-02.mp3",
+      "gain": 0.46,
+      "lp_hz": 4600
+    },
+    "kitchen_tap": {
+      "file": "assets/audio/kaino/household_and_office/home-tap-01.mp3",
+      "gain": 0.44,
+      "lp_hz": 4400
+    },
+    "wall_clock_tick": {
+      "file": "assets/audio/kaino/household_and_office/home-clock-01.mp3",
+      "gain": 0.36,
+      "lp_hz": 4000
+    },
+    "door_latch_close": {
+      "file": "assets/audio/kaino/footsteps_and_movement/move-door-close-01.mp3",
+      "gain": 0.48,
+      "lp_hz": 4200
+    },
+    "ladder_climb_alt": {
+      "file": "assets/audio/kaino/footsteps_and_movement/move-ladder-03.mp3",
+      "gain": 0.42,
+      "lp_hz": 4200
+    },
+    "wood_stairs_alt": {
+      "file": "assets/audio/kaino/footsteps_and_movement/foot-wood-stairs-03.mp3",
+      "gain": 0.42,
+      "lp_hz": 4200
+    },
+    "overhead_scratch_alt": {
+      "file": "assets/audio/kaino/horror_and_suspense/hor-scratch-03.mp3",
+      "gain": 0.46,
+      "lp_hz": 3800
+    },
+    "heartbeat_alt": {
+      "file": "assets/audio/kaino/horror_and_suspense/hor-heartbeat-03.mp3",
+      "gain": 0.48,
+      "lp_hz": 2800
+    },
+    "horror_drone_alt": {
+      "file": "assets/audio/kaino/horror_and_suspense/hor-drone-03.mp3",
+      "gain": 0.4,
+      "lp_hz": 3200
+    },
+    "eerie_whisper_swell": {
+      "file": "assets/audio/kaino/fantasy_and_rpg/rpg-spell-shadow-01.mp3",
+      "gain": 0.42,
+      "lp_hz": 3800
+    },
+    "wood_knock_thud": {
+      "file": "assets/audio/kaino/impacts/impact-wood-01.mp3",
+      "gain": 0.46,
+      "lp_hz": 4000
     }
   }
 }

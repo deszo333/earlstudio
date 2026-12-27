@@ -2208,3 +2208,467 @@ export function buildCeilingCrackPovFrame({
   }
   return grp;
 }
+
+/**
+ * Reusable Animated Spinning PH Bedroom Ceiling Fan (EP03 Pt 2+ / domestic interiors).
+ * Exposes `userData.update(t, speed)` for pure `t`-driven parallel-safe rotation.
+ */
+export function buildCeilingFan({
+  blades = 3,
+  span = 1.24,
+  dropH = 0.42,
+  bladeHex = '#6c5a46',
+  hubHex = 0x3b3d42,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'ceiling_fan_25d';
+  const metalMat = makeMetalMat(hubHex, 0.55);
+  const bladeMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = bladeHex;
+    ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 16; i++) {
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.08)';
+      ctx.fillRect(0, (i / 16) * ch, cw, ch / 32);
+    }
+    ctx.fillStyle = 'rgba(20,16,14,0.22)';
+    ctx.fillRect(0, 0, 28, ch);
+  }, { w: 256, h: 64, roughness: 0.72, bumpScale: 0.01 });
+
+  const canopy = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.08, 0.08, 12), metalMat);
+  canopy.position.y = -0.04;
+  grp.add(canopy);
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, dropH, 8), metalMat);
+  rod.position.y = -dropH * 0.5;
+  grp.add(rod);
+
+  const rotor = new THREE.Group();
+  rotor.position.y = -dropH;
+  const hub = new THREE.Mesh(new THREE.CylinderGeometry(0.14, 0.13, 0.09, 14), metalMat);
+  hub.castShadow = true;
+  rotor.add(hub);
+
+  const bladeLen = span * 0.5 - 0.08;
+  for (let i = 0; i < blades; i++) {
+    const a = (i / blades) * Math.PI * 2;
+    const arm = new THREE.Group();
+    arm.rotation.y = a;
+    const bMesh = new THREE.Mesh(new THREE.BoxGeometry(bladeLen, 0.018, 0.14), bladeMat);
+    bMesh.position.set(0.10 + bladeLen * 0.5, 0, 0);
+    bMesh.rotation.x = 0.12;
+    bMesh.castShadow = true;
+    arm.add(bMesh);
+    rotor.add(arm);
+  }
+  grp.add(rotor);
+  grp.userData.rotor = rotor;
+  grp.userData.update = (t, speed = 2.6) => {
+    rotor.rotation.y = t * speed;
+  };
+  return grp;
+}
+
+/**
+ * Reusable Half-Empty Torn Plastic PH Sliced Bread Bag (`tasty`).
+ * Exposes `userData.surfaceY`.
+ */
+export function buildTornBreadBag({
+  w = 0.30,
+  h = 0.16,
+  d = 0.18,
+  bagHex = '#e8dec8',
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'torn_bread_bag_25d';
+  const breadMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#d4a66a';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = '#f2e3c2';
+    ctx.fillRect(14, 18, cw - 28, ch - 26);
+    for (let i = 0; i < 6; i++) {
+      ctx.fillStyle = 'rgba(130,90,48,0.16)';
+      ctx.fillRect(20 + i * 38, 20, 4, ch - 30);
+    }
+  }, { w: 256, h: 128, roughness: 0.92, bumpScale: 0.015 });
+
+  const bagMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = bagHex;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = '#b91c1c';
+    ctx.fillRect(0, ch * 0.20, cw, ch * 0.16);
+    ctx.fillStyle = '#fef3c7';
+    ctx.font = 'bold 28px "DejaVu Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('TASTY', cw * 0.5, ch * 0.33);
+    for (let i = 0; i < 14; i++) {
+      ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+      ctx.lineWidth = 2;
+      ctx.beginPath();
+      ctx.moveTo(i * 18, 0);
+      ctx.lineTo(i * 18 + 14, ch);
+      ctx.stroke();
+    }
+  }, { w: 256, h: 128, roughness: 0.38, transparent: true, opacity: 0.72, bumpScale: 0.01 });
+
+  const loaf = new THREE.Mesh(new RoundedBoxGeometry(w * 0.66, h * 0.82, d * 0.80, 2, 0.016), breadMat);
+  loaf.position.set(-w * 0.12, h * 0.42, 0);
+  loaf.castShadow = true;
+  loaf.receiveShadow = true;
+  grp.add(loaf);
+
+  // Two fallen stray bread slices peeking out of the torn opening
+  for (const [ox, oz, ry] of [[w * 0.24, 0.02, 0.35], [w * 0.30, -0.05, -0.45]]) {
+    const sl = new THREE.Mesh(new THREE.BoxGeometry(0.026, h * 0.74, d * 0.72), breadMat);
+    sl.position.set(ox, h * 0.34, oz);
+    sl.rotation.set(0.18, ry, -0.42);
+    sl.castShadow = true;
+    grp.add(sl);
+  }
+
+  const wrap = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, 0.02), bagMat);
+  wrap.position.set(0, h * 0.5, 0);
+  wrap.receiveShadow = true;
+  grp.add(wrap);
+
+  grp.userData.surfaceY = h;
+  return grp;
+}
+
+/**
+ * Reusable Vintage Square PH Biscuit Tin (`biskwit`) with optional open lid & scattered crackers.
+ * Exposes `userData.surfaceY`.
+ */
+export function buildBiscuitTin({
+  w = 0.28,
+  h = 0.22,
+  d = 0.24,
+  tinHex = '#9e2a2b',
+  accentHex = '#e6c87a',
+  lidOpen = true,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'biscuit_tin_25d';
+  const tinMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = tinHex;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.strokeStyle = accentHex;
+    ctx.lineWidth = 10;
+    ctx.strokeRect(14, 14, cw - 28, ch - 28);
+    ctx.fillStyle = '#f8eed5';
+    ctx.fillRect(36, ch * 0.30, cw - 72, ch * 0.38);
+    ctx.fillStyle = '#4c1d1d';
+    ctx.font = 'bold 34px "DejaVu Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('BISKWIT', cw * 0.5, ch * 0.54);
+  }, { w: 256, h: 192, roughness: 0.42, metalness: 0.45, bumpScale: 0.008 });
+
+  const body = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, 0.012), tinMat);
+  body.position.y = h * 0.5;
+  body.castShadow = true;
+  body.receiveShadow = true;
+  grp.add(body);
+
+  const crackerMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#d9ad68';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = '#8b5e2d';
+    for (let x = 20; x < cw; x += 28) {
+      for (let y = 20; y < ch; y += 28) {
+        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+      }
+    }
+  }, { w: 128, h: 128, roughness: 0.9, bumpScale: 0.012 });
+
+  if (lidOpen) {
+    const lid = new THREE.Mesh(new RoundedBoxGeometry(w + 0.012, 0.028, d + 0.012, 2, 0.008), tinMat);
+    lid.position.set(w * 0.56, 0.016, 0.04);
+    lid.rotation.y = 0.28;
+    lid.castShadow = true;
+    grp.add(lid);
+    // Visible remaining cracker stacks inside top
+    const inner = new THREE.Mesh(new THREE.BoxGeometry(w * 0.72, 0.024, d * 0.72), crackerMat);
+    inner.position.set(0, h + 0.004, 0);
+    grp.add(inner);
+    for (const [cx, cz, ry] of [[w * 0.34, d * 0.48, 0.4], [-w * 0.32, d * 0.44, -0.3]]) {
+      const cr = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.012, 0.055), crackerMat);
+      cr.position.set(cx, 0.008, cz);
+      cr.rotation.y = ry;
+      grp.add(cr);
+    }
+  } else {
+    const lid = new THREE.Mesh(new RoundedBoxGeometry(w + 0.014, 0.032, d + 0.014, 2, 0.008), tinMat);
+    lid.position.y = h + 0.01;
+    lid.castShadow = true;
+    grp.add(lid);
+  }
+  grp.userData.surfaceY = h;
+  return grp;
+}
+
+/**
+ * Reusable Ceramic Platter with Golden-Brown PH Roast Chicken (`litsong manok`) —
+ * supports `halfMissing: true` (clean carved missing half for EP03 Pt 2 mystery beat!).
+ */
+export function buildRoastChickenPlatter({
+  radius = 0.28,
+  halfMissing = true,
+  plateHex = '#e6dfd3',
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'roast_chicken_platter_25d';
+
+  const plateMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = plateHex;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.strokeStyle = '#3b5875';
+    ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.arc(cw * 0.5, ch * 0.5, cw * 0.43, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#8b99ab';
+    ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cw * 0.5, ch * 0.5, cw * 0.36, 0, Math.PI * 2); ctx.stroke();
+  }, { w: 256, h: 256, roughness: 0.28, bumpScale: 0.005 });
+
+  const platter = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 0.78, 0.034, 24), plateMat);
+  platter.scale.set(1.24, 1, 0.88);
+  platter.position.y = 0.017;
+  platter.castShadow = true;
+  platter.receiveShadow = true;
+  grp.add(platter);
+
+  // Banana-leaf liner under the chicken
+  const leafMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#3a622a';
+    ctx.fillRect(0, 0, cw, ch);
+    for (let y = 0; y < ch; y += 10) {
+      ctx.fillStyle = y % 20 === 0 ? 'rgba(130,175,80,0.20)' : 'rgba(20,40,15,0.18)';
+      ctx.fillRect(0, y, cw, 4);
+    }
+  }, { w: 128, h: 128, roughness: 0.65, bumpScale: 0.01 });
+  const leaf = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.82, radius * 0.82, 0.008, 18), leafMat);
+  leaf.scale.set(1.18, 1, 0.82);
+  leaf.position.y = 0.038;
+  leaf.receiveShadow = true;
+  grp.add(leaf);
+
+  const roastMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#8b4214';
+    ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 45; i++) {
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(214,132,46,0.35)' : 'rgba(54,22,8,0.30)';
+      ctx.beginPath();
+      ctx.arc((i * 53) % cw, (i * 37) % ch, 8 + (i % 14), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }, { w: 256, h: 256, roughness: 0.48, bumpScale: 0.02 });
+
+  const meatMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#e7d5b8';
+    ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 20; i++) {
+      ctx.fillStyle = 'rgba(170,130,90,0.25)';
+      ctx.fillRect(0, i * 6, cw, 2);
+    }
+  }, { w: 128, h: 128, roughness: 0.72, bumpScale: 0.012 });
+
+  // Chicken body (half-sphere when halfMissing=true, exposing clean pale cut breast face!)
+  const body = new THREE.Mesh(
+    new THREE.SphereGeometry(0.145, 16, 12, 0, halfMissing ? Math.PI : Math.PI * 2),
+    roastMat
+  );
+  body.scale.set(1.22, 0.76, 0.92);
+  body.position.set(halfMissing ? -0.02 : 0, 0.095, 0);
+  body.rotation.y = Math.PI * 0.5;
+  body.castShadow = true;
+  grp.add(body);
+
+  if (halfMissing) {
+    const cutFace = new THREE.Mesh(new THREE.CircleGeometry(0.125, 14), meatMat);
+    cutFace.scale.set(1.18, 0.74, 1);
+    cutFace.position.set(0.025, 0.095, 0);
+    cutFace.rotation.y = Math.PI * 0.5;
+    grp.add(cutFace);
+    // Single bare bone stub on the empty half
+    const boneMat = makeCanvasPBR((ctx, cw, ch) => {
+      ctx.fillStyle = '#efe8da'; ctx.fillRect(0, 0, cw, ch);
+    }, { w: 64, h: 64, roughness: 0.55 });
+    const bone = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.012, 0.12, 8), boneMat);
+    bone.position.set(0.11, 0.056, 0.04);
+    bone.rotation.z = 1.45;
+    bone.rotation.y = 0.4;
+    grp.add(bone);
+  }
+  // Remaining drumstick on intact side
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.048, 0.15, 10), roastMat);
+  drum.position.set(-0.08, 0.082, 0.11);
+  drum.rotation.set(0.35, 0.25, 1.25);
+  drum.castShadow = true;
+  grp.add(drum);
+
+  grp.userData.surfaceY = 0.04;
+  return grp;
+}
+
+/**
+ * Reusable Thick Rolled Insulation Foam Bundle (handheld two-hand carry prop).
+ */
+export function buildInsulationRoll({
+  length = 0.88,
+  radius = 0.21,
+  foamHex = '#d89a9e',
+  wrapHex = '#d6cfc4',
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'insulation_roll_25d';
+  const swirlMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = foamHex;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.strokeStyle = 'rgba(130,68,72,0.58)';
+    ctx.lineWidth = 8;
+    const cx = cw * 0.5; const cy = ch * 0.5;
+    ctx.beginPath();
+    for (let a = 0; a < Math.PI * 10; a += 0.2) {
+      const r = a * 3.8;
+      const x = cx + Math.cos(a) * r;
+      const y = cy + Math.sin(a) * r;
+      if (a === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+  }, { w: 256, h: 256, roughness: 0.94, bumpScale: 0.025 });
+
+  const sideMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = wrapHex;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = '#263342';
+    ctx.fillRect(0, ch * 0.42, cw, ch * 0.16);
+    ctx.fillStyle = '#f8e6a0';
+    ctx.font = 'bold 28px "DejaVu Sans", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('INSULATION', cw * 0.5, ch * 0.53);
+  }, { w: 256, h: 256, roughness: 0.86, bumpScale: 0.014 });
+
+  const cyl = new THREE.Mesh(
+    new THREE.CylinderGeometry(radius, radius, length, 20),
+    [sideMat, swirlMat, swirlMat]
+  );
+  cyl.rotation.z = Math.PI * 0.5;
+  cyl.castShadow = true;
+  cyl.receiveShadow = true;
+  grp.add(cyl);
+  grp.userData.surfaceY = radius;
+  return grp;
+}
+
+/**
+ * Reusable Heavy Dark-Iron Sliding Barrel Bolt Lock (for ceiling hatches, doors, sheds).
+ * Exposes `userData.setLocked(u)` (`0 = open`, `1 = snapped shut`).
+ */
+export function buildMetalSlideBolt({
+  scale = 1.0,
+  plateHex = 0x3b4048,
+  boltHex = 0x5c6470,
+  open = true,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'metal_slide_bolt_25d';
+  const plateMat = makeMetalMat(plateHex, 0.52);
+  const boltMat = makeMetalMat(boltHex, 0.36);
+  const screwMat = makeMetalMat(0x23262b, 0.65);
+
+  const mainPlate = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.16, 0.024, 2, 0.005), plateMat);
+  mainPlate.position.set(-0.08, 0, 0);
+  mainPlate.castShadow = true; mainPlate.receiveShadow = true;
+  grp.add(mainPlate);
+
+  const keeperPlate = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.16, 0.024, 2, 0.005), plateMat);
+  keeperPlate.position.set(0.28, 0, 0);
+  keeperPlate.castShadow = true; keeperPlate.receiveShadow = true;
+  grp.add(keeperPlate);
+
+  // Corner mounting screws
+  for (const [sx, sy] of [
+    [-0.26, 0.052], [-0.26, -0.052], [0.10, 0.052], [0.10, -0.052],
+    [0.28, 0.052], [0.28, -0.052],
+  ]) {
+    const sc = new THREE.Mesh(new THREE.CylinderGeometry(0.013, 0.013, 0.016, 8), screwMat);
+    sc.rotation.x = Math.PI * 0.5;
+    sc.position.set(sx, sy, 0.014);
+    grp.add(sc);
+  }
+
+  // Barrel guides + keeper loop
+  for (const gx of [-0.18, 0.06, 0.28]) {
+    const loop = new THREE.Mesh(new THREE.CylinderGeometry(0.036, 0.036, 0.048, 12), plateMat);
+    loop.rotation.z = Math.PI * 0.5;
+    loop.position.set(gx, 0, 0.030);
+    grp.add(loop);
+  }
+
+  // Sliding steel rod + handle knob
+  const rodGrp = new THREE.Group();
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.020, 0.020, 0.44, 12), boltMat);
+  rod.rotation.z = Math.PI * 0.5;
+  rod.position.set(-0.08, 0, 0.030);
+  rod.castShadow = true;
+  rodGrp.add(rod);
+  const knob = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 0.068, 10), boltMat);
+  knob.rotation.x = Math.PI * 0.5;
+  knob.position.set(-0.22, -0.032, 0.048);
+  rodGrp.add(knob);
+  const ball = new THREE.Mesh(new THREE.SphereGeometry(0.024, 10, 8), boltMat);
+  ball.position.set(-0.22, -0.062, 0.068);
+  rodGrp.add(ball);
+  grp.add(rodGrp);
+
+  grp.scale.setScalar(scale);
+  grp.userData.rodGrp = rodGrp;
+  grp.userData.setLocked = (u) => {
+    const c = Math.max(0, Math.min(1, u));
+    rodGrp.position.x = c * 0.20;
+    grp.userData.lockedAmount = c;
+  };
+  grp.userData.setLocked(open ? 0 : 1);
+  return grp;
+}
+
+/**
+ * Reusable Handheld Cordless Power Drill (grip-socket attached via `attachToActorHand`).
+ */
+export function buildPowerDrill({
+  length = 0.26,
+  bodyHex = 0xd99b26,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'power_drill_25d';
+  const bodyMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = `#${bodyHex.toString(16).padStart(6, '0')}`;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(20,22,26,0.65)';
+    ctx.fillRect(0, ch * 0.72, cw, ch * 0.28);
+    for (let x = 24; x < cw - 24; x += 22) {
+      ctx.fillStyle = 'rgba(0,0,0,0.5)';
+      ctx.fillRect(x, 18, 8, 22);
+    }
+  }, { w: 256, h: 128, roughness: 0.45, bumpScale: 0.01 });
+  const darkMat = makeMetalMat(0x23262d, 0.50);
+
+  const housing = new THREE.Mesh(new RoundedBoxGeometry(length * 0.78, 0.095, 0.088, 2, 0.016), bodyMat);
+  housing.position.set(0.03, 0.08, 0);
+  housing.castShadow = true;
+  grp.add(housing);
+  const handle = new THREE.Mesh(new RoundedBoxGeometry(0.056, 0.145, 0.064, 2, 0.014), bodyMat);
+  handle.position.set(-0.02, -0.02, 0);
+  handle.rotation.z = 0.18;
+  handle.castShadow = true;
+  grp.add(handle);
+  const battery = new THREE.Mesh(new RoundedBoxGeometry(0.11, 0.054, 0.082, 2, 0.010), darkMat);
+  battery.position.set(-0.035, -0.10, 0);
+  grp.add(battery);
+  const chuck = new THREE.Mesh(new THREE.CylinderGeometry(0.026, 0.038, 0.064, 12), darkMat);
+  chuck.rotation.z = -Math.PI * 0.5;
+  chuck.position.set(length * 0.52, 0.08, 0);
+  grp.add(chuck);
+  const bit = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.007, 0.11, 8), makeMetalMat(0x9ea7b4, 0.25));
+  bit.rotation.z = -Math.PI * 0.5;
+  bit.position.set(length * 0.52 + 0.08, 0.08, 0);
+  grp.add(bit);
+  return grp;
+}

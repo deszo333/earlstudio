@@ -1897,21 +1897,22 @@ def _load_cc0_manifest(repo_root: Path) -> tuple[set[str], set[str]]:
         except Exception as exc:
             print(f"[LICENSE WARN] Failed parsing _freesound_sources.json: {exc}", flush=True)
 
-    kaino_p = audio_root / "_kaino_sources.json"
-    if kaino_p.exists():
-        try:
-            kdata = json.loads(kaino_p.read_text(encoding="utf-8"))
-            top_lic = str(kdata.get("license", "")).upper()
-            for item in kdata.get("items", []):
-                lic = str(item.get("license", top_lic)).upper()
-                if ("CC0" in lic or "PUBLIC DOMAIN" in lic) and item.get("downloaded", False):
-                    rel_f = str(item.get("file", "")).replace("\\", "/").strip()
-                    if rel_f.startswith("assets/audio/"):
-                        rel_f = rel_f[len("assets/audio/"):]
-                    if rel_f.startswith("kaino/"):
-                        fs_files.add(rel_f)
-        except Exception as exc:
-            print(f"[LICENSE WARN] Failed parsing _kaino_sources.json: {exc}", flush=True)
+    for kaino_name in ("_kaino_sources.json", "_kaino_music_sources.json"):
+        kaino_p = audio_root / kaino_name
+        if kaino_p.exists():
+            try:
+                kdata = json.loads(kaino_p.read_text(encoding="utf-8"))
+                top_lic = str(kdata.get("license", "")).upper()
+                for item in kdata.get("items", []):
+                    lic = str(item.get("license", top_lic)).upper()
+                    if ("CC0" in lic or "PUBLIC DOMAIN" in lic) and item.get("downloaded", False):
+                        rel_f = str(item.get("file", "")).replace("\\", "/").strip()
+                        if rel_f.startswith("assets/audio/"):
+                            rel_f = rel_f[len("assets/audio/"):]
+                        if rel_f.startswith("kaino/"):
+                            fs_files.add(rel_f)
+            except Exception as exc:
+                print(f"[LICENSE WARN] Failed parsing {kaino_name}: {exc}", flush=True)
 
     return oga_packs, fs_files
 

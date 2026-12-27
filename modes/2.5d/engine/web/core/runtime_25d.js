@@ -75,7 +75,7 @@ export function createEpisodeRuntime25D(config = {}) {
     setLightPresets = {},
     sceneLedger = null,
     dangerWords = [],
-    endCard = { kicker: 'Abangan · Part 2', quote: '', credit: 'Earl Studio' },
+    endCard = null,
     exposure = 1.12,
     maxYawDeg = 28,
     minDarkTint = 0.42,
@@ -369,18 +369,18 @@ export function createEpisodeRuntime25D(config = {}) {
     }
 
     if (finalCardEl) {
-      if (sh.finalCard) {
+      if (sh.finalCard && endCard) {
         const cardOp = smooth(clamp01(rawU / 0.42));
         const ec = typeof endCard === 'function' ? endCard(frameCtx) : endCard;
         lastEndCardAudit = applyCleanEndCard(finalCardEl, { ...ec, opacity: cardOp });
       } else {
-        lastEndCardAudit = applyCleanEndCard(finalCardEl, { opacity: 0 });
+        lastEndCardAudit = applyCleanEndCard(finalCardEl, { kicker: '', quote: '', credit: '', opacity: 0 });
       }
     }
 
     lastCaptionAudit = renderSafeCaptionChunk(capWrap, allWords, t, {
       dangerWords: dangerSet,
-      suppress: Boolean(sh.finalCard) || captionsHiddenOverride,
+      suppress: Boolean(sh.finalCard && endCard) || captionsHiddenOverride,
       maxWords: 2,
       maxChars: 14,
     });

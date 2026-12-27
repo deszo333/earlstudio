@@ -712,10 +712,9 @@
       "sketchMode": "stage4_tatay_2005_feb",
       "requiredIllustrationPerspective": "TOP_DOWN_90",
       "trembleAmp": 0.003,
-      "finalCard": true,
       "moodShift": 0.78,
-      "cam_from": { "pos": [0.0, 2.16, 1.56], "look": [0.0, 2.16, -1.35], "fov": 40 },
-      "cam_to": { "pos": [0.0, 2.16, 1.32], "look": [0.0, 2.16, -1.35], "fov": 38 },
+      "cam_from": { "pos": [0.0, 2.16, 1.56], "look": [0.0, 2.16, -1.35], "fov": 42 },
+      "cam_to": { "pos": [0.0, 2.16, 1.50], "look": [0.0, 2.16, -1.35], "fov": 41 },
       "actors": {}
     }
   ]
