@@ -1263,14 +1263,14 @@ export function buildFlashlight({
   if (withBeam) {
     const beamMat = makeCanvasPBR((ctx, w, h) => {
       const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, 'rgba(255,244,210,0.42)');
-      grad.addColorStop(0.45, 'rgba(255,236,188,0.18)');
+      grad.addColorStop(0, 'rgba(255,244,210,0.22)');
+      grad.addColorStop(0.38, 'rgba(255,236,188,0.09)');
       grad.addColorStop(1, 'rgba(255,228,165,0.0)');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
     }, {
-      w: 128, h: 256, roughness: 1.0, transparent: true, opacity: 0.72,
-      emissive: beamColor, emissiveIntensity: 0.9, side: THREE.DoubleSide,
+      w: 128, h: 256, roughness: 1.0, transparent: true, opacity: 0.44,
+      emissive: beamColor, emissiveIntensity: 0.65, side: THREE.DoubleSide,
     });
     beamMat.depthWrite = false;
     beamMat.blending = THREE.AdditiveBlending;
@@ -1662,10 +1662,11 @@ export function buildSketchSheet({
     for (const subj of subjects) {
       sctx.clearRect(0, 0, 1024, 1536);
       paintPHCutout(sctx, LOCKED_PEOPLE_STYLE_ID, subj.opts || {}, {
-        expr: 'neutral',
+        expr: 'sleep',
+        sleeping: true,
         pose: 'idle',
         talk: 0,
-        blink: 0.98, // Eyes shut — deeply asleep!
+        blink: 0,
         t: 0.15,
         ...(subj.state || {}),
       });

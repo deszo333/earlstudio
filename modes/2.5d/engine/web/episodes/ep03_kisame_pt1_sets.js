@@ -373,7 +373,7 @@ export function buildHiddenAtticRoomSet(guard) {
   g.add(hatchFrameGrp);
 
   // Subtle soft diagonal shaft of warm hallway light rising from the open ceiling hatch
-  const hatchShaft = buildWindowLightShaft(1.55, 3.8, '#ffd79a', 0.09);
+  const hatchShaft = buildWindowLightShaft(1.85, 4.2, '#ffd996', 0.28);
   hatchShaft.position.set(-0.85, 1.35, -0.35);
   hatchShaft.rotation.x = -0.78;
   hatchShaft.rotation.y = 0.34;
@@ -745,20 +745,39 @@ export function buildNightBedroomPovSet(guard) {
     ctx.lineWidth = 4;
     ctx.strokeRect(36, 28, cw * 0.41, ch * 0.34);
     ctx.strokeRect(cw * 0.53, 28, cw * 0.41, ch * 0.34);
-    // Composite real H1_p1p4_bold sleeping faces cleanly onto the pillows!
+    // Composite real H1_p1p4_bold sleeping faces cleanly onto the pillows (downward sleeping eyelids!)
     drawLocked25DPortrait(ctx, 20, 12, cw - 40, ch * 0.58, [
-      { opts: KISAME_CAST.kid_narrator, state: { expr: 'neutral', blink: 0.98, t: 0.2 }, cx: 0.28, cy: 0.56, scale: 0.46 },
-      { opts: KISAME_CAST.kid_bea, state: { expr: 'neutral', blink: 0.98, t: 0.25 }, cx: 0.73, cy: 0.56, scale: 0.46 },
+      { opts: KISAME_CAST.kid_narrator, state: { expr: 'sleep', sleeping: true, blink: 0, t: 0.2 }, cx: 0.28, cy: 0.56, scale: 0.46 },
+      { opts: KISAME_CAST.kid_bea, state: { expr: 'sleep', sleeping: true, blink: 0, t: 0.25 }, cx: 0.73, cy: 0.56, scale: 0.46 },
     ], () => {});
-    // Tucked blue quilt folded across their chests
+    // Tucked blue quilt folded organically across their chests with moonlit drapery folds
     const qGrad = ctx.createLinearGradient(0, ch * 0.44, 0, ch);
     qGrad.addColorStop(0, '#5a7394');
-    qGrad.addColorStop(0.18, '#465c7a');
-    qGrad.addColorStop(1, '#2f4058');
+    qGrad.addColorStop(0.22, '#425874');
+    qGrad.addColorStop(0.70, '#30425c');
+    qGrad.addColorStop(1, '#233146');
     ctx.fillStyle = qGrad;
     ctx.fillRect(0, ch * 0.46, cw, ch * 0.54);
+    // Curved folded blanket hem & soft draped creases
     ctx.fillStyle = '#c8d4e6';
-    ctx.fillRect(0, ch * 0.44, cw, 22);
+    ctx.beginPath();
+    ctx.moveTo(0, ch * 0.445);
+    ctx.quadraticCurveTo(cw * 0.28, ch * 0.43, cw * 0.50, ch * 0.455);
+    ctx.quadraticCurveTo(cw * 0.74, ch * 0.43, cw, ch * 0.448);
+    ctx.lineTo(cw, ch * 0.485);
+    ctx.quadraticCurveTo(cw * 0.74, ch * 0.465, cw * 0.50, ch * 0.49);
+    ctx.quadraticCurveTo(cw * 0.28, ch * 0.465, 0, ch * 0.482);
+    ctx.closePath();
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(18, 28, 44, 0.34)';
+    ctx.lineWidth = 6;
+    for (const fy of [0.58, 0.72, 0.85]) {
+      ctx.beginPath();
+      ctx.moveTo(24, ch * fy);
+      ctx.quadraticCurveTo(cw * 0.35, ch * (fy + 0.03), cw * 0.52, ch * (fy - 0.01));
+      ctx.quadraticCurveTo(cw * 0.75, ch * (fy + 0.025), cw - 24, ch * fy);
+      ctx.stroke();
+    }
     // Soft moonlit blue wash
     ctx.fillStyle = 'rgba(120,160,220,0.14)';
     ctx.fillRect(0, 0, cw, ch);
@@ -782,20 +801,22 @@ export function buildNightBedroomPovSet(guard) {
   const nightLamp = buildPracticalBulb([-1.45, 0.92, -2.42], { radius: 0.08, color: 0xffc67a, intensity: 3.4, distance: 8.5, cordHeight: 0 });
   g.add(nightLamp);
 
-  // HERO Foreground Ceiling Crack / Attic Vent Slats framing high POV (exact frustum-fitted at z=1.55)!
-  const crackTimber = makeWoodMat(0x2e2016, 2, 2);
+  // HERO Foreground Ceiling Crack / Attic Vent Slats framing high POV along camera->bed sightline!
+  // Camera S22-S24 moves (0, 4.18, 2.65) -> (0, 3.35, 1.10) looking at (0, 0.65, -1.68).
+  // Place dark jagged timber slats around the perimeter at z=0.45, y=2.35 so the voyeuristic ceiling gap frames the bed!
+  const crackTimber = makeWoodMat(0x211710, 2, 2);
   const crackGrp = new THREE.Group();
   crackGrp.name = 'ceiling_crack_pov_frame';
   for (const [cx, cy, cz, cw, ch, rz] of [
-    [-0.58, 3.36, 1.55, 0.56, 1.65, 0.10],
-    [0.58, 3.36, 1.55, 0.56, 1.65, -0.09],
-    [0.0, 4.02, 1.55, 1.80, 0.44, 0.03],
-    [0.0, 2.74, 1.55, 1.80, 0.36, -0.04],
+    [-0.95, 2.38, 0.48, 0.52, 2.40, 0.08],
+    [0.95, 2.38, 0.48, 0.52, 2.40, -0.07],
+    [0.0, 3.38, 0.48, 2.45, 0.44, 0.025],
+    [0.0, 1.48, 0.48, 2.45, 0.34, -0.025],
   ]) {
     const slat = new THREE.Mesh(new THREE.BoxGeometry(cw, ch, 0.14), crackTimber);
     slat.position.set(cx, cy, cz);
     slat.rotation.z = rz;
-    slat.castShadow = true;
+    slat.castShadow = false;
     crackGrp.add(slat);
   }
   g.add(crackGrp);

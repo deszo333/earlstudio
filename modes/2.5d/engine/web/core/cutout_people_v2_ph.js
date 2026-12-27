@@ -1680,7 +1680,19 @@ export function paintPHCutout(ctx, styleId, opts, state) {
 
   for (const s of [-1, 1]) {
     const ex = cx + faceParallaxX + s * eyeSep;
-    if (blink > 0.7) {
+    if (expr === 'sleep' || state.sleeping) {
+      // Resting downward-curved sleeping eyelids (never happy upward smile arcs!)
+      ctx.beginPath();
+      ctx.arc(ex, eyeY - 12, 26, Math.PI * 0.15, Math.PI * 0.85);
+      ctx.lineWidth = Math.max(6.2, faceLw * 1.12);
+      ctx.strokeStyle = faceInk;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(ex, eyeY - 4, 20, Math.PI * 0.22, Math.PI * 0.78);
+      ctx.lineWidth = 3.0;
+      ctx.strokeStyle = 'rgba(72, 38, 24, 0.32)';
+      ctx.stroke();
+    } else if (blink > 0.7) {
       ctx.beginPath();
       ctx.arc(ex, eyeY + 6, 26, Math.PI * 1.1, Math.PI * 1.9);
       ctx.lineWidth = Math.max(6.5, faceLw * 1.15);

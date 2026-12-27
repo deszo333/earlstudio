@@ -393,14 +393,35 @@ export function buildPracticalBulb(pos = [0, 4.0, 0], {
  * Soft volumetric angled light shaft streaming through a window.
  */
 export function buildWindowLightShaft(width = 1.6, length = 3.2, colorHex = '#ffe2a6', opacity = 0.16) {
+  // RATIONALE: Feather alpha cleanly to 0.0 along ALL 4 edges (horizontal bell curve * vertical falloff)
+  // with depthWrite=false + AdditiveBlending so dark interiors never show a hard rectangular quad seam.
+  const col = new THREE.Color(colorHex);
+  const cr = Math.round(col.r * 255);
+  const cg = Math.round(col.g * 255);
+  const cb = Math.round(col.b * 255);
   const mat = makeCanvasPBR((ctx, w, h) => {
-    const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, colorHex);
-    g.addColorStop(0.65, colorHex);
-    g.addColorStop(1, 'rgba(255,226,166,0)');
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, w, h);
-  }, { w: 128, h: 256, roughness: 1.0, emissive: new THREE.Color(colorHex).getHex(), emissiveIntensity: 0.3, transparent: true, opacity, side: THREE.DoubleSide, clamp: true });
+    const img = ctx.createImageData(w, h);
+    const d = img.data;
+    for (let y = 0; y < h; y++) {
+      const v = y / (h - 1);
+      // Soft entry at top edge (0 -> 0.12) + gentle atmospheric decay toward bottom (0.12 -> 1.0)
+      const vFade = (v < 0.12 ? v / 0.12 : Math.pow(1 - (v - 0.12) / 0.88, 1.35));
+      for (let x = 0; x < w; x++) {
+        const u = x / (w - 1);
+        // Smooth horizontal bell curve strictly reaching 0.0 at x=0 and x=w-1
+        const hFade = Math.pow(Math.sin(Math.PI * u), 1.85);
+        const a = Math.max(0, Math.min(255, Math.round(255 * hFade * vFade)));
+        const idx = (y * w + x) * 4;
+        d[idx] = cr;
+        d[idx + 1] = cg;
+        d[idx + 2] = cb;
+        d[idx + 3] = a;
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }, { w: 128, h: 256, roughness: 1.0, emissive: col.getHex(), emissiveIntensity: 0.45, transparent: true, opacity, side: THREE.DoubleSide, clamp: true });
+  mat.depthWrite = false;
+  mat.blending = THREE.AdditiveBlending;
   const shaft = new THREE.Mesh(new THREE.PlaneGeometry(width, length), mat);
   shaft.userData.isPracticalLight = true;
   shaft.rotation.x = -0.58;
