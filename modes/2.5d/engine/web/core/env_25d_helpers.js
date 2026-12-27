@@ -588,7 +588,7 @@ export function applyEndCardScrim(cardEl, rawU, {
  * Samples a grid of rendered WebGL canvas pixels and returns { meanLuma, stdLuma, p10Luma, p90Luma } (0..255).
  * Guards against BOTH crushed-black night/dusk frames (meanLuma < 12) AND flat washed-out grey (stdLuma < 10)!
  */
-export function computeCanvasLuminanceStats(renderer, { grid = 20 } = {}) {
+export function computeCanvasLuminanceStats(renderer, { grid = 18 } = {}) {
   try {
     const gl = renderer?.getContext?.();
     if (!gl) return null;
@@ -597,25 +597,44 @@ export function computeCanvasLuminanceStats(renderer, { grid = 20 } = {}) {
     if (!w || !h) return null;
     const px = new Uint8Array(4);
     const lumas = [];
+    // 3x3 regional buckets (WebGL y=0 is bottom, y=h-1 is top!)
+    const buckets = {
+      botLeft: [], botCenter: [], botRight: [],
+      midLeft: [], midCenter: [], midRight: [],
+      topLeft: [], topCenter: [], topRight: [],
+    };
+    const rowNames = ['bot', 'mid', 'top'];
+    const colNames = ['Left', 'Center', 'Right'];
     for (let gy = 0; gy < grid; gy++) {
       const y = Math.min(h - 1, Math.floor(((gy + 0.5) / grid) * h));
+      const rIdx = Math.min(2, Math.floor((gy / grid) * 3));
       for (let gx = 0; gx < grid; gx++) {
         const x = Math.min(w - 1, Math.floor(((gx + 0.5) / grid) * w));
+        const cIdx = Math.min(2, Math.floor((gx / grid) * 3));
         gl.readPixels(x, y, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, px);
         const luma = 0.2126 * px[0] + 0.7152 * px[1] + 0.0722 * px[2];
         lumas.push(luma);
+        buckets[`${rowNames[rIdx]}${colNames[cIdx]}`].push(luma);
       }
     }
     const n = lumas.length;
     const mean = lumas.reduce((a, b) => a + b, 0) / n;
     const variance = lumas.reduce((a, b) => a + (b - mean) * (b - mean), 0) / n;
     const sorted = [...lumas].sort((a, b) => a - b);
+    const avg = (arr) => arr.length ? +(arr.reduce((a, b) => a + b, 0) / arr.length).toFixed(2) : 0;
+    const regions = {};
+    for (const [k, arr] of Object.entries(buckets)) regions[k] = avg(arr);
+    const midBandMean = +((regions.midLeft + regions.midCenter + regions.midRight) / 3).toFixed(2);
+    const minMidLuma = +Math.min(regions.midLeft, regions.midCenter, regions.midRight).toFixed(2);
     return {
       checked: true,
       meanLuma: +mean.toFixed(2),
       stdLuma: +Math.sqrt(variance).toFixed(2),
       p10Luma: +sorted[Math.floor(n * 0.1)].toFixed(2),
       p90Luma: +sorted[Math.floor(n * 0.9)].toFixed(2),
+      midBandMean,
+      minMidLuma,
+      regions,
     };
   } catch (_err) {
     return null;

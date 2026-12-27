@@ -284,13 +284,23 @@ def audit_report(report: dict[str, Any], episode_data: dict[str, Any] | None = N
                     f"DOOR_NO_RECESS[{ph}]: open door '{dr.get('doorName')}' "
                     f"(angle={dr.get('openAngleRad')}rad) lacks dark interior recess"
                 )
+            for wo_win in sa.get("windowOverlaps", []):
+                shot_errs.append(
+                    f"WINDOW_OVERLAP[{ph}]: '{wo_win.get('windowA')}' overlaps '{wo_win.get('windowB')}' "
+                    f"(ovX={wo_win.get('overlapX')}m, ovY={wo_win.get('overlapY')}m, dz={wo_win.get('dz')}m)"
+                )
+            for wl in sa.get("windowActorLeakedLimbs", []):
+                shot_errs.append(
+                    f"WINDOW_ACTOR_LEAKED_LIMBS[{ph}]: actor '{wl.get('actorId')}' behind '{wl.get('windowName')}' "
+                    f"leaks {wl.get('leakDepthM')}m below sillY={wl.get('sillY')}m without sill clippingPlane"
+                )
             for wo in sa.get("walkerOcclusions", []):
                 warnings.append(
                     f"{sid} ({sset}): ACTOR_OCCLUDING_WALKER[{ph}]: moving '{wo.get('walkerId')}' "
                     f"passes behind '{wo.get('occluderId')}' head box (ndcDx={wo.get('ndcDx')}, ndcDy={wo.get('ndcDy')})"
                 )
 
-        # Optional dusk/night luminance & contrast floor-and-ceiling check (F-010)
+        # Optional dusk/night luminance & regional wall contrast check (F-010 / F-012)
         luma = mid.get("luminanceCheck")
         if isinstance(luma, dict) and luma.get("meanLuma") is not None:
             mean_l = float(luma.get("meanLuma", 50))
@@ -299,6 +309,16 @@ def audit_report(report: dict[str, Any], episode_data: dict[str, Any] | None = N
                 shot_errs.append(f"CRUSHED_BLACK_FRAME: meanLuma={mean_l:.1f}<12.0 (add E3 bounce fill)")
             if std_l < 10.0:
                 warnings.append(f"{sid} ({sset}): LOW_CONTRAST_WASH: stdLuma={std_l:.1f}<10.0")
+            regs = luma.get("regions")
+            if isinstance(regs, dict) and bool(mid.get("isInterior", False)):
+                ml = float(regs.get("midLeft", 50))
+                mc = float(regs.get("midCenter", 50))
+                mr = float(regs.get("midRight", 50))
+                if ml < 14.0 and mc < 14.0 and mr < 14.0:
+                    shot_errs.append(
+                        f"REGIONAL_CRUSHED_BLACK: interior mid-wall band crushed dark "
+                        f"(midLeft={ml:.1f}, midCenter={mc:.1f}, midRight={mr:.1f} < 14.0 — add stairwell sconce/bounce fill!)"
+                    )
 
         # 2.5D portrait/prop detail gate (F-001: forbid primitive stand-ins for pictured people)
         for pp in mid.get("portraitPropAudit", []) or []:

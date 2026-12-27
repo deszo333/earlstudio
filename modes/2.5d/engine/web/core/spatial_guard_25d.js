@@ -684,7 +684,105 @@ export function createSpatialGuard25D() {
     return violations;
   }
 
+  function _resolveActiveSetGroup(actorMap, activeSet, opts = {}) {
+    if (opts.activeSetGroup) return opts.activeSetGroup;
+    // Walk up from any registered solid or actor to the scene root and find the active set group
+    let root = null;
+    const probe = solids.find((s) => s.set === activeSet && s.obj)?.obj || Object.values(actorMap || {}).find(Boolean);
+    if (probe) {
+      root = probe;
+      while (root.parent) root = root.parent;
+    }
+    if (!root) return null;
+    if (activeSet) {
+      const named = root.getObjectByName?.(activeSet);
+      if (named) return named;
+    }
+    return root;
+  }
+
+  function _collectVisibleWindows(activeSetGroup) {
+    const wins = [];
+    if (!activeSetGroup) return wins;
+    activeSetGroup.updateMatrixWorld(true);
+    activeSetGroup.traverse((obj) => {
+      if (!obj.userData?.isWindowProp || !isObjectVisibleInTree(obj)) return;
+      const box = new THREE.Box3().setFromObject(obj);
+      if (box.isEmpty()) return;
+      wins.push({ obj, name: obj.name || 'window_prop', box });
+    });
+    return wins;
+  }
+
+  /**
+   * Detect overlapping double-windows (F-012): catches both direct Box3 intersections AND
+   * floating windows pasted in front of an existing facade window along the camera sightline!
+   */
+  function checkWindowOverlaps(activeSetGroup) {
+    const wins = _collectVisibleWindows(activeSetGroup);
+    const violations = [];
+    for (let i = 0; i < wins.length; i++) {
+      for (let j = i + 1; j < wins.length; j++) {
+        const a = wins[i];
+        const b = wins[j];
+        const ovX = Math.min(a.box.max.x, b.box.max.x) - Math.max(a.box.min.x, b.box.min.x);
+        const ovY = Math.min(a.box.max.y, b.box.max.y) - Math.max(a.box.min.y, b.box.min.y);
+        const az = (a.box.min.z + a.box.max.z) * 0.5;
+        const bz = (b.box.min.z + b.box.max.z) * 0.5;
+        const dz = Math.abs(az - bz);
+        if (ovX > 0.15 && ovY > 0.15 && dz < 4.5) {
+          violations.push({
+            windowA: a.name,
+            windowB: b.name,
+            overlapX: Number(ovX.toFixed(2)),
+            overlapY: Number(ovY.toFixed(2)),
+            dz: Number(dz.toFixed(2)),
+          });
+        }
+      }
+    }
+    return violations;
+  }
+
+  /**
+   * Detect full-body cutout actors standing inside/behind a window without lower-sill clipping (F-012):
+   * prevents skirts, legs, and shoes from leaking underneath a window sill!
+   */
+  function checkWindowActorSillClip(actorMap, activeSetGroup) {
+    const wins = _collectVisibleWindows(activeSetGroup);
+    const violations = [];
+    if (!wins.length) return violations;
+    for (const [aid, actor] of Object.entries(actorMap || {})) {
+      if (!actor || !isObjectVisibleInTree(actor)) continue;
+      actor.updateMatrixWorld(true);
+      actor.getWorldPosition(_worldPos);
+      const planes = actor.userData?.card?.material?.clippingPlanes || [];
+      const hasSillClip = planes.some((p) => p && p.normal && p.normal.y > 0.5);
+      for (const w of wins) {
+        const wcx = (w.box.min.x + w.box.max.x) * 0.5;
+        const wcz = (w.box.min.z + w.box.max.z) * 0.5;
+        const wHalf = (w.box.max.x - w.box.min.x) * 0.5;
+        const sillY = w.obj.userData?.getWorldSillY ? w.obj.userData.getWorldSillY() : w.box.min.y;
+        const inWindowX = Math.abs(_worldPos.x - wcx) < wHalf * 0.85;
+        const behindPane = _worldPos.z <= wcz + 0.10 && _worldPos.z >= wcz - 1.15;
+        const headAboveSill = _worldPos.y + (actor.userData?.getActorDimensions?.().height || 2.2) > sillY + 0.35;
+        const feetBelowSill = _worldPos.y < sillY - 0.10;
+        if (inWindowX && behindPane && headAboveSill && feetBelowSill && !hasSillClip) {
+          violations.push({
+            actorId: aid,
+            windowName: w.name,
+            footY: Number(_worldPos.y.toFixed(2)),
+            sillY: Number(sillY.toFixed(2)),
+            leakDepthM: Number((sillY - _worldPos.y).toFixed(2)),
+          });
+        }
+      }
+    }
+    return violations;
+  }
+
   function auditScene(actorMap, camera, activeSet, opts = {}) {
+    const activeSetGroup = _resolveActiveSetGroup(actorMap, activeSet, opts);
     const activeSolidsCount = solids.filter((s) => (s.set === '*' || s.set === activeSet) && isObjectVisibleInTree(s.obj)).length;
     const activeWalkablesCount = walkableSurfaces.filter((w) => (w.set === '*' || w.set === activeSet) && isObjectVisibleInTree(w.obj)).length;
     const solidCollisions = checkCollisions(actorMap, activeSet, opts);
@@ -695,6 +793,8 @@ export function createSpatialGuard25D() {
     const actorSunken = checkActorSunken(actorMap, activeSet, opts);
     const walkerOcclusions = checkCameraSpaceWalkerOcclusions(actorMap, camera, opts);
     const doorNoRecess = checkDoorRecesses(activeSet);
+    const windowOverlaps = checkWindowOverlaps(activeSetGroup);
+    const windowActorLeakedLimbs = checkWindowActorSillClip(actorMap, activeSetGroup);
     return {
       solidGuardActive: true,
       registeredSolidsCount: solids.length,
@@ -709,6 +809,8 @@ export function createSpatialGuard25D() {
       actorSunken,
       walkerOcclusions,
       doorNoRecess,
+      windowOverlaps,
+      windowActorLeakedLimbs,
       ok:
         solidCollisions.length === 0 &&
         actorOverlaps.length === 0 &&
@@ -716,7 +818,9 @@ export function createSpatialGuard25D() {
         propFloating.length === 0 &&
         hairGenderMismatches.length === 0 &&
         actorSunken.length === 0 &&
-        doorNoRecess.length === 0,
+        doorNoRecess.length === 0 &&
+        windowOverlaps.length === 0 &&
+        windowActorLeakedLimbs.length === 0,
     };
   }
 
@@ -743,6 +847,8 @@ export function createSpatialGuard25D() {
     checkActorSunken,
     checkCameraSpaceWalkerOcclusions,
     checkDoorRecesses,
+    checkWindowOverlaps,
+    checkWindowActorSillClip,
     auditScene,
     getSolidsCount: () => solids.length,
     getWalkablesCount: () => walkableSurfaces.length,
