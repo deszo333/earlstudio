@@ -910,7 +910,7 @@
           ],
           "pose": "idle",
           "action": "idle",
-          "expr": "worried",
+          "expr": "suspicious",
           "flipX": true,
           "lookX": -0.25,
           "lookY": -0.35
@@ -975,7 +975,7 @@
           ],
           "pose": "shrug",
           "action": "shrug",
-          "expr": "worried",
+          "expr": "suspicious",
           "flipX": true,
           "lookX": -0.38,
           "lookY": -0.25
@@ -1032,7 +1032,7 @@
           ],
           "pose": "walk_carry",
           "action": "walk_carry",
-          "expr": "worried",
+          "expr": "suspicious",
           "handL": "grip",
           "handR": "grip"
         }
@@ -1085,7 +1085,7 @@
           ],
           "pose": "hold_two_hands",
           "action": "hold_two_hands",
-          "expr": "worried",
+          "expr": "suspicious",
           "noSnap": true,
           "handL": "grip",
           "handR": "grip",
@@ -1203,7 +1203,7 @@
           ],
           "pose": "reach_up",
           "action": "reach_up",
-          "expr": "worried",
+          "expr": "suspicious",
           "noSnap": true,
           "handR": "grip",
           "lookY": 0.94
@@ -1270,7 +1270,7 @@
           ],
           "pose": "reach_up",
           "action": "reach_up",
-          "expr": "worried",
+          "expr": "suspicious",
           "noSnap": true,
           "lookY": 0.95
         }
@@ -1333,7 +1333,7 @@
           ],
           "pose": "idle",
           "action": "idle",
-          "expr": "sad",
+          "expr": "suspicious",
           "noSnap": true,
           "lookY": 0.95
         }
@@ -1396,7 +1396,7 @@
           ],
           "pose": "reach_up",
           "action": "reach_up",
-          "expr": "worried",
+          "expr": "suspicious",
           "talk": true,
           "noSnap": true,
           "lookY": 0.95
@@ -2026,7 +2026,7 @@
           ],
           "pose": "lean",
           "action": "lean",
-          "expr": "sad",
+          "expr": "suspicious",
           "lookY": -0.45
         }
       },
@@ -2078,7 +2078,7 @@
           ],
           "pose": "hold_two_hands",
           "action": "hold_two_hands",
-          "expr": "sad",
+          "expr": "suspicious",
           "noSnap": true,
           "handL": "grip",
           "handR": "grip",
@@ -2471,8 +2471,21 @@
       "cam_from": {
         "pos": [
           0,
-          2.12,
-          1.92
+          2.14,
+          2.18
+        ],
+        "look": [
+          0,
+          2.14,
+          -1.35
+        ],
+        "fov": 46
+      },
+      "cam_to": {
+        "pos": [
+          0,
+          2.14,
+          1.98
         ],
         "look": [
           0,
@@ -2481,26 +2494,11 @@
         ],
         "fov": 44
       },
-      "cam_to": {
-        "pos": [
-          0,
-          2.16,
-          1.68
-        ],
-        "look": [
-          0,
-          2.16,
-          -1.35
-        ],
-        "fov": 42
-      },
       "actors": {},
       "dripped": true,
       "animateDrop": true,
-      "dropImpactU": 0.3,
-      "sootImprintU": 0.6,
+      "dropImpactU": 0.22,
       "requiredIllustrationPerspective": "TOP_DOWN_90",
-      "impactPunch": true,
       "allowCastChange": true
     },
     {
@@ -2582,35 +2580,36 @@
       "ambience": "haunted_room",
       "cam_from": {
         "pos": [
-          0.0,
+          -0.68,
           1.78,
-          0.26
+          2.12
         ],
         "look": [
           0.0,
-          3.83,
-          -1.55
+          3.48,
+          -1.45
         ],
         "fov": 56
       },
       "cam_to": {
         "pos": [
-          0.06,
+          -0.18,
           1.92,
-          -0.18
+          1.45
         ],
         "look": [
           0.0,
-          3.83,
+          3.78,
           -1.55
         ],
         "fov": 52
       },
       "actors": {},
       "showCeilingStain": true,
+      "ceilingHorrorLight": 6.4,
       "stainSpread": [
-        0.66,
-        1.08
+        0.55,
+        0.92
       ],
       "insertOnly": true,
       "allowCastChange": true
@@ -2626,38 +2625,63 @@
       "ambience": "haunted_room",
       "cam_from": {
         "pos": [
-          0.06,
-          1.92,
-          -0.18
+          0.14,
+          1.62,
+          3.45
         ],
         "look": [
           0.0,
-          3.83,
-          -1.55
+          2.18,
+          -1.15
         ],
-        "fov": 52
+        "fov": 56
       },
       "cam_to": {
         "pos": [
-          -0.04,
-          2.08,
-          -0.48
+          -0.1,
+          1.7,
+          3.12
         ],
         "look": [
           0.0,
-          3.83,
-          -1.55
+          2.32,
+          -1.22
         ],
-        "fov": 48
+        "fov": 54
       },
-      "actors": {},
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.64,
+            0,
+            -0.84
+          ],
+          "pose": "gasp_recoil",
+          "action": "gasp_recoil",
+          "expr": "shocked",
+          "lookY": 0.95
+        },
+        "ate_bea": {
+          "pos": [
+            0.64,
+            0,
+            -0.86
+          ],
+          "pose": "tremble_fear",
+          "action": "tremble_fear",
+          "expr": "shocked",
+          "flipX": true,
+          "lookY": 0.95
+        }
+      },
       "showCeilingStain": true,
+      "ceilingHorrorLight": 6.8,
       "stainSpread": [
-        1.05,
-        1.28
+        0.78,
+        0.96
       ],
-      "insertOnly": true,
-      "allowCastChange": true
+      "allowCastChange": true,
+      "enforceFrame1Margin": true
     },
     {
       "id": "S46",
@@ -2670,35 +2694,36 @@
       "ambience": "haunted_room",
       "cam_from": {
         "pos": [
-          -0.04,
-          2.08,
-          -0.48
+          0.0,
+          1.32,
+          0.95
         ],
         "look": [
           0.0,
-          3.83,
+          3.82,
           -1.55
         ],
-        "fov": 48
+        "fov": 56
       },
       "cam_to": {
         "pos": [
           0.0,
-          2.2,
-          -0.72
+          1.6,
+          0.42
         ],
         "look": [
           0.0,
-          3.83,
+          3.82,
           -1.55
         ],
-        "fov": 45
+        "fov": 52
       },
       "actors": {},
       "showCeilingStain": true,
+      "ceilingHorrorLight": 8.0,
       "stainSpread": [
-        1.22,
-        1.38
+        0.72,
+        0.94
       ],
       "insertOnly": true,
       "allowCastChange": true
@@ -2715,36 +2740,39 @@
       "cam_from": {
         "pos": [
           0.0,
-          2.14,
-          -0.56
+          1.72,
+          2.08
         ],
         "look": [
           0.0,
-          3.83,
-          -1.55
+          2.92,
+          -1.45
         ],
-        "fov": 48
+        "fov": 52
       },
       "cam_to": {
         "pos": [
           0.0,
-          2.28,
-          -0.86
+          1.98,
+          1.42
         ],
         "look": [
           0.0,
-          3.83,
-          -1.55
+          2.76,
+          -1.15
         ],
-        "fov": 43
+        "fov": 46
       },
       "actors": {},
       "showCeilingStain": true,
+      "ceilingHorrorLight": 8.4,
       "stainSpread": [
-        1.35,
-        1.45
+        0.85,
+        1.02
       ],
-      "finalCard": true,
+      "showMonsterLunge": true,
+      "cutToBlackAtU": 0.84,
+      "finalCard": false,
       "insertOnly": true,
       "allowCastChange": true
     }

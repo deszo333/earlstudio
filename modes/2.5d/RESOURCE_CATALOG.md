@@ -61,7 +61,7 @@ Full camera coords & actor lanes: [`library/USAGE.md`](./library/USAGE.md)
 - **Lighting Presets (`SKY_PRESETS`):** `dark_attic`, `dusk_amber_indigo`, `golden_afternoon`, `moonlit_night`, `sunny_morning`, `warm_interior`
 - **`env_25d_helpers.js`:** `SKY_PRESETS`, `applyE3LightingPreset`, `applyEndCardScrim`, `buildDriftingClouds`, `buildLightPoolDecal`, `buildPracticalBulb`, `buildRainStreaks`, `buildSkyBackdrop`, `buildWindowLightShaft`, `computeCanvasLuminanceStats`, `makeCanvasPBR`, `makeConcreteMat`, `makeCurtainMat`, `makeGrassMat`, `makeRoofTileMat`, `makeSubtleAsphaltMat`, `setup25DSet`
 - **`lighting_engine_25d.js` (v5):** `applyMotivatedDarkRoomLighting`, `makeContactAOShadow`, `makePlywoodListonCeilingMat`, `makeSmoothMattePlasterMat`, `sampleActorHeadRimContrast`, `updateActorMotivatedShading`
-- **`illustration_renderer_25d.js` (v5):** `buildOverheadSketchSheet`, `buildTopDownSleepingBedOverlay`
+- **`illustration_renderer_25d.js` (v5):** `buildAnimatedSootRevealSheet`, `buildCeilingMonsterHandProp`, `buildOverheadSketchSheet`, `buildTopDownSleepingBedOverlay`, `drawHorrorHatchAndMonsterHand`
 - **`scene_state_ledger_25d.js` (v5):** `createSceneStateLedger`
 - **`captions_25d.js` (v5):** `SAFE_ZONE_9_16`, `applyCleanEndCard`, `buildSafeCaptionChunks`, `renderSafeCaptionChunk`, `sanitizeViewerText`
 - **`spatial_guard_25d.js`:** `createSpatialGuard25D()` → `registerSolid`, `registerWalkableSurface`, `registerDoor`, `snapActorToSupport`, `snapPropToSupport`, `applyDoorwayExit`, `attachToActorHand`, `attachToActorTwoHands`, `placeOnTop`, `resolveActorCollisions`, `auditScene`

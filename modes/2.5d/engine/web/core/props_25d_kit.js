@@ -2271,77 +2271,108 @@ export function buildCeilingFan({
  * Reusable Half-Empty Torn Plastic PH Sliced Bread Bag (`tasty`).
  * Exposes `userData.surfaceY`.
  */
+/**
+ * Reusable Handcrafted PH Sliced Bread Loaf in Torn Striped Bakery Plastic Bag (`tasty`).
+ * Hero-quality: rounded golden-crust slices, exposed porous crumb, translucent crinkled bag, twist-tie & crumbs.
+ */
 export function buildTornBreadBag({
-  w = 0.30,
-  h = 0.16,
-  d = 0.18,
-  bagHex = '#e8dec8',
+  w = 0.36,
+  h = 0.17,
+  d = 0.21,
 } = {}) {
   const grp = new THREE.Group();
   grp.name = 'torn_bread_bag_25d';
-  const breadMat = makeCanvasPBR((ctx, cw, ch) => {
-    ctx.fillStyle = '#d4a66a';
+
+  const crustMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#9c632b';
     ctx.fillRect(0, 0, cw, ch);
-    ctx.fillStyle = '#f2e3c2';
-    ctx.fillRect(14, 18, cw - 28, ch - 26);
-    for (let i = 0; i < 6; i++) {
-      ctx.fillStyle = 'rgba(130,90,48,0.16)';
-      ctx.fillRect(20 + i * 38, 20, 4, ch - 30);
+    for (let i = 0; i < 600; i++) {
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(66,36,12,0.34)' : 'rgba(222,172,96,0.28)';
+      ctx.fillRect((i * 47) % cw, (i * 83) % ch, 4 + (i % 7), 3 + (i % 5));
     }
-  }, { w: 256, h: 128, roughness: 0.92, bumpScale: 0.015 });
+  }, { w: 256, h: 128, roughness: 0.90, bumpScale: 0.022 });
+
+  const crumbMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#f2e4c4';
+    ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 420; i++) {
+      const r = 1.2 + (i % 4) * 0.9;
+      ctx.fillStyle = i % 4 === 0 ? 'rgba(182,148,96,0.32)' : 'rgba(222,196,144,0.26)';
+      ctx.beginPath(); ctx.arc((i * 37) % cw, (i * 61) % ch, r, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.strokeStyle = '#9c632b';
+    ctx.lineWidth = 14;
+    ctx.strokeRect(4, 4, cw - 8, ch - 8);
+  }, { w: 128, h: 128, roughness: 0.94, bumpScale: 0.020 });
 
   const bagMat = makeCanvasPBR((ctx, cw, ch) => {
-    ctx.fillStyle = bagHex;
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(248,246,238,0.34)';
     ctx.fillRect(0, 0, cw, ch);
-    ctx.fillStyle = '#b91c1c';
-    ctx.fillRect(0, ch * 0.20, cw, ch * 0.16);
-    ctx.fillStyle = '#fef3c7';
-    ctx.font = 'bold 28px "DejaVu Sans", sans-serif';
+    ctx.fillStyle = 'rgba(176,34,34,0.88)';
+    ctx.fillRect(0, ch * 0.12, cw * 0.80, ch * 0.24);
+    ctx.fillStyle = 'rgba(235,192,84,0.92)';
+    ctx.fillRect(0, ch * 0.36, cw * 0.80, ch * 0.05);
+    ctx.fillStyle = '#fef6dc';
+    ctx.font = 'bold 32px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.fillText('TASTY', cw * 0.5, ch * 0.33);
-    for (let i = 0; i < 14; i++) {
-      ctx.strokeStyle = 'rgba(255,255,255,0.42)';
+    ctx.fillText('TASTY', cw * 0.40, ch * 0.30);
+    for (let i = 0; i < 18; i++) {
+      ctx.strokeStyle = i % 2 === 0 ? 'rgba(255,255,255,0.48)' : 'rgba(210,204,190,0.26)';
       ctx.lineWidth = 2;
       ctx.beginPath();
-      ctx.moveTo(i * 18, 0);
-      ctx.lineTo(i * 18 + 14, ch);
+      ctx.moveTo(i * 15, 0);
+      ctx.quadraticCurveTo(i * 15 + 10, ch * 0.45, i * 15 - 6, ch);
       ctx.stroke();
     }
-  }, { w: 256, h: 128, roughness: 0.38, transparent: true, opacity: 0.72, bumpScale: 0.01 });
+  }, { w: 256, h: 128, roughness: 0.24, transparent: true, opacity: 0.72, bumpScale: 0.015 });
 
-  const loaf = new THREE.Mesh(new RoundedBoxGeometry(w * 0.66, h * 0.82, d * 0.80, 2, 0.016), breadMat);
-  loaf.position.set(-w * 0.12, h * 0.42, 0);
-  loaf.castShadow = true;
-  loaf.receiveShadow = true;
-  grp.add(loaf);
-
-  // Two fallen stray bread slices peeking out of the torn opening
-  for (const [ox, oz, ry] of [[w * 0.24, 0.02, 0.35], [w * 0.30, -0.05, -0.45]]) {
-    const sl = new THREE.Mesh(new THREE.BoxGeometry(0.026, h * 0.74, d * 0.72), breadMat);
-    sl.position.set(ox, h * 0.34, oz);
-    sl.rotation.set(0.18, ry, -0.42);
-    sl.castShadow = true;
+  const sliceMats = [crumbMat, crumbMat, crustMat, crustMat, crustMat, crustMat];
+  for (let s = 0; s < 6; s++) {
+    const sl = new THREE.Mesh(new RoundedBoxGeometry(0.031, h * 0.82, d * 0.76, 2, 0.008), sliceMats);
+    sl.position.set(-w * 0.32 + s * 0.033, h * 0.41, (s % 2 === 0 ? 0.003 : -0.002));
+    sl.castShadow = true; sl.receiveShadow = true;
     grp.add(sl);
   }
-
-  const wrap = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, 0.02), bagMat);
-  wrap.position.set(0, h * 0.5, 0);
+  for (const [ox, oz, ry, rz] of [[w * 0.14, 0.02, 0.22, -0.34], [w * 0.28, -0.04, -0.36, -1.02]]) {
+    const sl = new THREE.Mesh(new RoundedBoxGeometry(0.026, h * 0.78, d * 0.74, 2, 0.006), sliceMats);
+    sl.position.set(ox, h * (rz < -0.6 ? 0.16 : 0.35), oz);
+    sl.rotation.set(0.08, ry, rz);
+    sl.castShadow = true; sl.receiveShadow = true;
+    grp.add(sl);
+  }
+  const wrap = new THREE.Mesh(new RoundedBoxGeometry(w * 0.70, h * 0.96, d * 0.90, 2, 0.018), bagMat);
+  wrap.position.set(-w * 0.12, h * 0.48, 0);
   wrap.receiveShadow = true;
   grp.add(wrap);
+  const knot = new THREE.Mesh(new THREE.ConeGeometry(0.034, 0.092, 8), bagMat);
+  knot.rotation.z = Math.PI * 0.5;
+  knot.position.set(-w * 0.50, h * 0.42, 0);
+  grp.add(knot);
+  const twistTie = new THREE.Mesh(new THREE.TorusGeometry(0.017, 0.004, 6, 12), makeMetalMat(0xc83232, 0.55));
+  twistTie.rotation.y = Math.PI * 0.5;
+  twistTie.position.set(-w * 0.45, h * 0.42, 0);
+  grp.add(twistTie);
+  for (let c = 0; c < 10; c++) {
+    const cr = new THREE.Mesh(new THREE.BoxGeometry(0.009 + (c % 3) * 0.004, 0.006, 0.009), crumbMat);
+    cr.position.set(w * 0.16 + ((c * 37) % 100) * 0.0018, 0.004, -0.09 + ((c * 53) % 100) * 0.0018);
+    cr.rotation.y = c * 0.7;
+    grp.add(cr);
+  }
 
   grp.userData.surfaceY = h;
   return grp;
 }
 
 /**
- * Reusable Vintage Square PH Biscuit Tin (`biskwit`) with optional open lid & scattered crackers.
- * Exposes `userData.surfaceY`.
+ * Reusable Hero Vintage Square PH Biscuit Tin (`biskwit`) — hollowed open rim, uneven cracker stacks,
+ * tilted lid leaning beside tin & broken crumbs!
  */
 export function buildBiscuitTin({
   w = 0.28,
   h = 0.22,
   d = 0.24,
-  tinHex = '#9e2a2b',
+  tinHex = '#8c2323',
   accentHex = '#e6c87a',
   lidOpen = true,
 } = {}) {
@@ -2350,68 +2381,103 @@ export function buildBiscuitTin({
   const tinMat = makeCanvasPBR((ctx, cw, ch) => {
     ctx.fillStyle = tinHex;
     ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 240; i++) {
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,224,180,0.06)' : 'rgba(24,8,8,0.18)';
+      ctx.fillRect((i * 41) % cw, (i * 67) % ch, 8 + (i % 10), 4);
+    }
     ctx.strokeStyle = accentHex;
     ctx.lineWidth = 10;
     ctx.strokeRect(14, 14, cw - 28, ch - 28);
+    ctx.strokeStyle = 'rgba(72,48,18,0.65)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(24, 24, cw - 48, ch - 48);
     ctx.fillStyle = '#f8eed5';
-    ctx.fillRect(36, ch * 0.30, cw - 72, ch * 0.38);
+    ctx.fillRect(34, ch * 0.28, cw - 68, ch * 0.42);
+    ctx.strokeStyle = '#7c2d12';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(34, ch * 0.28, cw - 68, ch * 0.42);
     ctx.fillStyle = '#4c1d1d';
-    ctx.font = 'bold 34px "DejaVu Sans", sans-serif';
+    ctx.font = 'bold 34px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.fillText('BISKWIT', cw * 0.5, ch * 0.54);
-  }, { w: 256, h: 192, roughness: 0.42, metalness: 0.45, bumpScale: 0.008 });
+    ctx.fillStyle = '#7c2d12';
+    ctx.font = 'italic 14px Georgia, serif';
+    ctx.fillText('SODA CRACKERS', cw * 0.5, ch * 0.65);
+  }, { w: 256, h: 192, roughness: 0.36, metalness: 0.52, bumpScale: 0.010 });
 
-  const body = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, 0.012), tinMat);
-  body.position.y = h * 0.5;
-  body.castShadow = true;
-  body.receiveShadow = true;
-  grp.add(body);
-
+  const innerTinMat = makeMetalMat(0xb8bcc2, 0.38);
   const crackerMat = makeCanvasPBR((ctx, cw, ch) => {
     ctx.fillStyle = '#d9ad68';
     ctx.fillRect(0, 0, cw, ch);
-    ctx.fillStyle = '#8b5e2d';
-    for (let x = 20; x < cw; x += 28) {
-      for (let y = 20; y < ch; y += 28) {
-        ctx.beginPath(); ctx.arc(x, y, 4, 0, Math.PI * 2); ctx.fill();
+    for (let i = 0; i < 160; i++) {
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,244,210,0.22)' : 'rgba(138,88,32,0.22)';
+      ctx.fillRect((i * 29) % cw, (i * 47) % ch, 4, 4);
+    }
+    ctx.fillStyle = '#7a4d20';
+    for (let x = 18; x < cw; x += 24) {
+      for (let y = 18; y < ch; y += 24) {
+        ctx.beginPath(); ctx.arc(x, y, 3.8, 0, Math.PI * 2); ctx.fill();
       }
     }
-  }, { w: 128, h: 128, roughness: 0.9, bumpScale: 0.012 });
+    ctx.strokeStyle = '#b47d3e'; ctx.lineWidth = 4; ctx.strokeRect(2, 2, cw - 4, ch - 4);
+  }, { w: 128, h: 128, roughness: 0.88, bumpScale: 0.016 });
 
   if (lidOpen) {
-    const lid = new THREE.Mesh(new RoundedBoxGeometry(w + 0.012, 0.028, d + 0.012, 2, 0.008), tinMat);
-    lid.position.set(w * 0.56, 0.016, 0.04);
-    lid.rotation.y = 0.28;
-    lid.castShadow = true;
-    grp.add(lid);
-    // Visible remaining cracker stacks inside top
-    const inner = new THREE.Mesh(new THREE.BoxGeometry(w * 0.72, 0.024, d * 0.72), crackerMat);
-    inner.position.set(0, h + 0.004, 0);
-    grp.add(inner);
-    for (const [cx, cz, ry] of [[w * 0.34, d * 0.48, 0.4], [-w * 0.32, d * 0.44, -0.3]]) {
-      const cr = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.012, 0.055), crackerMat);
-      cr.position.set(cx, 0.008, cz);
-      cr.rotation.y = ry;
-      grp.add(cr);
+    const t = 0.012;
+    const base = new THREE.Mesh(new THREE.BoxGeometry(w, t, d), innerTinMat);
+    base.position.y = t * 0.5; grp.add(base);
+    const wN = new THREE.Mesh(new THREE.BoxGeometry(w, h, t), tinMat);
+    wN.position.set(0, h * 0.5, -d * 0.5 + t * 0.5);
+    const wS = new THREE.Mesh(new THREE.BoxGeometry(w, h, t), tinMat);
+    wS.position.set(0, h * 0.5, d * 0.5 - t * 0.5);
+    const wW = new THREE.Mesh(new THREE.BoxGeometry(t, h, d), tinMat);
+    wW.position.set(-w * 0.5 + t * 0.5, h * 0.5, 0);
+    const wE = new THREE.Mesh(new THREE.BoxGeometry(t, h, d), tinMat);
+    wE.position.set(w * 0.5 - t * 0.5, h * 0.5, 0);
+    for (const wall of [wN, wS, wW, wE]) { wall.castShadow = true; wall.receiveShadow = true; grp.add(wall); }
+    for (const [rw, rd, rx, rz] of [
+      [w + 0.008, 0.015, 0, -d * 0.5], [w + 0.008, 0.015, 0, d * 0.5],
+      [0.015, d + 0.008, -w * 0.5, 0], [0.015, d + 0.008, w * 0.5, 0],
+    ]) {
+      const lip = new THREE.Mesh(new THREE.BoxGeometry(rw, 0.012, rd), innerTinMat);
+      lip.position.set(rx, h + 0.004, rz); grp.add(lip);
+    }
+    for (const [sx, sz, n] of [[-0.068, -0.052, 9], [0.066, -0.050, 5], [-0.062, 0.052, 7]]) {
+      for (let i = 0; i < n; i++) {
+        const cr = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.014, 0.088), crackerMat);
+        cr.position.set(sx + Math.sin(i * 1.4) * 0.004, 0.02 + i * 0.017, sz + Math.cos(i * 1.1) * 0.003);
+        cr.rotation.y = Math.sin(i * 2.1) * 0.08;
+        cr.castShadow = true; cr.receiveShadow = true;
+        grp.add(cr);
+      }
+    }
+    const lid = new THREE.Mesh(new RoundedBoxGeometry(w + 0.014, 0.028, d + 0.014, 2, 0.008), tinMat);
+    lid.position.set(w * 0.62, 0.062, 0.04);
+    lid.rotation.set(0.08, 0.34, -0.64);
+    lid.castShadow = true; grp.add(lid);
+    for (const [cx, cz, ry, sc] of [[w * 0.24, d * 0.54, 0.4, 1], [-w * 0.22, d * 0.50, -0.3, 0.72], [0.02, d * 0.56, 1.1, 0.48]]) {
+      const cr = new THREE.Mesh(new THREE.BoxGeometry(0.065 * sc, 0.012, 0.052 * sc), crackerMat);
+      cr.position.set(cx, 0.007, cz); cr.rotation.y = ry; grp.add(cr);
     }
   } else {
+    const body = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 2, 0.012), tinMat);
+    body.position.y = h * 0.5; body.castShadow = true; body.receiveShadow = true; grp.add(body);
     const lid = new THREE.Mesh(new RoundedBoxGeometry(w + 0.014, 0.032, d + 0.014, 2, 0.008), tinMat);
-    lid.position.y = h + 0.01;
-    lid.castShadow = true;
-    grp.add(lid);
+    lid.position.y = h + 0.01; lid.castShadow = true; grp.add(lid);
   }
   grp.userData.surfaceY = h;
   return grp;
 }
 
 /**
- * Reusable Ceramic Platter with Golden-Brown PH Roast Chicken (`litsong manok`) —
- * supports `halfMissing: true` (clean carved missing half for EP03 Pt 2 mystery beat!).
+ * Reusable Hero-Quality Ceramic Platter with Golden-Crispy PH Roast Chicken (`litsong manok`) —
+ * sculpted glazed torso, tucked wing, crispy blistered skin, ragged shredded white breast meat,
+ * exposed rib bone stubs, drumstick w/ knuckle cap, veined banana leaf & toyomansi saucer!
  */
 export function buildRoastChickenPlatter({
   radius = 0.28,
   halfMissing = true,
-  plateHex = '#e6dfd3',
+  plateHex = '#ece6da',
 } = {}) {
   const grp = new THREE.Group();
   grp.name = 'roast_chicken_platter_25d';
@@ -2419,89 +2485,148 @@ export function buildRoastChickenPlatter({
   const plateMat = makeCanvasPBR((ctx, cw, ch) => {
     ctx.fillStyle = plateHex;
     ctx.fillRect(0, 0, cw, ch);
-    ctx.strokeStyle = '#3b5875';
+    ctx.strokeStyle = '#314c69';
     ctx.lineWidth = 10;
-    ctx.beginPath(); ctx.arc(cw * 0.5, ch * 0.5, cw * 0.43, 0, Math.PI * 2); ctx.stroke();
-    ctx.strokeStyle = '#8b99ab';
+    ctx.beginPath(); ctx.arc(cw * 0.5, ch * 0.5, cw * 0.44, 0, Math.PI * 2); ctx.stroke();
+    ctx.strokeStyle = '#7b8fa6';
     ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.arc(cw * 0.5, ch * 0.5, cw * 0.36, 0, Math.PI * 2); ctx.stroke();
-  }, { w: 256, h: 256, roughness: 0.28, bumpScale: 0.005 });
-
-  const platter = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 0.78, 0.034, 24), plateMat);
-  platter.scale.set(1.24, 1, 0.88);
-  platter.position.y = 0.017;
-  platter.castShadow = true;
-  platter.receiveShadow = true;
-  grp.add(platter);
-
-  // Banana-leaf liner under the chicken
-  const leafMat = makeCanvasPBR((ctx, cw, ch) => {
-    ctx.fillStyle = '#3a622a';
-    ctx.fillRect(0, 0, cw, ch);
-    for (let y = 0; y < ch; y += 10) {
-      ctx.fillStyle = y % 20 === 0 ? 'rgba(130,175,80,0.20)' : 'rgba(20,40,15,0.18)';
-      ctx.fillRect(0, y, cw, 4);
+    ctx.beginPath(); ctx.arc(cw * 0.5, ch * 0.5, cw * 0.37, 0, Math.PI * 2); ctx.stroke();
+    if (halfMissing) {
+      ctx.fillStyle = 'rgba(138,78,24,0.16)';
+      ctx.beginPath(); ctx.ellipse(cw * 0.62, ch * 0.50, cw * 0.16, ch * 0.19, 0.2, 0, Math.PI * 2); ctx.fill();
     }
-  }, { w: 128, h: 128, roughness: 0.65, bumpScale: 0.01 });
-  const leaf = new THREE.Mesh(new THREE.CylinderGeometry(radius * 0.82, radius * 0.82, 0.008, 18), leafMat);
-  leaf.scale.set(1.18, 1, 0.82);
-  leaf.position.y = 0.038;
+  }, { w: 256, h: 256, roughness: 0.22, bumpScale: 0.005 });
+
+  const platterBase = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 0.78, 0.028, 28), plateMat);
+  platterBase.scale.set(1.26, 1, 0.90);
+  platterBase.position.y = 0.014;
+  platterBase.castShadow = true; platterBase.receiveShadow = true;
+  grp.add(platterBase);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.96, 0.016, 10, 32), plateMat);
+  rim.rotation.x = Math.PI * 0.5;
+  rim.scale.set(1.26, 0.90, 1);
+  rim.position.y = 0.026;
+  grp.add(rim);
+
+  const leafMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#335922';
+    ctx.fillRect(0, 0, cw, ch);
+    for (let y = 0; y < ch; y += 8) {
+      ctx.fillStyle = y % 16 === 0 ? 'rgba(132,182,78,0.22)' : 'rgba(18,38,12,0.22)';
+      ctx.fillRect(0, y, cw, 3);
+    }
+    ctx.fillStyle = 'rgba(148,186,88,0.55)';
+    ctx.fillRect(0, ch * 0.47, cw, ch * 0.06);
+    const e = ctx.createRadialGradient(cw * 0.5, ch * 0.5, cw * 0.28, cw * 0.5, ch * 0.5, cw * 0.56);
+    e.addColorStop(0, 'rgba(0,0,0,0)');
+    e.addColorStop(1, 'rgba(54,32,14,0.48)');
+    ctx.fillStyle = e; ctx.fillRect(0, 0, cw, ch);
+  }, { w: 256, h: 256, roughness: 0.42, bumpScale: 0.018 });
+  const leaf = new THREE.Mesh(new THREE.PlaneGeometry(radius * 1.95, radius * 1.32, 8, 6), leafMat);
+  const lp = leaf.geometry.attributes.position;
+  for (let i = 0; i < lp.count; i++) {
+    const px = lp.getX(i) / radius;
+    const py = lp.getY(i) / radius;
+    lp.setZ(i, Math.sin(px * 4.5 + py * 2.2) * 0.008 + Math.max(0, px * px * 0.014));
+  }
+  leaf.geometry.computeVertexNormals();
+  leaf.rotation.x = -Math.PI * 0.5;
+  leaf.position.y = 0.033;
   leaf.receiveShadow = true;
   grp.add(leaf);
 
   const roastMat = makeCanvasPBR((ctx, cw, ch) => {
-    ctx.fillStyle = '#8b4214';
-    ctx.fillRect(0, 0, cw, ch);
-    for (let i = 0; i < 45; i++) {
-      ctx.fillStyle = i % 3 === 0 ? 'rgba(214,132,46,0.35)' : 'rgba(54,22,8,0.30)';
-      ctx.beginPath();
-      ctx.arc((i * 53) % cw, (i * 37) % ch, 8 + (i % 14), 0, Math.PI * 2);
-      ctx.fill();
+    const bg = ctx.createLinearGradient(0, 0, 0, ch);
+    bg.addColorStop(0, '#c26922');
+    bg.addColorStop(0.45, '#8f3b10');
+    bg.addColorStop(1, '#4d1b06');
+    ctx.fillStyle = bg; ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 140; i++) {
+      const r = 3 + (i % 13);
+      ctx.fillStyle = i % 4 === 0 ? 'rgba(232,158,64,0.34)' : (i % 3 === 0 ? 'rgba(42,14,4,0.42)' : 'rgba(166,78,22,0.28)');
+      ctx.beginPath(); ctx.arc((i * 53) % cw, (i * 37) % ch, r, 0, Math.PI * 2); ctx.fill();
     }
-  }, { w: 256, h: 256, roughness: 0.48, bumpScale: 0.02 });
+  }, { w: 256, h: 256, roughness: 0.30, metalness: 0.05, bumpScale: 0.032 });
 
   const meatMat = makeCanvasPBR((ctx, cw, ch) => {
-    ctx.fillStyle = '#e7d5b8';
+    ctx.fillStyle = '#e8d4b4';
     ctx.fillRect(0, 0, cw, ch);
-    for (let i = 0; i < 20; i++) {
-      ctx.fillStyle = 'rgba(170,130,90,0.25)';
-      ctx.fillRect(0, i * 6, cw, 2);
+    for (let i = 0; i < 60; i++) {
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(164,122,82,0.32)' : 'rgba(248,240,224,0.45)';
+      ctx.fillRect(0, (i * 5) % ch, cw, 2 + (i % 2));
     }
-  }, { w: 128, h: 128, roughness: 0.72, bumpScale: 0.012 });
+    ctx.strokeStyle = '#6c2a0a'; ctx.lineWidth = 10; ctx.strokeRect(2, 2, cw - 4, ch - 4);
+  }, { w: 128, h: 128, roughness: 0.68, bumpScale: 0.022 });
 
-  // Chicken body (half-sphere when halfMissing=true, exposing clean pale cut breast face!)
   const body = new THREE.Mesh(
-    new THREE.SphereGeometry(0.145, 16, 12, 0, halfMissing ? Math.PI : Math.PI * 2),
+    new THREE.SphereGeometry(0.148, 22, 16, 0, halfMissing ? Math.PI : Math.PI * 2),
     roastMat
   );
-  body.scale.set(1.22, 0.76, 0.92);
-  body.position.set(halfMissing ? -0.02 : 0, 0.095, 0);
+  body.scale.set(1.28, 0.78, 0.94);
+  body.position.set(halfMissing ? -0.025 : 0, 0.095, -0.01);
   body.rotation.y = Math.PI * 0.5;
-  body.castShadow = true;
+  body.castShadow = true; body.receiveShadow = true;
   grp.add(body);
 
+  const wing = new THREE.Mesh(new RoundedBoxGeometry(0.13, 0.048, 0.068, 2, 0.018), roastMat);
+  wing.position.set(-0.105, 0.105, -0.075);
+  wing.rotation.set(0.22, -0.35, -0.32);
+  wing.castShadow = true; grp.add(wing);
+
   if (halfMissing) {
-    const cutFace = new THREE.Mesh(new THREE.CircleGeometry(0.125, 14), meatMat);
-    cutFace.scale.set(1.18, 0.74, 1);
-    cutFace.position.set(0.025, 0.095, 0);
-    cutFace.rotation.y = Math.PI * 0.5;
-    grp.add(cutFace);
-    // Single bare bone stub on the empty half
+    const cutCore = new THREE.Mesh(new THREE.CylinderGeometry(0.118, 0.128, 0.024, 16), meatMat);
+    cutCore.scale.set(1.16, 1, 0.72);
+    cutCore.rotation.z = Math.PI * 0.5;
+    cutCore.position.set(-0.012, 0.095, -0.01);
+    grp.add(cutCore);
+    for (const [oy, oz, sx, sy] of [[0.118, -0.03, 0.05, 0.028], [0.072, 0.04, 0.06, 0.032], [0.092, -0.07, 0.04, 0.024]]) {
+      const shred = new THREE.Mesh(new RoundedBoxGeometry(0.035, sy, sx, 2, 0.008), meatMat);
+      shred.position.set(0.004, oy, oz); shred.rotation.set(oy * 3, oz * 4, 0.15);
+      grp.add(shred);
+    }
     const boneMat = makeCanvasPBR((ctx, cw, ch) => {
-      ctx.fillStyle = '#efe8da'; ctx.fillRect(0, 0, cw, ch);
-    }, { w: 64, h: 64, roughness: 0.55 });
-    const bone = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.012, 0.12, 8), boneMat);
-    bone.position.set(0.11, 0.056, 0.04);
-    bone.rotation.z = 1.45;
-    bone.rotation.y = 0.4;
-    grp.add(bone);
+      ctx.fillStyle = '#ede4d2'; ctx.fillRect(0, 0, cw, ch);
+      ctx.fillStyle = 'rgba(138,108,78,0.28)'; ctx.fillRect(0, ch * 0.4, cw, ch * 0.2);
+    }, { w: 64, h: 64, roughness: 0.48 });
+    for (let r = 0; r < 3; r++) {
+      const rib = new THREE.Mesh(new THREE.TorusGeometry(0.048, 0.005, 6, 12, Math.PI * 0.75), boneMat);
+      rib.position.set(0.042 + r * 0.022, 0.068, -0.035 + r * 0.028);
+      rib.rotation.set(0.45, Math.PI * 0.45, -0.35);
+      grp.add(rib);
+    }
+    const bareBone = new THREE.Mesh(new THREE.CylinderGeometry(0.010, 0.012, 0.13, 8), boneMat);
+    bareBone.position.set(0.135, 0.048, 0.055);
+    bareBone.rotation.set(0.05, 0.52, 1.50);
+    bareBone.castShadow = true; grp.add(bareBone);
+    for (const side of [-1, 1]) {
+      const knuckle = new THREE.Mesh(new THREE.SphereGeometry(0.014, 8, 8), boneMat);
+      knuckle.position.set(0.135 + side * 0.055, 0.049, 0.055 - side * 0.032);
+      grp.add(knuckle);
+    }
   }
-  // Remaining drumstick on intact side
-  const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.048, 0.15, 10), roastMat);
-  drum.position.set(-0.08, 0.082, 0.11);
-  drum.rotation.set(0.35, 0.25, 1.25);
-  drum.castShadow = true;
-  grp.add(drum);
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.050, 0.16, 12), roastMat);
+  drum.position.set(-0.088, 0.082, 0.105);
+  drum.rotation.set(0.32, 0.28, 1.24);
+  drum.castShadow = true; grp.add(drum);
+  const drumCap = new THREE.Mesh(new THREE.SphereGeometry(0.022, 8, 8), makeCanvasPBR((c, w2, h2) => {
+    c.fillStyle = '#efe6d5'; c.fillRect(0, 0, w2, h2);
+  }, { w: 32, h: 32, roughness: 0.5 }));
+  drumCap.position.set(-0.020, 0.068, 0.145);
+  grp.add(drumCap);
+
+  const saucer = new THREE.Mesh(new THREE.CylinderGeometry(0.068, 0.052, 0.022, 16), plateMat);
+  saucer.position.set(-radius * 1.15, 0.011, 0.14);
+  saucer.castShadow = true; saucer.receiveShadow = true; grp.add(saucer);
+  const sauce = new THREE.Mesh(
+    new THREE.CircleGeometry(0.056, 16),
+    makeCanvasPBR((ctx, cw, ch) => {
+      ctx.fillStyle = '#1f0e06'; ctx.fillRect(0, 0, cw, ch);
+      ctx.fillStyle = 'rgba(218,162,72,0.34)'; ctx.beginPath(); ctx.arc(cw * 0.42, ch * 0.40, 12, 0, Math.PI * 2); ctx.fill();
+    }, { w: 64, h: 64, roughness: 0.12 })
+  );
+  sauce.rotation.x = -Math.PI * 0.5;
+  sauce.position.set(-radius * 1.15, 0.023, 0.14);
+  grp.add(sauce);
 
   grp.userData.surfaceY = 0.04;
   return grp;
@@ -2698,11 +2823,11 @@ export function buildCurledPaperSheet({
     edge.addColorStop(1, 'rgba(92,62,28,0.34)');
     ctx.fillStyle = edge;
     ctx.fillRect(0, 0, cw, ch);
-    if (withBackBleed) {
-      // Subtle ghostly reverse bleed-through suggesting a dark charcoal sketch on the other side!
+  // Only show reverse hatch hint when subtle
+  if (withBackBleed) {
+      // Subtle ghostly reverse bleed-through suggesting a dark charcoal figure on the other side!
       ctx.fillStyle = 'rgba(38,30,24,0.12)';
-      ctx.beginPath(); ctx.ellipse(cw * 0.5, ch * 0.46, cw * 0.16, ch * 0.13, 0, 0, Math.PI * 2); ctx.fill();
-      ctx.fillRect(cw * 0.46, ch * 0.10, cw * 0.34, ch * 0.14);
+      ctx.beginPath(); ctx.ellipse(cw * 0.5, ch * 0.48, cw * 0.16, ch * 0.13, 0, 0, Math.PI * 2); ctx.fill();
     }
     ctx.strokeStyle = 'rgba(84,58,30,0.40)';
     ctx.lineWidth = 4;
@@ -2725,7 +2850,7 @@ export function buildCurledPaperSheet({
 }
 
 /**
- * Reusable Ceramic Plate with Bread Slices & Roast Chicken Piece (feeding/kitchen drama prop).
+ * Reusable Hero Ceramic Plate with Layered Diagonal Toasted Sandwich & Glazed Roast Chicken Piece.
  */
 export function buildSandwichPlate({
   radius = 0.19,
@@ -2735,25 +2860,50 @@ export function buildSandwichPlate({
   grp.name = 'sandwich_plate_25d';
   const plateMat = makeCanvasPBR((ctx, cw, ch) => {
     ctx.fillStyle = plateHex; ctx.fillRect(0, 0, cw, ch);
-    ctx.strokeStyle = '#475569'; ctx.lineWidth = 8;
+    ctx.strokeStyle = '#334e6b'; ctx.lineWidth = 8;
     ctx.beginPath(); ctx.arc(cw * 0.5, ch * 0.5, cw * 0.43, 0, Math.PI * 2); ctx.stroke();
-  }, { w: 128, h: 128, roughness: 0.28, bumpScale: 0.004 });
-  const plate = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 0.72, 0.026, 20), plateMat);
-  plate.position.y = 0.013; plate.castShadow = true; plate.receiveShadow = true; grp.add(plate);
+    ctx.strokeStyle = '#8b99ab'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.arc(cw * 0.5, ch * 0.5, cw * 0.36, 0, Math.PI * 2); ctx.stroke();
+  }, { w: 128, h: 128, roughness: 0.24, bumpScale: 0.004 });
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 0.72, 0.024, 24), plateMat);
+  plate.position.y = 0.012; plate.castShadow = true; plate.receiveShadow = true; grp.add(plate);
+  const rim = new THREE.Mesh(new THREE.TorusGeometry(radius * 0.96, 0.010, 8, 24), plateMat);
+  rim.rotation.x = Math.PI * 0.5; rim.position.y = 0.021; grp.add(rim);
 
-  const breadMat = makeCanvasPBR((ctx, cw, ch) => {
-    ctx.fillStyle = '#c8965a'; ctx.fillRect(0, 0, cw, ch);
-    ctx.fillStyle = '#f2e4c8'; ctx.fillRect(10, 10, cw - 20, ch - 20);
-  }, { w: 128, h: 128, roughness: 0.90, bumpScale: 0.012 });
-  const sand = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.042, 0.13, 2, 0.008), breadMat);
-  sand.position.set(-0.025, 0.045, 0.01); sand.rotation.y = 0.22; sand.castShadow = true; grp.add(sand);
+  const toastMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#a3682e'; ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = '#eed9ad'; ctx.fillRect(10, 10, cw - 20, ch - 20);
+    for (let i = 0; i < 80; i++) {
+      ctx.fillStyle = 'rgba(160,118,68,0.22)'; ctx.fillRect((i * 23) % cw, (i * 37) % ch, 4, 4);
+    }
+  }, { w: 128, h: 128, roughness: 0.90, bumpScale: 0.016 });
+  const fillingMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#6c3818'; ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(192,138,76,0.34)'; ctx.fillRect(8, 8, 48, 28);
+  }, { w: 64, h: 64, roughness: 0.65 });
+  const lettuceMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#4e7c30'; ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(162,202,94,0.32)'; ctx.fillRect(0, 12, cw, 16);
+  }, { w: 64, h: 64, roughness: 0.72 });
+
+  // Stacked layered sandwich halves (bread -> lettuce -> dark roast filling -> bread)
+  for (const [oy, rotY, ox] of [[0.032, 0.16, -0.032], [0.064, 0.42, -0.018]]) {
+    const b1 = new THREE.Mesh(new RoundedBoxGeometry(0.13, 0.014, 0.11, 2, 0.004), toastMat);
+    b1.position.set(ox, oy, 0.01); b1.rotation.y = rotY; b1.castShadow = true; grp.add(b1);
+    const letL = new THREE.Mesh(new THREE.BoxGeometry(0.134, 0.006, 0.114), lettuceMat);
+    letL.position.set(ox, oy + 0.009, 0.01); letL.rotation.y = rotY; grp.add(letL);
+    const fill = new THREE.Mesh(new THREE.BoxGeometry(0.122, 0.008, 0.102), fillingMat);
+    fill.position.set(ox, oy + 0.014, 0.01); fill.rotation.y = rotY; grp.add(fill);
+    const b2 = new THREE.Mesh(new RoundedBoxGeometry(0.13, 0.014, 0.11, 2, 0.004), toastMat);
+    b2.position.set(ox, oy + 0.022, 0.01); b2.rotation.y = rotY; b2.castShadow = true; grp.add(b2);
+  }
 
   const chickMat = makeCanvasPBR((ctx, cw, ch) => {
-    ctx.fillStyle = '#8b4214'; ctx.fillRect(0, 0, cw, ch);
-    ctx.fillStyle = 'rgba(220,140,56,0.38)'; ctx.fillRect(12, 12, 60, 40);
-  }, { w: 128, h: 128, roughness: 0.50, bumpScale: 0.015 });
-  const piece = new THREE.Mesh(new THREE.SphereGeometry(0.052, 10, 8), chickMat);
-  piece.scale.set(1.2, 0.72, 0.9); piece.position.set(0.068, 0.046, -0.02); piece.castShadow = true; grp.add(piece);
+    ctx.fillStyle = '#8b3a10'; ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(222,148,58,0.42)'; ctx.fillRect(10, 10, 62, 42);
+  }, { w: 128, h: 128, roughness: 0.34, bumpScale: 0.022 });
+  const piece = new THREE.Mesh(new THREE.SphereGeometry(0.056, 12, 10), chickMat);
+  piece.scale.set(1.22, 0.72, 0.90); piece.position.set(0.072, 0.044, -0.024); piece.castShadow = true; grp.add(piece);
 
   grp.userData.surfaceY = 0.03;
   return grp;
@@ -2777,9 +2927,11 @@ export function buildDarkDripDrop({ radius = 0.048, hex = 0x100c0a } = {}) {
 }
 
 /**
- * Reusable Animated Blooming Wet Dark Ceiling Stain Decal (`setSpread(0..1)`).
+ * Reusable Animated Blooming Wet Dark Ceiling Stain w/ Cracked Bulging Plaster,
+ * Optional Pushed-In Dark Monster Handprint Impression & Stretched Viscous Droplet!
+ * Exposes `userData.setSpread(u)`.
  */
-export function buildSpreadingCeilingStain({ w = 2.6, d = 2.6 } = {}) {
+export function buildSpreadingCeilingStain({ w = 2.8, d = 2.8, showHandprint = true } = {}) {
   const grp = new THREE.Group();
   grp.name = 'spreading_ceiling_stain_25d';
   const mat = makeCanvasPBR((ctx, cw, ch) => {
@@ -2799,38 +2951,104 @@ export function buildSpreadingCeilingStain({ w = 2.6, d = 2.6 } = {}) {
       for (let x = 0; x < cw; x++) {
         const ux = (x / cw) * 2 - 1;
         const uy = (y / ch) * 2 - 1;
-        const n = 0.55 * vnoise(ux * 3.5 + 3.1, uy * 3.5 + 1.9) + 0.30 * vnoise(ux * 8 + 7, uy * 8 + 2) + 0.15 * vnoise(ux * 16, uy * 16);
-        const dist = Math.hypot(ux * 1.05, uy * 1.0) - (n - 0.48) * 0.48;
-        if (dist < 0.72) {
-          const edge = Math.max(0, Math.min(1, (0.72 - dist) * 5.2));
-          const core = Math.exp(-dist * dist * 5.8);
-          const alpha = Math.min(0.96, edge * 0.68 + core * 0.42);
+        const n = 0.50 * vnoise(ux * 3.8 + 3.1, uy * 3.8 + 1.9) + 0.30 * vnoise(ux * 8.5 + 7, uy * 8.5 + 2) + 0.20 * vnoise(ux * 18, uy * 18);
+        const dist = Math.hypot(ux * 1.05, uy * 1.0) - (n - 0.46) * 0.56;
+        if (dist < 0.78) {
+          const edge = Math.max(0, Math.min(1, (0.78 - dist) * 5.8));
+          const tide = Math.exp(-Math.pow((dist - 0.66) / 0.048, 2)); // dark capillary ring!
+          const core = Math.exp(-dist * dist * 5.0);
+          const alpha = Math.min(0.97, edge * 0.72 + tide * 0.38 + core * 0.42);
           const i = (y * cw + x) * 4;
-          dd[i] = Math.round(16 + (1 - core) * 28);
-          dd[i + 1] = Math.round(10 + (1 - core) * 18);
-          dd[i + 2] = Math.round(7 + (1 - core) * 10);
-          dd[i + 3] = Math.round(alpha * 255);
+          dd[i] = Math.round(12 + (1 - core) * 34 - tide * 14);
+          dd[i + 1] = Math.round(8 + (1 - core) * 22 - tide * 10);
+          dd[i + 2] = Math.round(6 + (1 - core) * 14 - tide * 6);
+          dd[i + 3] = Math.round(Math.max(0, alpha) * 255);
         }
       }
     }
     ctx.putImageData(img, 0, 0);
-  }, { w: 256, h: 256, roughness: 0.32, transparent: true, opacity: 0.96, bumpScale: 0.025 });
+
+    // Jagged sagging drywall cracks radiating outward across the damp stain!
+    ctx.strokeStyle = 'rgba(8,6,6,0.92)';
+    ctx.lineCap = 'round';
+    const cracks = [
+      [[0.50, 0.50], [0.42, 0.38], [0.34, 0.28], [0.22, 0.16]],
+      [[0.50, 0.50], [0.60, 0.42], [0.72, 0.32], [0.84, 0.24]],
+      [[0.50, 0.50], [0.44, 0.64], [0.36, 0.78], [0.28, 0.88]],
+      [[0.50, 0.50], [0.62, 0.62], [0.76, 0.74]],
+    ];
+    for (const pts of cracks) {
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(pts[0][0] * cw, pts[0][1] * ch);
+      for (let p = 1; p < pts.length; p++) ctx.lineTo(pts[p][0] * cw, pts[p][1] * ch);
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(205,192,168,0.28)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(8,6,6,0.92)';
+    }
+
+    // Subtle terrifying dark 5-fingered handprint pressed DOWN into the wet ceiling from ABOVE!
+    if (showHandprint) {
+      ctx.save();
+      ctx.translate(cw * 0.50, ch * 0.50);
+      ctx.scale(0.68, 0.68);
+      ctx.rotate(-0.18);
+      // Hollow sunken palm
+      ctx.fillStyle = 'rgba(4,3,3,0.90)';
+      ctx.beginPath(); ctx.ellipse(0, 14, 34, 42, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = 'rgba(182,168,142,0.34)'; ctx.lineWidth = 4; ctx.stroke();
+      // 5 elongated splayed claw-finger indentations pushing into the plaster
+      const fp = [
+        [-42, -16, -66, -54, 14], [-22, -34, -36, -104, 15], [0, -40, -2, -122, 15],
+        [22, -32, 34, -102, 14], [38, -14, 60, -64, 12],
+      ];
+      for (const [bx, by, tx, ty, fw] of fp) {
+        ctx.fillStyle = 'rgba(3,2,2,0.94)';
+        ctx.beginPath();
+        ctx.moveTo(bx - fw * 0.5, by);
+        ctx.quadraticCurveTo((bx + tx) * 0.5 - fw * 0.35, (by + ty) * 0.5, tx, ty);
+        ctx.quadraticCurveTo((bx + tx) * 0.5 + fw * 0.35, (by + ty) * 0.5, bx + fw * 0.5, by);
+        ctx.closePath(); ctx.fill();
+        ctx.strokeStyle = 'rgba(176,162,138,0.28)'; ctx.lineWidth = 2; ctx.stroke();
+      }
+      ctx.restore();
+    }
+  }, { w: 512, h: 512, roughness: 0.28, transparent: true, opacity: 0.98, bumpScale: 0.036 });
   mat.depthWrite = false;
   const plane = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat);
   plane.rotation.x = Math.PI / 2;
   grp.add(plane);
 
-  const centerDrop = buildDarkDripDrop({ radius: 0.055 });
+  // Subtle dark wet dripping tendrils stretching downward off the sagging ceiling seam!
+  const tendrilMat = makeMetalMat(0x0c0908, 0.16);
+  const tendrils = [];
+  for (const [tx, tz, len] of [[0, 0, 0.24], [-0.26, 0.14, 0.14], [0.22, -0.16, 0.18]]) {
+    const td = new THREE.Mesh(new THREE.ConeGeometry(0.022, len, 10), tendrilMat);
+    td.rotation.x = Math.PI;
+    td.position.set(tx, -len * 0.5, tz);
+    grp.add(td);
+    tendrils.push({ mesh: td, len });
+  }
+
+  const centerDrop = buildDarkDripDrop({ radius: 0.056 });
   centerDrop.position.set(0, -0.06, 0);
   grp.add(centerDrop);
 
   grp.userData.setSpread = (u) => {
-    const c = Math.max(0.15, Math.min(1.45, u));
+    const c = Math.max(0.18, Math.min(1.45, u));
     plane.scale.set(c, c, 1);
-    const dropScale = Math.max(0.1, Math.min(1.4, (u - 0.35) * 1.8));
-    centerDrop.visible = u > 0.38;
-    centerDrop.scale.set(0.88 * dropScale, 1.45 * dropScale, 0.88 * dropScale);
-    centerDrop.position.y = -0.04 - Math.max(0, u - 0.55) * 0.09;
+    for (const td of tendrils) {
+      const s = Math.max(0.05, Math.min(1.35, (u - 0.32) * 1.65));
+      td.mesh.visible = u > 0.35;
+      td.mesh.scale.set(0.85, s, 0.85);
+      td.mesh.position.y = -td.len * 0.5 * s;
+    }
+    const dropScale = Math.max(0.1, Math.min(1.45, (u - 0.38) * 1.9));
+    centerDrop.visible = u > 0.42;
+    centerDrop.scale.set(0.88 * dropScale, 1.65 * dropScale, 0.88 * dropScale);
+    centerDrop.position.y = -0.08 - Math.max(0, u - 0.55) * 0.18;
   };
   grp.userData.setSpread(0.35);
   return grp;

@@ -26,6 +26,8 @@ import {
   makeSmoothMattePlasterMat,
 } from '../core/lighting_engine_25d.js';
 import {
+  buildAnimatedSootRevealSheet,
+  buildCeilingMonsterHandProp,
   buildOverheadSketchSheet,
   buildTopDownSleepingBedOverlay,
 } from '../core/illustration_renderer_25d.js';
@@ -247,12 +249,23 @@ export function buildPresentHallwayTableSet(guard) {
   secretBackSheet.visible = false;
   g.add(secretBackSheet);
 
-  // HERO FINALE: Fresh Wet Black-Brown Ceiling Stain Blooming Directly Overhead Above Dining Table!
-  // Positioned at z=-1.55 so it sits cleanly past the hanging dining bulb (-0.20) in S44-S47 upward macros!
-  const diningCeilingStain = buildSpreadingCeilingStain({ w: 2.8, d: 2.8 });
+  // HERO FINALE: Fresh Wet Black-Brown Ceiling Stain w/ Pushed-In Handprint + Cracked Plaster + Dripping Tendrils!
+  // Positioned at z=-1.55 so it sits cleanly past the hanging dining bulb (-0.20) in S44-S47!
+  const diningCeilingStain = buildSpreadingCeilingStain({ w: 2.9, d: 2.9, showHandprint: true });
   diningCeilingStain.position.set(0.0, CEIL_Y - 0.02, -1.55);
   diningCeilingStain.visible = false;
   g.add(diningCeilingStain);
+
+  // Dedicated dramatic moody up-light so the cracked plaster, dark handprint & glossy tendrils pop razor-sharp!
+  const ceilingHorrorKey = new THREE.PointLight(0xe8d4ae, 0, 7.5, 1.3);
+  ceilingHorrorKey.position.set(-0.65, CEIL_Y - 1.15, -0.85);
+  g.add(ceilingHorrorKey);
+
+  // S47 FULL-ANIMATION CUT-OFF: Gaunt clawed monster hand + eerie pale peering eyes reaching down from ceiling tear!
+  const ceilingMonsterHand = buildCeilingMonsterHandProp({ w: 2.3, h: 3.1 });
+  ceilingMonsterHand.position.set(0.0, CEIL_Y + 0.9, -1.50);
+  ceilingMonsterHand.visible = false;
+  g.add(ceilingMonsterHand);
 
   const bulb = buildPracticalBulb([-0.05, 3.06, -0.20], { radius: 0.105, color: 0xffcd84, intensity: 5.0, distance: 11.5, cordHeight: 0.82 });
   g.add(bulb);
@@ -267,6 +280,8 @@ export function buildPresentHallwayTableSet(guard) {
   g.userData.topOpenSketch = topOpenSketch;
   g.userData.secretBackSheet = secretBackSheet;
   g.userData.diningCeilingStain = diningCeilingStain;
+  g.userData.ceilingHorrorKey = ceilingHorrorKey;
+  g.userData.ceilingMonsterHand = ceilingMonsterHand;
   g.userData.mourningPortrait = mourningPortrait;
   g.userData.updateAmbient = (t, rawU) => {
     bulb.userData.update(t);
@@ -325,18 +340,18 @@ export function buildMorningPhKitchenSet(guard) {
   g.add(biscuitTin);
 
   const chickenPlatter = buildRoastChickenPlatter({ radius: 0.30, halfMissing: true });
-  guard.placeOnTop(chickenPlatter, counter, { x: 0.82, z: -0.14, set: 'morning_ph_kitchen', name: 'kitchen_roast_chicken' });
+  guard.placeOnTop(chickenPlatter, counter, { x: 0.90, z: -0.14, set: 'morning_ph_kitchen', name: 'kitchen_roast_chicken' });
   chickenPlatter.rotation.y = -0.12;
   g.add(chickenPlatter);
 
   // Nighttime feeding flashback plate (bread + chicken slice prepared by exhausted Tatay!)
   const feedPlate = buildSandwichPlate({ radius: 0.20 });
-  guard.placeOnTop(feedPlate, counter, { x: -0.58, z: -0.10, set: 'morning_ph_kitchen', name: 'kitchen_feeding_plate' });
+  guard.placeOnTop(feedPlate, counter, { x: -0.60, z: -0.10, set: 'morning_ph_kitchen', name: 'kitchen_feeding_plate' });
   feedPlate.visible = false;
   g.add(feedPlate);
 
   const coffeeMug = buildSteamingMug({ bodyHex: '#ede7da', stripeHex: '#b45309', withSteam: true });
-  guard.placeOnTop(coffeeMug, counter, { x: 0.56, z: 0.08, set: 'morning_ph_kitchen', name: 'kitchen_tatay_mug' });
+  guard.placeOnTop(coffeeMug, counter, { x: 0.58, z: 0.16, set: 'morning_ph_kitchen', name: 'kitchen_tatay_mug' });
   g.add(coffeeMug);
 
   const pendant = buildPracticalBulb([0.05, 3.04, -0.35], { radius: 0.10, color: 0xffdf9e, intensity: 4.8, distance: 12.0, cordHeight: 0.72 });
@@ -533,12 +548,13 @@ export function buildFinaleSketchMacroSet(guard) {
     g.add(bs);
   }
 
-  // Clean terrifying awake-Tatay final sketch (open black hatch + unlatched bolt + 5 long reaching fingers!)
-  const finaleClean = buildOverheadSketchSheet({
-    w: 1.66, h: 2.20,
+  // Unified Animated Soot-Ink Self-Imprint Sheet:
+  // Clean canonical awake Part 1 Tatay + nightmare clawed monster hand -> smoothly expands an organic
+  // wet black soot-ink droplet bloom that slowly materializes Narrator & Ate Bea staring straight UP!
+  const tatayBaseOpts = {
     mode: 'tatay_awake_terrified_reach',
-    lodStage: 4, detailLevel: 1.0,
-    paperHex: '#d8be88',
+    lodStage: 4, detailLevel: 0.95,
+    paperHex: '#e1cda0',
     dateNote: 'Huling Pahina',
     ageBracket: 'elder_2005',
     hatchReachOverlay: true,
@@ -546,48 +562,15 @@ export function buildFinaleSketchMacroSet(guard) {
     subjects: [{
       opts: KISAME_CAST.tatay,
       awake: true,
-      state: { expr: 'shocked', sleeping: false, lookY: 0.90, lookX: 0.35, t: 0.2 },
-      cx: 0.44, cy: 0.46, scale: 0.56, tiltRad: -0.05, foreshortenY: 0.88,
+      state: { expr: 'shocked', sleeping: false, lookY: 0.90, lookX: 0.28, t: 0.2 },
+      cx: 0.44, cy: 0.47, scale: 0.58, tiltRad: -0.04, foreshortenY: 0.88,
     }],
     seed: 2005,
-  });
-  finaleClean.position.set(0, 2.12, -1.35);
-  g.add(finaleClean);
-
-  // Dripped version (thick glossy black-brown viscous splatter dead-center over sketched Tatay's face!)
-  const finaleDripped = buildOverheadSketchSheet({
-    w: 1.66, h: 2.20,
-    mode: 'tatay_awake_terrified_dripped',
-    lodStage: 4, detailLevel: 1.0,
-    paperHex: '#d8be88',
-    dateNote: 'Huling Pahina',
-    ageBracket: 'elder_2005',
-    hatchReachOverlay: true,
-    blackDripSpot: true,
-    subjects: [{
-      opts: KISAME_CAST.tatay,
-      awake: true,
-      state: { expr: 'shocked', sleeping: false, lookY: 0.90, lookX: 0.35, t: 0.2 },
-      cx: 0.44, cy: 0.46, scale: 0.56, tiltRad: -0.05, foreshortenY: 0.88,
-    }],
-    seed: 2005,
-  });
-  finaleDripped.position.set(0, 2.12, -1.345);
-  finaleDripped.visible = false;
-  g.add(finaleDripped);
-
-  const fallingDrop = buildDarkDripDrop({ radius: 0.058 });
-  fallingDrop.position.set(0, 3.6, -1.25);
-  fallingDrop.visible = false;
-  g.add(fallingDrop);
-
-  // SELF-IMPRINTING SOOT SKETCH: The wet black drop itself blooms into a fresh soot-ink imprint
-  // of Narrator & Ate Bea staring straight UP in terror from the dining table — exact same ceiling angle!
-  const finaleSootImprint = buildOverheadSketchSheet({
-    w: 1.66, h: 2.20,
+  };
+  const siblingsImprintOpts = {
     mode: 'present_siblings_soot_imprint',
-    lodStage: 4, detailLevel: 1.0,
-    paperHex: '#cbb382',
+    lodStage: 4, detailLevel: 0.95,
+    paperHex: '#d3be8e',
     dateNote: 'Ngayon',
     ageBracket: 'adult_2005',
     sceneSurround: 'dining_table',
@@ -609,10 +592,21 @@ export function buildFinaleSketchMacroSet(guard) {
       },
     ],
     seed: 2007,
+  };
+
+  const sootRevealSheet = buildAnimatedSootRevealSheet({
+    w: 1.66, h: 2.20,
+    baseOpts: tatayBaseOpts,
+    imprintOpts: siblingsImprintOpts,
+    impactNorm: [0.48, 0.45],
   });
-  finaleSootImprint.position.set(0, 2.12, -1.34);
-  finaleSootImprint.visible = false;
-  g.add(finaleSootImprint);
+  sootRevealSheet.position.set(0, 2.12, -1.35);
+  g.add(sootRevealSheet);
+
+  const fallingDrop = buildDarkDripDrop({ radius: 0.062 });
+  fallingDrop.position.set(0, 3.6, -1.25);
+  fallingDrop.visible = false;
+  g.add(fallingDrop);
 
   const lamp = buildPracticalBulb([-0.25, 3.65, 0.25], { radius: 0.08, color: 0xffd898, intensity: 5.0, distance: 9.0, cordHeight: 0.75 });
   g.add(lamp);
@@ -624,9 +618,7 @@ export function buildFinaleSketchMacroSet(guard) {
   g.add(motes);
 
   setup25DSet(g, { isInterior: true });
-  g.userData.finaleClean = finaleClean;
-  g.userData.finaleDripped = finaleDripped;
-  g.userData.finaleSootImprint = finaleSootImprint;
+  g.userData.sootRevealSheet = sootRevealSheet;
   g.userData.fallingDrop = fallingDrop;
   g.userData.updateAmbient = (t, rawU) => {
     lamp.userData.update(t);

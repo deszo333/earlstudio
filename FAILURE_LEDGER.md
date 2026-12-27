@@ -12,8 +12,8 @@
 
 | Metric | Count | Notes |
 | :--- | :---: | :--- |
-| **Total Recorded Failures** | **`25`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) + `F-011`–`F-012` (EP02 Pt 3) + `F-013`–`F-023` (EP03 Pt 1 Forensic Audit) + `F-024` (EP03 Pt 2 Role 2 Visual QA) + `F-025` (EP03 Pt 2 Finale Pre-Push Visual QA) |
-| **2.5D Failures** | **`23`** | `F-001`, `F-002`, `F-003`, `F-006`–`F-025` |
+| **Total Recorded Failures** | **`26`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) + `F-011`–`F-012` (EP02 Pt 3) + `F-013`–`F-023` (EP03 Pt 1 Forensic Audit) + `F-024` (EP03 Pt 2 Role 2 Visual QA) + `F-025` (EP03 Pt 2 Finale Pre-Push Visual QA) + `F-026` (EP03 Pt 2 Finale Horror Craft, POV Logic & Zero-Neglect User Review — D-Grade Rejection) |
+| **2.5D Failures** | **`24`** | `F-001`, `F-002`, `F-003`, `F-006`–`F-026` |
 | **Pipeline / Shared Failures** | **`2`** | `F-004`, `F-005` |
 | **3D Failures (Pre-Ledger Archive)** | *see `DECISIONS.md`* | Earlier 3D `C+` lessons distilled in `design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` |
 | **Target For Next Part (Submission #1)** | **`0`** | **Every defect or polish pass = `+1` failure logged here** |
@@ -264,6 +264,14 @@ Before writing **any** scene code, set file, prop texture, or `episode.json` for
 - **Why It Was Overlooked:** `buildOverheadSketchSheet()` assumed a bedroom quilt layout without a `dining_table` surround option, hardcoded a fixed `210px` date box next to `hx = 0.44`, and `setPose()` triggered its deterministic `elapsed ~ 2.35s` natural blink without excluding `shocked`/`scared` expressions.
 - **Permanent Prevention:** Added `sceneSurround: 'dining_table'`, `hidePillows`, `hideQuilt`/`quiltTopNorm`, dynamic `measureText()` date box width, and shifted `hatchReachOverlay` (`hx = 0.55 * cw`) in `illustration_renderer_25d.js`; excluded `shocked`/`scared` from auto-blink in both `cutout_people_v2_ph.js` and `runtime_25d.js`; placed `diningCeilingStain` at `z=-1.55` past the hanging bulb (`z=-0.20`) with camera angles looking past the bulb.
 - **Rule Location:** `modes/2.5d/engine/web/core/{illustration_renderer_25d.js, cutout_people_v2_ph.js, runtime_25d.js}`; `ep03_kisame_pt2_sets.js`; `ep03_kisame_pt2_scene.js`; `ep03-ang-mantsa-sa-kisame/pt2/episode.json`.
+
+### `F-026` — EP03 Pt 2 Finale D-Grade Horror Craft, Stick/Claw-Machine Hand, Nonsensical Hatch-in-Bed POV, Off-Model Tatay, Snapped Ink Reveal, Excessive Shake, Repeated Ending Frames, Text End Card & Neglected Kitchen Props
+- **Date:** `2026-12-27` | **Mode:** `2.5D` | **Episode:** `ep03-ang-mantsa-sa-kisame` | **Part:** `Pt 2 (Complete Finale)` | **Status:** `Fixed & Re-Verified`
+- **Exact Oversight:** Passing `qa_env_audit.py` (`47/47`) masked massive artistic/craft failures graded **`D`** by the user: (1) monster hand was 5 black strokes, then a claw-machine fan instead of a pale anatomical human-like hand; (2) sketch put a nonsensical floating hatch box inside the bed/table drawing instead of first-person ceiling POV reaching in from the frame edge; (3) Tatay drifted off-model from posted Part 1 (`#b47850` + heavy bruised `tiredEyes`) and used `worried`/`sad` early instead of unsettling `suspicious` tension before the `S36` reversal; (4) `S42` soot self-imprint snapped `visible = true` with zero creeping droplet animation and violent nonstop `21–24 rad/s` shaking; (5) `S44–S47` repeated the same blurry floating black dot and ended on a `WAKAS` text card instead of escalating horror animation hard-cutting to pitch black; (6) kitchen props (`litsong manok`, bread bag, `biskwit` tin, sandwich plate) were neglected primitive blobs/boxes.
+- **Evidence:** `horror_audit_before.jpg` (`S08`, `S09`, `S11`, `S13`, `S26`, `S31`, `S42b–d`, `S44–S47`) vs `horror_audit_after_v4.jpg`.
+- **Why It Was Overlooked:** Treated automated spatial QA and overlap fixes as sufficient instead of grading every frame (including kitchen food props, horror anatomy, POV logic, motion pacing, and ending craft) with brutal A24 horror-director eyes.
+- **Permanent Prevention:** Restored exact Part 1 Tatay palette & gentle `tiredEyes` crease; added reusable `expr: 'suspicious'` (`cutout_people_v2_ph.js`), first-person foreground pale anatomical human horror hand (`drawHumanHorrorFinger` + `drawHorrorHatchAndMonsterHand`), deterministic creeping fractal ink-bloom `buildAnimatedSootRevealSheet()` (zero double-text date swap), `buildCeilingMonsterHandProp()` lunge + first-class `cutToBlackAtU` in `runtime_25d.js` (zero text ending), calm A24 dread stillness with single damped impact recoil, hero-detail kitchen props in `props_25d_kit.js`, and 4 distinct escalating ending beats (`S44–S47`).
+- **Rule Location:** `modes/2.5d/engine/web/core/{illustration_renderer_25d.js, cutout_people_v2_ph.js, props_25d_kit.js, runtime_25d.js}`; `ep03_kisame_cast.js`; `ep03_kisame_pt2_sets.js`; `ep03_kisame_pt2_scene.js`; `ep03-ang-mantsa-sa-kisame/pt2/episode.json`.
 
 ---
 

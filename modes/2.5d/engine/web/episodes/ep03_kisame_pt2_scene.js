@@ -61,12 +61,8 @@ createEpisodeRuntime25D({
     'patay', 'mamatay', 'binuksan', 'itim', 'malapot', 'likido', 'mantsa',
     'mantsang', 'kumakalat', 'ngayon',
   ],
-  // Clean Finale ending card (NO "Abangan", zero internal codes!)
-  endCard: {
-    kicker: 'WAKAS',
-    quote: '“Hindi pala tulo ng bubong ‘yung mantsa. At nasa itaas na namin siya ngayon.”',
-    credit: 'Ang Mantsa sa Kisame · Earl Studio',
-  },
+  // FULL-ANIMATION HORROR CUT-OFF: NO text ending, NO WAKAS card, NO quote/credits!
+  endCard: null,
 
   buildSets: (guard) => ({
     child_bedroom_night: buildChildBedroomNightSet(guard),
@@ -108,41 +104,58 @@ createEpisodeRuntime25D({
       if (ud.diningCeilingStain) {
         ud.diningCeilingStain.visible = Boolean(sh.showCeilingStain);
         if (sh.showCeilingStain) {
-          const [sp0, sp1] = sh.stainSpread || [0.32, 1.18];
+          const [sp0, sp1] = sh.stainSpread || [0.45, 1.18];
           ud.diningCeilingStain.userData.setSpread(lerp(sp0, sp1, smooth(rawU)));
+        }
+      }
+      if (ud.ceilingHorrorKey) {
+        ud.ceilingHorrorKey.intensity = sh.ceilingHorrorLight ?? (sh.showCeilingStain ? 5.6 : 0);
+      }
+      if (ud.ceilingMonsterHand) {
+        const showHand = Boolean(sh.showMonsterLunge);
+        ud.ceilingMonsterHand.visible = showHand;
+        if (showHand) {
+          // Slender clawed hand stays anchored right inside the dark ceiling stain and stretches menacingly toward lens!
+          const lu = Math.pow(clamp01(rawU / 0.82), 1.15);
+          ud.ceilingMonsterHand.position.set(0.0, lerp(4.12, 3.68, lu), -1.48 + lu * 0.48);
+          const sc = lerp(0.76, 1.32, lu);
+          ud.ceilingMonsterHand.scale.set(sc, sc, sc);
         }
       }
     } else if (sh.set === 'finale_sketch_macro') {
       const hasDrip = Boolean(sh.dripped);
-      const dropHit = sh.dropImpactU ?? 0.34;
-      const imprintAt = sh.sootImprintU ?? 0.62;
+      const dropHit = sh.dropImpactU ?? 0.22;
       const impacted = hasDrip && rawU >= dropHit;
-      const showImprint = Boolean(sh.showSootImprint) || (hasDrip && rawU >= imprintAt);
-      if (ud.finaleClean) {
-        ud.finaleClean.visible = !impacted && !showImprint;
-        const amp = sh.trembleAmp ?? 0.005;
-        ud.finaleClean.position.x = Math.sin(t * 21) * amp;
-        ud.finaleClean.position.y = 2.12 + Math.cos(t * 17) * (amp * 0.7);
+
+      // Calm A24 dread stillness (barely perceptible breathing drift + ONE single damped impact recoil on droplet hit!)
+      let driftX = Math.sin(t * 1.15) * 0.0014;
+      let driftY = Math.cos(t * 0.92) * 0.0010;
+      if (impacted) {
+        const dtImp = Math.max(0, rawU - dropHit);
+        if (dtImp < 0.16) {
+          const impulse = Math.exp(-dtImp * 26) * 0.016;
+          driftY -= impulse;
+          driftX += Math.sin(dtImp * 90) * impulse * 0.4;
+        }
       }
-      if (ud.finaleDripped) {
-        ud.finaleDripped.visible = impacted && !showImprint;
-        const amp = impacted ? 0.010 : 0.004;
-        ud.finaleDripped.position.x = Math.sin(t * 24) * amp;
-        ud.finaleDripped.position.y = 2.12 + Math.cos(t * 19) * (amp * 0.7);
-      }
-      if (ud.finaleSootImprint) {
-        ud.finaleSootImprint.visible = showImprint;
-        const amp = 0.009;
-        ud.finaleSootImprint.position.x = Math.sin(t * 23) * amp;
-        ud.finaleSootImprint.position.y = 2.12 + Math.cos(t * 18) * (amp * 0.7);
+
+      if (ud.sootRevealSheet) {
+        ud.sootRevealSheet.position.x = driftX;
+        ud.sootRevealSheet.position.y = 2.12 + driftY;
+        if (hasDrip && impacted) {
+          // Smooth creeping fractal soot-ink bloom across the paper (u = 0 -> 1 over the remainder of the shot!)
+          const bloomU = clamp01((rawU - dropHit) / Math.max(0.08, 0.94 - dropHit));
+          ud.sootRevealSheet.userData.setReveal(bloomU);
+        } else {
+          ud.sootRevealSheet.userData.setReveal(0);
+        }
       }
       if (ud.fallingDrop) {
-        const showFalling = hasDrip && !impacted && !showImprint && sh.animateDrop;
+        const showFalling = hasDrip && !impacted && sh.animateDrop;
         ud.fallingDrop.visible = showFalling;
         if (showFalling) {
           const du = clamp01(rawU / Math.max(0.05, dropHit));
-          // Starts cleanly over the cream paper just below the upper hatch edge so the glossy drop pops mid-fall!
-          ud.fallingDrop.position.set(-0.04, lerp(2.96, 2.18, du * du), -1.22);
+          ud.fallingDrop.position.set(-0.04, lerp(3.04, 2.22, du * du), -1.22);
         }
       }
     }

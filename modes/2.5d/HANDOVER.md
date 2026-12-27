@@ -1,10 +1,10 @@
 # Earl Studio (2.5D Mode) — Live Agent Handover State
 
-> **Last Updated:** `2026-12-27` (**EP03 Part 2 COMPLETE FINALE (`DP25-016`, `F-025`)** — Upgraded Pt 2 to **126.511s / 47 shots / 6 sets** complete series finale (**Part 3 scrapped!**), clean **`WAKAS`** card (NO `"Abangan"`), **Option 2 Soot-Ink Self-Imprint** twist, **clean 2-bed A24 audio** (`somber_loss` → `horror_drone`, 2 ambiences, 18 foley), promoted `4` new props (`45` total) + `tiredEyes` + `dining_table` overhead sketch surround + `shocked`/`scared` auto-blink guard; **`qa_env_audit` PASS `47/47 (0 err, 0 warn)`** & visual sheets inspected clean)
-> **Current Gate:** **`EP03 PART 2 COMPLETE FINALE READY FOR COLAB 24FPS RENDER (production/manifest.json -> ep03-ang-mantsa-sa-kisame-pt2-finale-25d-v1)`**
+> **Last Updated:** `2026-12-27` (**EP03 Part 2 COMPLETE FINALE — Horror Craft Overhaul (`DP25-017`, `F-026`)** — Full rebuild after honest `D`-grade review: Part 1 canon Tatay + new `expr: 'suspicious'` (`S12–S34`), unmistakable ash-pale human-like horror hand in pure first-person ceiling POV (zero floating hatch box, zero claw-machine prongs), smooth deterministic creeping soot-ink droplet bloom (`buildAnimatedSootRevealSheet`), calm A24 dread stillness (no frantic jitter), hero-detail kitchen props (`litsong manok`, `TASTY` loaf bag, hollow `BISKWIT` tin, layered sandwich), 4 distinct escalating ending beats (`S44–S47`), and **full-animation hard cut to pitch black (`cutToBlackAtU`, ZERO text ending)**)
+> **Current Gate:** **`EP03 PART 2 COMPLETE FINALE READY FOR COLAB 24FPS RENDER (production/manifest.json -> ep03-ang-mantsa-sa-kisame-pt2-finale-25d-v2)`**
 > **Turn-1 Resource Map:** **[`modes/2.5d/RESOURCE_CATALOG.md`](./RESOURCE_CATALOG.md)** (`catalog.json` + `engine/query_catalog.py`)
 > **Locked Visual Stack:** **`H1_p1p4_bold`** (People + `drawLocked25DPortrait`) + **`E3_cinematic_mood_25d`** (Environment)
-> **Live Failure Ledger Count:** **`25`** (`FAILURE_LEDGER.md` — `F-001`–`F-025`)
+> **Live Failure Ledger Count:** **`26`** (`FAILURE_LEDGER.md` — `F-001`–`F-026`)
 
 ## Reusable 2.5D Engine v5 Core Modules & Self-Growing Library
 | Module / Tool | Purpose |

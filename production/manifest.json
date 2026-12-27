@@ -1,5 +1,5 @@
 {
-  "job_id": "ep03-ang-mantsa-sa-kisame-pt2-finale-25d-v1",
+  "job_id": "ep03-ang-mantsa-sa-kisame-pt2-finale-25d-v2",
   "branch": "production",
   "mode": "episode",
   "target": "modes/2.5d/stories/ep03-ang-mantsa-sa-kisame/pt2",
@@ -14,6 +14,6 @@
   "subtitle_style": "earl_bold_gold_pop",
   "output_drive_dir": "EarlStudio/outputs/ep03-ang-mantsa-sa-kisame-pt2-finale-25d",
   "push_back_to_github": true,
-  "release_tag": "run-ep03-ang-mantsa-sa-kisame-pt2-finale-25d-v1",
-  "notes": "2.5D Engine v5.1 EP03 Part 2 COMPLETE FINALE 'Mga Daga sa Kisame' (126.511s, 47 shots, 6 sets; Part 3 scrapped). Includes Option 2 soot-ink self-imprint twist, clean 2-bed A24 horror mix (somber_loss -> horror_drone, 2 ambiences, 18 realistic foley cues), all 7 polish notes, clean WAKAS end card (NO Abangan), and 4 promoted props (45 total). Verified: qa_env_audit PASS 47/47 (0 err, 0 warn), validate_library PASS (0 err, 0 warn), F-025 fixed & visually inspected clean."
+  "release_tag": "run-ep03-ang-mantsa-sa-kisame-pt2-finale-25d-v2",
+  "notes": "2.5D Engine v5.1 EP03 Part 2 COMPLETE FINALE v2 'Mga Daga sa Kisame' (126.511s, 47 shots, 6 sets; Part 3 scrapped). Horror craft overhaul (DP25-017, F-026): canonical Pt 1 Tatay palette + suspicious expression (S12-S34), pale anatomical human-like ceiling-POV hand reaching in from frame edge (zero floating hatch box), smooth creeping fractal soot-ink droplet bloom (buildAnimatedSootRevealSheet), calm A24 dread stillness, hero-quality kitchen props (litsong manok, TASTY bread bag, hollow BISKWIT tin, layered sandwich), 4 distinct escalating ending beats (S44-S47), and full-animation hard cut to pitch black (ZERO text ending)."
 }

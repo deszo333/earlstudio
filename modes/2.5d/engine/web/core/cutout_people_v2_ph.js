@@ -535,6 +535,14 @@ function drawPHMouth(ctx, cx, my, scale, expr, talk, strokeCol, lw, softLips = f
     ctx.lineWidth = lw;
     ctx.strokeStyle = strokeCol;
     ctx.stroke();
+  } else if (expr === 'suspicious') {
+    // Cold, unreadable, secretive sealed mouth (slightly tense flat downward pull — hiding a secret!)
+    ctx.beginPath();
+    ctx.moveTo(cx - 24 * scale, my + 8 * scale);
+    ctx.quadraticCurveTo(cx + 2 * scale, my + 5 * scale, cx + 24 * scale, my + 10 * scale);
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = strokeCol;
+    ctx.stroke();
   } else if (expr === 'worried') {
     if (softLips) {
       ctx.beginPath();
@@ -1701,15 +1709,18 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       ctx.fillRect(cx - headRX, headCY - headRY, 26, headRY * 2.1);
     }
   }
-  // Warm Filipino cheek glow (suppressed when tiredEyes=true so exhausted/dread characters read drawn!)
-  if (!o.tiredEyes) {
+  // Warm Filipino cheek glow (gently softened when tiredEyes=true — keeps face 100% canon across episodes!)
+  {
+    const blushMul = o.tiredEyes ? 0.50 : 1.0;
     for (const s of [-1, 1]) {
       ctx.beginPath();
       const blushR = (cfg.richTraits && o.ageGroup === 'child') ? 34 : 30;
       ctx.ellipse(cx + s * (headRX * 0.54), headCY + headRY * 0.30, blushR, 16, 0, 0, Math.PI * 2);
       ctx.fillStyle = (cfg.richTraits && o.ageGroup === 'child')
-        ? 'rgba(218, 92, 74, 0.38)'
-        : ((cfg.tag === 'P4' || cfg.tag.startsWith('H')) ? 'rgba(196, 86, 68, 0.30)' : 'rgba(214, 96, 82, 0.28)');
+        ? `rgba(218, 92, 74, ${(0.38 * blushMul).toFixed(2)})`
+        : ((cfg.tag === 'P4' || cfg.tag.startsWith('H'))
+          ? `rgba(196, 86, 68, ${(0.30 * blushMul).toFixed(2)})`
+          : `rgba(214, 96, 82, ${(0.28 * blushMul).toFixed(2)})`);
       ctx.fill();
     }
   }
@@ -1746,17 +1757,13 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   for (const s of [-1, 1]) {
     const isFarEye = (profileTurn > 0.25 && s === 1) || (profileTurn < -0.25 && s === -1);
     const ex = cx + faceParallaxX + s * eyeSep;
-    // Subtle dark under-eye hollows for exhausted/sleepless characters (opt-in via tiredEyes: true)
+    // Subtle natural weary under-eye crease (opt-in via tiredEyes: true — preserves canonical character likeness!)
     if (o.tiredEyes && expr !== 'sleep' && !state.sleeping) {
       ctx.save();
       ctx.beginPath();
-      ctx.ellipse(ex, eyeY + 34, 34, 15, 0, 0, Math.PI * 2);
-      ctx.fillStyle = 'rgba(42, 26, 22, 0.36)';
-      ctx.fill();
-      ctx.beginPath();
-      ctx.arc(ex, eyeY + 26, 28, Math.PI * 0.16, Math.PI * 0.84);
-      ctx.lineWidth = 4.2;
-      ctx.strokeStyle = 'rgba(38, 22, 18, 0.52)';
+      ctx.arc(ex, eyeY + 21, 24, Math.PI * 0.22, Math.PI * 0.78);
+      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = 'rgba(58, 32, 22, 0.26)';
       ctx.stroke();
       ctx.restore();
     }
@@ -1929,6 +1936,19 @@ export function paintPHCutout(ctx, styleId, opts, state) {
         ctx.closePath();
         ctx.fillStyle = o.skinHex;
         ctx.fill();
+      } else if (expr === 'suspicious') {
+        // Cold hooded secretive upper eyelid (unreadable, slightly sinister — audience wonders if he's evil!)
+        ctx.beginPath();
+        ctx.moveTo(ex - s * (erx + 8), eyeY - ery - 10);
+        ctx.lineTo(ex + s * (erx + 8), eyeY - ery - 10);
+        ctx.lineTo(ex + s * (erx + 8), eyeY - ery * 0.24);
+        ctx.lineTo(ex - s * (erx + 8), eyeY - ery * 0.06);
+        ctx.closePath();
+        ctx.fillStyle = o.skinHex;
+        ctx.fill();
+        // Subtle moody brow shadow across upper eye sclera
+        ctx.fillStyle = 'rgba(26, 16, 12, 0.22)';
+        ctx.fillRect(ex - erx - 4, eyeY - ery - 4, (erx + 4) * 2, ery * 1.15);
       } else if (expr === 'heartbroken' || expr === 'sad') {
         ctx.beginPath();
         ctx.moveTo(ex - s * (erx + 8), eyeY - ery - 10);
@@ -1952,6 +1972,9 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       if (expr === 'angry') {
         ctx.moveTo(ex - s * (erx + 2), eyeY - ery * 0.04);
         ctx.lineTo(ex + s * (erx + 4), eyeY - ery * 0.58);
+      } else if (expr === 'suspicious') {
+        ctx.moveTo(ex - s * (erx + 2), eyeY - ery * 0.08);
+        ctx.quadraticCurveTo(ex, eyeY - ery * 0.22, ex + s * (erx + 4), eyeY - ery * 0.30);
       } else if (expr === 'heartbroken' || expr === 'sad') {
         ctx.moveTo(ex - s * (erx + 2), eyeY - ery * 0.60);
         ctx.quadraticCurveTo(ex, eyeY - ery * 0.58, ex + s * (erx + 4), eyeY - ery * 0.10);
@@ -2009,6 +2032,9 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     if (expr === 'angry') {
       ctx.moveTo(ex - s * bw, by + 13);
       ctx.lineTo(ex + s * (bw + 4), by - 12);
+    } else if (expr === 'suspicious') {
+      ctx.moveTo(ex - s * bw, by + 11);
+      ctx.lineTo(ex + s * (bw + 4), by - 4);
     } else if (expr === 'sad' || expr === 'heartbroken') {
       ctx.moveTo(ex - s * bw, by - 12);
       ctx.lineTo(ex + s * (bw + 3), by + 12);
@@ -2054,7 +2080,7 @@ export function paintPHCutout(ctx, styleId, opts, state) {
 
   // Subtle nose-bridge furrow crease on angry/worried for P1xP4 expressiveness
   const fcx = cx + faceParallaxX;
-  if (cfg.eyeStyle === 'p1p4_expressive' && (expr === 'angry' || expr === 'worried')) {
+  if (cfg.eyeStyle === 'p1p4_expressive' && (expr === 'angry' || expr === 'suspicious' || expr === 'worried')) {
     ctx.beginPath();
     ctx.moveTo(fcx - 7, eyeY - 38);
     ctx.lineTo(fcx - 5, eyeY - 22);

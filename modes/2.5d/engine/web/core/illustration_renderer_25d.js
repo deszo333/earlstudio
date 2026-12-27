@@ -27,6 +27,203 @@ function seededRand(seed) {
 }
 
 /**
+ * Draw an unmistakable, realistic-stylized UNCANNY PALE HUMAN-LIKE MONSTER HAND
+ * (NOT a claw machine! True asymmetrical human anatomy: opposable thumb on side of palm,
+ * slanted knuckle arc, realistic Index/Middle/Ring/Pinky spacing & lengths, sickly ash-pale
+ * flesh tinted with bruised slate shadows, subtle tendons/veins, and dirty overgrown dark nails!).
+ */
+function drawHumanHorrorFinger(ctx, pts, widths, nailLen, nailAngle = 0) {
+  const [p0, p1, p2, p3] = pts;
+  const spline = [];
+  for (let s = 0; s <= 16; s++) {
+    const t = s / 16;
+    const it = 1 - t;
+    const x = it * it * it * p0[0] + 3 * it * it * t * p1[0] + 3 * it * t * t * p2[0] + t * t * t * p3[0];
+    const y = it * it * it * p0[1] + 3 * it * it * t * p1[1] + 3 * it * t * t * p2[1] + t * t * t * p3[1];
+    const w = widths[0] * (1 - t) + widths[1] * t;
+    const knuckle = (Math.exp(-Math.pow((t - 0.36) / 0.09, 2)) + Math.exp(-Math.pow((t - 0.72) / 0.08, 2))) * 2.2;
+    spline.push({ x, y, r: (w + knuckle) * 0.5 });
+  }
+  const L = []; const R = [];
+  for (let i = 0; i < spline.length; i++) {
+    const a = spline[Math.max(0, i - 1)];
+    const b = spline[Math.min(spline.length - 1, i + 1)];
+    const dx = b.x - a.x; const dy = b.y - a.y;
+    const mag = Math.hypot(dx, dy) || 1;
+    const nx = -dy / mag; const ny = dx / mag;
+    L.push([spline[i].x + nx * spline[i].r, spline[i].y + ny * spline[i].r]);
+    R.push([spline[i].x - nx * spline[i].r, spline[i].y - ny * spline[i].r]);
+  }
+  // Soft drop shadow behind finger
+  ctx.save();
+  ctx.translate(6, 9);
+  ctx.fillStyle = 'rgba(14,10,8,0.28)';
+  ctx.beginPath();
+  ctx.moveTo(L[0][0], L[0][1]);
+  for (let i = 1; i < L.length; i++) ctx.lineTo(L[i][0], L[i][1]);
+  ctx.arc(p3[0], p3[1], widths[1] * 0.5, 0, Math.PI * 2);
+  for (let i = R.length - 1; i >= 0; i--) ctx.lineTo(R[i][0], R[i][1]);
+  ctx.closePath(); ctx.fill();
+  ctx.restore();
+
+  // Sickly ash-pale human skin gradient (warm bone-grey highlight -> dusty slate shadow!)
+  const fg = ctx.createLinearGradient(L[0][0], L[0][1], R[8][0], R[8][1]);
+  fg.addColorStop(0, '#a3978a');
+  fg.addColorStop(0.35, '#867a6e');
+  fg.addColorStop(0.75, '#594f47');
+  fg.addColorStop(1, '#362e29');
+  ctx.fillStyle = fg;
+  ctx.beginPath();
+  ctx.moveTo(L[0][0], L[0][1]);
+  for (let i = 1; i < L.length; i++) ctx.lineTo(L[i][0], L[i][1]);
+  ctx.quadraticCurveTo(p3[0] + (L[L.length - 1][0] - p3[0]) * 0.4, p3[1] + nailLen * 0.55, R[R.length - 1][0], R[R.length - 1][1]);
+  for (let i = R.length - 1; i >= 0; i--) ctx.lineTo(R[i][0], R[i][1]);
+  ctx.closePath(); ctx.fill();
+
+  // Dirty black soot smudge staining lower fingertip!
+  const sootG = ctx.createRadialGradient(p3[0], p3[1] - 4, 2, p3[0], p3[1] - 2, widths[1] * 1.65);
+  sootG.addColorStop(0, 'rgba(18,14,12,0.72)');
+  sootG.addColorStop(1, 'rgba(18,14,12,0)');
+  ctx.fillStyle = sootG;
+  ctx.beginPath(); ctx.arc(p3[0], p3[1] - 2, widths[1] * 1.65, 0, Math.PI * 2); ctx.fill();
+
+  // Crisp subtle ink contour
+  ctx.strokeStyle = '#201916';
+  ctx.lineWidth = 2.6;
+  ctx.beginPath();
+  ctx.moveTo(L[0][0], L[0][1]);
+  for (let i = 1; i < L.length; i++) ctx.lineTo(L[i][0], L[i][1]);
+  for (let i = R.length - 1; i >= 0; i--) ctx.lineTo(R[i][0], R[i][1]);
+  ctx.stroke();
+
+  // Natural curved horizontal knuckle creases (2 per human finger!)
+  for (const idx of [5, 11]) {
+    const c = spline[idx];
+    ctx.strokeStyle = 'rgba(32,24,20,0.62)';
+    ctx.lineWidth = 1.9;
+    ctx.beginPath();
+    ctx.moveTo(c.x - c.r * 0.65, c.y);
+    ctx.quadraticCurveTo(c.x, c.y + 3.2, c.x + c.r * 0.65, c.y);
+    ctx.stroke();
+    ctx.strokeStyle = 'rgba(205,194,178,0.34)';
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(c.x - c.r * 0.45, c.y - 4);
+    ctx.lineTo(c.x + c.r * 0.45, c.y - 4);
+    ctx.stroke();
+  }
+
+  // Dirty dark-soot overgrown human almond fingernail (NOT a claw-machine spike!)
+  ctx.save();
+  ctx.translate(p3[0], p3[1]);
+  ctx.rotate(nailAngle);
+  ctx.fillStyle = '#1b1614';
+  ctx.beginPath();
+  ctx.ellipse(0, nailLen * 0.25, widths[1] * 0.34, nailLen * 0.58, 0, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(182,170,154,0.38)';
+  ctx.lineWidth = 1.2;
+  ctx.stroke();
+  ctx.restore();
+}
+
+export function drawHorrorHatchAndMonsterHand(ctx, cw, ch, { fullFrame = false } = {}) {
+  ctx.save();
+  if (!fullFrame) {
+    // True First-Person Ceiling POV: subtle dark framing edge across top border (NO floating hatch box!)
+    const topV = ctx.createLinearGradient(0, 0, 0, ch * 0.22);
+    topV.addColorStop(0, 'rgba(10,8,6,0.66)');
+    topV.addColorStop(0.45, 'rgba(16,12,9,0.22)');
+    topV.addColorStop(1, 'rgba(16,12,9,0)');
+    ctx.fillStyle = topV;
+    ctx.fillRect(0, 0, cw, ch * 0.22);
+  }
+
+  const sc = fullFrame ? 1.18 : 1.06;
+  const ox = fullFrame ? cw * 0.48 : cw * 0.74;
+  const oy = fullFrame ? ch * 0.28 : ch * 0.08;
+  ctx.save();
+  ctx.translate(ox, oy);
+  ctx.rotate(fullFrame ? 0.08 : 0.34); // Natural diagonal human reach!
+  ctx.scale(sc, sc);
+
+  // 1. Slender human wrist & forearm fading softly into upper darkness (with subtle ulna bone bump!)
+  const armG = ctx.createLinearGradient(-44, -155, 50, -10);
+  armG.addColorStop(0, '#443c35');
+  armG.addColorStop(0.42, '#8b7f72');
+  armG.addColorStop(0.82, '#5a5047');
+  armG.addColorStop(1, '#2d2622');
+  ctx.save();
+  ctx.beginPath();
+  ctx.moveTo(-36, -165);
+  ctx.bezierCurveTo(-40, -100, -44, -44, -50, 12);
+  ctx.lineTo(44, 10);
+  ctx.bezierCurveTo(38, -42, 34, -95, 28, -165);
+  ctx.closePath();
+  // Fade top edge cleanly out so forearm emerges organically from darkness/crack!
+  const maskG = ctx.createLinearGradient(0, -165, 0, 15);
+  maskG.addColorStop(0, 'rgba(12,10,8,0.0)');
+  maskG.addColorStop(0.32, 'rgba(138,126,114,0.92)');
+  maskG.addColorStop(0.75, '#7e7266');
+  maskG.addColorStop(1, '#584e45');
+  ctx.fillStyle = maskG;
+  ctx.fill();
+  ctx.strokeStyle = 'rgba(32,24,20,0.45)';
+  ctx.lineWidth = 2.4;
+  ctx.stroke();
+  ctx.restore();
+
+  // 2. Real asymmetrical trapezoidal human hand (back of hand with slanted knuckle line!)
+  if (!fullFrame) {
+    ctx.fillStyle = 'rgba(10,8,6,0.28)';
+    ctx.beginPath(); ctx.ellipse(10, 62, 74, 72, 0.14, 0, Math.PI * 2); ctx.fill();
+  }
+  const palmG = ctx.createLinearGradient(-64, 10, 68, 118);
+  palmG.addColorStop(0, '#afa396');
+  palmG.addColorStop(0.45, '#867a6d');
+  palmG.addColorStop(0.85, '#4f463e');
+  palmG.addColorStop(1, '#2b2420');
+  ctx.fillStyle = palmG;
+  ctx.beginPath();
+  ctx.moveTo(-48, 0);                            // wrist thumb-side
+  ctx.quadraticCurveTo(-78, 36, -76, 78);        // fleshy thenar base of thumb
+  ctx.quadraticCurveTo(-68, 118, -42, 126);      // index knuckle
+  ctx.quadraticCurveTo(-8, 134, 18, 130);        // middle knuckle (highest!)
+  ctx.quadraticCurveTo(46, 126, 62, 110);        // ring & pinky slanted down
+  ctx.quadraticCurveTo(72, 82, 60, 44);          // outer pinky edge of palm
+  ctx.quadraticCurveTo(52, 18, 42, 0);           // wrist pinky-side
+  ctx.closePath(); ctx.fill();
+  ctx.strokeStyle = '#201916'; ctx.lineWidth = 2.8; ctx.stroke();
+
+  // Subtle dorsal veins/tendons running from wrist to each knuckle!
+  ctx.strokeStyle = 'rgba(64,74,88,0.28)';
+  ctx.lineWidth = 3.2;
+  for (const [vx, kx] of [[-22, -38], [-4, -8], [14, 24], [30, 50]]) {
+    ctx.beginPath(); ctx.moveTo(vx, 12); ctx.quadraticCurveTo((vx + kx) * 0.5, 64, kx, 118); ctx.stroke();
+  }
+  // Subtle pale bony knuckles along slanted arc
+  for (const [kx, ky, kr] of [[-38, 122, 11], [-6, 128, 12], [24, 122, 11], [52, 108, 9]]) {
+    ctx.fillStyle = 'rgba(208,198,184,0.38)';
+    ctx.beginPath(); ctx.ellipse(kx, ky, kr, kr * 0.72, 0, 0, Math.PI * 2); ctx.fill();
+  }
+
+  // 3. REAL Opposable Human Thumb jutting cleanly off the SIDE of the palm!
+  drawHumanHorrorFinger(ctx, [[-68, 60], [-108, 86], [-126, 120], [-116, 162]], [32, 20], 19, 0.36);
+  // 4. Asymmetrical Human Fingers (packed closer with realistic lengths: Index < Middle > Ring > Pinky!)
+  drawHumanHorrorFinger(ctx, [[-42, 118], [-58, 178], [-64, 232], [-58, 282]], [26, 15], 20, 0.14);
+  drawHumanHorrorFinger(ctx, [[-10, 124], [-14, 198], [-8, 266], [-4, 326]], [27, 16], 22, 0.04);
+  drawHumanHorrorFinger(ctx, [[22, 118], [32, 186], [30, 244], [24, 294]], [24, 14], 19, -0.06);
+  drawHumanHorrorFinger(ctx, [[52, 102], [72, 154], [74, 198], [68, 236]], [20, 12], 16, -0.14);
+
+  // Subtle dark soot drip trailing off longest middle fingertip!
+  ctx.fillStyle = 'rgba(14,10,8,0.88)';
+  ctx.beginPath(); ctx.ellipse(-2, 344, 3.2, 7.2, 0, 0, Math.PI * 2); ctx.fill();
+
+  ctx.restore();
+  ctx.restore();
+}
+
+/**
  * Render a single locked H1_p1p4_bold sleeping subject onto an offscreen canvas with
  * overhead ceiling-POV foreshortening, then convert to authentic charcoal/graphite strokes
  * at the specified multi-stage LOD (`lodStage` 1..4) with a clean opaque paper-backed silhouette
@@ -89,12 +286,11 @@ function compositeOverheadGraphiteSubject(targetCtx, cw, ch, subj, {
   const pg = Math.round(pCol.g * 255);
   const pb = Math.round(pCol.b * 255);
 
-  // Stage 1: rough loose charcoal (lighter contrast, coarser grain)
-  // Stage 2: medium graphite (clearer contours)
-  // Stage 3-4: dense hyper-detailed charcoal & fine cross-hatching!
-  const contrast = lodStage === 1 ? 1.05 : (lodStage === 2 ? 1.38 : (lodStage === 3 ? 1.65 : 1.95));
-  const hatchPitch = lodStage === 1 ? 11 : (lodStage === 2 ? 8 : (lodStage === 3 ? 6 : 5));
-  const inkStrength = lodStage === 1 ? 0.68 : (lodStage === 2 ? 0.84 : (lodStage === 3 ? 0.94 : 1.0));
+  // Stage 1: rough loose charcoal | Stage 2: medium graphite | Stage 3-4: crisp high-contrast ink preserving Part 1 likeness!
+  const contrast = lodStage === 1 ? 1.05 : (lodStage === 2 ? 1.24 : (lodStage === 3 ? 1.34 : 1.42));
+  const hatchPitch = lodStage === 1 ? 11 : (lodStage === 2 ? 9 : (lodStage === 3 ? 8 : 7));
+  const inkStrength = lodStage === 1 ? 0.68 : (lodStage === 2 ? 0.80 : (lodStage === 3 ? 0.88 : 0.94));
+  const midLift = lodStage >= 4 ? 148 : 134;
 
   for (let y = 0; y < ch; y++) {
     for (let x = 0; x < cw; x++) {
@@ -105,22 +301,22 @@ function compositeOverheadGraphiteSubject(targetCtx, cw, ch, subj, {
         continue;
       }
       const luma = 0.299 * d[idx] + 0.587 * d[idx + 1] + 0.114 * d[idx + 2];
-      // Directional charcoal hatching grain (denser & sharper at higher LOD stages!)
-      const h1 = ((x + y) % hatchPitch) < 2;
-      const h2 = lodStage >= 3 && (((x - y + 2048) % (hatchPitch + 3)) < 2);
-      const roughJitter = lodStage === 1 ? ((((x * 37 + y * 17) % 19) - 9) * 2.2) : 0;
-      const hatch = (h1 ? -24 : 8) + (h2 ? -18 : 0) + roughJitter;
+      // Directional charcoal hatching grain (kept lighter on bright skin/sclera/barong so likeness stays crisp!)
+      const h1 = ((x + y) % hatchPitch) < 1;
+      const h2 = lodStage >= 3 && luma < 120 && (((x - y + 2048) % (hatchPitch + 4)) < 1);
+      const roughJitter = lodStage === 1 ? ((((x * 37 + y * 17) % 19) - 9) * 2.0) : 0;
+      const hatch = (h1 ? -14 : 6) + (h2 ? -10 : 0) + roughJitter;
 
-      let gVal = (luma - 128) * contrast + 122 + hatch;
-      gVal = Math.max(12, Math.min(238, gVal));
+      let gVal = (luma - 128) * contrast + midLift + hatch;
+      gVal = Math.max(10, Math.min(244, gVal));
 
-      // Blend strictly between opaque paper base (pr,pg,pb) and deep graphite ink (26,22,20)
-      // so the character silhouette is 100% OPAQUE over pillows (ZERO pillow line bleed-through!)
-      const darkness = Math.max(0, Math.min(1, (1 - gVal / 245) * inkStrength * (0.82 + detailLevel * 0.20)));
-      d[idx] = Math.round(pr * (1 - darkness) + 26 * darkness);
-      d[idx + 1] = Math.round(pg * (1 - darkness) + 22 * darkness);
-      d[idx + 2] = Math.round(pb * (1 - darkness) + 20 * darkness);
-      d[idx + 3] = Math.min(255, Math.round(a * 1.15)); // strictly opaque silhouette!
+      // Blend strictly between opaque paper base (pr,pg,pb) and deep graphite ink (22,18,16)
+      // so silhouette stays 100% opaque AND eyes/cream barong/skin keep crisp Part 1 readability!
+      const darkness = Math.max(0, Math.min(1, (1 - gVal / 245) * inkStrength * (0.80 + detailLevel * 0.20)));
+      d[idx] = Math.round(pr * (1 - darkness) + 22 * darkness);
+      d[idx + 1] = Math.round(pg * (1 - darkness) + 18 * darkness);
+      d[idx + 2] = Math.round(pb * (1 - darkness) + 16 * darkness);
+      d[idx + 3] = Math.min(255, Math.round(a * 1.15));
     }
   }
   kctx.putImageData(img, 0, 0);
@@ -405,59 +601,9 @@ export function buildOverheadSketchSheet({
       ctx.restore();
     }
 
-    // LAYER 50: Multi-Stage Progressive Charcoal Cross-Hatching & Sketch Construction Strokes
-    // Optional Finale Horror Overlay: Open Black Ceiling Hatch + Long Thin Reaching Fingers!
+    // LAYER 50: Nightmare-Grade Open Ceiling Hatch + Pale Pinprick Eyes + Anatomical Clawed Monster Hand!
     if (hatchReachOverlay) {
-      ctx.save();
-      // Pitch-black open ceiling hatch square cleanly in upper-right corner (zero overlap with top-left date stamp!)
-      const hx = Math.round(cw * 0.55);
-      const hy = Math.round(ch * 0.045);
-      const hw = Math.round(cw * 0.39);
-      const hh = Math.round(ch * 0.22);
-      ctx.fillStyle = '#090808';
-      ctx.fillRect(hx, hy, hw, hh);
-      ctx.strokeStyle = 'rgba(28,22,18,0.95)';
-      ctx.lineWidth = 8;
-      ctx.strokeRect(hx, hy, hw, hh);
-      // Small drawn unlatched iron slide bolt beside hatch rim
-      ctx.fillStyle = '#2d2926';
-      ctx.fillRect(hx - 40, hy + hh - 28, 44, 16);
-      ctx.fillStyle = '#141210';
-      ctx.fillRect(hx - 54, hy + hh - 23, 30, 8);
-
-      // 5 Long, gaunt, skeletal shadowed fingers creeping downward toward Tatay / siblings!
-      const palmX = hx + hw * 0.38;
-      const palmY = hy + hh * 0.56;
-      const fingerSpecs = [
-        [-58, 138, -16, 198, 15],
-        [-28, 178, -6, 245, 14],
-        [4, 198, 6, 272, 14],
-        [34, 174, 16, 238, 13],
-        [66, 126, 22, 178, 12],
-      ];
-      ctx.fillStyle = 'rgba(14,12,12,0.94)';
-      ctx.beginPath();
-      ctx.ellipse(palmX, palmY, 72, 56, 0.14, 0, Math.PI * 2);
-      ctx.fill();
-      for (const [fx, fy, cxOff, tipY, fWidth] of fingerSpecs) {
-        ctx.save();
-        ctx.lineCap = 'round';
-        ctx.strokeStyle = '#0d0b0b';
-        ctx.lineWidth = fWidth;
-        ctx.beginPath();
-        ctx.moveTo(palmX + fx * 0.58, palmY + 12);
-        ctx.quadraticCurveTo(palmX + fx * 1.15 + cxOff, palmY + fy * 0.68, palmX + fx * 0.72, palmY + tipY);
-        ctx.stroke();
-        // Knuckle shadow highlight
-        ctx.strokeStyle = 'rgba(84,74,66,0.42)';
-        ctx.lineWidth = 3;
-        ctx.beginPath();
-        ctx.moveTo(palmX + fx * 0.58 - 2, palmY + 26);
-        ctx.lineTo(palmX + fx * 0.85, palmY + fy * 0.55);
-        ctx.stroke();
-        ctx.restore();
-      }
-      ctx.restore();
+      drawHorrorHatchAndMonsterHand(ctx, cw, ch);
     }
 
     // Optional Thick Glossy Black-Brown Viscous Liquid Drip Bleeding Into Paper Fibers!
@@ -708,4 +854,242 @@ export function buildTopDownSleepingBedOverlay({
     zOrderLocked: true,
   };
   return mesh;
+}
+
+/**
+ * Animated Deterministic Soot-Ink Self-Imprint Sheet (100% pure function of `u` in [0..1]!).
+ * When a black droplet hits `baseCanvas` (awake canonical Tatay), `setReveal(u)` expands an
+ * organic multi-lobe fractal wet soot-ink puddle outward from the impact point with creeping
+ * capillary tendrils, smoothly bleeding & materializing `imprintCanvas` (siblings staring UP!)
+ * INSIDE the expanding dark liquid — zero snap cuts, zero frantic shaking!
+ */
+export function buildAnimatedSootRevealSheet({
+  w = 1.66,
+  h = 2.20,
+  baseOpts = {},
+  imprintOpts = {},
+  impactNorm = [0.50, 0.45],
+} = {}) {
+  const CW = 768;
+  const CH = 1024;
+
+  // Build base & imprint offscreen canvases once — suppress overlapping dateNote inside imprintCopy
+  // and paint it crisply only once ink passes over the corner so ZERO double-text overlap occurs!
+  const targetDateNote = imprintOpts.dateNote || '';
+  const baseGrp = buildOverheadSketchSheet({ w, h, ...baseOpts });
+  const imprintGrp = buildOverheadSketchSheet({ w, h, ...imprintOpts, dateNote: '' });
+  const baseImg = baseGrp.userData.sheet.material.map.image;
+  const imprintImg = imprintGrp.userData.sheet.material.map.image;
+
+  const baseCopy = document.createElement('canvas');
+  baseCopy.width = CW; baseCopy.height = CH;
+  baseCopy.getContext('2d').drawImage(baseImg, 0, 0, CW, CH);
+
+  const imprintCopy = document.createElement('canvas');
+  imprintCopy.width = CW; imprintCopy.height = CH;
+  imprintCopy.getContext('2d').drawImage(imprintImg, 0, 0, CW, CH);
+
+  // Live composite canvas + CanvasTexture
+  const liveCanvas = document.createElement('canvas');
+  liveCanvas.width = CW; liveCanvas.height = CH;
+  const lctx = liveCanvas.getContext('2d');
+  const liveTex = new THREE.CanvasTexture(liveCanvas);
+  liveTex.colorSpace = THREE.SRGBColorSpace;
+  liveTex.needsUpdate = true;
+
+  // Dedicated organic mask canvas for feathered multi-lobe fractal ink bloom
+  const maskCanvas = document.createElement('canvas');
+  maskCanvas.width = CW; maskCanvas.height = CH;
+  const mctx = maskCanvas.getContext('2d');
+
+  // Precompute deterministic angular tendril lobes so ink creeps organically like liquid on paper fibers!
+  const lobes = [];
+  for (let i = 0; i < 48; i++) {
+    const ang = (i / 48) * Math.PI * 2;
+    const wob = 0.80 + 0.24 * Math.sin(ang * 5 + 0.7) + 0.14 * Math.cos(ang * 11 - 0.4) + 0.08 * Math.sin(ang * 17 + 1.2);
+    lobes.push({ ang, wob });
+  }
+
+  let lastU = -1;
+  const cx = impactNorm[0] * CW;
+  const cy = impactNorm[1] * CH;
+  const maxR = Math.hypot(CW, CH) * 0.78;
+
+  const traceInkBlob = (ctx2, radius, extraScale = 1.0) => {
+    ctx2.beginPath();
+    for (let i = 0; i <= lobes.length; i++) {
+      const l = lobes[i % lobes.length];
+      const r = radius * l.wob * extraScale;
+      const x = cx + Math.cos(l.ang) * r;
+      const y = cy + Math.sin(l.ang) * r * 1.12;
+      if (i === 0) ctx2.moveTo(x, y); else ctx2.lineTo(x, y);
+    }
+    ctx2.closePath();
+  };
+
+  function setReveal(rawU = 0) {
+    const u = Math.max(0, Math.min(1, Number(rawU) || 0));
+    if (Math.abs(u - lastU) < 0.002) return;
+    lastU = u;
+
+    // 1. Always start from crisp canonical clean awake-Tatay base sketch
+    lctx.globalCompositeOperation = 'source-over';
+    lctx.globalAlpha = 1.0;
+    lctx.clearRect(0, 0, CW, CH);
+    lctx.drawImage(baseCopy, 0, 0);
+
+    if (u <= 0.001) {
+      liveTex.needsUpdate = true;
+      return;
+    }
+
+    // Smooth ease-out-in organic spreading curve
+    const spread = Math.pow(u, 0.78);
+    const inkR = 26 + spread * maxR;
+
+    // 2. Dark bleeding capillary wet rim halo expanding slightly ahead of the revealed drawing!
+    lctx.save();
+    traceInkBlob(lctx, inkR, 1.08);
+    const rimGrad = lctx.createRadialGradient(cx, cy, Math.max(4, inkR * 0.45), cx, cy, inkR * 1.12);
+    rimGrad.addColorStop(0, 'rgba(10,7,6,0.0)');
+    rimGrad.addColorStop(0.68, `rgba(18,12,9,${(0.58 * (1 - u * 0.35)).toFixed(2)})`);
+    rimGrad.addColorStop(0.88, `rgba(8,6,5,${(0.86 * (1 - u * 0.25)).toFixed(2)})`);
+    rimGrad.addColorStop(1, 'rgba(8,6,5,0)');
+    lctx.fillStyle = rimGrad;
+    lctx.fill();
+    lctx.restore();
+
+    // 3. Creeping thin ink vein tendrils shooting ahead of the wet puddle border
+    if (u < 0.96) {
+      lctx.save();
+      lctx.strokeStyle = `rgba(12,8,6,${(0.76 * (1 - u * 0.4)).toFixed(2)})`;
+      for (let tIdx = 0; tIdx < 10; tIdx++) {
+        const ang = (tIdx / 10) * Math.PI * 2 + 0.3;
+        const baseL = inkR * (0.86 + (tIdx % 3) * 0.08);
+        const tipL = baseL + 34 + (tIdx % 4) * 18 * (1 - u * 0.5);
+        lctx.lineWidth = 4 - (tIdx % 2) * 1.2;
+        lctx.beginPath();
+        lctx.moveTo(cx + Math.cos(ang) * baseL, cy + Math.sin(ang) * baseL * 1.12);
+        lctx.quadraticCurveTo(
+          cx + Math.cos(ang + 0.06) * (baseL + tipL) * 0.5,
+          cy + Math.sin(ang - 0.05) * (baseL + tipL) * 0.56,
+          cx + Math.cos(ang - 0.04) * tipL,
+          cy + Math.sin(ang + 0.04) * tipL * 1.12
+        );
+        lctx.stroke();
+      }
+      lctx.restore();
+    }
+
+    // 4. Mask `imprintCopy` strictly inside the expanding fractal puddle & bleed it smoothly over Tatay!
+    mctx.globalCompositeOperation = 'source-over';
+    mctx.clearRect(0, 0, CW, CH);
+    const revG = mctx.createRadialGradient(cx, cy, Math.max(4, inkR * 0.25), cx, cy, inkR * 1.02);
+    revG.addColorStop(0, 'rgba(255,255,255,1)');
+    revG.addColorStop(0.72, 'rgba(255,255,255,0.92)');
+    revG.addColorStop(0.92, 'rgba(255,255,255,0.35)');
+    revG.addColorStop(1, 'rgba(255,255,255,0)');
+    mctx.save();
+    traceInkBlob(mctx, inkR, 1.02);
+    mctx.fillStyle = revG;
+    mctx.fill();
+    mctx.restore();
+
+    mctx.globalCompositeOperation = 'source-in';
+    mctx.drawImage(imprintCopy, 0, 0);
+
+    lctx.save();
+    lctx.globalAlpha = Math.min(1, 0.35 + u * 0.72);
+    lctx.drawImage(maskCanvas, 0, 0);
+    lctx.restore();
+
+    // 5. Initial dark viscous impact core + subtle glossy wet crescent highlight that gradually soaks in!
+    const coreAlpha = Math.max(0.08, 0.94 * (1 - u * 0.85));
+    lctx.save();
+    lctx.fillStyle = `rgba(225,222,216,${(0.46 * (1 - u * 0.72)).toFixed(2)})`;
+    lctx.beginPath();
+    lctx.ellipse(cx - 14, cy - 16, 12, 6, -0.65, 0, Math.PI * 2);
+    lctx.fill();
+    lctx.restore();
+
+    // 6. Clean crisp date-label swap (fades in "Ngayon" cleanly ONLY after soot ink has washed over old corner — zero double-text!)
+    if (targetDateNote && u > 0.62) {
+      const da = Math.min(1, (u - 0.62) / 0.24);
+      lctx.save();
+      lctx.globalAlpha = da;
+      const dx = Math.round(CW * 0.095);
+      const dy = Math.round(CH * 0.19);
+      lctx.font = 'italic bold 28px Georgia, serif';
+      lctx.textAlign = 'left';
+      const boxW = Math.min(Math.round(CW * 0.39), Math.ceil(lctx.measureText(targetDateNote).width) + 28);
+      lctx.fillStyle = '#d3be8e';
+      lctx.fillRect(dx - 12, dy - 31, boxW + 84, 44);
+      lctx.fillStyle = 'rgba(232,216,176,0.92)';
+      lctx.fillRect(dx - 12, dy - 31, boxW, 42);
+      lctx.strokeStyle = 'rgba(42,32,22,0.48)';
+      lctx.lineWidth = 2;
+      lctx.strokeRect(dx - 12, dy - 31, boxW, 42);
+      lctx.fillStyle = 'rgba(24,18,14,0.96)';
+      lctx.fillText(targetDateNote, dx, dy);
+      lctx.restore();
+    }
+
+    liveTex.needsUpdate = true;
+  }
+
+  const baseMat = baseGrp.userData.sheet.material;
+  const mat = new THREE.MeshStandardMaterial({
+    map: liveTex,
+    bumpMap: baseMat.bumpMap,
+    bumpScale: baseMat.bumpScale ?? 0.016,
+    roughnessMap: baseMat.roughnessMap,
+    roughness: 0.92,
+    metalness: 0.02,
+    side: THREE.DoubleSide,
+  });
+  const grp = new THREE.Group();
+  grp.name = 'animated_soot_reveal_sheet_25d';
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  sheet.castShadow = true;
+  sheet.receiveShadow = true;
+  grp.add(sheet);
+
+  grp.userData.sheet = sheet;
+  grp.userData.setReveal = setReveal;
+  grp.userData.portraitProp = {
+    usesLockedCutout: true,
+    subjectCount: (imprintOpts.subjects || []).length,
+    mode: 'animated_soot_self_imprint',
+    perspective: 'TOP_DOWN_90',
+    lodStage: 4,
+    zOrderLocked: true,
+  };
+  setReveal(0);
+  return grp;
+}
+
+/**
+ * Reusable 3D Alpha-Cutout Hanging Ceiling Monster Hand + Peering Eyes Prop (for full-animation horror cut-offs!).
+ */
+export function buildCeilingMonsterHandProp({ w = 2.0, h = 2.7 } = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'ceiling_monster_hand_prop_25d';
+  const c = document.createElement('canvas');
+  c.width = 768; c.height = 1024;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, 768, 1024);
+  drawHorrorHatchAndMonsterHand(ctx, 768, 1024, { fullFrame: true });
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.needsUpdate = true;
+  const mat = new THREE.MeshBasicMaterial({
+    map: tex,
+    transparent: true,
+    side: THREE.DoubleSide,
+    depthWrite: false,
+  });
+  const mesh = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  mesh.position.set(0, -h * 0.42, 0);
+  grp.add(mesh);
+  return grp;
 }

@@ -32,12 +32,12 @@ export const KISAME_CAST = {
     height: 2.74,
   }),
 
-  // Tatay (warm-skinned but exhausted, burdened Filipino elder — dark under-eye hollows!)
+  // Tatay (100% canonical Part 1 palette + subtle weary eyelids — NEVER change his face vs posted Pt 1!)
   tatay: getCharacterPreset('tatay_barong', {
-    skinHex: '#b47850',
-    skinShade: '#875432',
+    skinHex: '#bc7c50',
+    skinShade: '#935a34',
     hairHex: '#4a4847',
-    topHex: '#dfd5c3',
+    topHex: '#e6dccb',
     pantsHex: '#3b4250',
     tiredEyes: true,
     height: 2.86,

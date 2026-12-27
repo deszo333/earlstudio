@@ -1,36 +1,29 @@
 {
   "episode_id": "ep03-ang-mantsa-sa-kisame-pt2-25d",
-  "part": "pt2_finale",
+  "part": "pt2_finale_v2",
   "series_status": "COMPLETE (Part 3 scrapped)",
   "date": "2026-12-27",
   "engine_version": "2.5d-v5.1",
   "duration_s": 126.511,
   "shot_count": 47,
-  "first_pass_verdict": "FAIL",
+  "prior_user_grade": "D (F-026 — honest rejection of horror craft, POV logic & neglected kitchen props)",
   "final_verdict": "PASS",
-  "final_grade": "A",
-  "creator_failures_logged": ["F-024", "F-025"],
-  "failure_ledger_total": 25,
+  "creator_failures_logged": ["F-024", "F-025", "F-026"],
+  "failure_ledger_total": 26,
   "automated_qa": {
     "qa_env_audit": "PASS (47/47 shots, 0 errors, 0 warnings)",
     "validate_library": "PASS (0 errors, 0 warnings)",
     "catalog_fresh": true,
     "audio_mix": "Clean 2-bed A24 horror mix (somber_loss -> horror_drone, 2 ambiences, 18 sparse realistic foley cues)",
-    "end_card": "WAKAS (clean finale, NO Abangan, zero internal codes)"
+    "end_card": "NONE — full-animation hard cut to pitch black (cutToBlackAtU: 0.84, ZERO text)"
   },
-  "polish_notes_verified": [
-    "Tatay tiredEyes exhausted/guarded across all flashback shots",
-    "Tatay stands 2 rungs down on actual ladder steps looking strictly UP (S18-S20)",
-    "Insulation roll attached cleanly to both bent arms/hands (S14-S15)",
-    "Thin curled yellowed paper sheet replaces thick wood slab (S23-S25)",
-    "Narrator & Ate Bea hands clearly separated at dining table (S03-S04)",
-    "Lowered kitchen counter h=0.78 keeps kid chin/mouth clear + matte sage-olive walls (S12-S13)",
-    "Safe-zone title badge PART 2 · FINALE · Mga Daga sa Kisame + clean WAKAS end card"
-  ],
-  "f025_visual_fixes_verified": [
-    "S42c finaleSootImprint: switched to dining_table surround with hideQuilt & hidePillows so both terrified siblings' full faces show clearly",
-    "S26/S31/S42a/S42b: shifted hatchReachOverlay right (hx=0.55*cw) and dynamically sized dateNote box with measureText()",
-    "S45/S46: moved diningCeilingStain to z=-1.55 past hanging bulb (z=-0.20) with unobstructed upward cameras",
-    "S23/S43: suppressed auto-blink during shocked/scared expressions in cutout_people_v2_ph.js and runtime_25d.js"
+  "f026_fixes_verified": [
+    "Canonical Part 1 Tatay palette restored + new expr: suspicious applied S12-S34 (sad strictly on S36)",
+    "Pale anatomical human-like horror hand (opposable side thumb, slanted knuckles, realistic finger ratios, veins, dark human nails) replacing stick/claw-machine shapes",
+    "Removed nonsensical floating hatch box inside bed/table sketches — pure first-person ceiling POV reaching in from frame edge",
+    "Animated deterministic fractal creeping soot-ink droplet bloom (buildAnimatedSootRevealSheet) w/ zero double-text date swap",
+    "Calm A24 dread stillness replacing frantic 21-24 rad/s nonstop shaking",
+    "Hero-detail kitchen props: glazed litsong manok (ribs/knuckles/banana leaf/sawsawan), rounded TASTY bread bag, hollow BISKWIT tin, layered sandwich",
+    "4 distinct escalating ending beats (S44 cracked plaster -> S45 siblings look up -> S46 pushed-in ceiling handprint -> S47 reaching hand lunge -> pitch-black cut-off)"
   ]
 }

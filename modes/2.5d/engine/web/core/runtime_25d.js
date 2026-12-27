@@ -369,7 +369,12 @@ export function createEpisodeRuntime25D(config = {}) {
     }
 
     if (finalCardEl) {
-      if (sh.finalCard && endCard) {
+      if (sh.cutToBlackAtU !== undefined && rawU >= sh.cutToBlackAtU) {
+        finalCardEl.innerHTML = '';
+        finalCardEl.style.background = '#000';
+        finalCardEl.style.opacity = '1';
+        lastEndCardAudit = { leakedTokens: [], hasText: false, cutToBlack: true };
+      } else if (sh.finalCard && endCard) {
         const cardOp = smooth(clamp01(rawU / 0.42));
         const ec = typeof endCard === 'function' ? endCard(frameCtx) : endCard;
         lastEndCardAudit = applyCleanEndCard(finalCardEl, { ...ec, opacity: cardOp });
@@ -380,7 +385,7 @@ export function createEpisodeRuntime25D(config = {}) {
 
     lastCaptionAudit = renderSafeCaptionChunk(capWrap, allWords, t, {
       dangerWords: dangerSet,
-      suppress: Boolean(sh.finalCard && endCard) || captionsHiddenOverride,
+      suppress: Boolean(sh.finalCard && endCard) || Boolean(sh.cutToBlackAtU !== undefined && rawU >= sh.cutToBlackAtU) || captionsHiddenOverride,
       maxWords: 2,
       maxChars: 14,
     });
