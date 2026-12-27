@@ -12,8 +12,8 @@
 
 | Metric | Count | Notes |
 | :--- | :---: | :--- |
-| **Total Recorded Failures** | **`11`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) + `F-011` (EP02 Pt 3) |
-| **2.5D Failures** | **`9`** | `F-001`, `F-002`, `F-003`, `F-006`, `F-007`, `F-008`, `F-009`, `F-010`, `F-011` |
+| **Total Recorded Failures** | **`12`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) + `F-011`–`F-012` (EP02 Pt 3) |
+| **2.5D Failures** | **`10`** | `F-001`, `F-002`, `F-003`, `F-006`, `F-007`, `F-008`, `F-009`, `F-010`, `F-011`, `F-012` |
 | **Pipeline / Shared Failures** | **`2`** | `F-004`, `F-005` |
 | **3D Failures (Pre-Ledger Archive)** | *see `DECISIONS.md`* | Earlier 3D `C+` lessons distilled in `design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` |
 | **Target For Next Part (Submission #1)** | **`0`** | **Every defect or polish pass = `+1` failure logged here** |
@@ -145,6 +145,21 @@ Before writing **any** scene code, set file, prop texture, or `episode.json` for
 - **Why It Was Overlooked:** Counted relative parent directories from `engine/web/` instead of `engine/web/episodes/` when importing `theme_loader.js`, placed `bedroom_chair` at `(-1.35, 0, -1.05)` without checking the `dad` clearance slab (`z=-0.22`), and didn't pre-project the `73%` subtitle safe band over the tilted letter plane before the first stills render.
 - **Permanent Prevention:** Always import Theme Packs from `modes/2.5d/engine/web/episodes/*.js` via `'../../../themes/_schema/theme_loader.js'`, run a quick z-clearance check (`|z_actor - z_prop| >= 0.45m` when x-extents overlap) before first build, and frame tilted hero text/letter props with their bottom line above `~68%` viewport Y.
 - **Rule Location:** `modes/2.5d/stories/ep02-mang-brian/pt3/qa_scorecard.json`.
+
+### `F-012` — Double Overlapping Window, Leaked Legs Below Sill, Face-Bisecting Mullion & Dead-End Dark Stairwell Wall (EP02 Pt 3 Colab Render)
+- **Date:** `2026-12-27` | **Mode:** `2.5D` | **Episode:** `ep02-mang-brian` | **Part:** `Pt 3` | **Colab Review**
+- **Exact Oversight:** Three structural visual defects slipped past Engine v4 `qa_env_audit.py` (`PASS 24/24`) and Role 2 QA into the Colab 24fps MP4 render:
+  1. **Double overlapping window (`S02`–`S05a`):** Floated a second `buildDetailedWindow()` (`girlWin` at `z=-2.02`) directly in front of the 1-story `ph_suburban_home` house's built-in shuttered window (`z=-6.2`), creating visible overlapping frames behind Mang Brian and the daughter.
+  2. **Leaked lower body & face-bisecting mullion (`S03`–`S05a`):** Full-body `girl` cutout stood behind `girlWin` with no sill `clippingPlane`, leaking her skirt/legs/tsinelas below the sill onto the porch railing, while `buildDetailedWindow`'s center vertical mullion split her nose.
+  3. **Dead-end dark stairwell wall (`S09`–`S10b`):** Bare `buildStairs()` climbed into an empty, under-lit near-black back wall (`midRight = 8.19` luma) with no upper landing, top doorway, dual handrails, or stairwell sconces; global `CRUSHED_BLACK_FRAME` missed it because bright ceiling & checkerboard floor inflated frame-wide `meanLuma` (`31.87`).
+- **Evidence:** `modes/2.5d/stories/ep02-mang-brian/pt3/bug_reports/{README.md, 01_sunny_yard_S03_S04_double_window_legs_mullion.jpg, 02_sunny_yard_S02_double_window_overlap.jpg, 03_hallway_stairs_S09_dead_end_dark_wall.jpg}`; `modes/2.5d/engine/web/episodes/ep02_mang_brian_pt3_sets.js:116-128,160-210`.
+- **Why It Was Overlooked:** Optimizing for `"ZERO trapped local builders"` encouraged kitbashing mismatched reusable pieces instead of upgrading the module or building bespoke geometry; `qa_env_audit.py` lacked window-overlap, sill-clip, and regional mid-wall luminance checks; Role 2 QA failed to treat visible overlap/leaked-limb/dead-end defects as hard `FAIL`s.
+- **Permanent Prevention (IMPLEMENTED in Engine v4.1 `fix/ep02-pt3-f012-engine-v41`):**
+  1. **Craft > Reuse Studio Law (`modes/2.5d/AGENT_RULES.md`):** Reusable modules are accelerators, NEVER handcuffs — never float or stack mismatched props to satisfy a reuse metric; either upgrade the reusable module properly OR build bespoke geometry!
+  2. **Upgraded Reusable Architecture (`theme_engine.js`, `props_25d_kit.js`, `88c2978`):** Added `stories: 1 | 2` & `withWindow: true | false` to `buildThemeHouseFacade()`; created `buildWindowActorFrame()` (flush opaque interior recess, ZERO center vertical mullion, hardware `THREE.Plane` `clipActorToWindow()`) and `buildStairwellModule()` (dual rails, stair runner, upper landing + balustrade, recessed 2nd-floor door, warm upper sconce).
+  3. **New Hard QA Gates (`spatial_guard_25d.js`, `env_25d_helpers.js`, `qa_env_audit.py`, `c38c2e7`):** Added `WINDOW_OVERLAP`, `WINDOW_ACTOR_LEAKED_LIMBS`, and 3×3 `REGIONAL_CRUSHED_BLACK` (`minMidLuma < 10.0` & `midBandMean < 20.0` on interior sets) — proven live against unfixed EP02 Pt 3 BEFORE applying the fix!
+  4. **Role 2 Strictness (`ORCHESTRATOR_QA_PROTOCOL.md`):** Any visible overlapping architecture, leaked limb, face-bisecting bar, or dead-end dark wall is an automatic `FAIL` (never `"minor_polish"`).
+- **Rule Location:** `modes/2.5d/AGENT_RULES.md` §0; `modes/2.5d/design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` §13; `modes/2.5d/design-system/ORCHESTRATOR_QA_PROTOCOL.md` #12.
 
 ---
 

@@ -103,3 +103,10 @@
   - Scaffold new themes (`_template/`) or gender-checked character presets with `python engine/scaffold_asset.py theme|character ...`.
   - After promoting any reusable asset, regenerate & validate via `python engine/generate_catalog.py && python engine/validate_library.py` (enforces non-empty `USAGE.md`, ES import/export resolution, `PH_HAIR_CATALOG` gender match, `characters.json`↔`character_presets.js` sync, verified CC0 audio paths, and `CATALOG_STALE` freshness!).
 - **Auto-Escalation Law (`modes/2.5d/STUDIO_METRICS.json`):** Any failure category occurring `>= 2` times across episodes MUST be promoted into a hard automated gate in `qa_env_audit.py` or `validate_library.py`.
+
+## 13. 2.5D Engine v4.1 Window Framing, Stairwells, Regional Luma & Craft > Reuse (`F-012`, `DP25-012`)
+- **Craft > Reuse Law:** Never float or stack mismatched reusable props (like pasting a second `buildDetailedWindow()` in front of a 1-story house's built-in window!) just to avoid writing a custom/upgraded module. Use `buildThemeHouseFacade(..., { stories: 2 })` or `{ withWindow: false }` whenever swapping in a hero window!
+- **Actors Watching Inside Windows (`buildWindowActorFrame`):**
+  - Always use `buildWindowActorFrame()` (flush opaque interior room recess, wide unobstructed center opening with NO face-bisecting vertical center mullion) and call `win.userData.clipActorToWindow(actor)` every frame (with `renderer.localClippingEnabled = true`) so ZERO skirt/legs/shoes leak below the sill (`WINDOW_ACTOR_LEAKED_LIMBS` hard fail!).
+- **Complete Indoor Stairwells (`buildStairwellModule`):**
+  - Never place a bare `buildStairs()` climbing into an empty dark back wall! Use `buildStairwellModule()` (dual handrails, woven stair runner, elevated upper landing + balustrade, recessed 2nd-floor wooden doorway, and warm upper stairwell wall sconce) so interior mid-wall regions pass `REGIONAL_CRUSHED_BLACK` (`minMidLuma >= 10.0`).

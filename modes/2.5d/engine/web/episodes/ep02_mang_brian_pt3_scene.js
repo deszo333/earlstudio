@@ -290,6 +290,13 @@ window.setFrame = (t, skipRender = false) => {
     };
   }
 
+  // Seat & hardware-clip daughter cleanly inside the flush window recess on sunny_yard_flashback (F-012!)
+  if (sh.set === 'sunny_yard_flashback' && activeSet?.userData?.girlWin && actors.girl?.visible) {
+    const win = activeSet.userData.girlWin;
+    actors.girl.position.z = win.position.z + 0.036;
+    win.userData.clipActorToWindow(actors.girl);
+  }
+
   // Attach crinkled Mang Brian letter directly to Dad's right hand when held!
   if (activeSet?.userData?.heldLetter) {
     const letter = activeSet.userData.heldLetter;

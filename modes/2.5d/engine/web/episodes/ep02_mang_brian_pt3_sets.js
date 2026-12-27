@@ -34,9 +34,10 @@ import {
   buildFramedPortrait,
   buildReadableProp,
   buildShrub,
-  buildStairs,
+  buildStairwellModule,
   buildSwingDoor,
   buildTable,
+  buildWindowActorFrame,
   buildWroughtIronGate,
   makeYardPhotoBackdrop,
 } from '../core/props_25d_kit.js';
@@ -103,39 +104,64 @@ export function buildFrontGateLetterSet(guard) {
 }
 
 // ============================================================================
-// SET 2: sunny_yard_flashback (S02–S05a) — Boy playing vs sad girl at window!
+// SET 2: sunny_yard_flashback (S02–S05a) — Boy playing vs sad girl at window! (F-012 FIXED)
+// Single real window mounted flush on the stucco facade via buildWindowActorFrame():
+//   - ZERO double-window overlap (withWindow: false on base facade)
+//   - ZERO face-bisecting vertical center mullion
+//   - Opaque dark interior room recess + lower stucco apron + hardware sill clippingPlane!
 // ============================================================================
 export function buildSunnyYardFlashbackSet(guard) {
   const g = new THREE.Group();
   g.name = 'sunny_yard_flashback';
-  const theme = loadThemePack('ph_suburban_home', { wallHex: '#d9ceb8' });
+  const theme = loadThemePack('ph_suburban_home', { wallHex: '#d9ceb8', wainscotHex: '#a39886' });
   const sky = buildSkyBackdrop('golden_afternoon');
   g.add(sky);
 
-  g.add(theme.architecture.buildSuburbanYard({ set: 'sunny_yard_flashback' }));
+  g.add(theme.architecture.buildSuburbanYard({
+    set: 'sunny_yard_flashback',
+    walkwayX: -0.95,
+    walkwayZStart: -2.2,
+    walkwayZEnd: 0.55,
+  }));
   const house = theme.architecture.buildSuburbanHouse(guard, {
     set: 'sunny_yard_flashback',
     textures: theme.textures,
-    houseNumber: '24',
+    houseX: 0,
+    wallZ: -4.2,
+    porchDepth: 2.1,
     porchHeight: 0.22,
+    doorOffsetX: -0.95,
+    withWindow: false, // Hero buildWindowActorFrame mounts cleanly in this slot — ZERO double window!
+    houseNumber: '24',
+    plaqueOffsetX: 0.12,
+    railingGapX: [-1.75, -0.15],
   });
-  house.position.set(0, 0, -2.0);
   g.add(house);
 
-  // Subtle upper window frame framing the quiet daughter watching from inside!
-  const girlWin = buildDetailedWindow({ w: 1.72, h: 1.48, curtainBase: '#f4efe4', curtainStripe: '#c48f9c', glassAlpha: 0.22 });
-  girlWin.position.set(1.25, 2.62, -2.02);
+  // Hero Window Actor Frame mounted FLUSH on the house wall (z = -4.16, sillY = 1.38m)
+  const girlWin = buildWindowActorFrame({
+    w: 1.84,
+    h: 1.44,
+    frameHex: 0x4b3322,
+    curtainBase: '#f4efe4',
+    curtainStripe: '#c48f9c',
+    interiorHex: '#2f2534',
+    withShutters: true,
+    shutterHex: '#4f6258',
+  });
+  girlWin.position.set(1.65, 2.10, -4.18);
+  girlWin.name = 'daughter_hero_window';
   g.add(girlWin);
 
   const bushL = buildShrub({ scale: 1.05, flowerHex: '#f59e0b' });
   bushL.position.set(-2.55, 0, -1.65);
   g.add(bushL);
   const bushR = buildShrub({ scale: 0.95, flowerHex: '#e04f80' });
-  bushR.position.set(2.45, 0, -1.75);
+  bushR.position.set(2.55, 0, -1.65);
   g.add(bushR);
 
   const plant = theme.props.buildPottedPlant({ height: 0.78 });
-  plant.position.set(-1.95, 0, -2.85);
+  plant.position.set(-2.55, 0, -2.85);
   g.add(plant);
   guard.snapPropToSupport(plant, 'sunny_yard_flashback');
 
@@ -143,10 +169,11 @@ export function buildSunnyYardFlashbackSet(guard) {
   g.add(motes);
 
   setup25DSet(g, { isInterior: false });
+  g.userData.girlWin = girlWin;
   g.userData.updateAmbient = (t, rawU) => {
     sky.position.x = Math.sin(t * 0.06) * 0.25;
-    girlWin.userData.curtains[0].rotation.z = Math.sin(t * 1.1) * 0.025;
-    girlWin.userData.curtains[1].rotation.z = Math.sin(t * 1.2 + 0.8) * 0.025;
+    girlWin.userData.curtains[0].rotation.z = Math.sin(t * 1.1) * 0.022;
+    girlWin.userData.curtains[1].rotation.z = Math.sin(t * 1.2 + 0.8) * 0.022;
     bushL.rotation.z = Math.sin(t * 1.3) * 0.02;
     bushR.rotation.z = Math.sin(t * 1.15 + 1.0) * 0.02;
     motes.update(t, rawU);
@@ -155,7 +182,9 @@ export function buildSunnyYardFlashbackSet(guard) {
 }
 
 // ============================================================================
-// SET 3: hallway_stairs (S09–S10b) — Enclosed interior + newly promoted buildStairs!
+// SET 3: hallway_stairs (S09–S10b) — Full 2-Story Stairwell Module (F-012 FIXED!)
+// Features: dual-rail stairs w/ runner, upper landing + balustrade, ajar 2nd-floor bedroom door,
+// chair-rail molding, framed family portrait & warm upper stairwell sconce (zero dead-black wall!).
 // ============================================================================
 export function buildHallwayStairsSet(guard) {
   const g = new THREE.Group();
@@ -166,12 +195,18 @@ export function buildHallwayStairsSet(guard) {
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 10), makeTileFloorMat(0xc0b7a8, 0x857c70, 5, 5));
   floor.rotation.x = -Math.PI / 2; floor.receiveShadow = true; g.add(floor);
 
-  const wallMat = makePlasterMat(0xb2a490, 2, 2);
-  const wainMat = makeWainscotMat(0x4e3523, 3, 1);
+  const wallMat = makePlasterMat(0xbcae98, 2, 2);
+  const wainMat = makeWainscotMat(0x5a3e2a, 3, 1);
+  const trimWood = makeWoodMat(0x4b311e, 2, 1);
   const backW = new THREE.Mesh(new THREE.BoxGeometry(10, 5.2, 0.22), wallMat);
   backW.position.set(0, 2.6, -4.6); backW.receiveShadow = true; g.add(backW);
   const backBase = new THREE.Mesh(new THREE.BoxGeometry(10, 1.05, 0.26), wainMat);
   backBase.position.set(0, 0.525, -4.55); g.add(backBase);
+  // Chair-rail + upper crown molding to give rich architectural depth on the back stairwell wall
+  const chairRail = new THREE.Mesh(new THREE.BoxGeometry(10, 0.09, 0.08), trimWood);
+  chairRail.position.set(0, 1.08, -4.46); g.add(chairRail);
+  const crown = new THREE.Mesh(new THREE.BoxGeometry(10, 0.14, 0.12), trimWood);
+  crown.position.set(0, 5.08, -4.46); g.add(crown);
   guard.registerSolid(backW, 'hall_back_wall', { set: 'hallway_stairs', margin: 0.05 });
 
   for (const sx of [-4.6, 4.6]) {
@@ -182,28 +217,47 @@ export function buildHallwayStairsSet(guard) {
   const revW = new THREE.Mesh(new THREE.BoxGeometry(10, 5.2, 0.22), wallMat);
   revW.position.set(0, 2.6, 4.8); revW.name = 'hall_plus_z_wall'; g.add(revW);
 
-  // Newly promoted reusable wooden staircase!
-  const stairs = buildStairs({ steps: 8, width: 1.72, stepH: 0.24, stepD: 0.34, woodHex: 0x5c3c24, railSide: 'left' });
-  stairs.position.set(0.0, 0, -1.65);
-  g.add(stairs);
-  guard.registerWalkableSurface(stairs, 'stairs_run', { set: 'hallway_stairs', topY: 0.02 });
+  // Complete 2-Story Stairwell Module (dual rails, runner, upper landing, ajar top door, upper sconce!)
+  const stairwell = buildStairwellModule({
+    steps: 8,
+    width: 1.76,
+    stepH: 0.24,
+    stepD: 0.34,
+    landingDepth: 1.35,
+    woodHex: 0x5c3c24,
+    doorOpenAngle: 0.34,
+    withUpperSconce: true,
+    sconceIntensity: 6.2,
+    withRunner: true,
+    runnerHex: '#7c2d2d',
+  });
+  stairwell.position.set(0.0, 0, -0.78);
+  g.add(stairwell);
+  guard.registerWalkableSurface(stairwell.userData.stairs, 'stairs_run', { set: 'hallway_stairs', topY: 0.02 });
+  guard.registerDoor(stairwell.userData.topDoor, 'stairwell_upper_door', { set: 'hallway_stairs' });
 
   const hallPortrait = buildFramedPortrait({
-    w: 0.82, h: 0.62, titleText: 'Pamilya',
+    w: 0.84, h: 0.64, titleText: 'Pamilya',
     subjects: FAMILY_SUBJECTS,
     drawBackdrop: makeYardPhotoBackdrop,
   });
-  hallPortrait.position.set(-1.35, 2.75, -4.40);
+  // Mounted cleanly above the upper landing balustrade so portrait is 100% unobstructed!
+  hallPortrait.position.set(-1.55, 3.38, -4.42);
   g.add(hallPortrait);
 
-  const bulb = buildPracticalBulb([0, 4.25, -0.8], { radius: 0.11, color: 0xffc87d, intensity: 4.1, distance: 10.5, cordHeight: 0.95 });
+  // Front hallway pendant + subtle warm stairwell wall sconces framing landing & portrait!
+  const bulb = buildPracticalBulb([0, 4.25, -0.65], { radius: 0.11, color: 0xffc87d, intensity: 4.5, distance: 11.0, cordHeight: 0.95 });
   g.add(bulb);
+  const leftSconce = buildPracticalBulb([-1.55, 4.18, -4.18], { radius: 0.08, color: 0xffcf88, intensity: 4.6, distance: 9.8, cordHeight: 0 });
+  g.add(leftSconce);
   const motes = buildAmbientMotes(24, 0xffe4b8, { x: 6, y: 4.0, z: 5 });
   g.add(motes);
 
   setup25DSet(g, { isInterior: true });
   g.userData.updateAmbient = (t, rawU) => {
     bulb.userData.update(t);
+    leftSconce.userData.update(t);
+    stairwell.userData.update(t);
     motes.update(t, rawU);
   };
   return g;

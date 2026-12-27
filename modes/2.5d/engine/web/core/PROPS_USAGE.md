@@ -53,6 +53,10 @@ import {
 | `buildMovingBox(opts)` | `prop`, `solid` | `{ w=0.68, h=0.52, d=0.52, labelTop='FRAGILE' }` | Textured cardboard box with tape & `surfaceY` |
 | `buildMailbox(opts)` | `exterior`, `solid` | `{ postH=1.15, boxHex=0x3b4856 }` | Post-mounted suburban mailbox with flag |
 | `buildReadableProp(opts)` | `handheld`, `hero` | `{ kind='letter'\|'phone'\|'id_card'\|'note', title, body, accentHex }` | Crisp readable handheld prop for `attachToActorHand()` |
+| `buildBed(opts)` | `interior`, `furniture`, `solid` | `{ w=1.48, l=2.05, h=0.54, frameHex, blanketHex, pillowHex, unmade=false }` | Exposes `userData.surfaceY` |
+| `buildStairs(opts)` | `interior`, `architecture` | `{ steps=8, width=1.65, stepH=0.24, stepD=0.32, woodHex, railSide='left'\|'right'\|'both' }` | Exposes `userData.{topY, totalRun}` |
+| `buildWindowActorFrame(opts)` | `architecture`, `window`, `hero` | `{ w=1.84, h=1.46, frameHex, curtainBase, interiorHex, withShutters }` | Dedicated window for actors watching from inside: flush opaque room recess, NO face-bisecting center mullion, hardware `userData.clipActorToWindow(actor)` (`F-012`) |
+| `buildStairwellModule(opts)` | `interior`, `architecture`, `hero` | `{ steps=8, width=1.76, stepH=0.24, stepD=0.34, landingDepth=1.35, doorOpenAngle=0.28, withUpperSconce=true, withRunner=true }` | Complete 2-story stairwell w/ dual rails, runner, upper landing + balustrade, recessed top door & warm upper sconce (`F-012`) |
 
 ## Copy-Paste Example
 ```js

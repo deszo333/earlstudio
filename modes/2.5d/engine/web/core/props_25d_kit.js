@@ -891,53 +891,57 @@ export function buildWindowActorFrame({
   wg.name = 'window_actor_frame';
   const wood = makeWoodMat(frameHex, 1.5, 1.5);
 
-  // 1. Opaque Recessed Dark/Warm Interior Room Box (hides exterior facade cleanly!)
+  // 1. Opaque Recessed Dark/Warm Interior Room Backing (sits at z=+0.008 so it masks solid facade walls cleanly!)
   const roomMat = makeCanvasPBR((ctx, cw, ch) => {
     const g = ctx.createLinearGradient(0, 0, 0, ch);
     g.addColorStop(0, interiorHex);
-    g.addColorStop(1, '#120f17');
+    g.addColorStop(0.65, '#191420');
+    g.addColorStop(1, '#0e0c14');
     ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+    // Subtle warm indoor ambient bounce & bedroom shadow vignette
+    const vg = ctx.createRadialGradient(cw * 0.5, ch * 0.45, 16, cw * 0.5, ch * 0.5, cw * 0.65);
+    vg.addColorStop(0, 'rgba(255,220,175,0.12)');
+    vg.addColorStop(1, 'rgba(0,0,0,0.42)');
+    ctx.fillStyle = vg; ctx.fillRect(0, 0, cw, ch);
     for (let i = 0; i < 320; i++) {
       ctx.fillStyle = i % 2 === 0 ? 'rgba(255,235,205,0.05)' : 'rgba(0,0,0,0.12)';
       ctx.fillRect((i * 59) % cw, (i * 97) % ch, 8, 5);
     }
   }, { w: 256, h: 256, roughness: 0.95, bumpScale: 0.01 });
-  const backPlane = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.06, h + 0.06), roomMat);
-  backPlane.position.z = -recessDepth;
+  const backPlane = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.04, h + 0.04), roomMat);
+  backPlane.position.z = 0.008;
   backPlane.name = 'window_interior_recess';
   wg.add(backPlane);
 
-  // Side/top/bottom interior reveals framing the recess
-  const sideL = new THREE.Mesh(new THREE.BoxGeometry(0.06, h + 0.06, recessDepth), roomMat);
-  sideL.position.set(-w * 0.5 - 0.02, 0, -recessDepth * 0.5); wg.add(sideL);
-  const sideR = new THREE.Mesh(new THREE.BoxGeometry(0.06, h + 0.06, recessDepth), roomMat);
-  sideR.position.set(w * 0.5 + 0.02, 0, -recessDepth * 0.5); wg.add(sideR);
-  const topRev = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.06, recessDepth), roomMat);
-  topRev.position.set(0, h * 0.5 + 0.02, -recessDepth * 0.5); wg.add(topRev);
-  const botRev = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.06, recessDepth), roomMat);
-  botRev.position.set(0, -h * 0.5 - 0.02, -recessDepth * 0.5); wg.add(botRev);
+  // Subtle side/top/bottom shadow frame depth reveals between backPlane (+0.008) and outer casing (+0.085)
+  const revealD = 0.08;
+  const sideL = new THREE.Mesh(new THREE.BoxGeometry(0.05, h + 0.04, revealD), roomMat);
+  sideL.position.set(-w * 0.5 + 0.01, 0, 0.045); wg.add(sideL);
+  const sideR = new THREE.Mesh(new THREE.BoxGeometry(0.05, h + 0.04, revealD), roomMat);
+  sideR.position.set(w * 0.5 - 0.01, 0, 0.045); wg.add(sideR);
 
   // 2. Outer Wooden Casing + Deep Sill + Upper Transom Only (ZERO center bar over actor's face!)
-  const topBar = new THREE.Mesh(new THREE.BoxGeometry(w + 0.22, 0.11, 0.16), wood);
-  topBar.position.set(0, h * 0.5 + 0.05, 0.02); wg.add(topBar);
-  const sill = new THREE.Mesh(new THREE.BoxGeometry(w + 0.30, 0.12, 0.26), wood);
-  sill.position.set(0, -h * 0.5 - 0.05, 0.06); wg.add(sill);
-  const leftJamb = new THREE.Mesh(new THREE.BoxGeometry(0.11, h, 0.15), wood);
-  leftJamb.position.set(-w * 0.5 - 0.05, 0, 0.02); wg.add(leftJamb);
-  const rightJamb = new THREE.Mesh(new THREE.BoxGeometry(0.11, h, 0.15), wood);
-  rightJamb.position.set(w * 0.5 + 0.05, 0, 0.02); wg.add(rightJamb);
+  // Actor stands cleanly at local z = +0.036 (in front of dark interior backPlane, behind sill/casing/curtains!)
+  const topBar = new THREE.Mesh(new THREE.BoxGeometry(w + 0.22, 0.11, 0.12), wood);
+  topBar.position.set(0, h * 0.5 + 0.05, 0.075); wg.add(topBar);
+  const sill = new THREE.Mesh(new THREE.BoxGeometry(w + 0.30, 0.12, 0.20), wood);
+  sill.position.set(0, -h * 0.5 - 0.05, 0.105); wg.add(sill);
+  const leftJamb = new THREE.Mesh(new THREE.BoxGeometry(0.11, h, 0.12), wood);
+  leftJamb.position.set(-w * 0.5 - 0.05, 0, 0.075); wg.add(leftJamb);
+  const rightJamb = new THREE.Mesh(new THREE.BoxGeometry(0.11, h, 0.12), wood);
+  rightJamb.position.set(w * 0.5 + 0.05, 0, 0.075); wg.add(rightJamb);
 
   // High transom bar (well above actor's eyes!) — keeps classic PH window silhouette without splitting face
-  const transom = new THREE.Mesh(new THREE.BoxGeometry(w, 0.045, 0.06), wood);
-  transom.position.set(0, h * 0.34, 0.025); wg.add(transom);
+  const transom = new THREE.Mesh(new THREE.BoxGeometry(w, 0.045, 0.04), wood);
+  transom.position.set(0, h * 0.35, 0.078); wg.add(transom);
 
   // 3. Widely Parted Curtains (strictly clear of transom z + wide center opening >= 56% of w!)
   const cMat = makeCurtainMat(curtainBase, curtainStripe, lace);
-  const cW = w * 0.22;
+  const cW = w * 0.21;
   const cL = new THREE.Mesh(new THREE.PlaneGeometry(cW, h * 0.94), cMat);
-  cL.position.set(-w * 0.5 + cW * 0.5 + 0.02, -0.01, 0.072); wg.add(cL);
+  cL.position.set(-w * 0.5 + cW * 0.5 + 0.02, -0.01, 0.115); wg.add(cL);
   const cR = new THREE.Mesh(new THREE.PlaneGeometry(cW, h * 0.94), cMat);
-  cR.position.set(w * 0.5 - cW * 0.5 - 0.02, -0.01, 0.072); wg.add(cR);
+  cR.position.set(w * 0.5 - cW * 0.5 - 0.02, -0.01, 0.115); wg.add(cR);
 
   // Optional decorative exterior shutters flanking frame
   if (withShutters) {
@@ -949,7 +953,7 @@ export function buildWindowActorFrame({
     }, { w: 128, h: 256, roughness: 0.86, bumpScale: 0.024 });
     for (const sx of [-1, 1]) {
       const sh = new THREE.Mesh(new THREE.BoxGeometry(0.32, h + 0.06, 0.045), shMat);
-      sh.position.set(sx * (w * 0.5 + 0.26), 0, 0.03);
+      sh.position.set(sx * (w * 0.5 + 0.26), 0, 0.045);
       wg.add(sh);
     }
   }
@@ -963,8 +967,8 @@ export function buildWindowActorFrame({
         ctx.fillRect((i * 61) % cw, (i * 89) % ch, 6, 4);
       }
     }, { w: 256, h: 256, roughness: 0.92, bumpScale: 0.02 });
-    const apron = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, apronHeight, 0.14), apMat);
-    apron.position.set(0, -h * 0.5 - 0.10 - apronHeight * 0.5, 0.01);
+    const apron = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, apronHeight, 0.08), apMat);
+    apron.position.set(0, -h * 0.5 - 0.10 - apronHeight * 0.5, 0.045);
     apron.name = 'window_lower_apron';
     wg.add(apron);
   }
@@ -974,6 +978,12 @@ export function buildWindowActorFrame({
     wg.updateMatrixWorld(true);
     wg.getWorldPosition(_wPos);
     return _wPos.y - h * 0.5;
+  }
+
+  function getActorSlotWorldPos(outVec = new THREE.Vector3()) {
+    wg.updateMatrixWorld(true);
+    wg.getWorldPosition(_wPos);
+    return outVec.set(_wPos.x, _wPos.y - h * 0.5 - 0.56, _wPos.z + 0.036);
   }
 
   /**
@@ -1004,6 +1014,7 @@ export function buildWindowActorFrame({
     isWindowActorFrame: true,
     windowSize: { w, h },
     getWorldSillY,
+    getActorSlotWorldPos,
     clipActorToWindow,
   };
   return wg;

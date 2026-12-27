@@ -47,6 +47,9 @@
     { "defect": "F-010 sunken porch feet", "gate": "ACTOR_SUNKEN (spatial_guard_25d.js + qa_env_audit.py)" },
     { "defect": "F-010 flat door no recess", "gate": "DOOR_NO_RECESS (spatial_guard_25d.js + qa_env_audit.py)" },
     { "defect": "F-010 crushed black dusk frames", "gate": "CRUSHED_BLACK_FRAME + LOW_CONTRAST_WASH (qa_env_audit.py)" },
-    { "defect": "v4 stale catalog / unverified library", "gate": "CATALOG_STALE + ES_IMPORT_BROKEN + MISSING_USAGE_MD (validate_library.py)" }
+    { "defect": "v4 stale catalog / unverified library", "gate": "CATALOG_STALE + ES_IMPORT_BROKEN + MISSING_USAGE_MD (validate_library.py)" },
+    { "defect": "F-012 double overlapping windows", "gate": "WINDOW_OVERLAP (spatial_guard_25d.js + qa_env_audit.py)" },
+    { "defect": "F-012 window actor leaked lower limbs", "gate": "WINDOW_ACTOR_LEAKED_LIMBS (spatial_guard_25d.js + qa_env_audit.py)" },
+    { "defect": "F-012 dead-black interior back wall behind bright floor/ceiling", "gate": "REGIONAL_CRUSHED_BLACK 3x3 luma grid (env_25d_helpers.js + qa_env_audit.py)" }
   ]
 }

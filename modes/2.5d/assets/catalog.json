@@ -8,7 +8,7 @@
   },
   "counts": {
     "themes": 2,
-    "cross_theme_props": 20,
+    "cross_theme_props": 22,
     "character_presets": 14,
     "hairstyles": 12,
     "outfits": 13,
@@ -208,6 +208,12 @@
           "doc": "Reusable PBR indoor wooden staircase (risers, treads, handrail & balusters)."
         },
         {
+          "name": "buildStairwellModule",
+          "kind": "function",
+          "params": "{ steps = 8, width = 1.76, stepH = 0.24, stepD = 0.34, landin...",
+          "doc": "Reusable Complete Indoor 2-Story Stairwell Module (fixes F-012 dead-end dark stairwell!):"
+        },
+        {
           "name": "buildSteamingMug",
           "kind": "function",
           "params": "{ bodyHex = '#ebe5d8', stripeHex = '#3e5f7c', withSteam = tru...",
@@ -230,6 +236,12 @@
           "kind": "function",
           "params": "{ metalHex = 0xc6d4e2, roseHex = 0xd9a84e, withDrops = true }...",
           "doc": ""
+        },
+        {
+          "name": "buildWindowActorFrame",
+          "kind": "function",
+          "params": "{ w = 1.84, h = 1.46, recessDepth = 0.72, frameHex = 0x4b3322...",
+          "doc": "Reusable Hero Window Frame for Actors Watching From Inside (fixes F-012 permanently!):"
         },
         {
           "name": "buildWrappedGift",
@@ -311,7 +323,7 @@
         {
           "name": "computeCanvasLuminanceStats",
           "kind": "function",
-          "params": "renderer, { grid = 20 } = {}",
+          "params": "renderer, { grid = 18 } = {}",
           "doc": "Fast luminance contrast telemetry for qa_env_audit.py luminanceCheck:"
         },
         {

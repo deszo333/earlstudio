@@ -408,11 +408,18 @@ export function createSpatialGuard25D() {
           continue;
         }
 
-        // 2. Z-plane clearance slicing check when X and Y overlap (prevents 2.5D card clipping solid edges)
+        // 2. Z-plane clearance slicing check when X and Y overlap (prevents 2.5D card clipping solid edges).
+        // RATIONALE (F-012): Actors hardware-clipped inside a flush-mounted buildWindowActorFrame()
+        // intentionally sit at facadeFrontZ + 0.036m inside the window recess, so skip z_clearance
+        // ONLY against backing wall solids while active hardware sill clippingPlanes are engaged.
+        const isWindowSeatedAgainstWall =
+          Boolean(actor.userData?.clippedToWindow) &&
+          (actor.userData?.card?.material?.clippingPlanes?.length ?? 0) > 0 &&
+          (s.kind === 'wall' || String(s.name || '').toLowerCase().includes('wall'));
         const xyOverlap =
           aBox.max.x > sBox.min.x && aBox.min.x < sBox.max.x &&
           aBox.max.y > sBox.min.y && aBox.min.y < sBox.max.y;
-        if (xyOverlap && s.minZClearance > 0 && s.kind !== 'wall_backdrop') {
+        if (xyOverlap && s.minZClearance > 0 && s.kind !== 'wall_backdrop' && !isWindowSeatedAgainstWall) {
           const distFront = aBox.min.z - sBox.max.z;
           const distBack = sBox.min.z - aBox.max.z;
           const zGap = Math.max(distFront, distBack);
@@ -462,8 +469,12 @@ export function createSpatialGuard25D() {
 
       // 2. Actor slab vs solid Z-plane push-out
       for (const [aid, actor] of list) {
+        const hasWindowClip =
+          Boolean(actor.userData?.clippedToWindow) &&
+          (actor.userData?.card?.material?.clippingPlanes?.length ?? 0) > 0;
         for (const s of activeSolids) {
           if (s.ignoreActors && s.ignoreActors.includes(aid)) continue;
+          if (hasWindowClip && (s.kind === 'wall' || String(s.name || '').toLowerCase().includes('wall'))) continue;
           const aBox = getActorSlabBox(actor, _boxA);
           s.obj.updateMatrixWorld(true);
           _boxB.setFromObject(s.obj);

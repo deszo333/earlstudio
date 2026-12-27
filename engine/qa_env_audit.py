@@ -314,10 +314,12 @@ def audit_report(report: dict[str, Any], episode_data: dict[str, Any] | None = N
                 ml = float(regs.get("midLeft", 50))
                 mc = float(regs.get("midCenter", 50))
                 mr = float(regs.get("midRight", 50))
-                if ml < 14.0 and mc < 14.0 and mr < 14.0:
+                min_mid = min(ml, mc, mr)
+                mid_mean = (ml + mc + mr) / 3.0
+                if min_mid < 10.0 and mid_mean < 20.0:
                     shot_errs.append(
-                        f"REGIONAL_CRUSHED_BLACK: interior mid-wall band crushed dark "
-                        f"(midLeft={ml:.1f}, midCenter={mc:.1f}, midRight={mr:.1f} < 14.0 — add stairwell sconce/bounce fill!)"
+                        f"REGIONAL_CRUSHED_BLACK: interior mid-wall crushed dark "
+                        f"(midLeft={ml:.1f}, midCenter={mc:.1f}, midRight={mr:.1f}, minMid={min_mid:.1f}<10.0 — add sconce/bounce fill!)"
                     )
 
         # 2.5D portrait/prop detail gate (F-001: forbid primitive stand-ins for pictured people)
