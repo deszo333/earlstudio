@@ -308,9 +308,25 @@ export function createSpatialGuard25D() {
       : surfBox.max.y;
     if (opts.x !== undefined) prop.position.x = opts.x;
     if (opts.z !== undefined) prop.position.z = opts.z;
+    else if (opts.alignZ !== false && prop.parent === surface.parent) prop.position.z = surface.position.z;
     const dy = targetTopY - propBox.min.y + (opts.offsetY ?? 0);
     prop.position.y += dy;
     prop.updateMatrixWorld(true);
+    // Auto-register stacked prop for world-space air-gap validation (fixes D10!)
+    if (opts.autoRegister !== false) {
+      const exists = groundedProps.some((gp) => gp.obj === prop);
+      if (!exists) {
+        groundedProps.push({
+          obj: prop,
+          name: opts.name || prop.name || 'stacked_prop',
+          set: opts.set || surface.userData?.solidSet || '*',
+          supportObj: surface,
+          floorY: 0,
+          tolerance: opts.tolerance ?? 0.025,
+          ignoreDuring: opts.ignoreDuring || null,
+        });
+      }
+    }
     return targetTopY;
   }
 
@@ -349,6 +365,54 @@ export function createSpatialGuard25D() {
     }
     prop.userData = prop.userData || {};
     prop.userData.attachedToHand = true;
+    prop.userData._handAttachment = {
+      actor,
+      handSide,
+      twoHands: false,
+      offsetDistM: Number(Math.hypot(offset[0] ?? 0, offset[1] ?? 0).toFixed(3)),
+    };
+    prop.updateMatrixWorld(true);
+    return true;
+  }
+
+  /**
+   * Lock a two-hand held prop (framed portrait, cardboard box, stack of papers) directly between
+   * BOTH of an actor's gripped hands (eliminates D05 hand-in-box & D07 levitating portrait!).
+   */
+  function attachToActorTwoHands(actor, prop, offset = [0, 0, 0.08], rotOffset = null) {
+    if (!actor || !prop) return false;
+    actor.updateMatrixWorld(true);
+    const getMid = actor.userData?.getCarryCenterWorldPos;
+    if (typeof getMid !== 'function') {
+      return attachToActorHand(actor, 'right', prop, offset, rotOffset);
+    }
+    const midW = getMid(_tmpV);
+    const flipSign = actor.scale.x < 0 ? -1 : 1;
+    _tmpV2.set(
+      midW.x + (offset[0] ?? 0) * flipSign,
+      midW.y + (offset[1] ?? 0),
+      midW.z + (offset[2] ?? 0.08),
+    );
+    if (prop.parent) {
+      prop.parent.updateMatrixWorld(true);
+      prop.parent.worldToLocal(_tmpV2);
+    }
+    prop.position.copy(_tmpV2);
+    if (rotOffset) {
+      prop.rotation.set(
+        rotOffset[0] ?? 0,
+        (rotOffset[1] ?? 0) * flipSign,
+        (rotOffset[2] ?? 0) * flipSign,
+      );
+    }
+    prop.userData = prop.userData || {};
+    prop.userData.attachedToHand = true;
+    prop.userData._handAttachment = {
+      actor,
+      handSide: 'both',
+      twoHands: true,
+      offsetDistM: Number(Math.hypot(offset[0] ?? 0, offset[1] ?? 0).toFixed(3)),
+    };
     prop.updateMatrixWorld(true);
     return true;
   }
@@ -792,6 +856,219 @@ export function createSpatialGuard25D() {
     return violations;
   }
 
+  /**
+   * Engine v5 Hard Check (D07): Detects held props floating detached from an actor's hand socket
+   * or carried while the actor is in a hanging-arms `idle` pose.
+   */
+  function checkHeldPropSockets(activeSetGroup) {
+    const violations = [];
+    if (!activeSetGroup) return violations;
+    activeSetGroup.traverse((o) => {
+      if (!o.userData?.attachedToHand || !o.userData?._handAttachment || !isObjectVisibleInTree(o)) return;
+      const att = o.userData._handAttachment;
+      const actor = att.actor;
+      if (!actor || !isObjectVisibleInTree(actor)) return;
+      if ((att.offsetDistM ?? 0) > 0.24) {
+        violations.push({
+          propName: o.name || 'held_prop',
+          offsetDistM: att.offsetDistM,
+          reason: 'offset_exceeds_hand_socket_24cm',
+        });
+      }
+      if (actor.userData?.lastPose === 'idle') {
+        violations.push({
+          propName: o.name || 'held_prop',
+          offsetDistM: att.offsetDistM,
+          reason: 'arms_hanging_idle_while_holding_prop',
+        });
+      }
+    });
+    return violations;
+  }
+
+  /**
+   * Engine v5 Hard Checks (D13, D14):
+   *  - hatchNoCavity: open ceiling hatch without a punched ceiling portal cutout (solid ceiling tiles across hole!)
+   *  - unreachablePortals: actor climbing/reaching for a ceiling hatch who physically cannot reach it!
+   */
+  function checkCeilingHatchPortals(activeSetGroup, actorMap) {
+    const hatchNoCavity = [];
+    const unreachablePortals = [];
+    if (!activeSetGroup) return { hatchNoCavity, unreachablePortals };
+
+    const hatches = [];
+    let hasSolidUnpunchedCeiling = false;
+    let hasPortalCeiling = false;
+    activeSetGroup.traverse((o) => {
+      if (!isObjectVisibleInTree(o)) return;
+      if (o.userData?.isCeilingHatch) hatches.push(o);
+      if (o.userData?.isCeiling) {
+        if (o.userData?.hasPortalCutout) hasPortalCeiling = true;
+        else if (o.isMesh && !o.parent?.userData?.hasPortalCutout) hasSolidUnpunchedCeiling = true;
+      }
+    });
+
+    for (const h of hatches) {
+      h.updateMatrixWorld(true);
+      const hp = new THREE.Vector3();
+      h.getWorldPosition(hp);
+      const isOpen = (h.userData.openAngle ?? 0) > 0.15;
+      if (isOpen && (!h.userData.hasPortalCutout || (hasSolidUnpunchedCeiling && !hasPortalCeiling))) {
+        hatchNoCavity.push({
+          hatchName: h.name || 'ceiling_hatch',
+          openAngleRad: Number((h.userData.openAngle ?? 0).toFixed(2)),
+          reason: hasSolidUnpunchedCeiling && !hasPortalCeiling
+            ? 'solid_unpunched_ceiling_occludes_open_hatch'
+            : 'hatch_missing_portal_cavity',
+        });
+      }
+
+      // Check reach envelope for any climbing/reaching actor directly beneath this hatch!
+      for (const [aid, actor] of Object.entries(actorMap || {})) {
+        if (!actor || !isObjectVisibleInTree(actor)) continue;
+        const p = actor.userData?.lastPose || '';
+        if (p !== 'climb' && p !== 'reach_up') continue;
+        actor.updateMatrixWorld(true);
+        const ap = new THREE.Vector3();
+        actor.getWorldPosition(ap);
+        if (Math.hypot(ap.x - hp.x, ap.z - hp.z) < 1.35) {
+          const topReach = typeof actor.userData?.getTopReachWorldPos === 'function'
+            ? actor.userData.getTopReachWorldPos(new THREE.Vector3()).y
+            : ap.y + 2.4;
+          if (topReach < hp.y - 0.18) {
+            unreachablePortals.push({
+              actorId: aid,
+              hatchName: h.name || 'ceiling_hatch',
+              actorReachY: Number(topReach.toFixed(2)),
+              hatchY: Number(hp.y.toFixed(2)),
+              shortfallM: Number((hp.y - topReach).toFixed(2)),
+            });
+          }
+        }
+      }
+    }
+    return { hatchNoCavity, unreachablePortals };
+  }
+
+  /**
+   * Engine v5 Hard Check (D16): Verifies every visible flashlight's grip->emitter axis aligns
+   * strictly with its real SpotLight forward vector (dot >= 0.98 — impossible to flip backwards!).
+   */
+  function checkFlashlightEmitters(activeSetGroup) {
+    const violations = [];
+    if (!activeSetGroup) return violations;
+    activeSetGroup.traverse((o) => {
+      if (!o.userData?.isFlashlight || !isObjectVisibleInTree(o)) return;
+      if (typeof o.userData.getEmitterTelemetry !== 'function') return;
+      const tel = o.userData.getEmitterTelemetry();
+      if (tel.isOn && tel.alignmentDot < 0.98) {
+        violations.push({
+          flashlightName: o.name || 'flashlight',
+          alignmentDot: tel.alignmentDot,
+          reason: 'emitter_beam_misaligned_with_body',
+        });
+      }
+    });
+    return violations;
+  }
+
+  /**
+   * Engine v5 Hard Checks (D04, D06, D24):
+   *  - happyBlinkViolations: upward ^ ^ blink arcs during grief/fear/horror/angry moods
+   *  - gogglesPoseViolations: stiff symmetrical crab-claw hand-to-face poses
+   *  - missingContactAO: visible grounded actor without under-sole AO contact shadow
+   */
+  function checkActorRigInvariants(actorMap) {
+    const happyBlinkViolations = [];
+    const gogglesPoseViolations = [];
+    const missingContactAO = [];
+    const DARK_MOODS = new Set(['sad', 'heartbroken', 'worried', 'scared', 'shocked', 'angry']);
+    for (const [aid, actor] of Object.entries(actorMap || {})) {
+      if (!actor || !isObjectVisibleInTree(actor)) continue;
+      const expr = String(actor.userData?.lastExpr || '').toLowerCase();
+      if (actor.userData?.lastBlinkActive && actor.userData?.lastBlinkStyle === 'happy_arc' && DARK_MOODS.has(expr)) {
+        happyBlinkViolations.push({ actorId: aid, expr, blinkStyle: actor.userData.lastBlinkStyle });
+      }
+      if (actor.userData?.gogglesPoseViolation) {
+        gogglesPoseViolations.push({ actorId: aid, pose: actor.userData.lastPose });
+      }
+      if (actor.userData?.hasContactShadow !== true) {
+        missingContactAO.push({ actorId: aid });
+      }
+    }
+    return { happyBlinkViolations, gogglesPoseViolations, missingContactAO };
+  }
+
+  /**
+   * Engine v5 Hard Check (D11, D24): Validates deictic pointing arm vectors against declared 3D
+   * targets (`dot >= 0.80`) and bans pointing straight into a co-actor's torso/head unless accusing!
+   */
+  function checkPointingTargets(actorMap, pointingChecks = []) {
+    const violations = [];
+    for (const chk of (pointingChecks || [])) {
+      const actor = actorMap?.[chk.actorId];
+      if (!actor || !isObjectVisibleInTree(actor)) continue;
+      if (typeof actor.userData?.getArmWorldDir !== 'function' || typeof actor.userData?.getShoulderWorldPos !== 'function') continue;
+      const side = chk.side || 'right';
+      const armDir = actor.userData.getArmWorldDir(side, new THREE.Vector3());
+      const shW = actor.userData.getShoulderWorldPos(side, new THREE.Vector3());
+      if (chk.targetWorld) {
+        const tw = Array.isArray(chk.targetWorld)
+          ? new THREE.Vector3(chk.targetWorld[0], chk.targetWorld[1], chk.targetWorld[2])
+          : chk.targetWorld;
+        // Compare in XY screen-plane (2.5D cutout arm lives in XY plane!)
+        const a2 = new THREE.Vector2(armDir.x, armDir.y).normalize();
+        const t2 = new THREE.Vector2(tw.x - shW.x, tw.y - shW.y).normalize();
+        const dotVal = a2.dot(t2);
+        if (dotVal < 0.80) {
+          violations.push({
+            actorId: chk.actorId,
+            reason: 'arm_vector_misses_target',
+            dot: Number(dotVal.toFixed(3)),
+            targetLabel: chk.targetLabel || 'target',
+          });
+        }
+      }
+      if (!chk.allowAccuseActor) {
+        for (const [oid, other] of Object.entries(actorMap || {})) {
+          if (oid === chk.actorId || !other || !isObjectVisibleInTree(other)) continue;
+          other.updateMatrixWorld(true);
+          const op = other.getWorldPosition(new THREE.Vector3());
+          op.y += 1.65;
+          const dist = Math.hypot(op.x - shW.x, op.y - shW.y);
+          if (dist < 2.6) {
+            const a2 = new THREE.Vector2(armDir.x, armDir.y).normalize();
+            const o2 = new THREE.Vector2(op.x - shW.x, op.y - shW.y).normalize();
+            if (a2.dot(o2) > 0.92) {
+              violations.push({
+                actorId: chk.actorId,
+                reason: `pointing_directly_at_coactor_${oid}`,
+                dot: Number(a2.dot(o2).toFixed(3)),
+              });
+            }
+          }
+        }
+      }
+    }
+    return violations;
+  }
+
+  /**
+   * Engine v5 Hard Check (D19): Rejects unrealistically narrow doors (< 0.95m wide).
+   */
+  function checkDoorProportions(activeSet) {
+    const violations = [];
+    for (const d of doors) {
+      if (d.set !== '*' && d.set !== activeSet) continue;
+      if (!isObjectVisibleInTree(d.obj)) continue;
+      const dw = d.obj.userData?.doorWidth;
+      if (dw !== undefined && dw < 0.95) {
+        violations.push({ doorName: d.name, doorWidthM: Number(dw.toFixed(2)), minWidthM: 0.95 });
+      }
+    }
+    return violations;
+  }
+
   function auditScene(actorMap, camera, activeSet, opts = {}) {
     const activeSetGroup = _resolveActiveSetGroup(actorMap, activeSet, opts);
     const activeSolidsCount = solids.filter((s) => (s.set === '*' || s.set === activeSet) && isObjectVisibleInTree(s.obj)).length;
@@ -806,6 +1083,13 @@ export function createSpatialGuard25D() {
     const doorNoRecess = checkDoorRecesses(activeSet);
     const windowOverlaps = checkWindowOverlaps(activeSetGroup);
     const windowActorLeakedLimbs = checkWindowActorSillClip(actorMap, activeSetGroup);
+    // Engine v5 Forensic Hard Audits
+    const heldPropDetached = checkHeldPropSockets(activeSetGroup);
+    const { hatchNoCavity, unreachablePortals } = checkCeilingHatchPortals(activeSetGroup, actorMap);
+    const flashlightMismatches = checkFlashlightEmitters(activeSetGroup);
+    const { happyBlinkViolations, gogglesPoseViolations, missingContactAO } = checkActorRigInvariants(actorMap);
+    const misdirectedPointing = checkPointingTargets(actorMap, opts.pointingChecks || []);
+    const narrowDoors = checkDoorProportions(activeSet);
     return {
       solidGuardActive: true,
       registeredSolidsCount: solids.length,
@@ -822,6 +1106,15 @@ export function createSpatialGuard25D() {
       doorNoRecess,
       windowOverlaps,
       windowActorLeakedLimbs,
+      heldPropDetached,
+      hatchNoCavity,
+      unreachablePortals,
+      flashlightMismatches,
+      happyBlinkViolations,
+      gogglesPoseViolations,
+      missingContactAO,
+      misdirectedPointing,
+      narrowDoors,
       ok:
         solidCollisions.length === 0 &&
         actorOverlaps.length === 0 &&
@@ -831,7 +1124,16 @@ export function createSpatialGuard25D() {
         actorSunken.length === 0 &&
         doorNoRecess.length === 0 &&
         windowOverlaps.length === 0 &&
-        windowActorLeakedLimbs.length === 0,
+        windowActorLeakedLimbs.length === 0 &&
+        heldPropDetached.length === 0 &&
+        hatchNoCavity.length === 0 &&
+        unreachablePortals.length === 0 &&
+        flashlightMismatches.length === 0 &&
+        happyBlinkViolations.length === 0 &&
+        gogglesPoseViolations.length === 0 &&
+        missingContactAO.length === 0 &&
+        misdirectedPointing.length === 0 &&
+        narrowDoors.length === 0,
     };
   }
 
@@ -848,6 +1150,7 @@ export function createSpatialGuard25D() {
     snapToFloor,
     placeOnTop,
     attachToActorHand,
+    attachToActorTwoHands,
     getActorSlabBox,
     checkCollisions,
     resolveActorCollisions,
@@ -860,6 +1163,12 @@ export function createSpatialGuard25D() {
     checkDoorRecesses,
     checkWindowOverlaps,
     checkWindowActorSillClip,
+    checkHeldPropSockets,
+    checkCeilingHatchPortals,
+    checkFlashlightEmitters,
+    checkActorRigInvariants,
+    checkPointingTargets,
+    checkDoorProportions,
     auditScene,
     getSolidsCount: () => solids.length,
     getWalkablesCount: () => walkableSurfaces.length,

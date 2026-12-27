@@ -60,14 +60,49 @@ export function checkHeadClearance(actor, camera, { finalCard = false } = {}) {
   const minX = Math.min(minP.x, maxP.x);
   const maxX = Math.max(minP.x, maxP.x);
   const headScreenYPct = Math.round(((1 - headPos.y) * 0.5) * 100);
+  const headScreenXPct = Math.round(((headPos.x + 1) * 0.5) * 100);
   return {
     headX: +headPos.x.toFixed(3),
     headZ: +headPos.z.toFixed(3),
     minX: +minX.toFixed(3),
     maxX: +maxX.toFixed(3),
+    headScreenXPct,
     headScreenYPct,
+    // Strict 5% inner margin check (|headX| <= 0.90 -> screenX in [5%, 95%], fixes D14!)
+    hasFivePctMargin: Math.abs(headPos.x) <= 0.90 && headPos.z > 0 && headPos.z <= 1.0,
     inFrustum: Math.abs(headPos.x) <= 0.96 && headPos.z > 0 && headPos.z <= 1.0,
     overlapsSubtitleBand: headScreenYPct >= 66 && headScreenYPct <= 80 && !finalCard,
+  };
+}
+
+/**
+ * Project any 3D prop/object's world Box3 into normalized 2D screen coordinates [0..1] x [0..1]
+ * (0,0 = top-left, 1,1 = bottom-right) for platform dead-zone & caption overlap QA gates!
+ */
+export function projectObjectScreenRect(obj, camera) {
+  if (!obj || !camera) return null;
+  obj.updateMatrixWorld(true);
+  const box = new THREE.Box3().setFromObject(obj);
+  if (!Number.isFinite(box.min.x)) return null;
+  let minX = Infinity; let maxX = -Infinity;
+  let minY = Infinity; let maxY = -Infinity;
+  const v = new THREE.Vector3();
+  for (const x of [box.min.x, box.max.x]) {
+    for (const y of [box.min.y, box.max.y]) {
+      for (const z of [box.min.z, box.max.z]) {
+        v.set(x, y, z).project(camera);
+        const sx = (v.x + 1) * 0.5;
+        const sy = (1 - v.y) * 0.5;
+        minX = Math.min(minX, sx); maxX = Math.max(maxX, sx);
+        minY = Math.min(minY, sy); maxY = Math.max(maxY, sy);
+      }
+    }
+  }
+  return {
+    minX: Number(minX.toFixed(3)),
+    maxX: Number(maxX.toFixed(3)),
+    minY: Number(minY.toFixed(3)),
+    maxY: Number(maxY.toFixed(3)),
   };
 }
 

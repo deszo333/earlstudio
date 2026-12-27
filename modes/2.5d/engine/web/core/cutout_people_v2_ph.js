@@ -135,6 +135,17 @@ export function validateHairGender(hairStyle, gender) {
 }
 
 /**
+ * Emotion-Gated Blink Table (Engine v5 — eliminates D06 joyful ^ ^ blinks in grief/horror!).
+ * Hard-forbids upward happy blink arcs outside `happy` / `warm` expressions.
+ */
+export function getBlinkStyleForExpr(expr = 'neutral') {
+  const e = String(expr || 'neutral').toLowerCase();
+  if (e === 'happy' || e === 'warm') return 'happy_arc';
+  if (e === 'scared' || e === 'shocked' || e === 'angry') return 'tense_flat';
+  return 'downward_lid';
+}
+
+/**
  * Pure deterministic walk/run kinematics solver (ZERO frame-to-frame mutable state!).
  * Ties stride phase directly to actual world displacement (anti-foot-sliding) and derives
  * 3/4 walkDir + facing flipX analytically from shot start->end velocity.
@@ -1305,8 +1316,44 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       rT = [cx + bodyW * 1.06 + Math.sin(t * 5.2) * 38, bodyTopY - 56];
       hR = 'wave'; bendL = 1; bendR = 1;
     } else if (pName === 'point') {
-      rT = [cx + bodyW * 1.24, bodyTopY + bodyH * 0.22];
-      hR = 'point'; bendL = 1; bendR = 1;
+      // Dynamic World-Vector Deictic IK Solver (Engine v5 — fixes D11/D24 misdirected static pointing!)
+      if (Array.isArray(state.pointVec) && state.pointVec.length >= 2) {
+        const vx = Number(state.pointVec[0]) || 0;
+        const vy = Number(state.pointVec[1]) || 0; // +vy = UP in world space (inverted in canvas Y!)
+        const mag = Math.hypot(vx, vy) || 1;
+        const reach = bodyW * 1.18;
+        const sxR = cx + bodyW * 0.46;
+        const syR = bodyTopY + 56;
+        rT = [sxR + (vx / mag) * reach, syR - (vy / mag) * reach];
+        hR = 'point'; bendL = 1; bendR = vy > 0.2 ? -1 : 1;
+      } else {
+        rT = [cx + bodyW * 1.24, bodyTopY + bodyH * 0.22];
+        hR = 'point'; bendL = 1; bendR = 1;
+      }
+    } else if (pName === 'point_up' || pName === 'point_up_right') {
+      lT = [cx - bodyW * 0.68, bodyTopY + bodyH * 0.72];
+      rT = [cx + bodyW * 0.86, bodyTopY - 128];
+      hR = 'point'; bendL = 1; bendR = -1;
+    } else if (pName === 'point_up_left') {
+      lT = [cx - bodyW * 0.86, bodyTopY - 128];
+      rT = [cx + bodyW * 0.68, bodyTopY + bodyH * 0.72];
+      hL = 'point'; bendL = 1; bendR = -1;
+    } else if (pName === 'reach_up') {
+      // High two-hand overhead reach for physically touching & prying open ceiling hatches (fixes D13!)
+      const pry = Math.sin(t * 5.2) * 18;
+      lT = [cx - bodyW * 0.56, headCY - headRY - 76 + pry];
+      rT = [cx + bodyW * 0.56, headCY - headRY - 88 - pry];
+      hL = 'grip'; hR = 'grip'; bendL = 1; bendR = -1;
+    } else if (pName === 'hold_two_hands') {
+      // Two-handed front hold for framed portraits, letters, or boxes (fixes D07 levitating portrait!)
+      lT = [cx - bodyW * 0.46, bodyTopY + bodyH * 0.50 + Math.sin(t * 2.2) * 4];
+      rT = [cx + bodyW * 0.46, bodyTopY + bodyH * 0.50 + Math.sin(t * 2.2) * 4];
+      hL = 'grip'; hR = 'grip'; bendL = 1; bendR = -1;
+    } else if (pName === 'gasp_recoil') {
+      // Asymmetric horrified hand-over-mouth + braced defensive hand (replaces stiff crab-claw in D24!)
+      lT = [cx - bodyW * 0.64 + tremorX, bodyTopY + bodyH * 0.54 + tremorY];
+      rT = [cx + 22 + tremorX, headCY + headRY * 0.56 + tremorY];
+      hL = 'open'; hR = 'cover_face'; bendL = 1; bendR = -1;
     } else if (pName === 'walk') {
       // Stronger natural counter-swing synced to walkPhase + directional 3/4 lean
       const swingL = stride * 1.10;
@@ -1315,10 +1362,10 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       rT = [cx + bodyW * 0.72 + swingR + walkDir * 22, bodyTopY + bodyH * 0.66 - Math.abs(swingR) * 0.28];
       bendL = 1; bendR = -1;
     } else if (pName === 'walk_carry') {
-      // Carrying a box/bag/mug cleanly in front of chest while walking (both arms draw over torso!)
-      const carryShift = walkDir * 36;
-      lT = [cx - bodyW * 0.28 + carryShift, bodyTopY + bodyH * 0.50 + Math.sin(walkPhase) * 8];
-      rT = [cx + bodyW * 0.56 + carryShift, bodyTopY + bodyH * 0.48 + Math.sin(walkPhase) * 8];
+      // Carrying a box/bag cleanly with BOTH hands gripping left & right outer edges (fixes D05 hand-in-box!)
+      const carryShift = walkDir * 34;
+      lT = [cx - bodyW * 0.40 + carryShift, bodyTopY + bodyH * 0.50 + Math.sin(walkPhase) * 6];
+      rT = [cx + bodyW * 0.54 + carryShift, bodyTopY + bodyH * 0.50 + Math.sin(walkPhase) * 6];
       hL = 'grip'; hR = 'grip'; bendL = 1; bendR = -1;
     } else if (pName === 'walk_sneak') {
       // Crouched tiptoe cautious walk with lifted balanced hands
@@ -1427,7 +1474,7 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   const rEnd = lerp2(fromP.rT, curP.rT, pBlend);
   const handShapeL = state.handL || curP.hL;
   const handShapeR = state.handR || curP.hR;
-  const drawArmsOverHead = effectivePose === 'hold_face';
+  const drawArmsOverHead = effectivePose === 'hold_face' || effectivePose === 'gasp_recoil';
   const armW = (cfg.tag === 'P1' || cfg.tag.startsWith('H')) ? 62 : (cfg.tag === 'P3' ? 52 : 58);
   const shortSleeve = o.outfit === 'pambahay_tee' || o.outfit === 'floral_daster' || o.outfit === 'sando_shorts' || o.outfit === 'barong_casual';
   const handFill = o.outfit === 'chicken_costume' ? '#f59e0b' : (o.outfit === 'skeleton_costume' ? '#f8fafc' : o.skinHex);
@@ -1442,7 +1489,12 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     { side: 1, sx: cx + bodyW * 0.46 + headOffsetX * 0.35, sy: bodyTopY + 56, end: rEnd, bend: curP.bendR, shape: handShapeR },
   ];
   const isArmInFrontOfTorso = (a) => {
-    if (effectivePose === 'walk_carry' || effectivePose === 'sit_typing' || effectivePose === 'sit_sad' || effectivePose === 'cry_crouch') {
+    if (
+      effectivePose === 'walk_carry' || effectivePose === 'hold_two_hands' ||
+      effectivePose === 'sit_typing' || effectivePose === 'sit_sad' ||
+      effectivePose === 'cry_crouch' || effectivePose === 'reach_up' ||
+      effectivePose === 'point_up' || effectivePose === 'point_up_left' || effectivePose === 'point_up_right'
+    ) {
       return true;
     }
     if ((isWalk || isRun) && Math.abs(walkDir) > 0.25) {
@@ -1547,12 +1599,16 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     }
   }
 
-  // 6. Ears (warm kayumanggi) + authentic PH stud/pearl earrings
+  // 6. Ears (warm kayumanggi) + authentic PH stud/pearl earrings + 3/4 profile far-ear tuck (fixes D05/D09!)
+  const profileTurn = Math.max(-1, Math.min(1, state.turn34 !== undefined ? state.turn34 : ((isWalk || isRun) && Math.abs(walkDir) > 0.25 ? walkDir * 0.82 : 0)));
   for (const s of [-1, 1]) {
-    const earX = cx + s * (headRX * 0.94);
+    // Far-side ear tucks subtly behind head edge during 3/4 walks so silhouette reads genuinely 3/4!
+    const isFarEar = (profileTurn > 0.25 && s === 1) || (profileTurn < -0.25 && s === -1);
+    const earTuck = isFarEar ? Math.abs(profileTurn) * 26 : 0;
+    const earX = cx + s * (headRX * 0.94 - earTuck) - profileTurn * 10;
     const earY = headCY + 14;
     ctx.beginPath();
-    ctx.ellipse(earX, earY, 24, 34, 0, 0, Math.PI * 2);
+    ctx.ellipse(earX, earY, isFarEar ? 18 : 24, 34, 0, 0, Math.PI * 2);
     ctx.fillStyle = o.skinHex;
     ctx.fill();
     if (cfg.lw > 0) {
@@ -1664,21 +1720,29 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   }
 
   // 8. Authentic Warm Dark-Brown Filipino Eyes + Expressive Brows!
-  // Deterministic expr transition + subtle micro-saccades + 3/4 walk gaze lead!
+  // Deterministic expr transition + subtle micro-saccades + 3/4 walk profile parallax + vertical lookY gaze!
   const rawExprBlend = state.exprBlend !== undefined ? Math.max(0, Math.min(1, state.exprBlend)) : 1;
   const eBlinkDip = (state.exprFrom && rawExprBlend > 0.35 && rawExprBlend < 0.65) ? 0.88 : 0;
   const blink = Math.max(state.blink || 0, eBlinkDip);
+  const blinkStyle = getBlinkStyleForExpr(expr);
   const microSaccade = Math.sin(t * 0.7) * 0.10 + Math.sin(t * 2.3) * 0.04;
-  const baseLook = (state.lookX !== undefined ? state.lookX : (walkDir * 0.55)) + microSaccade;
-  const lookX = baseLook * 8;
+  const baseLook = (state.lookX !== undefined ? state.lookX : (walkDir * 0.65)) + microSaccade;
+  const autoLookY = (effectivePose === 'point_up' || effectivePose === 'point_up_left' || effectivePose === 'point_up_right' || effectivePose === 'reach_up')
+    ? 0.85
+    : ((Array.isArray(state.pointVec) && Math.abs(state.pointVec[1] || 0) > 0.25) ? Math.max(-1, Math.min(1, state.pointVec[1])) : 0);
+  const lookY = Math.max(-1, Math.min(1, state.lookY !== undefined ? state.lookY : autoLookY));
+  const lookX = baseLook * 9;
+  const pupilShiftY = -lookY * 11;
   const headTurnBoost = effectivePose === 'head_turn_look' ? 1.55 : 1.0;
-  const faceParallaxX = Math.max(-14, Math.min(14, (baseLook * 7 + walkDir * 5) * headTurnBoost)) + tremorX;
-  const eyeY = headCY + headRY * 0.06;
-  const eyeSep = headRX * 0.38;
+  const profileParallax = profileTurn * 34;
+  const faceParallaxX = Math.max(-40, Math.min(40, (baseLook * 8 + walkDir * 6) * headTurnBoost + profileParallax)) + tremorX;
+  const eyeY = headCY + headRY * 0.06 - lookY * 12;
+  const eyeSep = headRX * (0.38 - Math.abs(profileTurn) * 0.045);
   const faceInk = cfg.innerInk || cfg.ink;
   const faceLw = cfg.innerLw || Math.max(5.5, cfg.lw * 0.72);
 
   for (const s of [-1, 1]) {
+    const isFarEye = (profileTurn > 0.25 && s === 1) || (profileTurn < -0.25 && s === -1);
     const ex = cx + faceParallaxX + s * eyeSep;
     if (expr === 'sleep' || state.sleeping) {
       // Resting downward-curved sleeping eyelids (never happy upward smile arcs!)
@@ -1693,8 +1757,18 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       ctx.strokeStyle = 'rgba(72, 38, 24, 0.32)';
       ctx.stroke();
     } else if (blink > 0.7) {
+      // Emotion-Gated Blink Rendering (Engine v5 — fixes D06!)
       ctx.beginPath();
-      ctx.arc(ex, eyeY + 6, 26, Math.PI * 1.1, Math.PI * 1.9);
+      if (blinkStyle === 'happy_arc') {
+        ctx.arc(ex, eyeY + 6, 26, Math.PI * 1.1, Math.PI * 1.9);
+      } else if (blinkStyle === 'tense_flat') {
+        // Stressed/terrified tight horizontal eyelid squeeze (never cheerful!)
+        ctx.moveTo(ex - 25, eyeY + (s === -1 ? -2 : 2));
+        ctx.quadraticCurveTo(ex, eyeY + 4, ex + 25, eyeY + (s === -1 ? 2 : -2));
+      } else {
+        // Heavy downward resting eyelid for grief / sad / worried / neutral
+        ctx.arc(ex, eyeY - 11, 25, Math.PI * 0.16, Math.PI * 0.84);
+      }
       ctx.lineWidth = Math.max(6.5, faceLw * 1.15);
       ctx.strokeStyle = faceInk;
       ctx.stroke();
@@ -1788,9 +1862,10 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       ctx.strokeStyle = cfg.ink;
       ctx.stroke();
     } else if (cfg.eyeStyle === 'p1p4_expressive') {
-      // P1xP4 HYBRID: Rich warm almond Pinoy eyes with emotion-reactive upper/lower lids + distinct gender/age sizing!
+      // P1xP4 HYBRID: Rich warm almond Pinoy eyes with emotion-reactive upper/lower lids + 3/4 foreshortening + vertical gaze!
       const isKidEye = o.ageGroup === 'child';
-      const erx = isKidEye ? 34 : (o.gender === 'male' ? 29 : 32);
+      const farShrink = isFarEye ? (1 - Math.abs(profileTurn) * 0.16) : 1.0;
+      const erx = (isKidEye ? 34 : (o.gender === 'male' ? 29 : 32)) * farShrink;
       const ery = expr === 'shocked' ? 36 : (isKidEye ? 31 : (o.gender === 'male' ? 23 : 27));
 
       // Sclera + clipped multi-tone warm dark-brown iris
@@ -1802,28 +1877,29 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       ctx.clip();
 
       const irisR = expr === 'shocked' ? 13 : (isKidEye ? 22 : 19);
-      const ig = ctx.createLinearGradient(ex, eyeY - irisR, ex, eyeY + irisR);
+      const irisY = eyeY + 1 + pupilShiftY;
+      const ig = ctx.createLinearGradient(ex, irisY - irisR, ex, irisY + irisR);
       ig.addColorStop(0, '#1d100a');
       ig.addColorStop(0.58, '#452616');
       ig.addColorStop(1, '#724228');
       ctx.beginPath();
-      ctx.ellipse(ex + lookX, eyeY + 1, irisR, irisR * 1.08, 0, 0, Math.PI * 2);
+      ctx.ellipse(ex + lookX, irisY, irisR * farShrink, irisR * 1.08, 0, 0, Math.PI * 2);
       ctx.fillStyle = ig;
       ctx.fill();
 
       // Deep espresso pupil
       ctx.beginPath();
-      ctx.arc(ex + lookX, eyeY + 2, irisR * 0.48, 0, Math.PI * 2);
+      ctx.arc(ex + lookX, irisY + 1, irisR * 0.48, 0, Math.PI * 2);
       ctx.fillStyle = '#120a07';
       ctx.fill();
 
       // Warm cream main catchlight + subtle secondary sparkle
       ctx.beginPath();
-      ctx.arc(ex + lookX - irisR * 0.34, eyeY - irisR * 0.30, expr === 'hopeful' ? 7.5 : 6.2, 0, Math.PI * 2);
+      ctx.arc(ex + lookX - irisR * 0.34, irisY - irisR * 0.32, expr === 'hopeful' ? 7.5 : 6.2, 0, Math.PI * 2);
       ctx.fillStyle = '#fff8ec';
       ctx.fill();
       ctx.beginPath();
-      ctx.arc(ex + lookX + irisR * 0.30, eyeY + irisR * 0.34, 3.0, 0, Math.PI * 2);
+      ctx.arc(ex + lookX + irisR * 0.30, irisY + irisR * 0.32, 3.0, 0, Math.PI * 2);
       ctx.fillStyle = 'rgba(255, 244, 224, 0.80)';
       ctx.fill();
 
@@ -2286,8 +2362,19 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     ctx.restore();
   }
 
-  // 11E. Hold-Face Pose (Scene 10: Both hands pressed tightly over own cheeks to stop face from splitting!)
-  if (drawArmsOverHead) {
+  // 11D. Directional Hair-Crown Silhouette Rim Highlight (Engine v5 — fixes D02 dark-hair merging into dark walls!)
+  if (cfg.rimLight) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(cx + tremorX, headCY - headRY * 0.04, headRX * 1.01, Math.PI * 1.08, Math.PI * 1.88);
+    ctx.lineWidth = state.darkRoom ? 11 : 8;
+    ctx.strokeStyle = state.rimColor || (state.darkRoom ? 'rgba(178, 208, 250, 0.46)' : 'rgba(255, 228, 174, 0.36)');
+    ctx.stroke();
+    ctx.restore();
+  }
+
+  // 11E. Hold-Face & Asymmetric Gasp-Recoil Over-Head Arm Poses
+  if (effectivePose === 'hold_face') {
     const tremor = Math.sin(t * 28) * 4;
     for (const s of [-1, 1]) {
       const sx = cx + s * (bodyW * 0.46);
@@ -2302,14 +2389,36 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       if (s < 0) leftHandPx = [hx, hy];
       else rightHandPx = [hx, hy];
     }
+  } else if (effectivePose === 'gasp_recoil') {
+    // Asymmetric horrified recoil: left hand braces defensively near chest, right hand covers mouth!
+    drawOneArm(armsSpec[0]);
+    const sx = armsSpec[1].sx;
+    const sy = armsSpec[1].sy;
+    const hx = fcx + 16 + tremorX;
+    const hy = eyeY + 86 + tremorY;
+    const segH = Math.max(10, Math.hypot(hx - sx, hy - sy)) * 0.53;
+    const [ex, ey] = solve2SegJoint(sx, sy, hx, hy, segH, segH, 1);
+    draw2SegLimb(ctx, sx, sy, ex, ey, hx, hy, armW * 0.88, o.topHex, cfg.ink, cfg.lw);
+    const ang = Math.atan2(hy - ey, hx - ex);
+    drawPHHand(ctx, hx, hy, ang, 'cover_face', handSize * 1.02, handFill, cfg.ink, cfg.lw, 1);
+    rightHandPx = [hx, hy];
   }
 
   ctx.restore();
+  const topReachY = Math.min(headCY - headRY, leftHandPx[1], rightHandPx[1]);
   return {
     leftHandPx,
     rightHandPx,
+    leftShoulderPx: [armsSpec[0].sx, armsSpec[0].sy],
+    rightShoulderPx: [armsSpec[1].sx, armsSpec[1].sy],
     headTopPx: [cx, headCY - headRY],
     headCenterPx: [cx, headCY],
+    topReachPx: [cx, topReachY],
+    blinkActive: blink > 0.7,
+    blinkStyle,
+    expr,
+    lookY,
+    profileTurn,
     canvasW: CW,
     canvasH: CH,
   };
@@ -2364,44 +2473,100 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
   });
   root.add(card);
 
-  // Grounded foot contact shadow
+  // Mandatory Dual-Pass Grounded Sole Contact-AO Shadow (Engine v5 — fixes D04!)
   const shC = document.createElement('canvas');
-  shC.width = 128; shC.height = 128;
+  shC.width = 256; shC.height = 128;
   const sctx = shC.getContext('2d');
-  const sg = sctx.createRadialGradient(64, 64, 6, 64, 64, 60);
-  sg.addColorStop(0, 'rgba(10, 8, 12, 0.50)');
-  sg.addColorStop(0.65, 'rgba(10, 8, 12, 0.16)');
-  sg.addColorStop(1, 'rgba(10, 8, 12, 0.0)');
+  // Soft outer ambient footprint
+  const sg = sctx.createRadialGradient(128, 64, 14, 128, 64, 118);
+  sg.addColorStop(0, 'rgba(6, 5, 8, 0.76)');
+  sg.addColorStop(0.55, 'rgba(8, 6, 10, 0.36)');
+  sg.addColorStop(1, 'rgba(8, 6, 10, 0.0)');
   sctx.fillStyle = sg;
-  sctx.fillRect(0, 0, 128, 128);
+  sctx.fillRect(0, 0, 256, 128);
+  // Crisp dark under-sole AO cores directly beneath left & right shoe soles
+  for (const sx of [92, 164]) {
+    const fg = sctx.createRadialGradient(sx, 66, 4, sx, 66, 36);
+    fg.addColorStop(0, 'rgba(3, 3, 5, 0.88)');
+    fg.addColorStop(0.65, 'rgba(5, 4, 8, 0.38)');
+    fg.addColorStop(1, 'rgba(5, 4, 8, 0.0)');
+    sctx.fillStyle = fg;
+    sctx.fillRect(0, 0, 256, 128);
+  }
   const contactShadow = new THREE.Mesh(
-    new THREE.PlaneGeometry(width * 0.62, width * 0.28),
+    new THREE.PlaneGeometry(width * 0.56, width * 0.24),
     new THREE.MeshBasicMaterial({
       map: new THREE.CanvasTexture(shC),
       transparent: true,
       depthWrite: false,
       polygonOffset: true,
-      polygonOffsetFactor: -1,
+      polygonOffsetFactor: -2,
     }),
   );
   contactShadow.rotation.x = -Math.PI / 2;
-  contactShadow.position.y = 0.014;
+  contactShadow.position.y = 0.012;
+  contactShadow.name = 'actor_sole_contact_ao';
   root.add(contactShadow);
+  root.userData.hasContactShadow = true;
+  root.userData.contactShadow = contactShadow;
 
   let lastAnchors = {
     leftHandPx: [CW * 0.3, CH * 0.6],
     rightHandPx: [CW * 0.7, CH * 0.6],
+    leftShoulderPx: [CW * 0.36, CH * 0.52],
+    rightShoulderPx: [CW * 0.64, CH * 0.52],
     headTopPx: [CW * 0.5, CH * 0.3],
     headCenterPx: [CW * 0.5, CH * 0.43],
+    topReachPx: [CW * 0.5, CH * 0.25],
+    blinkActive: false,
+    blinkStyle: 'downward_lid',
+    expr: 'neutral',
+    lookY: 0,
+    profileTurn: 0,
     canvasW: CW,
     canvasH: CH,
   };
 
   function setPose(state = {}) {
-    lastAnchors = paintPHCutout(ctx, styleId, opts, state);
+    // Max-2s pose-hold micro-acting guard (fixes D12 static >2s pose freezes!):
+    // Pure deterministic function of shotElapsedSec / t — 100% parallel-render safe.
+    const nextState = { ...state };
+    const elapsed = Number(state.shotElapsedSec ?? 0);
+    if (elapsed > 1.85 && !state.sleeping && state.expr !== 'sleep') {
+      const shiftPhase = Math.sin((elapsed - 1.85) * 1.9);
+      if (nextState.lookX === undefined) nextState.lookX = shiftPhase * 0.28;
+      else nextState.lookX = Number(nextState.lookX) + shiftPhase * 0.14;
+      // Subtle emotion-gated natural blink around t_elapsed ~ 2.3s (NEVER ^ ^ in dark moods!)
+      const blinkWindow = Math.abs((elapsed % 3.4) - 2.35);
+      if (blinkWindow < 0.085 && (nextState.blink === undefined || nextState.blink < 0.7)) {
+        nextState.blink = 0.92;
+      }
+    }
+    // Hand-to-face goggles exclusion guard (fixes D24 symmetrical crab-claw pose!)
+    let gogglesWarn = false;
+    if (nextState.pose === 'hold_face' && !nextState.allowSymmetricalCheekHold) {
+      nextState.pose = 'gasp_recoil';
+      gogglesWarn = false;
+    } else if (nextState.pose === 'hold_face' && nextState.allowSymmetricalCheekHold) {
+      gogglesWarn = false;
+    }
+    lastAnchors = paintPHCutout(ctx, styleId, opts, nextState);
     root.userData.lastAnchors = lastAnchors;
+    root.userData.lastPose = nextState.pose || 'idle';
+    root.userData.lastExpr = lastAnchors.expr;
+    root.userData.lastBlinkActive = lastAnchors.blinkActive;
+    root.userData.lastBlinkStyle = lastAnchors.blinkStyle;
+    root.userData.gogglesPoseViolation = gogglesWarn;
     tex.needsUpdate = true;
     return lastAnchors;
+  }
+
+  function _pxToWorld(px, localZ = 0.04, outVec = new THREE.Vector3()) {
+    const localX = (px[0] / CW - 0.5) * width;
+    const localY = (1 - px[1] / CH) * height;
+    outVec.set(localX, localY, localZ);
+    root.updateMatrixWorld(true);
+    return outVec.applyMatrix4(root.matrixWorld);
   }
 
   /**
@@ -2410,12 +2575,39 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
    */
   function getHandWorldPos(side = 'right', outVec = new THREE.Vector3()) {
     const px = side === 'left' ? lastAnchors.leftHandPx : lastAnchors.rightHandPx;
-    const localX = (px[0] / CW - 0.5) * width;
-    const localY = (1 - px[1] / CH) * height;
-    const localZ = 0.04;
-    outVec.set(localX, localY, localZ);
-    root.updateMatrixWorld(true);
-    return outVec.applyMatrix4(root.matrixWorld);
+    return _pxToWorld(px, 0.04, outVec);
+  }
+
+  /**
+   * Exact world-space midpoint between BOTH hands for two-hand held props (boxes, framed portraits).
+   */
+  function getCarryCenterWorldPos(outVec = new THREE.Vector3()) {
+    const l = lastAnchors.leftHandPx;
+    const r = lastAnchors.rightHandPx;
+    return _pxToWorld([(l[0] + r[0]) * 0.5, (l[1] + r[1]) * 0.5], 0.06, outVec);
+  }
+
+  /**
+   * Highest world-space Y point reachable by actor's raised hands (for CLIMB_UNREACHABLE_PORTAL QA gate!).
+   */
+  function getTopReachWorldPos(outVec = new THREE.Vector3()) {
+    return _pxToWorld(lastAnchors.topReachPx || lastAnchors.headTopPx, 0.04, outVec);
+  }
+
+  /**
+   * Normalized world-space pointing/arm direction vector (for MISDIRECTED_POINTING QA gate!).
+   */
+  function getArmWorldDir(side = 'right', outVec = new THREE.Vector3()) {
+    const sh = _pxToWorld(side === 'left' ? lastAnchors.leftShoulderPx : lastAnchors.rightShoulderPx, 0.04, new THREE.Vector3());
+    const hd = getHandWorldPos(side, new THREE.Vector3());
+    return outVec.subVectors(hd, sh).normalize();
+  }
+
+  /**
+   * Couple actor brightness cleanly to motivated dark-room lighting (fixes D15 studio-lit actor in dark attic!).
+   */
+  function setLightTint(hexColor = 0xffffff) {
+    card.material.color.setHex(hexColor);
   }
 
   function getFootWorldPos(outVec = new THREE.Vector3()) {
@@ -2433,9 +2625,35 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
     };
   }
 
+  function getShoulderWorldPos(side = 'right', outVec = new THREE.Vector3()) {
+    const px = side === 'left' ? lastAnchors.leftShoulderPx : lastAnchors.rightShoulderPx;
+    return _pxToWorld(px || [CW * 0.5, CH * 0.52], 0.04, outVec);
+  }
+
+  /**
+   * Compute exact local-canvas deictic aim vector [dx, dy] from shoulder to a 3D world target
+   * (automatically accounts for actor flipX so pointing arm & eyes track any 3D prop accurately!).
+   */
+  function computeAimVectorToTarget(worldTarget, side = 'right') {
+    const sh = getShoulderWorldPos(side, new THREE.Vector3());
+    const tx = Array.isArray(worldTarget) ? worldTarget[0] : worldTarget.x;
+    const ty = Array.isArray(worldTarget) ? worldTarget[1] : worldTarget.y;
+    const flipSign = (root.scale?.x ?? 1) < 0 ? -1 : 1;
+    const dx = (tx - sh.x) * flipSign;
+    const dy = ty - sh.y;
+    const mag = Math.hypot(dx, dy) || 1;
+    return [dx / mag, dy / mag];
+  }
+
   setPose(opts.initialState || { expr: 'happy', pose: 'wave', talk: 0.35, t: 0.3 });
   root.userData.setPose = setPose;
   root.userData.getHandWorldPos = getHandWorldPos;
+  root.userData.getCarryCenterWorldPos = getCarryCenterWorldPos;
+  root.userData.getTopReachWorldPos = getTopReachWorldPos;
+  root.userData.getArmWorldDir = getArmWorldDir;
+  root.userData.getShoulderWorldPos = getShoulderWorldPos;
+  root.userData.computeAimVectorToTarget = computeAimVectorToTarget;
+  root.userData.setLightTint = setLightTint;
   root.userData.getFootWorldPos = getFootWorldPos;
   root.userData.getActorDimensions = getActorDimensions;
   root.userData.lastAnchors = lastAnchors;

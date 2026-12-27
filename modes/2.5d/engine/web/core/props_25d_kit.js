@@ -16,6 +16,7 @@ import { buildSteamSystem } from '../../../../../engine/web/core/story_fx.js';
 import { drawLocked25DPortrait, LOCKED_PEOPLE_STYLE_ID } from './cutout_people_locked.js';
 import { paintPHCutout } from './cutout_people_v2_ph.js';
 import { buildPracticalBulb, makeCanvasPBR, makeConcreteMat, makeCurtainMat } from './env_25d_helpers.js';
+import { makeContactAOShadow } from './lighting_engine_25d.js';
 
 export function buildFramedPortrait({
   w = 0.66,
@@ -25,10 +26,11 @@ export function buildFramedPortrait({
   frameHex = 0x4b2f1d,
   subjects = [],
   drawBackdrop = null,
+  mourningRibbon = false,
 } = {}) {
   const grp = new THREE.Group();
   grp.name = 'real_framed_portrait';
-  grp.userData.portraitProp = { usesLockedCutout: true, subjectCount: subjects.length };
+  grp.userData.portraitProp = { usesLockedCutout: true, subjectCount: subjects.length, mourningRibbon: Boolean(mourningRibbon) };
 
   const frameWood = makeWoodMat(frameHex, 1.5, 1.5);
   const back = new THREE.Mesh(new RoundedBoxGeometry(w + 0.09, h + 0.09, 0.055, 2, 0.012), frameWood);
@@ -53,6 +55,22 @@ export function buildFramedPortrait({
     ctx.strokeStyle = 'rgba(54, 34, 20, 0.35)';
     ctx.lineWidth = 4;
     ctx.strokeRect(pad, pad, pw, ph);
+    if (mourningRibbon) {
+      // Authentic Filipino black cloth mourning ribbon draped diagonally across top-right corner!
+      ctx.save();
+      ctx.fillStyle = '#141316';
+      ctx.beginPath();
+      ctx.moveTo(cw - 145, 0);
+      ctx.lineTo(cw - 85, 0);
+      ctx.lineTo(cw, 85);
+      ctx.lineTo(cw, 145);
+      ctx.closePath();
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+      ctx.restore();
+    }
   }, { w: 640, h: 496, roughness: 0.38, metalness: 0.02, bumpScale: 0.004 });
 
   const print = new THREE.Mesh(new THREE.PlaneGeometry(w, h), photoMat);
@@ -1036,9 +1054,9 @@ export function buildStairwellModule({
   woodHex = 0x5c3c24,
   doorOpenAngle = 0.28,
   withUpperSconce = true,
-  sconceIntensity = 4.8,
-  withRunner = true,
-  runnerHex = '#7c2d2d',
+  sconceIntensity = 4.2,
+  withRunner = false, // Default matte natural narra wood (ZERO red nightclub LED strips — fixes D19!)
+  runnerHex = '#593d2b',
 } = {}) {
   const grp = new THREE.Group();
   grp.name = 'stairwell_module_25d';
@@ -1098,19 +1116,22 @@ export function buildStairwellModule({
     }
   }
 
-  // 3. Recessed 2nd-Floor Bedroom Doorway at Top of Stairs (leads visibly into the upstairs room!)
+  // 3. Recessed Full-Width 2nd-Floor Bedroom Doorway (>= 1.6x actor shoulder width + thick jambs/lintel — fixes D19!)
   const backZ = landingCenterZ - landingDepth * 0.5 + 0.08;
+  const doorW = Math.max(1.32, width * 0.74);
   const topDoor = buildSwingDoor({
-    w: 1.24,
+    w: doorW,
     h: 2.48,
     woodHex: 0x6b452e,
     knobHex: 0xd4af37,
     withRecess: true,
     swingOut: true,
-    recessDepth: 0.65,
+    recessDepth: 0.72,
   });
   topDoor.position.set(0, totalH + 0.04, backZ);
   topDoor.userData.setOpenAngle(doorOpenAngle);
+  topDoor.userData.doorWidth = doorW;
+  topDoor.userData.hasProperJamb = true;
   topDoor.name = 'stairwell_upper_door';
   grp.add(topDoor);
 
@@ -1196,29 +1217,39 @@ export function buildStepLadder({
     }
   }
 
-  // Top cap platform
+  // Top cap platform + grounded Contact-AO shadow (fixes D04/D13!)
   const topCap = new THREE.Mesh(new RoundedBoxGeometry(width * 1.06, 0.058, 0.24, 2, 0.01), darkWood);
   topCap.position.set(0, height + 0.01, 0);
   topCap.castShadow = true; topCap.receiveShadow = true;
   grp.add(topCap);
 
+  const ao = makeContactAOShadow(width * 0.68, spread * 1.38, 0.66);
+  grp.add(ao);
+
+  grp.userData.isAFrameLadder = true;
   grp.userData.surfaceY = height + 0.04;
   grp.userData.topRungY = ((rungs - 1) / (rungs + 1)) * height;
+  grp.userData.standingRungY = ((rungs - 2) / (rungs + 1)) * height;
   return grp;
 }
 
 /**
- * Reusable handheld flashlight with textured metallic grip, glowing lens & optional volumetric cone.
- * Designed for spatialGuard.attachToActorHand() or standalone placement!
+ * Reusable Unified-Socket Handheld Flashlight (Engine v5 — fixes D16 backwards flashlight!).
+ *
+ * Rig contract:
+ *  - Local origin (0,0,0) IS `gripSocket` (the dark knurled handle held in actor's hand).
+ *  - Local `-Z` IS `emitterSocket.forward` (barrel -> bezel -> glowing lens -> volumetric cone -> SpotLight).
+ *  - Call `userData.aimAt(worldTarget)` to aim the entire unified assembly cleanly toward any target;
+ *    impossible for bulb and beam to ever point in opposite directions!
  */
 export function buildFlashlight({
   length = 0.28,
   bodyHex = '#2a303a',
-  beamLength = 4.2,
-  beamRadius = 1.15,
+  beamLength = 4.6,
+  beamRadius = 1.25,
   beamColor = 0xfff0cc,
   withBeam = true,
-  spotIntensity = 5.4,
+  spotIntensity = 6.8,
 } = {}) {
   const grp = new THREE.Group();
   grp.name = 'handheld_flashlight_25d';
@@ -1226,33 +1257,40 @@ export function buildFlashlight({
   const bodyMat = makeCanvasPBR((ctx, w, h) => {
     ctx.fillStyle = bodyHex;
     ctx.fillRect(0, 0, w, h);
-    // Knurled rubber grip diamond ribbing
-    ctx.fillStyle = 'rgba(12,15,20,0.45)';
-    for (let y = 20; y < h - 20; y += 12) {
-      ctx.fillRect(0, y, w, 4);
-    }
-    ctx.fillStyle = 'rgba(220,230,245,0.22)';
+    ctx.fillStyle = 'rgba(12,15,20,0.48)';
+    for (let y = 20; y < h - 20; y += 12) ctx.fillRect(0, y, w, 4);
+    ctx.fillStyle = 'rgba(220,230,245,0.24)';
     ctx.fillRect(0, h * 0.06, w, 12);
     ctx.fillStyle = '#c2410c';
     ctx.fillRect(w * 0.42, h * 0.34, w * 0.16, h * 0.12);
   }, { w: 128, h: 256, roughness: 0.48, metalness: 0.38, bumpScale: 0.015 });
 
-  // Oriented along -Z (pointing into scene) when unrotated
+  // gripSocket sits at (0,0,0); barrel extends FORWARD along -Z to emitterSocket at (0,0,-length)
+  const gripSocket = new THREE.Object3D();
+  gripSocket.name = 'flashlight_grip_socket';
+  grp.add(gripSocket);
+
+  const emitterSocket = new THREE.Object3D();
+  emitterSocket.name = 'flashlight_emitter_socket';
+  emitterSocket.position.set(0, 0, -length * 0.85);
+  grp.add(emitterSocket);
+
   const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, length, 14), bodyMat);
   barrel.rotation.x = Math.PI / 2;
+  barrel.position.z = -length * 0.36; // Handle centered at gripSocket (z=0), front extends along -Z!
   barrel.castShadow = true;
   grp.add(barrel);
 
-  const bezel = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.030, 0.065, 16), bodyMat);
+  const bezel = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.030, 0.065, 16), bodyMat);
   bezel.rotation.x = Math.PI / 2;
-  bezel.position.z = -length * 0.5 - 0.025;
+  bezel.position.z = -length * 0.85 - 0.025;
   bezel.castShadow = true;
   grp.add(bezel);
 
   const lensMat = new THREE.MeshBasicMaterial({ color: beamColor });
-  const lens = new THREE.Mesh(new THREE.CircleGeometry(0.040, 14), lensMat);
-  lens.position.z = -length * 0.5 - 0.060;
-  lens.rotation.y = Math.PI;
+  const lens = new THREE.Mesh(new THREE.CircleGeometry(0.042, 14), lensMat);
+  lens.position.z = -length * 0.85 - 0.060;
+  lens.rotation.y = Math.PI; // Faces -Z (emitter forward!)
   lens.userData.allowEmissiveSolid = true;
   lens.userData.isPracticalLight = true;
   grp.add(lens);
@@ -1264,7 +1302,7 @@ export function buildFlashlight({
     const beamMat = makeCanvasPBR((ctx, w, h) => {
       const grad = ctx.createLinearGradient(0, 0, 0, h);
       grad.addColorStop(0, 'rgba(255,244,210,0.22)');
-      grad.addColorStop(0.38, 'rgba(255,236,188,0.09)');
+      grad.addColorStop(0.36, 'rgba(255,236,188,0.09)');
       grad.addColorStop(1, 'rgba(255,228,165,0.0)');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
@@ -1275,46 +1313,88 @@ export function buildFlashlight({
     beamMat.depthWrite = false;
     beamMat.blending = THREE.AdditiveBlending;
 
+    // Tip at z=0, opens outward along -Z from emitterSocket!
     const coneGeo = new THREE.ConeGeometry(beamRadius, beamLength, 20, 1, true);
     coneGeo.translate(0, -beamLength * 0.5, 0);
     coneGeo.rotateX(Math.PI / 2);
     beamCone = new THREE.Mesh(coneGeo, beamMat);
-    beamCone.position.z = -length * 0.5 - 0.058;
+    beamCone.position.z = -0.058;
     beamCone.userData.allowEmissiveSolid = true;
     beamCone.userData.isPracticalLight = true;
     beamCone.name = 'flashlight_beam_cone';
-    grp.add(beamCone);
+    emitterSocket.add(beamCone);
 
-    spot = new THREE.SpotLight(beamColor, spotIntensity, beamLength * 2.4, Math.PI / 5.2, 0.55, 1.1);
-    spot.position.set(0, 0, -length * 0.5 - 0.05);
+    spot = new THREE.SpotLight(beamColor, spotIntensity, beamLength * 2.8, Math.PI / 4.8, 0.58, 1.05);
+    spot.position.set(0, 0, -0.04);
     spotTarget = new THREE.Object3D();
     spotTarget.position.set(0, 0, -beamLength);
-    grp.add(spot, spotTarget);
+    emitterSocket.add(spot, spotTarget);
     spot.target = spotTarget;
   }
 
+  let isOnState = true;
+  const _wGrip = new THREE.Vector3();
+  const _wEmit = new THREE.Vector3();
+  const _wTgt = new THREE.Vector3();
+  const _wDir = new THREE.Vector3();
+
+  grp.userData.isFlashlight = true;
+  grp.userData.gripSocket = gripSocket;
+  grp.userData.emitterSocket = emitterSocket;
   grp.userData.beamCone = beamCone;
   grp.userData.spot = spot;
   grp.userData.lens = lens;
   grp.userData.setOn = (on, intensityScale = 1.0) => {
-    const active = Boolean(on);
-    if (beamCone) beamCone.visible = active;
-    if (spot) spot.intensity = active ? spotIntensity * intensityScale : 0;
-    lensMat.color.setHex(active ? beamColor : 0x3b424c);
+    isOnState = Boolean(on);
+    if (beamCone) beamCone.visible = isOnState;
+    if (spot) spot.intensity = isOnState ? spotIntensity * intensityScale : 0;
+    lensMat.color.setHex(isOnState ? beamColor : 0x2b3038);
+  };
+  grp.userData.aimAt = (worldTarget) => {
+    const tVec = Array.isArray(worldTarget)
+      ? new THREE.Vector3(worldTarget[0], worldTarget[1], worldTarget[2])
+      : worldTarget;
+    // Standard Three.js Object3D.lookAt points +Z toward target — point opposite so -Z (emitter) aims at target!
+    grp.updateMatrixWorld(true);
+    grp.getWorldPosition(_wGrip);
+    const away = _wGrip.clone().multiplyScalar(2).sub(tVec);
+    grp.lookAt(away);
+    grp.updateMatrixWorld(true);
+  };
+  grp.userData.getEmitterTelemetry = () => {
+    grp.updateMatrixWorld(true);
+    gripSocket.getWorldPosition(_wGrip);
+    emitterSocket.getWorldPosition(_wEmit);
+    const bodyFwd = _wDir.subVectors(_wEmit, _wGrip).normalize().clone();
+    let spotFwd = bodyFwd.clone();
+    if (spotTarget) {
+      spotTarget.getWorldPosition(_wTgt);
+      spotFwd = _wTgt.clone().sub(_wEmit).normalize();
+    }
+    return {
+      isOn: isOnState,
+      gripWorldPos: _wGrip.clone(),
+      emitterWorldPos: _wEmit.clone(),
+      bodyForward: bodyFwd,
+      spotForward: spotFwd,
+      alignmentDot: Number(bodyFwd.dot(spotFwd).toFixed(4)),
+    };
   };
   return grp;
 }
 
 /**
- * Reusable weathered stack of yellowed paper / archived sketches / dossiers with staggered sheets.
+ * Reusable weathered stack of aged yellowed hand-drawn sketches / archived dossiers with
+ * dog-eared curled top corner, charcoal smudges, & grounded Contact-AO shadow (fixes D18!).
  */
 export function buildPaperStack({
   w = 0.42,
   d = 0.54,
   thickness = 0.16,
   sheets = 9,
-  tintHex = '#e6d6b0',
+  tintHex = '#d8c18b',
   weathered = true,
+  withContactAO = true,
 } = {}) {
   const grp = new THREE.Group();
   grp.name = 'weathered_paper_stack_25d';
@@ -1323,35 +1403,50 @@ export function buildPaperStack({
     ctx.fillStyle = tintHex;
     ctx.fillRect(0, 0, cw, ch);
     if (weathered) {
-      // Aged coffee/foxing blotches & paper fibers
-      for (let i = 0; i < 420; i++) {
+      // Deep aged tea-stain mottling, dust & foxing blotches
+      for (let i = 0; i < 620; i++) {
         const x = (i * 89 + ((i * i) % 137)) % cw;
         const y = (i * 127 + (i % 31) * 13) % ch;
-        ctx.fillStyle = i % 3 === 0 ? 'rgba(130,96,52,0.14)' : 'rgba(255,248,225,0.16)';
-        ctx.fillRect(x, y, 4 + (i % 10), 2 + (i % 5));
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(116,80,38,0.22)' : 'rgba(244,230,192,0.14)';
+        ctx.fillRect(x, y, 4 + (i % 12), 2 + (i % 6));
       }
-      // Subtle weathered charcoal edge smudge & faint graphite lines on top sheet
-      const vig = ctx.createRadialGradient(cw * 0.5, ch * 0.5, cw * 0.22, cw * 0.5, ch * 0.5, cw * 0.65);
+      // Darkened oxidized age-brown borders & dog-eared crease line
+      const vig = ctx.createRadialGradient(cw * 0.5, ch * 0.5, cw * 0.18, cw * 0.5, ch * 0.5, cw * 0.66);
       vig.addColorStop(0, 'rgba(0,0,0,0)');
-      vig.addColorStop(1, 'rgba(92,66,34,0.34)');
+      vig.addColorStop(0.68, 'rgba(104,70,32,0.22)');
+      vig.addColorStop(1, 'rgba(66,42,18,0.56)');
       ctx.fillStyle = vig;
       ctx.fillRect(0, 0, cw, ch);
-      ctx.strokeStyle = 'rgba(42,38,34,0.28)';
-      ctx.lineWidth = 2;
-      for (let k = 0; k < 14; k++) {
+
+      // Subtle hand-drawn charcoal sketch smudges & bent corner crease on top sheet
+      ctx.strokeStyle = 'rgba(34,28,22,0.42)';
+      ctx.lineWidth = 2.4;
+      ctx.strokeRect(cw * 0.14, ch * 0.14, cw * 0.72, ch * 0.72);
+      // Faint overhead bed & sketchy charcoal cross-hatching (matches downstairs sketches!)
+      ctx.strokeStyle = 'rgba(34,28,22,0.34)';
+      ctx.lineWidth = 1.8;
+      for (let k = 0; k < 16; k++) {
         ctx.beginPath();
-        ctx.moveTo(cw * (0.18 + (k % 3) * 0.05), ch * (0.18 + k * 0.045));
-        ctx.lineTo(cw * (0.76 - (k % 4) * 0.06), ch * (0.20 + k * 0.043));
+        ctx.moveTo(cw * (0.18 + (k % 5) * 0.08), ch * (0.20 + k * 0.036));
+        ctx.lineTo(cw * (0.34 + (k % 4) * 0.12), ch * (0.26 + k * 0.035));
         ctx.stroke();
       }
+      // Dog-eared folded corner shadow
+      ctx.fillStyle = 'rgba(72,48,22,0.34)';
+      ctx.beginPath();
+      ctx.moveTo(cw - 44, ch);
+      ctx.lineTo(cw, ch - 44);
+      ctx.lineTo(cw, ch);
+      ctx.closePath();
+      ctx.fill();
     }
-  }, { w: 256, h: 320, roughness: 0.94, bumpScale: 0.012 });
+  }, { w: 256, h: 320, roughness: 0.96, bumpScale: 0.018 });
 
   const layerH = thickness / sheets;
   for (let i = 0; i < sheets; i++) {
-    const yaw = ((i % 5) - 2) * 0.032 + Math.sin(i * 1.9) * 0.018;
-    const ox = Math.sin(i * 2.3) * 0.014;
-    const oz = Math.cos(i * 1.7) * 0.014;
+    const yaw = ((i % 5) - 2) * 0.042 + Math.sin(i * 1.9) * 0.022;
+    const ox = Math.sin(i * 2.3) * 0.018;
+    const oz = Math.cos(i * 1.7) * 0.018;
     const slab = new THREE.Mesh(new THREE.BoxGeometry(w, layerH * 0.94, d), paperMat);
     slab.position.set(ox, (i + 0.5) * layerH, oz);
     slab.rotation.y = yaw;
@@ -1360,40 +1455,75 @@ export function buildPaperStack({
     grp.add(slab);
   }
 
-  grp.userData.surfaceY = thickness;
+  // Slightly curled loose top sheet resting crookedly on the dusty stack
+  const curledTop = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.98, d * 0.98, 4, 4), paperMat);
+  const posAttr = curledTop.geometry.attributes.position;
+  for (let i = 0; i < posAttr.count; i++) {
+    const vx = posAttr.getX(i);
+    const vy = posAttr.getY(i);
+    if (vx > w * 0.25 && vy < -d * 0.25) posAttr.setZ(i, 0.026);
+  }
+  curledTop.geometry.computeVertexNormals();
+  curledTop.rotation.x = -Math.PI / 2;
+  curledTop.rotation.z = 0.06;
+  curledTop.position.set(0.008, thickness + 0.006, 0.005);
+  curledTop.receiveShadow = true;
+  grp.add(curledTop);
+
+  if (withContactAO) {
+    const ao = makeContactAOShadow(w * 0.72, d * 0.72, 0.78);
+    grp.add(ao);
+  }
+
+  grp.userData.surfaceY = thickness + 0.01;
+  grp.userData.hasContactShadow = Boolean(withContactAO);
   return grp;
 }
 
 /**
- * Reusable recessed ceiling access hatch with aged water stain, dark interior attic void & animated lid.
+ * Reusable recessed ceiling access hatch with organic multi-octave procedural water seepage stain
+ * (ZERO geometric concentric ellipses — fixes D12!), real deep pitch-black attic cavity box with
+ * roof joists inside (fixes D14!), and animated hinged plywood lid!
+ *
+ * Pair with `buildCeilingWithPortal()` so NO unbroken ceiling tiles ever span across the open hole.
  */
 export function buildCeilingHatch({
   w = 1.28,
   d = 1.24,
-  frameHex = 0x523723,
-  stainIntensity = 0.9,
+  frameHex = 0x452d1b,
+  stainIntensity = 0.95,
   openAngle = 0,
+  cavityDepth = 1.55,
 } = {}) {
   const grp = new THREE.Group();
   grp.name = 'ceiling_access_hatch_25d';
   const frameWood = makeWoodMat(frameHex, 1.5, 1.0);
 
-  // Dark textured interior attic void box extending UPWARD (+Y) above ceiling
+  // 1. Deep pitch-black recessed attic cavity box extending UPWARD (+Y) above ceiling portal
   const voidMat = makeCanvasPBR((ctx, cw, ch) => {
-    ctx.fillStyle = '#0d1018';
+    ctx.fillStyle = '#06070b';
     ctx.fillRect(0, 0, cw, ch);
-    for (let i = 0; i < 180; i++) {
-      ctx.fillStyle = 'rgba(34,40,56,0.22)';
-      ctx.fillRect((i * 53) % cw, (i * 89) % ch, 12, 4);
+    for (let i = 0; i < 160; i++) {
+      ctx.fillStyle = 'rgba(20,24,34,0.22)';
+      ctx.fillRect((i * 53) % cw, (i * 89) % ch, 14, 4);
     }
-  }, { w: 256, h: 256, roughness: 0.98, side: THREE.BackSide, bumpScale: 0.01 });
-  const voidBox = new THREE.Mesh(new THREE.BoxGeometry(w - 0.06, 0.95, d - 0.06), voidMat);
-  voidBox.position.set(0, 0.48, 0);
+  }, { w: 256, h: 256, roughness: 0.99, side: THREE.BackSide, bumpScale: 0.01 });
+  const voidBox = new THREE.Mesh(new THREE.BoxGeometry(w - 0.04, cavityDepth, d - 0.04), voidMat);
+  voidBox.position.set(0, cavityDepth * 0.5, 0);
+  voidBox.name = 'hatch_attic_void_cavity';
   grp.add(voidBox);
 
-  // Outer perimeter wooden trim molding
-  const trimT = 0.09;
-  const trimH = 0.08;
+  // Dark silhouette attic rafters/joists visible deep INSIDE the open hatch cavity!
+  const joistMat = makeWoodMat(0x1b1410, 1, 1);
+  for (const jz of [-d * 0.22, d * 0.20]) {
+    const joist = new THREE.Mesh(new THREE.BoxGeometry(w - 0.08, 0.09, 0.08), joistMat);
+    joist.position.set(0, 0.55, jz);
+    grp.add(joist);
+  }
+
+  // 2. Outer perimeter recessed wooden hatch collar + casing molding
+  const trimT = 0.095;
+  const trimH = 0.085;
   const barN = new THREE.Mesh(new THREE.BoxGeometry(w + trimT * 2, trimH, trimT), frameWood);
   barN.position.set(0, -0.02, -d * 0.5 - trimT * 0.5);
   const barS = new THREE.Mesh(new THREE.BoxGeometry(w + trimT * 2, trimH, trimT), frameWood);
@@ -1407,87 +1537,257 @@ export function buildCeilingHatch({
     grp.add(b);
   }
 
-  // Water-stained ceiling drywall patch surrounding the hatch (plane facing downward -Y)
-  const stainMat = makeCanvasPBR((ctx, cw, ch) => {
-    ctx.clearRect(0, 0, cw, ch);
-    ctx.fillStyle = '#ddd4c4';
-    ctx.fillRect(0, 0, cw, ch);
-    // Subtle plaster grain
-    for (let i = 0; i < 650; i++) {
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(90,78,64,0.08)' : 'rgba(255,250,240,0.09)';
-      ctx.fillRect((i * 71) % cw, (i * 113) % ch, 6, 4);
-    }
-    if (stainIntensity > 0) {
-      // Multi-ring brown creeping water stain radiating out from hatch corner
-      const rings = [
-        { cx: cw * 0.48, cy: ch * 0.52, rx: cw * 0.42, ry: ch * 0.38, col: `rgba(92,58,30,${0.48 * stainIntensity})` },
-        { cx: cw * 0.56, cy: ch * 0.44, rx: cw * 0.31, ry: ch * 0.28, col: `rgba(74,42,18,${0.56 * stainIntensity})` },
-        { cx: cw * 0.44, cy: ch * 0.58, rx: cw * 0.24, ry: ch * 0.21, col: `rgba(54,28,12,${0.66 * stainIntensity})` },
-      ];
-      for (const r of rings) {
-        const g = ctx.createRadialGradient(r.cx, r.cy, r.rx * 0.1, r.cx, r.cy, r.rx);
-        g.addColorStop(0, r.col);
-        g.addColorStop(0.78, r.col);
-        g.addColorStop(0.92, `rgba(42,22,10,${0.72 * stainIntensity})`);
-        g.addColorStop(1, 'rgba(92,58,30,0)');
-        ctx.fillStyle = g;
-        ctx.beginPath();
-        ctx.ellipse(r.cx, r.cy, r.rx, r.ry, 0.24, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      // Hairline drywall damp cracks
-      ctx.strokeStyle = `rgba(38,24,14,${0.65 * stainIntensity})`;
-      ctx.lineWidth = 3;
-      ctx.beginPath();
-      ctx.moveTo(cw * 0.34, ch * 0.42);
-      ctx.lineTo(cw * 0.48, ch * 0.55);
-      ctx.lineTo(cw * 0.64, ch * 0.49);
-      ctx.stroke();
-    }
-  }, { w: 512, h: 512, roughness: 0.94, bumpScale: 0.024 });
+  // Procedural multi-octave organic water seepage noise helper (ZERO smooth geometric ellipses!)
+  const fbmWater = (nx, ny) => {
+    const h = (ix, iy) => {
+      const n = Math.sin(ix * 127.1 + iy * 311.7) * 43758.5453;
+      return n - Math.floor(n);
+    };
+    const vnoise = (x, y) => {
+      const ix = Math.floor(x); const iy = Math.floor(y);
+      const fx = x - ix; const fy = y - iy;
+      const ux = fx * fx * (3 - 2 * fx);
+      const uy = fy * fy * (3 - 2 * fy);
+      const a = h(ix, iy); const b = h(ix + 1, iy);
+      const c = h(ix, iy + 1); const e = h(ix + 1, iy + 1);
+      return a + (b - a) * ux + (c - a) * uy + (a - b - c + e) * ux * uy;
+    };
+    return (
+      0.52 * vnoise(nx * 2.2, ny * 2.2) +
+      0.28 * vnoise(nx * 4.8 + 7.1, ny * 4.8 + 3.4) +
+      0.14 * vnoise(nx * 9.6 + 13.2, ny * 9.6 + 9.7) +
+      0.06 * vnoise(nx * 19.0 + 2.5, ny * 19.0 + 18.1)
+    );
+  };
 
-  // Animated hinged ceiling lid pivoting upward/inward on -Z edge
+  // 3. Water-damaged plywood hatch lid (with organic seepage, capillary edge-ring, mold & peeling cracks!)
+  const lidMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#b9a88c';
+    ctx.fillRect(0, 0, cw, ch);
+    const img = ctx.getImageData(0, 0, cw, ch);
+    const dd = img.data;
+    for (let y = 0; y < ch; y++) {
+      for (let x = 0; x < cw; x++) {
+        const ux = (x / cw) * 2 - 1;
+        const uy = (y / ch) * 2 - 1;
+        const n = fbmWater(ux + 2.4, uy + 1.8);
+        const dist = Math.hypot((ux - 0.12) * 1.05, (uy + 0.08) * 1.15) - (n - 0.45) * 0.72;
+        if (stainIntensity > 0 && dist < 0.78) {
+          const i = (y * cw + x) * 4;
+          const tide = Math.exp(-Math.pow((dist - 0.68) / 0.055, 2)); // dark capillary mineral tide-ring!
+          const mold = n > 0.66 && dist < 0.52 ? (n - 0.66) * 2.4 : 0;
+          const damp = Math.max(0, Math.min(1, (0.78 - dist) * 1.45)) * stainIntensity;
+          const darken = Math.min(0.76, damp * 0.52 + tide * 0.34 * stainIntensity + mold * 0.35);
+          dd[i] = Math.max(24, Math.round(dd[i] * (1 - darken) + 56 * darken * 0.55));
+          dd[i + 1] = Math.max(18, Math.round(dd[i + 1] * (1 - darken) + 34 * darken * 0.45));
+          dd[i + 2] = Math.max(12, Math.round(dd[i + 2] * (1 - darken) + 18 * darken * 0.32));
+        }
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+    // Damp peeling paint cracks & rusted screw corners on plywood panel
+    ctx.strokeStyle = 'rgba(32,20,10,0.68)';
+    ctx.lineWidth = 2.6;
+    ctx.beginPath();
+    ctx.moveTo(cw * 0.28, ch * 0.36); ctx.lineTo(cw * 0.44, ch * 0.52);
+    ctx.lineTo(cw * 0.61, ch * 0.47); ctx.lineTo(cw * 0.72, ch * 0.62);
+    ctx.stroke();
+    ctx.fillStyle = 'rgba(24,18,14,0.75)';
+    for (const [sx, sy] of [[28, 28], [cw - 28, 28], [28, ch - 28], [cw - 28, ch - 28]]) {
+      ctx.beginPath(); ctx.arc(sx, sy, 5, 0, Math.PI * 2); ctx.fill();
+    }
+  }, { w: 256, h: 256, roughness: 0.95, bumpScale: 0.028 });
+
+  // Animated hinged ceiling lid pivoting upward/inward on -Z edge into the dark void
   const hinge = new THREE.Group();
   hinge.position.set(0, 0.01, -d * 0.5);
-  const lid = new THREE.Mesh(new THREE.BoxGeometry(w - 0.04, 0.055, d - 0.04), stainMat);
+  const lid = new THREE.Mesh(new THREE.BoxGeometry(w - 0.04, 0.055, d - 0.04), lidMat);
   lid.position.set(0, 0, d * 0.5);
   lid.castShadow = true; lid.receiveShadow = true;
   lid.name = 'ceiling_hatch_lid';
   hinge.add(lid);
   grp.add(hinge);
 
-  // Extended spreading water-stain halo decal flush just below the surrounding ceiling
+  // 4. Organic creeping water-seepage stain decal AROUND the hatch (punched-out center so open hole stays 100% dark!)
+  const haloW = w * 2.95;
+  const haloD = d * 2.75;
   const haloMat = makeCanvasPBR((ctx, cw, ch) => {
-    ctx.clearRect(0, 0, cw, ch);
-    const blobs = [
-      { cx: cw * 0.50, cy: ch * 0.50, rx: cw * 0.46, ry: ch * 0.42, a: 0.78 },
-      { cx: cw * 0.62, cy: ch * 0.42, rx: cw * 0.34, ry: ch * 0.30, a: 0.64 },
-      { cx: cw * 0.38, cy: ch * 0.58, rx: cw * 0.30, ry: ch * 0.28, a: 0.60 },
-    ];
-    for (const b of blobs) {
-      const g = ctx.createRadialGradient(b.cx, b.cy, b.rx * 0.12, b.cx, b.cy, b.rx);
-      g.addColorStop(0, `rgba(62,32,12,${b.a * stainIntensity})`);
-      g.addColorStop(0.65, `rgba(88,50,22,${b.a * 0.72 * stainIntensity})`);
-      g.addColorStop(0.86, `rgba(48,26,10,${b.a * 0.85 * stainIntensity})`);
-      g.addColorStop(1, 'rgba(88,50,22,0)');
-      ctx.fillStyle = g;
-      ctx.beginPath();
-      ctx.ellipse(b.cx, b.cy, b.rx, b.ry, 0.28, 0, Math.PI * 2);
-      ctx.fill();
+    const img = ctx.createImageData(cw, ch);
+    const dd = img.data;
+    const holeHalfU = (w / haloW) * 0.96;
+    const holeHalfV = (d / haloD) * 0.96;
+    for (let y = 0; y < ch; y++) {
+      for (let x = 0; x < cw; x++) {
+        const ux = (x / cw) * 2 - 1;
+        const uy = (y / ch) * 2 - 1;
+        // Punch clean transparent hole strictly matching hatch opening so stain NEVER occludes dark cavity!
+        if (Math.abs(ux) < holeHalfU && Math.abs(uy) < holeHalfV) continue;
+
+        const n = fbmWater(ux * 1.4 + 4.1, uy * 1.4 + 2.7);
+        const lobeA = Math.hypot((ux - 0.14) * 1.05, (uy + 0.06) * 1.15);
+        const lobeB = Math.hypot((ux + 0.28) * 1.35, (uy - 0.18) * 1.25);
+        const dist = Math.min(lobeA, lobeB) - (n - 0.44) * 0.58;
+        if (dist < 0.72) {
+          const edgeMask = Math.max(0, Math.min(1, (0.72 - dist) * 6.5));
+          const tide = Math.exp(-Math.pow((dist - 0.63) / 0.048, 2)); // organic capillary tide-ring!
+          const speckles = (n > 0.65 && dist < 0.54) ? 0.35 : 0;
+          const alpha = Math.min(0.92, (edgeMask * 0.62 + tide * 0.42 + speckles) * stainIntensity);
+          const i = (y * cw + x) * 4;
+          dd[i] = Math.round(78 - tide * 34 - speckles * 42);
+          dd[i + 1] = Math.round(48 - tide * 24 - speckles * 30);
+          dd[i + 2] = Math.round(22 - tide * 14 - speckles * 16);
+          dd[i + 3] = Math.round(alpha * 255);
+        }
+      }
     }
-  }, { w: 512, h: 512, roughness: 0.96, transparent: true, opacity: 0.96, bumpScale: 0.015 });
+    ctx.putImageData(img, 0, 0);
+  }, { w: 256, h: 256, roughness: 0.96, transparent: true, opacity: 0.96, bumpScale: 0.020 });
   haloMat.depthWrite = false;
-  const halo = new THREE.Mesh(new THREE.PlaneGeometry(w * 2.75, d * 2.55), haloMat);
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(haloW, haloD), haloMat);
   halo.rotation.x = Math.PI / 2;
-  halo.position.set(0.22, -0.014, 0.16);
+  halo.position.set(0, -0.012, 0);
   halo.name = 'ceiling_water_stain_halo';
   grp.add(halo);
 
+  grp.userData.isCeilingHatch = true;
+  grp.userData.hasPortalCutout = true;
+  grp.userData.cavityDepthM = cavityDepth;
+  grp.userData.hatchAperture = { w, d };
   grp.userData.hinge = hinge;
+  grp.userData.openAngle = openAngle;
   grp.userData.setOpenAngle = (rad) => {
-    hinge.rotation.x = -Math.max(0, rad);
+    const clamped = Math.max(0, rad);
+    hinge.rotation.x = -clamped;
+    grp.userData.openAngle = clamped;
   };
   grp.userData.setOpenAngle(openAngle);
+  return grp;
+}
+
+/**
+ * Reusable 4-Panel Ceiling with a REAL Punched-Through Rectangular Portal Cutout (fixes D14!).
+ * Guarantees ZERO unbroken ceiling tiles can ever run across an open ceiling hatch or skylight.
+ */
+export function buildCeilingWithPortal({
+  roomW = 10,
+  roomD = 12,
+  centerZ = 0.5,
+  ceilingY = 3.45,
+  portalX = 0,
+  portalZ = -1.65,
+  portalW = 1.28,
+  portalD = 1.24,
+  ceilingMat = null,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'ceiling_with_portal_25d';
+  grp.userData.isCeiling = true;
+  grp.userData.hasPortalCutout = true;
+  grp.userData.portalRect = {
+    minX: portalX - portalW * 0.5,
+    maxX: portalX + portalW * 0.5,
+    minZ: portalZ - portalD * 0.5,
+    maxZ: portalZ + portalD * 0.5,
+  };
+
+  const mat = ceilingMat || makeConcreteMat('#b9a88c');
+  const minX = -roomW * 0.5;
+  const maxX = roomW * 0.5;
+  const minZ = centerZ - roomD * 0.5;
+  const maxZ = centerZ + roomD * 0.5;
+  const pMinX = portalX - portalW * 0.5;
+  const pMaxX = portalX + portalW * 0.5;
+  const pMinZ = portalZ - portalD * 0.5;
+  const pMaxZ = portalZ + portalD * 0.5;
+
+  const addPanel = (x0, x1, z0, z1, name) => {
+    const pw = x1 - x0;
+    const pd = z1 - z0;
+    if (pw <= 0.02 || pd <= 0.02) return;
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(pw, pd), mat);
+    m.rotation.x = Math.PI / 2;
+    m.position.set((x0 + x1) * 0.5, ceilingY, (z0 + z1) * 0.5);
+    m.receiveShadow = true;
+    m.userData.isCeiling = true;
+    m.name = name;
+    grp.add(m);
+  };
+
+  // 4 non-overlapping panels cleanly surrounding the punched rectangular portal!
+  addPanel(minX, maxX, minZ, pMinZ, 'ceiling_panel_north');
+  addPanel(minX, maxX, pMaxZ, maxZ, 'ceiling_panel_south');
+  addPanel(minX, pMinX, pMinZ, pMaxZ, 'ceiling_panel_west');
+  addPanel(pMaxX, maxX, pMinZ, pMaxZ, 'ceiling_panel_east');
+  return grp;
+}
+
+/**
+ * Reusable Filipino "FOR SALE / BAHAY NA IBINEBENTA" cardboard/plywood house sale placard
+ * (communicates selling the ancestral home visually even with captions OFF!).
+ */
+export function buildForSaleSign({
+  w = 0.72,
+  h = 0.52,
+  title = 'FOR SALE',
+  sub = 'IBINEBENTA ANG BAHAY',
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'for_sale_sign_25d';
+  const mat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#f2eadc';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = '#991b1b';
+    ctx.fillRect(0, 0, cw, ch * 0.56);
+    ctx.strokeStyle = '#7f1d1d';
+    ctx.lineWidth = 14;
+    ctx.strokeRect(10, 10, cw - 20, ch - 20);
+    ctx.fillStyle = '#fffaf0';
+    ctx.font = '900 84px "Arial Black", sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText(title, cw * 0.5, ch * 0.39);
+    ctx.fillStyle = '#1f2937';
+    ctx.font = '800 32px "DejaVu Sans", sans-serif';
+    ctx.fillText(sub, cw * 0.5, ch * 0.78);
+    // Subtle weathering scuffs
+    for (let i = 0; i < 160; i++) {
+      ctx.fillStyle = 'rgba(84,62,38,0.08)';
+      ctx.fillRect((i * 73) % cw, (i * 41) % ch, 8, 3);
+    }
+  }, { w: 512, h: 360, roughness: 0.88, bumpScale: 0.008 });
+  const board = new THREE.Mesh(new RoundedBoxGeometry(w, h, 0.032, 2, 0.006), mat);
+  board.position.y = h * 0.5;
+  board.castShadow = true;
+  board.receiveShadow = true;
+  grp.add(board);
+  grp.add(makeContactAOShadow(w * 0.52, 0.16, 0.62));
+  return grp;
+}
+
+/**
+ * Reusable faded rectangular wall dust outline + bare rusted nail where a framed photo
+ * was taken down during packing (enforces cross-cut prop continuity — fixes D19!).
+ */
+export function buildEmptyWallNailMark({ w = 0.72, h = 0.54 } = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'empty_wall_nail_mark_25d';
+  const mat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(235, 224, 200, 0.24)';
+    ctx.fillRect(14, 14, cw - 28, ch - 28);
+    ctx.strokeStyle = 'rgba(42, 32, 24, 0.36)';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(14, 14, cw - 28, ch - 28);
+    // Bare rusted nail head + tiny downward shadow
+    ctx.fillStyle = '#2d241e';
+    ctx.beginPath();
+    ctx.arc(cw * 0.5, 42, 7, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.fillStyle = 'rgba(18,14,12,0.45)';
+    ctx.fillRect(cw * 0.5 - 2, 48, 5, 16);
+  }, { w: 256, h: 192, roughness: 0.95, transparent: true, opacity: 0.88, bumpScale: 0.006 });
+  mat.depthWrite = false;
+  const mark = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  grp.add(mark);
   return grp;
 }
 

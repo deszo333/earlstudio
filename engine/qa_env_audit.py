@@ -101,6 +101,13 @@ def _run_live_inspect(ep_dir: Path) -> dict[str, Any]:
                     "motionT0": round(t0_m, 3),
                     "motionT1": round(t1_m, 3),
                     "inspectMid": insp_mid,
+                    "actorNdcStart": insp_t0.get("actorNdc", []),
+                    "actorNdcEnd": insp_end.get("actorNdc", []),
+                    "sceneStateSamples": [
+                        {"phase": "start", "t": round(t0_m, 3), "state": insp_t0.get("sceneStateAudit")},
+                        {"phase": "mid", "t": round(t_mid, 3), "state": insp_mid.get("sceneStateAudit")},
+                        {"phase": "end", "t": round(t_end_m, 3), "state": insp_end.get("sceneStateAudit")},
+                    ],
                     "spatialSamples": [
                         {"phase": "start", "t": round(t0_m, 3), "audit": insp_t0.get("spatialAudit")},
                         {"phase": "mid", "t": round(t_mid, 3), "audit": insp_mid.get("spatialAudit")},
@@ -299,18 +306,124 @@ def audit_report(report: dict[str, Any], episode_data: dict[str, Any] | None = N
                     f"{sid} ({sset}): ACTOR_OCCLUDING_WALKER[{ph}]: moving '{wo.get('walkerId')}' "
                     f"passes behind '{wo.get('occluderId')}' head box (ndcDx={wo.get('ndcDx')}, ndcDy={wo.get('ndcDy')})"
                 )
+            # Engine v5 Forensic Hard Gates (D04, D06, D07, D11, D13, D14, D16, D19, D24)
+            for hp in sa.get("heldPropDetached", []):
+                shot_errs.append(
+                    f"HELD_PROP_DETACHED[{ph}]: prop '{hp.get('propName')}' detached from hand ({hp.get('reason')}, offset={hp.get('offsetDistM')}m)"
+                )
+            for hn in sa.get("hatchNoCavity", []):
+                shot_errs.append(
+                    f"HATCH_NO_CAVITY[{ph}]: open hatch '{hn.get('hatchName')}' ({hn.get('reason')})"
+                )
+            for up in sa.get("unreachablePortals", []):
+                shot_errs.append(
+                    f"CLIMB_UNREACHABLE_PORTAL[{ph}]: '{up.get('actorId')}' reachY={up.get('actorReachY')}m < hatchY={up.get('hatchY')}m (shortfall={up.get('shortfallM')}m)"
+                )
+            for fm in sa.get("flashlightMismatches", []):
+                shot_errs.append(
+                    f"FLASHLIGHT_EMITTER_MISMATCH[{ph}]: '{fm.get('flashlightName')}' alignmentDot={fm.get('alignmentDot')} < 0.98"
+                )
+            for hb in sa.get("happyBlinkViolations", []):
+                shot_errs.append(
+                    f"HAPPY_BLINK_IN_DARK_MOOD[{ph}]: '{hb.get('actorId')}' fired happy_arc blink during expr='{hb.get('expr')}'"
+                )
+            for gp in sa.get("gogglesPoseViolations", []):
+                shot_errs.append(
+                    f"HAND_FACE_GOGGLES_POSE[{ph}]: '{gp.get('actorId')}' uses banned symmetrical crab-claw pose"
+                )
+            for mc in sa.get("missingContactAO", []):
+                shot_errs.append(
+                    f"MISSING_CONTACT_AO[{ph}]: grounded actor '{mc.get('actorId')}' lacks under-sole contact-AO shadow"
+                )
+            for mp in sa.get("misdirectedPointing", []):
+                shot_errs.append(
+                    f"MISDIRECTED_POINTING[{ph}]: '{mp.get('actorId')}' ({mp.get('reason')}, dot={mp.get('dot')})"
+                )
+            for nd in sa.get("narrowDoors", []):
+                shot_errs.append(
+                    f"DOOR_NARROW_WIDTH[{ph}]: door '{nd.get('doorName')}' width={nd.get('doorWidthM')}m < {nd.get('minWidthM')}m"
+                )
+
+        # Frame-1 strict 5% inner actor head margin check (Engine v5 — fixes D14!)
+        if ep_sh.get("enforceFrame1Margin", False) or mid.get("engineV5Strict", False):
+            for a0 in (sh.get("actorNdcStart") or []):
+                hx0 = float(a0.get("headX", 0))
+                if abs(hx0) > 0.90:
+                    shot_errs.append(
+                        f"FRAME1_ACTOR_EDGE_CROP: '{a0.get('id', '?')}' headX={hx0} violates 5% inner frame margin on Frame 1"
+                    )
+
+        # Persistent Scene-Graph State Ledger Checks (D08, D19, D20, D25)
+        state_samples = sh.get("sceneStateSamples") or []
+        if not state_samples and mid.get("sceneStateAudit"):
+            state_samples = [{"phase": "mid", "t": sh.get("midTime", 0), "state": mid.get("sceneStateAudit")}]
+        for stp in state_samples:
+            st = stp.get("state")
+            if not isinstance(st, dict):
+                continue
+            ph = stp.get("phase", "?")
+            for pr in st.get("prematureReveals", []):
+                shot_errs.append(
+                    f"PREMATURE_REVEAL_PROP[{ph}]: '{pr.get('propId')}' visible at t={pr.get('t')}s ({pr.get('earlyBySec')}s before revealAt={pr.get('revealAt')}s)"
+                )
+            for rh in st.get("rehungRemovedProps", []):
+                shot_errs.append(
+                    f"REHUNG_REMOVED_PROP[{ph}]: '{rh.get('propId')}' reappeared at t={rh.get('t')}s after removedAt={rh.get('removedAt')}s"
+                )
+            for eq in st.get("earlyEquippedProps", []):
+                shot_errs.append(
+                    f"EARLY_EQUIPPED_PROP[{ph}]: '{eq.get('propId')}' visible {eq.get('earlyBySec')}s before narration beat"
+                )
+            for cr in st.get("clonedRooms", []):
+                shot_errs.append(
+                    f"CLONED_ROOM_LAYOUT[{ph}]: {cr.get('roomA')} vs {cr.get('roomB')} ({cr.get('detail')})"
+                )
+            for lm in st.get("locationMismatches", []):
+                shot_errs.append(
+                    f"LOCATION_MISMATCH[{ph}]: actualSet='{lm.get('actualSet')}' != expectedSet='{lm.get('expectedSet')}' ({lm.get('beat')})"
+                )
+
+        # Motivated Lighting & Head-Rim Contrast Engine Checks (D02, D15)
+        lstate = mid.get("lightingState")
+        if isinstance(lstate, dict) and lstate.get("darkRoom") is True:
+            if float(lstate.get("ambientFillNorm", 0)) > 0.14 and int(lstate.get("activeEmittersCount", 0)) == 0:
+                shot_errs.append(
+                    f"DARK_ROOM_UNMOTIVATED_LIGHT: darkRoom ambientFill={lstate.get('ambientFillNorm')}>0.14 with 0 active emitters"
+                )
+        for hr in (mid.get("headRimContrast") or []):
+            if hr.get("pass") is False:
+                shot_errs.append(
+                    f"HEAD_BG_CONTRAST_LOW: actor '{hr.get('actorId')}' head-edge rim delta={hr.get('medianDelta')}<0.08 (bgLuma={hr.get('bgMeanLuma')})"
+                )
+
+        # 9:16 Safe-Zone UI, Captions & Clean End-Card Checks (D01, D16, D23, D25, D28)
+        ui_audit = mid.get("uiSafeZoneAudit")
+        if isinstance(ui_audit, dict):
+            top_pct = ui_audit.get("topBadgeTopPct")
+            if top_pct is not None and float(top_pct) < 14.0:
+                shot_errs.append(f"TOP_BADGE_DEADZONE: topBadge sits at {top_pct:.1f}% < 14.0% safe zone")
+            if ui_audit.get("captionHasMergedSentence") is True:
+                shot_errs.append(f"CAPTION_SENTENCE_MERGE: caption merges sentences ('{ui_audit.get('captionText', '')}')")
+            if ui_audit.get("endCardHasInternalCode") is True:
+                shot_errs.append(f"END_CARD_INTERNAL_ID_LEAK: end card exposes internal build ID ('{ui_audit.get('endCardText', '')}')")
+            for db in (ui_audit.get("diegeticTextBoxes") or []):
+                if float(db.get("maxX", 0)) > 0.80 or float(db.get("maxY", 0)) > 0.78:
+                    shot_errs.append(
+                        f"DIEGETIC_TEXT_DEADZONE: '{db.get('text', '?')}' (maxX={db.get('maxX')}, maxY={db.get('maxY')}) enters platform UI dead zone"
+                    )
 
         # Optional dusk/night luminance & regional wall contrast check (F-010 / F-012)
         luma = mid.get("luminanceCheck")
         if isinstance(luma, dict) and luma.get("meanLuma") is not None:
             mean_l = float(luma.get("meanLuma", 50))
             std_l = float(luma.get("stdLuma", 30))
-            if mean_l < 12.0:
+            is_motivated_dark = isinstance(lstate, dict) and bool(lstate.get("darkRoom"))
+            if mean_l < (7.0 if is_motivated_dark else 12.0):
                 shot_errs.append(f"CRUSHED_BLACK_FRAME: meanLuma={mean_l:.1f}<12.0 (add E3 bounce fill)")
-            if std_l < 10.0:
+            if std_l < 10.0 and not is_motivated_dark:
                 warnings.append(f"{sid} ({sset}): LOW_CONTRAST_WASH: stdLuma={std_l:.1f}<10.0")
             regs = luma.get("regions")
-            if isinstance(regs, dict) and bool(mid.get("isInterior", False)):
+            if isinstance(regs, dict) and bool(mid.get("isInterior", False)) and not is_motivated_dark:
                 ml = float(regs.get("midLeft", 50))
                 mc = float(regs.get("midCenter", 50))
                 mr = float(regs.get("midRight", 50))
@@ -322,11 +435,16 @@ def audit_report(report: dict[str, Any], episode_data: dict[str, Any] | None = N
                         f"(midLeft={ml:.1f}, midCenter={mc:.1f}, midRight={mr:.1f}, minMid={min_mid:.1f}<10.0 — add sconce/bounce fill!)"
                     )
 
-        # 2.5D portrait/prop detail gate (F-001: forbid primitive stand-ins for pictured people)
+        # 2.5D portrait/prop detail & overhead perspective gate (F-001, D25/D29)
+        req_persp = ep_sh.get("requiredIllustrationPerspective")
         for pp in mid.get("portraitPropAudit", []) or []:
             if pp.get("usesLockedCutout") is False:
                 shot_errs.append(
                     f"PLACEHOLDER_PORTRAIT_PROP: {pp.get('name', '?')} does not use drawLocked25DPortrait()"
+                )
+            if req_persp and pp.get("perspective") != req_persp:
+                shot_errs.append(
+                    f"ILLUSTRATION_PERSPECTIVE_MISMATCH: '{pp.get('name', '?')}' perspective='{pp.get('perspective')}' != required '{req_persp}'"
                 )
 
         for e in shot_errs:
@@ -506,6 +624,32 @@ def _audit_episode_craft(
         if len(set_counts) < 3:
             warnings.append(f"low_set_variety({len(set_counts)} sets < 3)")
 
+    # 5. Persistent World Cast Continuity Gate (Engine v5 — fixes D22 vanishing co-actor on MCU cuts!)
+    # If an actor appears on a set, disappears on an adjacent shot of the EXACT same set without
+    # an explicit doorwayExit/leftRoom flag, and reappears on a later shot of that same set -> HARD FAIL!
+    vanished_cast: list[str] = []
+    if episode_data.get("enforceCastContinuity", False):
+        by_set: dict[str, list[tuple[int, dict[str, Any]]]] = {}
+        for idx, s in enumerate(ep_shots):
+            by_set.setdefault(s.get("set", "?"), []).append((idx, s))
+        for sname, s_list in by_set.items():
+            for k in range(1, len(s_list) - 1):
+                _, prev_s = s_list[k - 1]
+                _, cur_s = s_list[k]
+                _, next_s = s_list[k + 1]
+                if cur_s.get("insertOnly", False) or prev_s.get("allowCastChange", False) or cur_s.get("allowCastChange", False):
+                    continue
+                prev_a = set((prev_s.get("actors") or {}).keys())
+                cur_a = set((cur_s.get("actors") or {}).keys())
+                next_a = set((next_s.get("actors") or {}).keys())
+                # Only trigger when cur_s has at least one visible actor (MCU cut!) and dropped a co-actor who teleports back
+                if cur_a:
+                    dropped = (prev_a & next_a) - cur_a
+                    for aid in sorted(dropped):
+                        msg = f"{cur_s.get('id', '?')} ({sname}): CO_ACTOR_VANISHED_SAME_SET: '{aid}' vanished between {prev_s.get('id', '?')} and {next_s.get('id', '?')} — keep co-actor in scene graph & use virtual camera MCU!"
+                        vanished_cast.append(msg)
+                        failures.append(msg)
+
     return {
         "episode_json_loaded": True,
         "max_shot_dur_s": round(max_shot_dur, 2),
@@ -514,6 +658,7 @@ def _audit_episode_craft(
         "treadmills": treadmills,
         "cam_cancels": cam_cancels,
         "static_cams": static_cams,
+        "vanished_cast": vanished_cast,
         "unique_actions": unique_actions,
         "generic_pose_pct": round(generic_pct, 1),
         "distinct_sets": len(set_counts),
