@@ -1,0 +1,36 @@
+{
+  "episode_id": "ep04-return-to-sender-pt1-25d",
+  "part": "pt1",
+  "date": "2026-12-27",
+  "engine_version": "2.5d-v5.1",
+  "duration_s": 74.998,
+  "shot_count": 25,
+  "cut_count": 15,
+  "final_verdict": "PASS",
+  "automated_qa": {
+    "qa_env_audit": "PASS (25/25 shots, 0 errors, 0 warnings, 0 console errors, 18 unique actions, 3 distinct sets)",
+    "validate_library": "PASS (0 errors, 0 warnings)",
+    "catalog_fresh": true,
+    "audio_sync": "15/15 locked clauses synced via Chromium Web Audio API to uploaded ElevenLabs MP3",
+    "signature_stems": {
+      "sfx_crack": "assets/audio/user/sfx_crack.wav @ 40.08s (S09a)",
+      "sfx_screech": "assets/audio/user/sfx_screech.wav @ 49.55s (S11)",
+      "fly_buzz": "assets/audio/user/sfx_fly_buzz.wav @ 57.30s (S13a)"
+    },
+    "end_card": "NONE — full-animation reverse inside-box POV hard cut to black (cutToBlackAtU: 0.86, finalCard: false)"
+  },
+  "visual_qa_iter2_verified": [
+    "S01a-b: Kuya Dan casual_polo + travel duffel + key handoff to narrator (offset tightened to [0.02, -0.06, 0.04], wave->hand_off)",
+    "S02a-c: Hand lifting crisp white DUE STATEMENT envelopes from rusty mailbox",
+    "S03a-b & S04a-b: Oversized porch box + bold crimson RETURN TO SENDER ink stamp",
+    "S05a-b & S06: Hunched heavy-carry walk + sweat beads + furrowed brows + gripping hands on sagging box",
+    "S07-S08: Rear-view backView facing jammed crooked rusty garage door + sneaker kick & downward box slip",
+    "S09a-b: Box slam onto concrete w/ dust puff, dented corner & narrator flinch",
+    "S10: Awkward head-scratch wince beside dented box",
+    "S11: Rear-view two-hand pry lifting rusty roll-up garage door (hair crown sheen softened)",
+    "S12: Corner placement + garage bulb clicking OFF into readable blue shadow (actingCut C12 locked)",
+    "S13a-c: Continuous pulled-up shirt collar cover_nose disgust + buzzing flies at cracked wooden door",
+    "S14: High-angle utility cutter slicing packing tape + corner dent + dark bottom stain",
+    "S15a-b: Reverse inside-the-box POV w/ swinging cardboard flaps, blinding yellow bulb, horrified recoil -> cut to pitch black"
+  ]
+}

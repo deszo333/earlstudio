@@ -1,8 +1,8 @@
 {
-  "job_id": "ep03-ang-mantsa-sa-kisame-pt2-finale-25d-v2",
+  "job_id": "ep04-return-to-sender-pt1-25d-v1",
   "branch": "production",
   "mode": "episode",
-  "target": "modes/2.5d/stories/ep03-ang-mantsa-sa-kisame/pt2",
+  "target": "modes/2.5d/stories/ep04-return-to-sender/pt1",
   "quality": {
     "width": 1080,
     "height": 1920,
@@ -12,8 +12,8 @@
   },
   "voice_provider": "elevenlabs_john_henry_male",
   "subtitle_style": "earl_bold_gold_pop",
-  "output_drive_dir": "EarlStudio/outputs/ep03-ang-mantsa-sa-kisame-pt2-finale-25d",
+  "output_drive_dir": "EarlStudio/outputs/ep04-return-to-sender-pt1-25d",
   "push_back_to_github": true,
-  "release_tag": "run-ep03-ang-mantsa-sa-kisame-pt2-finale-25d-v2",
-  "notes": "2.5D Engine v5.1 EP03 Part 2 COMPLETE FINALE v2 'Mga Daga sa Kisame' (126.511s, 47 shots, 6 sets; Part 3 scrapped). Horror craft overhaul (DP25-017, F-026): canonical Pt 1 Tatay palette + suspicious expression (S12-S34), pale anatomical human-like ceiling-POV hand reaching in from frame edge (zero floating hatch box), smooth creeping fractal soot-ink droplet bloom (buildAnimatedSootRevealSheet), calm A24 dread stillness, hero-quality kitchen props (litsong manok, TASTY bread bag, hollow BISKWIT tin, layered sandwich), 4 distinct escalating ending beats (S44-S47), and full-animation hard cut to pitch black (ZERO text ending)."
+  "release_tag": "run-ep04-return-to-sender-pt1-25d-v1",
+  "notes": "2.5D Engine v5.1 EP04 Part 1 'Ang Mabigat na Kahon' (74.998s, 25 shots / 15 locked cuts, 3 reusable sets). Sample-accurate Chromium Web Audio API sync to ElevenLabs VO MP3; standalone reusable stems SFX_CRACK (Cut 09 @ 40.08s) and SFX_SCREECH (Cut 11 @ 49.55s); 10 promoted hero/secondary props in props_25d_kit.js; H1_p1p4_bold cast (narrator + kuya_dan casual_polo without lanyard); Cut 15 reverse inside-box POV + hard cut to black (cutToBlackAtU: 0.86, finalCard: false)."
 }

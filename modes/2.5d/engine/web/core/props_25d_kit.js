@@ -152,6 +152,7 @@ export function buildSwingDoor({
   recessDepth = 0.55,
   interiorTint = '#0b0f18',
   swingOut = true,
+  hingeSide = 'left',
 } = {}) {
   const root = new THREE.Group();
   root.name = 'swing_door';
@@ -167,44 +168,52 @@ export function buildSwingDoor({
   if (withRecess) {
     const voidMat = makeCanvasPBR((ctx, cw, ch) => {
       const g = ctx.createLinearGradient(0, 0, 0, ch);
-      g.addColorStop(0, '#05070c');
+      g.addColorStop(0, '#04060a');
       g.addColorStop(0.55, interiorTint);
-      g.addColorStop(1, '#121824');
+      g.addColorStop(1, '#0e1319');
       ctx.fillStyle = g;
       ctx.fillRect(0, 0, cw, ch);
       // Subtle interior floorboard / hallway depth hint at bottom
-      ctx.fillStyle = 'rgba(255, 222, 168, 0.05)';
+      ctx.fillStyle = 'rgba(255, 222, 168, 0.04)';
       ctx.fillRect(0, ch * 0.78, cw, ch * 0.22);
-      ctx.strokeStyle = 'rgba(255, 224, 178, 0.08)';
+      ctx.strokeStyle = 'rgba(255, 224, 178, 0.06)';
       ctx.lineWidth = 4;
       ctx.strokeRect(10, 10, cw - 20, ch - 20);
     }, { w: 256, h: 512, roughness: 0.96, bumpScale: 0.004 });
 
-    // Sit recess backing strictly at z = -0.02 (just in front of parent house wall face, never z-fighting)
-    // and surround with dark side jamb depth reveals
-    const backVoid = new THREE.Mesh(new THREE.PlaneGeometry(w, h), voidMat);
+    // Sit recess backing strictly at z = -0.02 for outward doors, or -recessDepth for inward doors
+    const voidZ = swingOut ? -0.02 : -Math.max(0.44, recessDepth - 0.08);
+    const backVoid = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.04, h + 0.02), voidMat);
     backVoid.name = 'door_interior_recess_void';
-    backVoid.position.set(0, h * 0.5, -0.02);
+    backVoid.position.set(0, h * 0.5, voidZ);
     root.add(backVoid);
 
     const revealMat = makeCanvasPBR((ctx, cw, ch) => {
-      ctx.fillStyle = '#181412'; ctx.fillRect(0, 0, cw, ch);
-      ctx.fillStyle = 'rgba(255,230,190,0.06)'; ctx.fillRect(0, 0, cw * 0.25, ch);
+      ctx.fillStyle = '#14110f'; ctx.fillRect(0, 0, cw, ch);
+      ctx.fillStyle = 'rgba(255,230,190,0.05)'; ctx.fillRect(0, 0, cw * 0.25, ch);
     }, { w: 64, h: 256, roughness: 0.92, bumpScale: 0.005 });
-    const revL = new THREE.Mesh(new THREE.BoxGeometry(0.05, h, 0.16), revealMat);
-    revL.position.set(-w * 0.5 + 0.025, h * 0.5, 0.05); root.add(revL);
-    const revR = new THREE.Mesh(new THREE.BoxGeometry(0.05, h, 0.16), revealMat);
-    revR.position.set(w * 0.5 - 0.025, h * 0.5, 0.05); root.add(revR);
+    const revDepth = swingOut ? 0.16 : Math.abs(voidZ) + 0.10;
+    const revCenterZ = swingOut ? 0.05 : voidZ * 0.5 + 0.03;
+    const revL = new THREE.Mesh(new THREE.BoxGeometry(0.05, h, revDepth), revealMat);
+    revL.position.set(-w * 0.5 + 0.025, h * 0.5, revCenterZ); root.add(revL);
+    const revR = new THREE.Mesh(new THREE.BoxGeometry(0.05, h, revDepth), revealMat);
+    revR.position.set(w * 0.5 - 0.025, h * 0.5, revCenterZ); root.add(revR);
+    if (!swingOut) {
+      const revTop = new THREE.Mesh(new THREE.BoxGeometry(w, 0.05, revDepth), revealMat);
+      revTop.position.set(0, h - 0.025, revCenterZ); root.add(revTop);
+    }
     root.userData.hasInteriorRecess = true;
     root.userData.recessDepth = recessDepth;
   } else {
     root.userData.hasInteriorRecess = false;
   }
 
+  const isRightHinge = hingeSide === 'right';
+  const dirSign = isRightHinge ? -1 : 1;
   const pivot = new THREE.Group();
-  pivot.position.set(-w * 0.5, 0, 0.10);
+  pivot.position.set(isRightHinge ? w * 0.5 : -w * 0.5, 0, 0.10);
   const leaf = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.08), makeWoodMat(woodHex, 1, 2));
-  leaf.position.set(w * 0.5, h * 0.5, 0);
+  leaf.position.set(dirSign * w * 0.5, h * 0.5, 0);
   leaf.castShadow = true;
   leaf.receiveShadow = true;
   pivot.add(leaf);
@@ -212,11 +221,11 @@ export function buildSwingDoor({
   const panelMat = makeWoodMat(woodHex - 0x0c0805, 1, 1);
   for (const py of [h * 0.28, h * 0.70]) {
     const pan = new THREE.Mesh(new THREE.BoxGeometry(w * 0.66, h * 0.28, 0.02), panelMat);
-    pan.position.set(w * 0.5, py, 0.045);
+    pan.position.set(dirSign * w * 0.5, py, 0.045);
     pivot.add(pan);
   }
   const knob = new THREE.Mesh(new THREE.SphereGeometry(0.055, 10, 10), makeMetalMat(knobHex, 0.3, 0.85));
-  knob.position.set(w - 0.16, 1.18, 0.075);
+  knob.position.set(dirSign * (w - 0.16), 1.18, 0.075);
   pivot.add(knob);
   root.add(pivot);
 
@@ -226,9 +235,10 @@ export function buildSwingDoor({
   root.userData.openAngle = 0;
   root.userData.setOpenAngle = (rad) => {
     root.userData.openAngle = rad;
-    // RATIONALE (F-010): outward swing (-rad) never slices through interior recess or exterior wall,
-    // and cleanly closes IN FRONT OF a receding actor standing inside the doorway vestibule!
-    pivot.rotation.y = swingOut ? -Math.abs(rad) : rad;
+    // RATIONALE (F-010): outward swing (-rad for left hinge, +rad for right hinge) never slices through
+    // interior recess or exterior wall, and inward swing opens cleanly into recessed vestibule when space allows.
+    const a = Math.abs(rad);
+    pivot.rotation.y = (swingOut ? -a : a) * dirSign;
   };
   return root;
 }
@@ -3053,3 +3063,1486 @@ export function buildSpreadingCeilingStain({ w = 2.8, d = 2.8, showHandprint = t
   grp.userData.setSpread(0.35);
   return grp;
 }
+
+/**
+ * Reusable Hero Oversized Corrugated Cardboard Box with crooked crimson `RETURN TO SENDER` stamp,
+ * packing tape, articulated openable flaps, crushed corner dent, bottom seepage stain & hollow interior mode.
+ */
+export function buildReturnToSenderBox({
+  w = 0.88,
+  h = 0.68,
+  d = 0.72,
+  stampText = 'RETURN TO SENDER',
+  dented = false,
+  stained = false,
+  flapOpen = 0,
+  interiorMode = false,
+  carriedGrip = false,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'return_to_sender_box_25d';
+
+  const drawCardboardBase = (ctx, cw, ch, dark = false) => {
+    ctx.fillStyle = dark ? '#7e5934' : '#b48655';
+    ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 650; i++) {
+      ctx.fillStyle = dark
+        ? (i % 2 === 0 ? 'rgba(42,26,12,0.20)' : 'rgba(154,114,72,0.14)')
+        : (i % 2 === 0 ? 'rgba(78,48,22,0.18)' : 'rgba(222,188,136,0.14)');
+      ctx.fillRect((i * 53) % cw, (i * 97) % ch, 14 + (i % 26), 2 + (i % 2));
+    }
+    // Corrugated flute edge striations
+    ctx.fillStyle = dark ? 'rgba(28,16,8,0.18)' : 'rgba(84,54,28,0.12)';
+    for (let y = 0; y < ch; y += 12) {
+      ctx.fillRect(0, y, cw, 2);
+    }
+  };
+
+  const drawCrookedStamp = (ctx, cx, cy, scale = 1.0, angleRad = -0.11, clearPaperFlecks = true) => {
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(angleRad);
+    ctx.scale(scale, scale);
+    // Double rectangular crimson rubber-stamp border with generous padding so text never overflows
+    ctx.strokeStyle = 'rgba(174, 14, 18, 0.96)';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(-226, -54, 452, 108);
+    ctx.lineWidth = 4;
+    ctx.strokeRect(-212, -40, 424, 80);
+    // Bold crimson ink lettering, auto-scaled cleanly inside inner border [-212..212] -> max 382px
+    ctx.fillStyle = 'rgba(182, 12, 16, 0.98)';
+    let fontSize = 36;
+    ctx.font = `900 ${fontSize}px "Arial Black", Impact, sans-serif`;
+    const measured = ctx.measureText(stampText).width;
+    if (measured > 382) {
+      fontSize = Math.max(20, Math.floor(fontSize * (382 / measured)));
+      ctx.font = `900 ${fontSize}px "Arial Black", Impact, sans-serif`;
+    }
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(stampText, 0, 2);
+    if (clearPaperFlecks) {
+      for (let i = 0; i < 24; i++) {
+        ctx.fillStyle = 'rgba(178, 132, 84, 0.16)';
+        ctx.fillRect(-200 + ((i * 43) % 400), -36 + ((i * 29) % 72), 3 + (i % 3), 2);
+      }
+    }
+    ctx.restore();
+  };
+
+  const outerSideMat = makeCanvasPBR((ctx, cw, ch) => {
+    drawCardboardBase(ctx, cw, ch, false);
+    // Packing tape along top perimeter
+    ctx.fillStyle = 'rgba(218, 186, 122, 0.78)';
+    ctx.fillRect(0, 0, cw, 44);
+    ctx.strokeStyle = 'rgba(120, 88, 42, 0.35)';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(0, 0, cw, 44);
+    // Shipping label + barcode on side
+    ctx.fillStyle = '#efe8d8';
+    ctx.fillRect(cw * 0.10, ch * 0.24, cw * 0.34, ch * 0.26);
+    ctx.strokeStyle = '#33281e';
+    ctx.lineWidth = 3;
+    ctx.strokeRect(cw * 0.10, ch * 0.24, cw * 0.34, ch * 0.26);
+    ctx.fillStyle = '#1f1a16';
+    for (let bx = 0; bx < 14; bx++) {
+      ctx.fillRect(cw * 0.13 + bx * 8, ch * 0.36, bx % 3 === 0 ? 4 : 2, ch * 0.09);
+    }
+    drawCrookedStamp(ctx, cw * 0.54, ch * 0.62, 0.66, -0.09);
+  }, { w: 512, h: 512, roughness: 0.90, bumpScale: 0.022 });
+
+  const innerWallMat = makeCanvasPBR((ctx, cw, ch) => {
+    drawCardboardBase(ctx, cw, ch, true);
+    ctx.strokeStyle = 'rgba(34, 20, 10, 0.42)';
+    ctx.lineWidth = 10;
+    ctx.strokeRect(4, 4, cw - 8, ch - 8);
+  }, { w: 256, h: 256, roughness: 0.95, bumpScale: 0.024, side: THREE.DoubleSide });
+
+  const makeFlapMat = (isLeft) => makeCanvasPBR((ctx, cw, ch) => {
+    drawCardboardBase(ctx, cw, ch, false);
+    // Subtle kraft edge crease along the center meeting seam (top crimson stamp sits ABOVE tape on decal layer!)
+    ctx.fillStyle = 'rgba(218, 184, 118, 0.48)';
+    ctx.fillRect(isLeft ? cw - 28 : 0, 0, 28, ch);
+    ctx.strokeStyle = 'rgba(116, 84, 38, 0.32)';
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(isLeft ? cw - 28 : 28, 0);
+    ctx.lineTo(isLeft ? cw - 28 : 28, ch);
+    ctx.stroke();
+  }, { w: 512, h: 512, roughness: 0.88, bumpScale: 0.020, side: THREE.DoubleSide, clamp: true });
+
+  // Crisp crimson stamp overlay decals layered strictly ABOVE center packing tape (Cut 04!)
+  const makeTopStampDecalMat = (isLeft) => {
+    const mat = makeCanvasPBR((ctx, cw, ch) => {
+      ctx.clearRect(0, 0, cw, ch);
+      const seamX = isLeft ? cw : 0;
+      drawCrookedStamp(ctx, seamX, ch * 0.52, 0.92, -0.12, false);
+    }, { w: 512, h: 512, roughness: 0.62, bumpScale: 0.004, transparent: false, side: THREE.DoubleSide, clamp: true });
+    mat.alphaTest = 0.35;
+    mat.depthWrite = true;
+    mat.polygonOffset = true;
+    mat.polygonOffsetFactor = -4;
+    return mat;
+  };
+
+  const tapeMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#d8b674';
+    ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 160; i++) {
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,244,216,0.16)' : 'rgba(110,78,34,0.14)';
+      ctx.fillRect((i * 19) % cw, (i * 41) % ch, 8, 18);
+    }
+  }, { w: 128, h: 256, roughness: 0.36, bumpScale: 0.008, transparent: true, opacity: 0.84 });
+
+  const stainMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.clearRect(0, 0, cw, ch);
+    const g = ctx.createRadialGradient(cw * 0.72, ch * 0.82, 8, cw * 0.64, ch * 0.72, cw * 0.56);
+    g.addColorStop(0, 'rgba(20, 10, 6, 0.90)');
+    g.addColorStop(0.55, 'rgba(42, 22, 12, 0.65)');
+    g.addColorStop(0.84, 'rgba(56, 32, 16, 0.25)');
+    g.addColorStop(1, 'rgba(56, 32, 16, 0)');
+    ctx.fillStyle = g;
+    ctx.fillRect(0, 0, cw, ch);
+    // Dark capillary tide ring
+    ctx.strokeStyle = 'rgba(26, 12, 6, 0.45)';
+    ctx.lineWidth = 6;
+    ctx.beginPath();
+    ctx.arc(cw * 0.66, ch * 0.76, cw * 0.34, Math.PI * 0.85, Math.PI * 1.95);
+    ctx.stroke();
+  }, { w: 256, h: 256, roughness: 0.48, bumpScale: 0.012, transparent: true, clamp: true });
+  stainMat.depthWrite = false;
+  stainMat.polygonOffset = true;
+  stainMat.polygonOffsetFactor = -2;
+
+  const tWall = 0.018;
+  const deformableWalls = [];
+  const dentCornersBox = [
+    new THREE.Vector3(w * 0.5, h, d * 0.5),
+    new THREE.Vector3(-w * 0.5, h, d * 0.5),
+  ];
+  const registerDentable = (mesh, radius = 0.30, crushScale = 1.0) => {
+    mesh.updateMatrix();
+    const matM = mesh.matrix.clone();
+    const invM = matM.clone().invert();
+    const pos = mesh.geometry.attributes.position;
+    const baseArr = new Float32Array(pos.array.length);
+    const dentArr = new Float32Array(pos.array.length);
+    baseArr.set(pos.array);
+    const tmp = new THREE.Vector3();
+    for (let i = 0; i < pos.count; i++) {
+      tmp.set(pos.getX(i), pos.getY(i), pos.getZ(i)).applyMatrix4(matM);
+      for (const c of dentCornersBox) {
+        const dist = tmp.distanceTo(c);
+        if (dist < radius) {
+          const k = Math.pow(1 - dist / radius, 1.45) * crushScale;
+          tmp.x -= Math.sign(c.x) * 0.095 * k;
+          tmp.y -= 0.125 * k;
+          tmp.z -= Math.sign(c.z) * 0.095 * k;
+        }
+      }
+      tmp.applyMatrix4(invM);
+      dentArr[i * 3] = tmp.x;
+      dentArr[i * 3 + 1] = tmp.y;
+      dentArr[i * 3 + 2] = tmp.z;
+    }
+    deformableWalls.push({ mesh, baseArr, dentArr });
+  };
+
+  // Hollow corrugated cardboard walls (outer shell hidden in Cut 15 interiorMode)
+  const bottom = new THREE.Mesh(new THREE.BoxGeometry(w, tWall, d), innerWallMat);
+  bottom.position.y = tWall * 0.5;
+  bottom.receiveShadow = true;
+  grp.add(bottom);
+
+  const frontWall = new THREE.Mesh(new THREE.BoxGeometry(w, h, tWall, 12, 10, 1), outerSideMat);
+  frontWall.position.set(0, h * 0.5, d * 0.5 - tWall * 0.5);
+  frontWall.castShadow = true;
+  frontWall.receiveShadow = true;
+  grp.add(frontWall);
+  registerDentable(frontWall);
+
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(w, h, tWall), outerSideMat);
+  backWall.position.set(0, h * 0.5, -d * 0.5 + tWall * 0.5);
+  backWall.castShadow = true;
+  backWall.receiveShadow = true;
+  grp.add(backWall);
+
+  const leftWall = new THREE.Mesh(new THREE.BoxGeometry(tWall, h, d - tWall * 2, 1, 10, 12), outerSideMat);
+  leftWall.position.set(-w * 0.5 + tWall * 0.5, h * 0.5, 0);
+  leftWall.castShadow = true;
+  leftWall.receiveShadow = true;
+  grp.add(leftWall);
+  registerDentable(leftWall);
+
+  const rightWall = new THREE.Mesh(new THREE.BoxGeometry(tWall, h, d - tWall * 2, 1, 10, 12), outerSideMat);
+  rightWall.position.set(w * 0.5 - tWall * 0.5, h * 0.5, 0);
+  rightWall.castShadow = true;
+  rightWall.receiveShadow = true;
+  grp.add(rightWall);
+  registerDentable(rightWall);
+
+  // Inner wall liners (subdivided & crushed slightly deeper so zero liner poke-through occurs)
+  const linerOffset = tWall + 0.004;
+  const frontLiner = new THREE.Mesh(new THREE.PlaneGeometry(w - tWall * 2, h - tWall, 12, 10), innerWallMat);
+  frontLiner.position.set(0, h * 0.5, d * 0.5 - linerOffset);
+  grp.add(frontLiner);
+  registerDentable(frontLiner, 0.30, 1.06);
+  const backLiner = new THREE.Mesh(new THREE.PlaneGeometry(w - tWall * 2, h - tWall), innerWallMat);
+  backLiner.position.set(0, h * 0.5, -d * 0.5 + linerOffset);
+  grp.add(backLiner);
+  const leftLiner = new THREE.Mesh(new THREE.PlaneGeometry(d - tWall * 2, h - tWall, 12, 10), innerWallMat);
+  leftLiner.rotation.y = Math.PI * 0.5;
+  leftLiner.position.set(-w * 0.5 + linerOffset, h * 0.5, 0);
+  grp.add(leftLiner);
+  registerDentable(leftLiner, 0.30, 1.06);
+  const rightLiner = new THREE.Mesh(new THREE.PlaneGeometry(d - tWall * 2, h - tWall, 12, 10), innerWallMat);
+  rightLiner.rotation.y = -Math.PI * 0.5;
+  rightLiner.position.set(w * 0.5 - linerOffset, h * 0.5, 0);
+  grp.add(rightLiner);
+  registerDentable(rightLiner, 0.30, 1.06);
+
+  // Subtle dent fold crease decals conforming to crushed corners (Cuts 09-10!)
+  const dentCreaseMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.clearRect(0, 0, cw, ch);
+    const cg = ctx.createRadialGradient(cw * 0.5, ch * 0.45, 4, cw * 0.5, ch * 0.5, cw * 0.48);
+    cg.addColorStop(0, 'rgba(32, 16, 6, 0.52)');
+    cg.addColorStop(0.65, 'rgba(48, 24, 10, 0.20)');
+    cg.addColorStop(1, 'rgba(48, 24, 10, 0)');
+    ctx.fillStyle = cg;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.strokeStyle = 'rgba(26, 13, 5, 0.72)';
+    ctx.lineWidth = 6;
+    ctx.lineCap = 'round';
+    ctx.beginPath();
+    ctx.moveTo(cw * 0.18, ch * 0.30);
+    ctx.lineTo(cw * 0.82, ch * 0.62);
+    ctx.moveTo(cw * 0.34, ch * 0.18);
+    ctx.lineTo(cw * 0.68, ch * 0.78);
+    ctx.stroke();
+  }, { w: 128, h: 128, roughness: 0.95, transparent: true, side: THREE.DoubleSide, clamp: true });
+  dentCreaseMat.depthWrite = false;
+  dentCreaseMat.polygonOffset = true;
+  dentCreaseMat.polygonOffsetFactor = -3;
+
+  const dentCreaseR = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.24, 6, 6), dentCreaseMat);
+  dentCreaseR.position.set(w * 0.5 - 0.11, h - 0.12, d * 0.5 + 0.004);
+  dentCreaseR.visible = false;
+  grp.add(dentCreaseR);
+  registerDentable(dentCreaseR);
+
+  const dentCreaseL = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.24, 6, 6), dentCreaseMat);
+  dentCreaseL.position.set(-w * 0.5 + 0.11, h - 0.12, d * 0.5 + 0.004);
+  dentCreaseL.visible = false;
+  grp.add(dentCreaseL);
+  registerDentable(dentCreaseL);
+
+  const dentCreaseSideL = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.24, 6, 6), dentCreaseMat);
+  dentCreaseSideL.rotation.y = -Math.PI * 0.5;
+  dentCreaseSideL.position.set(-w * 0.5 - 0.004, h - 0.12, d * 0.5 - 0.11);
+  dentCreaseSideL.visible = false;
+  grp.add(dentCreaseSideL);
+  registerDentable(dentCreaseSideL);
+
+  // Bottom corner seepage stain overlays (Cut 14)
+  const stainFront = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.28), stainMat);
+  stainFront.position.set(w * 0.5 - 0.16, 0.14, d * 0.5 + 0.003);
+  stainFront.visible = false;
+  grp.add(stainFront);
+  const stainSide = new THREE.Mesh(new THREE.PlaneGeometry(0.30, 0.28), stainMat);
+  stainSide.rotation.y = Math.PI * 0.5;
+  stainSide.position.set(w * 0.5 + 0.003, 0.14, d * 0.5 - 0.15);
+  stainSide.visible = false;
+  grp.add(stainSide);
+
+  // Hinged left & right top flaps (split down x = 0 seam) + stamp decals layered ABOVE center tape
+  const flapL = new THREE.Group();
+  flapL.position.set(-w * 0.5, h, 0);
+  const flapLMesh = new THREE.Mesh(new THREE.BoxGeometry(w * 0.5, 0.014, d, 8, 1, 8), makeFlapMat(true));
+  flapLMesh.position.set(w * 0.25, 0, 0);
+  flapLMesh.castShadow = true;
+  flapLMesh.receiveShadow = true;
+  flapL.add(flapLMesh);
+  const stampLGeom = new THREE.PlaneGeometry(w * 0.5, d, 8, 8);
+  stampLGeom.rotateX(-Math.PI * 0.5);
+  const stampDecalL = new THREE.Mesh(stampLGeom, makeTopStampDecalMat(true));
+  stampDecalL.position.set(w * 0.25, 0.0165, 0);
+  stampDecalL.renderOrder = 5;
+  flapL.add(stampDecalL);
+  grp.add(flapL);
+  {
+    const savedX = flapL.position.x, savedY = flapL.position.y, savedZ = flapL.position.z;
+    // Register flap meshes in box-local coords directly
+    flapLMesh.position.x += savedX; flapLMesh.position.y += savedY; flapLMesh.position.z += savedZ;
+    registerDentable(flapLMesh);
+    flapLMesh.position.x -= savedX; flapLMesh.position.y -= savedY; flapLMesh.position.z -= savedZ;
+
+    stampDecalL.position.x += savedX; stampDecalL.position.y += savedY; stampDecalL.position.z += savedZ;
+    registerDentable(stampDecalL);
+    stampDecalL.position.x -= savedX; stampDecalL.position.y -= savedY; stampDecalL.position.z -= savedZ;
+  }
+
+  const flapR = new THREE.Group();
+  flapR.position.set(w * 0.5, h, 0);
+  const flapRMesh = new THREE.Mesh(new THREE.BoxGeometry(w * 0.5, 0.014, d, 8, 1, 8), makeFlapMat(false));
+  flapRMesh.position.set(-w * 0.25, 0, 0);
+  flapRMesh.castShadow = true;
+  flapRMesh.receiveShadow = true;
+  flapR.add(flapRMesh);
+  const stampRGeom = new THREE.PlaneGeometry(w * 0.5, d, 8, 8);
+  stampRGeom.rotateX(-Math.PI * 0.5);
+  const stampDecalR = new THREE.Mesh(stampRGeom, makeTopStampDecalMat(false));
+  stampDecalR.position.set(-w * 0.25, 0.0165, 0);
+  stampDecalR.renderOrder = 5;
+  flapR.add(stampDecalR);
+  grp.add(flapR);
+  {
+    const savedX = flapR.position.x, savedY = flapR.position.y, savedZ = flapR.position.z;
+    flapRMesh.position.x += savedX; flapRMesh.position.y += savedY; flapRMesh.position.z += savedZ;
+    registerDentable(flapRMesh);
+    flapRMesh.position.x -= savedX; flapRMesh.position.y -= savedY; flapRMesh.position.z -= savedZ;
+
+    stampDecalR.position.x += savedX; stampDecalR.position.y += savedY; stampDecalR.position.z += savedZ;
+    registerDentable(stampDecalR);
+    stampDecalR.position.x -= savedX; stampDecalR.position.y -= savedY; stampDecalR.position.z -= savedZ;
+  }
+
+  // Center packing tape strip (slices cleanly in Cut 14, sits BELOW stampDecalL/R!)
+  const centerTape = new THREE.Mesh(new THREE.BoxGeometry(0.085, 0.005, d + 0.02), tapeMat);
+  centerTape.position.set(0, h + 0.0095, 0);
+  centerTape.renderOrder = 1;
+  grp.add(centerTape);
+
+  // Cuts 05-06: Visible H1_p1p4_bold gripping hands + white-knuckle highlights + weight-sag creases
+  const gripHandsGroup = new THREE.Group();
+  gripHandsGroup.name = 'box_carried_grip_hands';
+  const makeCornerGripMat = (isLeft) => {
+    const mat = makeCanvasPBR((ctx, cw, ch) => {
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.save();
+      if (!isLeft) {
+        ctx.translate(cw, 0);
+        ctx.scale(-1, 1);
+      }
+      const skin = '#e3ab82';
+      const shade = '#bf845a';
+      const ink = '#241715';
+      const cuff = '#9a5b44';
+
+      // Forearm & pambahay cuff wrapping from outer side-back toward front bottom corner
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.fillStyle = cuff;
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 14;
+      ctx.beginPath();
+      ctx.roundRect(10, 74, 68, 92, 18);
+      ctx.stroke();
+      ctx.fill();
+
+      // Wrist bridge
+      ctx.fillStyle = shade;
+      ctx.beginPath();
+      ctx.roundRect(52, 82, 58, 72, 22);
+      ctx.stroke();
+      ctx.fill();
+
+      // Main straining palm gripping bottom-front box corner
+      ctx.fillStyle = skin;
+      ctx.beginPath();
+      ctx.roundRect(84, 58, 128, 124, 42);
+      ctx.stroke();
+      ctx.fill();
+
+      // Clamping thumb along top-side corner edge
+      ctx.fillStyle = skin;
+      ctx.beginPath();
+      ctx.ellipse(118, 56, 44, 24, -0.22, 0, Math.PI * 2);
+      ctx.stroke();
+      ctx.fill();
+
+      // 4 tense curled fingers + crisp #241715 finger ridges
+      ctx.strokeStyle = ink;
+      ctx.lineWidth = 8;
+      for (const fy of [92, 122, 152]) {
+        ctx.beginPath();
+        ctx.moveTo(116, fy);
+        ctx.lineTo(198, fy - 4);
+        ctx.stroke();
+      }
+
+      // Strained white-knuckle tension highlights (Cut 06 hero detail!)
+      ctx.fillStyle = 'rgba(255, 247, 236, 0.92)';
+      for (const [kx, ky] of [[156, 78], [164, 108], [164, 138], [154, 166]]) {
+        ctx.beginPath();
+        ctx.ellipse(kx, ky, 20, 11, -0.08, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+    }, { w: 256, h: 256, roughness: 0.86, bumpScale: 0.008, side: THREE.DoubleSide, clamp: true });
+    mat.alphaTest = 0.40;
+    return mat;
+  };
+
+  const gripHandL = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.22), makeCornerGripMat(true));
+  gripHandL.position.set(-w * 0.5 + 0.055, 0.095, d * 0.5 + 0.018);
+  gripHandL.rotation.set(0, -0.22, 0.08);
+  gripHandsGroup.add(gripHandL);
+
+  const gripHandR = new THREE.Mesh(new THREE.PlaneGeometry(0.24, 0.22), makeCornerGripMat(false));
+  gripHandR.position.set(w * 0.5 - 0.055, 0.095, d * 0.5 + 0.018);
+  gripHandR.rotation.set(0, 0.22, -0.08);
+  gripHandsGroup.add(gripHandR);
+
+  // Subtle cardboard weight-sag stress crease decal across lower front face
+  const sagCreaseMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.strokeStyle = 'rgba(54, 30, 12, 0.52)';
+    ctx.lineWidth = 5;
+    ctx.lineCap = 'round';
+    // Bowing bottom tension arcs + corner stress lines
+    ctx.beginPath();
+    ctx.moveTo(cw * 0.06, ch * 0.72);
+    ctx.quadraticCurveTo(cw * 0.50, ch * 0.96, cw * 0.94, ch * 0.72);
+    ctx.moveTo(cw * 0.05, ch * 0.58);
+    ctx.lineTo(cw * 0.24, ch * 0.26);
+    ctx.moveTo(cw * 0.95, ch * 0.58);
+    ctx.lineTo(cw * 0.76, ch * 0.26);
+    ctx.stroke();
+  }, { w: 256, h: 128, roughness: 0.92, transparent: true, clamp: true });
+  sagCreaseMat.depthWrite = false;
+  sagCreaseMat.polygonOffset = true;
+  sagCreaseMat.polygonOffsetFactor = -2;
+  const sagCrease = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.90, h * 0.44), sagCreaseMat);
+  sagCrease.position.set(0, h * 0.22, d * 0.5 + 0.004);
+  gripHandsGroup.add(sagCrease);
+  gripHandsGroup.visible = false;
+  grp.add(gripHandsGroup);
+
+  // Cut 15: Dedicated Inside-the-Box Reverse POV Collar + Always-Visible L/R Cardboard Flaps
+  const interiorPOVGroup = new THREE.Group();
+  interiorPOVGroup.name = 'box_interior_pov_frame';
+  const interiorPOVMat = makeCanvasPBR((ctx, cw, ch) => {
+    drawCardboardBase(ctx, cw, ch, false);
+    // Corrugated dark kraft ribs + torn packing tape remnants
+    ctx.fillStyle = 'rgba(58, 36, 16, 0.22)';
+    for (let x = 0; x < cw; x += 18) {
+      ctx.fillRect(x, 0, 5, ch);
+    }
+    ctx.fillStyle = 'rgba(218, 184, 118, 0.45)';
+    ctx.fillRect(0, 0, cw, 28);
+    ctx.strokeStyle = 'rgba(42, 24, 10, 0.50)';
+    ctx.lineWidth = 6;
+    ctx.strokeRect(3, 3, cw - 6, ch - 6);
+  }, {
+    w: 512,
+    h: 512,
+    roughness: 0.88,
+    bumpScale: 0.024,
+    emissive: 0x624020,
+    emissiveIntensity: 0.36,
+    side: THREE.DoubleSide,
+  });
+
+  // Grounding foot strip at local y = 0.01 so Box3.min.y stays strictly 0.0 even in interiorMode
+  const povFootStrip = new THREE.Mesh(new THREE.BoxGeometry(w * 0.92, 0.02, 0.06), interiorPOVMat);
+  povFootStrip.position.set(0, 0.01, d * 0.5 - 0.04);
+  interiorPOVGroup.add(povFootStrip);
+
+  // Shallow warm-brown corrugated cardboard lower collar (top rim y = 0.54 -> only bottom ~14% of 9:16 screen!)
+  const povCollarFront = new THREE.Mesh(new THREE.BoxGeometry(w * 0.98, 0.14, 0.024), interiorPOVMat);
+  povCollarFront.position.set(0, 0.47, d * 0.5);
+  interiorPOVGroup.add(povCollarFront);
+
+  for (const sx of [-1, 1]) {
+    const sideWing = new THREE.Mesh(new THREE.BoxGeometry(0.024, 0.14, 0.42), interiorPOVMat);
+    sideWing.position.set(sx * 0.34, 0.47, 0.18);
+    interiorPOVGroup.add(sideWing);
+  }
+
+  // Two large corrugated L/R flaps hinged along the frustum side edges so BOTH S15a AND S15b stay cleanly framed!
+  const makePOVFlap = (isLeft) => {
+    const sx = isLeft ? -1 : 1;
+    const pivot = new THREE.Group();
+    pivot.position.set(sx * 0.24, 0.53, 0.34);
+    const flapMesh = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.62, 0.66), interiorPOVMat);
+    flapMesh.position.set(0, 0.31, 0.24);
+    pivot.add(flapMesh);
+    // Torn amber packing tape strip along flap edge
+    const tornTape = new THREE.Mesh(new THREE.BoxGeometry(0.026, 0.54, 0.08), tapeMat);
+    tornTape.position.set(-sx * 0.008, 0.30, 0.48);
+    tornTape.rotation.x = 0.12;
+    pivot.add(tornTape);
+    return pivot;
+  };
+  const povFlapL = makePOVFlap(true);
+  const povFlapR = makePOVFlap(false);
+  interiorPOVGroup.add(povFlapL, povFlapR);
+  interiorPOVGroup.visible = false;
+  grp.add(interiorPOVGroup);
+
+  const outerShellParts = [
+    bottom, frontWall, backWall, leftWall, rightWall,
+    frontLiner, backLiner, leftLiner, rightLiner,
+    flapL, flapR,
+  ];
+
+  let currentDented = false;
+  let currentStained = false;
+  let currentInterior = false;
+  grp.userData.surfaceY = h;
+  grp.userData.flapL = flapL;
+  grp.userData.flapR = flapR;
+  grp.userData.povFlapL = povFlapL;
+  grp.userData.povFlapR = povFlapR;
+
+  grp.userData.setDented = (bool) => {
+    const b = Boolean(bool);
+    if (b !== currentDented) {
+      currentDented = b;
+      for (const dw of deformableWalls) {
+        const pos = dw.mesh.geometry.attributes.position;
+        pos.array.set(b ? dw.dentArr : dw.baseArr);
+        pos.needsUpdate = true;
+        dw.mesh.geometry.computeVertexNormals();
+      }
+    }
+    const showOuter = !currentInterior;
+    dentCreaseR.visible = b && showOuter;
+    dentCreaseL.visible = b && showOuter;
+    dentCreaseSideL.visible = b && showOuter;
+    grp.userData.isDented = b;
+  };
+  grp.userData.setStained = (bool) => {
+    currentStained = Boolean(bool);
+    const showOuter = !currentInterior;
+    stainFront.visible = currentStained && showOuter;
+    stainSide.visible = currentStained && showOuter;
+    grp.userData.isStained = currentStained;
+  };
+  grp.userData.setTapeCut = (u) => {
+    const c = Math.max(0, Math.min(1, u));
+    centerTape.visible = !currentInterior && c < 0.96 && (grp.userData.flapOpen ?? 0) <= 0.04;
+    centerTape.scale.set(1 - c * 0.6, 1, Math.max(0.05, 1 - c));
+    centerTape.position.z = -c * d * 0.45;
+  };
+  grp.userData.setFlapOpen = (u) => {
+    const c = Math.max(0, Math.min(1, u));
+    const ang = c * 2.02;
+    flapL.rotation.z = ang;
+    flapR.rotation.z = -ang;
+    // In Cut 15 interior POV, swing L/R flaps wide from ~0.34 rad inward to -0.24 rad outward (framing L/R screen edges!)
+    const povAng = 0.44 - c * 0.85;
+    povFlapL.rotation.z = -povAng;
+    povFlapR.rotation.z = povAng;
+    if (c > 0.04) {
+      centerTape.visible = false;
+    }
+    grp.userData.flapOpen = c;
+  };
+  grp.userData.setCarriedGrip = (bool) => {
+    const b = Boolean(bool) && !currentInterior;
+    gripHandsGroup.visible = b;
+    grp.userData.carriedGrip = Boolean(bool);
+  };
+  grp.userData.setInteriorMode = (bool) => {
+    currentInterior = Boolean(bool);
+    for (const part of outerShellParts) {
+      part.visible = !currentInterior;
+    }
+    interiorPOVGroup.visible = currentInterior;
+    if (currentInterior) {
+      centerTape.visible = false;
+      gripHandsGroup.visible = false;
+    }
+    dentCreaseR.visible = currentDented && !currentInterior;
+    dentCreaseL.visible = currentDented && !currentInterior;
+    dentCreaseSideL.visible = currentDented && !currentInterior;
+    stainFront.visible = currentStained && !currentInterior;
+    stainSide.visible = currentStained && !currentInterior;
+    grp.userData.interiorMode = currentInterior;
+  };
+
+  grp.userData.setDented(dented);
+  grp.userData.setStained(stained);
+  grp.userData.setFlapOpen(flapOpen);
+  grp.userData.setCarriedGrip(carriedGrip);
+  grp.userData.setInteriorMode(interiorMode);
+  return grp;
+}
+
+/**
+ * Reusable Weathered Rusty Corrugated Metal Roll-Up Garage Door with corroded steel guide tracks,
+ * bottom lift handle/lip, upper drum hood, animated `setOpenAmount(u)` & `setJamTilt(rad)`.
+ */
+export function buildRollUpGarageDoor({
+  w = 3.4,
+  h = 2.6,
+  slats = 16,
+  baseHex = '#66716e',
+  rustHex = '#6e3218',
+  openAmount = 0,
+  jamTilt = 0,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'rollup_garage_door_25d';
+
+  const trackMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#3b4046';
+    ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 240; i++) {
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(118,52,24,0.34)' : 'rgba(20,22,26,0.22)';
+      ctx.fillRect((i * 29) % cw, (i * 53) % ch, 8 + (i % 14), 12 + (i % 24));
+    }
+  }, { w: 128, h: 512, roughness: 0.72, metalness: 0.58, bumpScale: 0.025 });
+
+  const slatMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = baseHex;
+    ctx.fillRect(0, 0, cw, ch);
+    // Horizontal corrugated shadow bands & peeling paint
+    for (let y = 0; y < ch; y += 16) {
+      ctx.fillStyle = y % 32 === 0 ? 'rgba(22,26,28,0.24)' : 'rgba(225,232,228,0.12)';
+      ctx.fillRect(0, y, cw, 6);
+    }
+    // Heavy rust streaks along bottom & track edges
+    const rg = ctx.createLinearGradient(0, 0, 0, ch);
+    rg.addColorStop(0, 'rgba(90, 42, 20, 0.14)');
+    rg.addColorStop(0.65, 'rgba(110, 50, 24, 0.36)');
+    rg.addColorStop(1, rustHex);
+    ctx.fillStyle = rg;
+    ctx.globalAlpha = 0.52;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.globalAlpha = 1;
+    for (let i = 0; i < 320; i++) {
+      const rx = (i * 73) % cw;
+      const ry = (i * 41) % ch;
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(110,48,20,0.44)' : (i % 3 === 1 ? 'rgba(42,20,12,0.34)' : 'rgba(195,198,192,0.18)');
+      ctx.fillRect(rx, ry, 10 + (i % 24), 4 + (i % 12));
+    }
+  }, { w: 512, h: 256, roughness: 0.68, metalness: 0.30, bumpScale: 0.032 });
+
+  // Corroded steel side guide tracks (deep overlap seals edge light leaks even under jamTilt)
+  for (const sx of [-1, 1]) {
+    const track = new THREE.Mesh(new THREE.BoxGeometry(0.16, h + 0.22, 0.18), trackMat);
+    track.position.set(sx * (w * 0.5 + 0.045), (h + 0.18) * 0.5, 0);
+    track.castShadow = true;
+    track.receiveShadow = true;
+    grp.add(track);
+  }
+
+  // Upper roll-up hood & coiled drum housing
+  const hood = new THREE.Mesh(new RoundedBoxGeometry(w + 0.24, 0.34, 0.36, 2, 0.04), trackMat);
+  hood.position.set(0, h + 0.17, 0.02);
+  hood.castShadow = true;
+  grp.add(hood);
+
+  const drum = new THREE.Mesh(new THREE.CylinderGeometry(0.13, 0.13, w - 0.04, 14), slatMat);
+  drum.rotation.z = Math.PI * 0.5;
+  drum.position.set(0, h + 0.14, 0.02);
+  grp.add(drum);
+
+  // Articulated ribbed door curtain + solid backing plate preventing ANY inter-slat light leaks
+  const curtainPivot = new THREE.Group();
+  curtainPivot.position.set(0, 0, 0);
+  grp.add(curtainPivot);
+
+  const backingPlate = new THREE.Mesh(new THREE.BoxGeometry(w + 0.04, 1.0, 0.018), trackMat);
+  backingPlate.position.set(0, h * 0.5, -0.020);
+  backingPlate.castShadow = true;
+  backingPlate.receiveShadow = true;
+  curtainPivot.add(backingPlate);
+
+  const slatH = h / slats;
+  const slatMeshes = [];
+  for (let i = 0; i < slats; i++) {
+    const sy = (i + 0.5) * slatH;
+    const slat = new THREE.Mesh(new THREE.BoxGeometry(w + 0.04, slatH * 1.08, 0.042), slatMat);
+    slat.position.set(0, sy, 0);
+    slat.castShadow = true;
+    slat.receiveShadow = true;
+    curtainPivot.add(slat);
+    // Raised corrugated rib ridge
+    const rib = new THREE.Mesh(new THREE.BoxGeometry(w + 0.02, slatH * 0.34, 0.022), slatMat);
+    rib.position.set(0, sy, 0.024);
+    curtainPivot.add(rib);
+    slatMeshes.push({ slat, rib, localY: sy });
+  }
+
+  // Reinforced rusty bottom lift lip + center handle + lock cylinder
+  const bottomLip = new THREE.Mesh(new THREE.BoxGeometry(w + 0.04, 0.065, 0.085), trackMat);
+  bottomLip.position.set(0, 0.032, 0.012);
+  bottomLip.castShadow = true;
+  curtainPivot.add(bottomLip);
+
+  const handleBar = new THREE.Mesh(new RoundedBoxGeometry(0.28, 0.045, 0.06, 2, 0.01), makeMetalMat(0x282b30, 0.55));
+  handleBar.position.set(0, 0.22, 0.048);
+  curtainPivot.add(handleBar);
+
+  const lockCyl = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.028, 0.04, 12), makeMetalMat(0x8e7c58, 0.42));
+  lockCyl.rotation.x = Math.PI * 0.5;
+  lockCyl.position.set(0.24, 0.22, 0.042);
+  curtainPivot.add(lockCyl);
+
+  grp.userData.curtainPivot = curtainPivot;
+  grp.userData.setOpenAmount = (u) => {
+    const c = Math.max(0, Math.min(1, u));
+    const liftY = c * (h - 0.22);
+    curtainPivot.position.y = liftY;
+    const visH = Math.max(0.02, h - liftY);
+    backingPlate.scale.set(1, visH, 1);
+    backingPlate.position.set(0, visH * 0.5, -0.020);
+    backingPlate.visible = visH > 0.05;
+    for (const s of slatMeshes) {
+      const vis = (s.localY + liftY) <= h + 0.04;
+      s.slat.visible = vis;
+      s.rib.visible = vis;
+    }
+    const drumGrow = 1 + c * 0.34;
+    drum.scale.set(drumGrow, 1, drumGrow);
+    grp.userData.openAmount = c;
+  };
+  grp.userData.setJamTilt = (rad) => {
+    curtainPivot.rotation.z = rad;
+    grp.userData.jamTilt = rad;
+  };
+
+  grp.userData.setOpenAmount(openAmount);
+  grp.userData.setJamTilt(jamTilt);
+  return grp;
+}
+
+/**
+ * Reusable Rusty Gate-Mounted Metal Mailbox with single front `MAIL` label & wide hinged lid (`setOpen(u)`).
+ */
+export function buildGateMailbox({
+  w = 0.34,
+  h = 0.40,
+  d = 0.16,
+  bodyHex = '#3b4b41',
+  rustHex = '#75381c',
+  open = 0,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'gate_mailbox_25d';
+
+  const metalMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = bodyHex;
+    ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 240; i++) {
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(117,56,28,0.45)' : 'rgba(22,26,24,0.28)';
+      ctx.fillRect((i * 37) % cw, (i * 61) % ch, 8 + (i % 14), 6 + (i % 12));
+    }
+    ctx.strokeStyle = rustHex;
+    ctx.lineWidth = 10;
+    ctx.strokeRect(5, 5, cw - 10, ch - 10);
+  }, { w: 256, h: 256, roughness: 0.72, metalness: 0.46, bumpScale: 0.025 });
+
+  const innerMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#141618';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(70,40,20,0.25)';
+    ctx.fillRect(0, 0, cw, 24);
+  }, { w: 64, h: 64, roughness: 0.92, bumpScale: 0.01 });
+
+  // Single clean front-face MAIL nameplate (never duplicated on top lid + front!)
+  const frontLabelMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = bodyHex;
+    ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 70; i++) {
+      ctx.fillStyle = 'rgba(117,56,28,0.42)';
+      ctx.fillRect((i * 41) % cw, (i * 59) % ch, 8, 5);
+    }
+    ctx.strokeStyle = 'rgba(212, 200, 170, 0.45)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(8, 8, cw - 16, ch - 16);
+    ctx.fillStyle = '#e2d7bc';
+    ctx.font = 'bold 46px Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText('MAIL', cw * 0.5, ch * 0.54);
+  }, { w: 256, h: 96, roughness: 0.68, metalness: 0.40, bumpScale: 0.015, clamp: true });
+
+  const body = new THREE.Mesh(new RoundedBoxGeometry(w, h * 0.78, d, 2, 0.015), metalMat);
+  body.position.set(0, h * 0.39, 0);
+  body.castShadow = true;
+  body.receiveShadow = true;
+  grp.add(body);
+
+  const frontPlate = new THREE.Mesh(new THREE.PlaneGeometry(w * 0.74, h * 0.24), frontLabelMat);
+  frontPlate.position.set(0, h * 0.36, d * 0.5 + 0.002);
+  grp.add(frontPlate);
+
+  const cavity = new THREE.Mesh(new THREE.BoxGeometry(w - 0.04, 0.08, d - 0.03), innerMat);
+  cavity.position.set(0, h * 0.76, 0.01);
+  grp.add(cavity);
+
+  const slotLip = new THREE.Mesh(new THREE.BoxGeometry(w * 0.74, 0.022, 0.02), makeMetalMat(0x1f2328, 0.6));
+  slotLip.position.set(0, h * 0.62, d * 0.5 + 0.008);
+  grp.add(slotLip);
+
+  const lidPivot = new THREE.Group();
+  lidPivot.position.set(0, h * 0.78, -d * 0.5);
+  const lid = new THREE.Mesh(new RoundedBoxGeometry(w + 0.03, 0.09, d + 0.04, 2, 0.016), metalMat);
+  lid.position.set(0, 0.035, d * 0.5 + 0.01);
+  lid.castShadow = true;
+  lidPivot.add(lid);
+  grp.add(lidPivot);
+
+  grp.userData.lidPivot = lidPivot;
+  grp.userData.setOpen = (u) => {
+    const c = Math.max(0, Math.min(1, u));
+    // Wide hinge clearance (~110 deg) so rising envelopes clear the lid with zero clipping
+    lidPivot.rotation.x = -c * 1.92;
+    grp.userData.openAmount = c;
+  };
+  grp.userData.setOpen(open);
+  return grp;
+}
+
+/**
+ * Reusable Fanned Stack of 2-3 Crisp Plain White Utility Bill Envelopes (for close-up mail beats).
+ */
+export function buildUtilityBills({
+  count = 3,
+  w = 0.24,
+  h = 0.115,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'utility_bills_25d';
+  const labels = [
+    { head: '#1d4ed8', tag: 'KURYENTE · BILL' },
+    { head: '#0e7490', tag: 'TUBIG · NOTICE' },
+    { head: '#b91c1c', tag: 'DUE · STATEMENT' },
+  ];
+  for (let i = 0; i < count; i++) {
+    const info = labels[i % labels.length];
+    const mat = makeCanvasPBR((ctx, cw, ch) => {
+      ctx.fillStyle = '#f8f6f0';
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.strokeStyle = '#d4cfc4';
+      ctx.lineWidth = 4;
+      ctx.strokeRect(4, 4, cw - 8, ch - 8);
+      // Colored utility stripe & postmark
+      ctx.fillStyle = info.head;
+      ctx.fillRect(14, 14, cw * 0.42, 14);
+      ctx.fillStyle = '#334155';
+      ctx.font = 'bold 18px Arial, sans-serif';
+      ctx.fillText(info.tag, 14, 52);
+      // Translucent address window
+      ctx.fillStyle = '#e2e8f0';
+      ctx.fillRect(cw * 0.16, ch * 0.56, cw * 0.54, ch * 0.26);
+      ctx.strokeStyle = '#94a3b8';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(cw * 0.16, ch * 0.56, cw * 0.54, ch * 0.26);
+      // Circular postmark stamp
+      ctx.strokeStyle = 'rgba(51,65,85,0.48)';
+      ctx.beginPath();
+      ctx.arc(cw * 0.82, ch * 0.28, 20, 0, Math.PI * 2);
+      ctx.stroke();
+    }, { w: 256, h: 128, roughness: 0.86, bumpScale: 0.008, clamp: true });
+
+    const env = new THREE.Mesh(new RoundedBoxGeometry(w, h, 0.009, 2, 0.002), mat);
+    env.position.set((i - (count - 1) * 0.5) * 0.024, i * 0.016, i * 0.010);
+    env.rotation.z = (i - (count - 1) * 0.5) * 0.14;
+    env.castShadow = true;
+    grp.add(env);
+  }
+  return grp;
+}
+
+/**
+ * Reusable Canvas Travel Duffel Bag with leather end caps, top zipper & carry straps.
+ */
+export function buildTravelDuffelBag({
+  w = 0.58,
+  h = 0.30,
+  d = 0.28,
+  bodyHex = '#374c5e',
+  trimHex = '#231f1c',
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'travel_duffel_bag_25d';
+
+  const canvasMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = bodyHex;
+    ctx.fillRect(0, 0, cw, ch);
+    for (let y = 0; y < ch; y += 6) {
+      ctx.fillStyle = y % 12 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.10)';
+      ctx.fillRect(0, y, cw, 2);
+    }
+    for (let x = 0; x < cw; x += 6) {
+      ctx.fillStyle = 'rgba(0,0,0,0.05)';
+      ctx.fillRect(x, 0, 2, ch);
+    }
+  }, { w: 256, h: 256, roughness: 0.90, bumpScale: 0.020 });
+
+  const strapMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = trimHex;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(255,255,255,0.08)';
+    ctx.fillRect(0, ch * 0.2, cw, 4);
+    ctx.fillRect(0, ch * 0.8, cw, 4);
+  }, { w: 128, h: 128, roughness: 0.82, bumpScale: 0.014 });
+
+  const mainBag = new THREE.Mesh(new RoundedBoxGeometry(w, h, d, 3, 0.08), canvasMat);
+  mainBag.position.y = h * 0.5;
+  mainBag.castShadow = true;
+  mainBag.receiveShadow = true;
+  grp.add(mainBag);
+
+  for (const sx of [-1, 1]) {
+    const cap = new THREE.Mesh(new THREE.CylinderGeometry(h * 0.46, h * 0.46, 0.032, 14), strapMat);
+    cap.rotation.z = Math.PI * 0.5;
+    cap.position.set(sx * (w * 0.5 - 0.008), h * 0.5, 0);
+    grp.add(cap);
+  }
+
+  const zipper = new THREE.Mesh(new THREE.BoxGeometry(w * 0.84, 0.016, 0.024), makeMetalMat(0x8c929c, 0.35));
+  zipper.position.set(0, h + 0.004, 0);
+  grp.add(zipper);
+
+  for (const sz of [-0.08, 0.08]) {
+    const handle = new THREE.Mesh(new THREE.TorusGeometry(0.11, 0.014, 6, 14, Math.PI), strapMat);
+    handle.position.set(0, h - 0.01, sz);
+    grp.add(handle);
+  }
+
+  grp.userData.surfaceY = h;
+  return grp;
+}
+
+/**
+ * Reusable Brass Spare Key + Keyring + Plastic Tag (`attachToActorHand` compatible).
+ */
+export function buildKeyProp({
+  scale = 1.0,
+  tagText = 'DAN',
+  tagHex = '#c2410c',
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'spare_key_prop_25d';
+  const brassMat = makeMetalMat(0xd4a438, 0.28, 0.85);
+  const steelMat = makeMetalMat(0x9ca3af, 0.32, 0.82);
+
+  const bow = new THREE.Mesh(new THREE.TorusGeometry(0.026, 0.006, 8, 16), brassMat);
+  bow.position.set(-0.04, 0, 0);
+  grp.add(bow);
+  const blade = new THREE.Mesh(new THREE.BoxGeometry(0.068, 0.014, 0.006), brassMat);
+  blade.position.set(0.014, 0, 0);
+  grp.add(blade);
+  for (const tx of [0.018, 0.030, 0.042]) {
+    const tooth = new THREE.Mesh(new THREE.BoxGeometry(0.007, 0.010, 0.006), brassMat);
+    tooth.position.set(tx, -0.010, 0);
+    grp.add(tooth);
+  }
+
+  const ring = new THREE.Mesh(new THREE.TorusGeometry(0.022, 0.004, 8, 16), steelMat);
+  ring.position.set(-0.070, 0, 0);
+  ring.rotation.y = 0.45;
+  grp.add(ring);
+
+  const tagMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = tagHex;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = '#faf5ea';
+    ctx.fillRect(14, 14, cw - 28, ch - 28);
+    ctx.fillStyle = '#1e293b';
+    ctx.font = 'bold 38px Arial, sans-serif';
+    ctx.textAlign = 'center';
+    ctx.textBaseline = 'middle';
+    ctx.fillText(tagText, cw * 0.5, ch * 0.52);
+  }, { w: 128, h: 96, roughness: 0.55, bumpScale: 0.008, clamp: true });
+
+  const tag = new THREE.Mesh(new RoundedBoxGeometry(0.068, 0.044, 0.010, 2, 0.004), tagMat);
+  tag.position.set(-0.115, -0.022, 0);
+  tag.rotation.z = 0.25;
+  grp.add(tag);
+
+  grp.scale.setScalar(scale);
+  return grp;
+}
+
+/**
+ * Reusable Cluttered Concrete Garage Steel/Plywood Shelving Unit with cans, oil jug & storage bin.
+ */
+export function buildGarageShelf({
+  w = 1.45,
+  h = 1.85,
+  d = 0.48,
+  steelHex = 0x454c54,
+  woodHex = 0x6f553b,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'garage_shelf_25d';
+  const steelMat = makeMetalMat(steelHex, 0.62, 0.55);
+  const shelfWood = makeWoodMat(woodHex, 2, 1);
+
+  const lx = w * 0.5 - 0.03;
+  const lz = d * 0.5 - 0.03;
+  for (const [px, pz] of [[-lx, -lz], [lx, -lz], [-lx, lz], [lx, lz]]) {
+    const post = new THREE.Mesh(new THREE.BoxGeometry(0.05, h, 0.05), steelMat);
+    post.position.set(px, h * 0.5, pz);
+    post.castShadow = true;
+    grp.add(post);
+  }
+
+  const levels = [0.22, 0.78, 1.32, h - 0.04];
+  for (const sy of levels) {
+    const board = new THREE.Mesh(new THREE.BoxGeometry(w - 0.02, 0.038, d - 0.02), shelfWood);
+    board.position.y = sy;
+    board.castShadow = true;
+    board.receiveShadow = true;
+    grp.add(board);
+  }
+
+  // Clutter: paint can, cardboard storage bin & motor oil jug
+  const paintMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#c2cad4';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = '#b91c1c';
+    ctx.fillRect(0, ch * 0.25, cw, ch * 0.42);
+  }, { w: 128, h: 128, roughness: 0.48, metalness: 0.45, bumpScale: 0.01 });
+  const can = new THREE.Mesh(new THREE.CylinderGeometry(0.10, 0.10, 0.24, 14), paintMat);
+  can.position.set(-0.42, 0.78 + 0.019 + 0.12, 0.04);
+  can.castShadow = true;
+  grp.add(can);
+
+  const binMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#9c7850';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(40,26,12,0.22)';
+    ctx.fillRect(0, ch * 0.45, cw, 16);
+  }, { w: 128, h: 128, roughness: 0.90, bumpScale: 0.018 });
+  const bin = new THREE.Mesh(new RoundedBoxGeometry(0.46, 0.30, 0.34, 2, 0.02), binMat);
+  bin.position.set(0.26, 0.78 + 0.019 + 0.15, 0);
+  bin.castShadow = true;
+  grp.add(bin);
+
+  const jugMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#d97706';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = '#1e293b';
+    ctx.fillRect(14, ch * 0.3, cw - 28, ch * 0.38);
+  }, { w: 128, h: 128, roughness: 0.45, bumpScale: 0.012 });
+  const jug = new THREE.Mesh(new RoundedBoxGeometry(0.20, 0.28, 0.14, 2, 0.03), jugMat);
+  jug.position.set(-0.18, 1.32 + 0.019 + 0.14, 0.02);
+  jug.castShadow = true;
+  grp.add(jug);
+
+  grp.userData.surfaceY = h;
+  return grp;
+}
+
+/**
+ * Reusable Coiled Hanging Garden Hose on rusted wall hook with brass spray nozzle.
+ */
+export function buildGardenHose({
+  radius = 0.25,
+  coils = 5,
+  hoseHex = '#2e6e3e',
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'garden_hose_25d';
+
+  const hoseMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = hoseHex;
+    ctx.fillRect(0, 0, cw, ch);
+    for (let x = 0; x < cw; x += 14) {
+      ctx.fillStyle = 'rgba(12,34,18,0.28)';
+      ctx.fillRect(x, 0, 5, ch);
+    }
+    ctx.fillStyle = 'rgba(200,235,205,0.14)';
+    ctx.fillRect(0, ch * 0.35, cw, ch * 0.18);
+  }, { w: 128, h: 128, roughness: 0.62, bumpScale: 0.020 });
+
+  const hookMat = makeMetalMat(0x5b321e, 0.68, 0.45);
+  const plate = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.22, 0.03), hookMat);
+  plate.position.set(0, radius * 0.72, -0.04);
+  grp.add(plate);
+  const peg = new THREE.Mesh(new THREE.CylinderGeometry(0.024, 0.024, 0.18, 10), hookMat);
+  peg.rotation.x = Math.PI * 0.5;
+  peg.position.set(0, radius * 0.72, 0.05);
+  grp.add(peg);
+
+  for (let i = 0; i < coils; i++) {
+    const loop = new THREE.Mesh(new THREE.TorusGeometry(radius - (i % 2) * 0.014, 0.024, 10, 24), hoseMat);
+    loop.position.set((i % 2 === 0 ? -0.008 : 0.008), 0, 0.02 + i * 0.026);
+    loop.castShadow = true;
+    grp.add(loop);
+  }
+
+  const tail = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 0.36, 10), hoseMat);
+  tail.position.set(radius * 0.78, -0.18, 0.08);
+  tail.rotation.z = -0.14;
+  grp.add(tail);
+
+  const nozzle = new THREE.Mesh(new THREE.CylinderGeometry(0.014, 0.028, 0.11, 10), makeMetalMat(0xc89e3c, 0.35, 0.8));
+  nozzle.position.set(radius * 0.84, -0.40, 0.08);
+  nozzle.rotation.z = -0.14;
+  grp.add(nozzle);
+
+  return grp;
+}
+
+/**
+ * Reusable Retractable Utility / Box Cutter with exposed metallic snap-off blade (`attachToActorHand` compatible).
+ */
+export function buildUtilityCutter({
+  length = 0.24,
+  bodyHex = '#d99b16',
+  bladeExtended = 1.0,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'utility_cutter_25d';
+
+  const bodyMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = bodyHex;
+    ctx.fillRect(0, 0, cw, ch);
+    // Non-slip black grip stripes
+    ctx.fillStyle = '#1e2024';
+    ctx.fillRect(0, ch * 0.65, cw, ch * 0.35);
+    for (let x = 24; x < cw - 20; x += 18) {
+      ctx.fillStyle = 'rgba(18,20,24,0.72)';
+      ctx.fillRect(x, 10, 8, ch * 0.42);
+    }
+  }, { w: 256, h: 128, roughness: 0.50, bumpScale: 0.018 });
+
+  const steelMat = makeMetalMat(0xc8d0da, 0.20, 0.90);
+  const darkMat = makeMetalMat(0x202328, 0.55);
+
+  const body = new THREE.Mesh(new RoundedBoxGeometry(length * 0.72, 0.048, 0.026, 2, 0.008), bodyMat);
+  body.castShadow = true;
+  grp.add(body);
+
+  const slider = new THREE.Mesh(new RoundedBoxGeometry(0.036, 0.020, 0.032, 2, 0.004), darkMat);
+  slider.position.set(length * 0.14, 0.024, 0);
+  grp.add(slider);
+
+  const nose = new THREE.Mesh(new THREE.BoxGeometry(0.032, 0.034, 0.018), darkMat);
+  nose.position.set(length * 0.38, 0.002, 0);
+  grp.add(nose);
+
+  // Angled snap-off metallic blade tip
+  const bladeGrp = new THREE.Group();
+  const blade = new THREE.Mesh(new THREE.BoxGeometry(0.072, 0.024, 0.005), steelMat);
+  blade.position.set(0.032, 0, 0);
+  bladeGrp.add(blade);
+  const tip = new THREE.Mesh(new THREE.ConeGeometry(0.013, 0.026, 4), steelMat);
+  tip.rotation.z = -Math.PI * 0.5;
+  tip.rotation.x = Math.PI * 0.25;
+  tip.position.set(0.078, -0.002, 0);
+  bladeGrp.add(tip);
+  grp.add(bladeGrp);
+
+  grp.userData.setBladeExtended = (u) => {
+    const c = Math.max(0, Math.min(1, u));
+    bladeGrp.position.set(length * 0.36 + (c - 1) * 0.055, 0.002, 0);
+    bladeGrp.visible = c > 0.05;
+  };
+  grp.userData.setBladeExtended(bladeExtended);
+  return grp;
+}
+
+/**
+ * Reusable Animated Cluster of 2-3 Hovering Flies (`userData.update(t)`), initialized at `(0,0)` before Box3 (`F-016`).
+ */
+export function buildBuzzingFlies({
+  count = 3,
+  spread = 0.40,
+  scale = 1.85,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'buzzing_flies_25d';
+
+  const bodyMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#0d0f14';
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(54, 78, 66, 0.55)';
+    for (let y = 8; y < ch; y += 14) {
+      ctx.fillRect(0, y, cw, 4);
+    }
+  }, { w: 64, h: 64, roughness: 0.32, metalness: 0.42, bumpScale: 0.015 });
+
+  const wingMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(214, 228, 238, 0.72)';
+    ctx.beginPath();
+    ctx.ellipse(cw * 0.5, ch * 0.5, cw * 0.44, ch * 0.38, 0, 0, Math.PI * 2);
+    ctx.fill();
+    ctx.strokeStyle = 'rgba(22, 26, 30, 0.85)';
+    ctx.lineWidth = 4;
+    ctx.stroke();
+    ctx.lineWidth = 2;
+    ctx.beginPath();
+    ctx.moveTo(cw * 0.12, ch * 0.5);
+    ctx.lineTo(cw * 0.88, ch * 0.36);
+    ctx.moveTo(cw * 0.20, ch * 0.5);
+    ctx.lineTo(cw * 0.80, ch * 0.66);
+    ctx.stroke();
+  }, { w: 64, h: 64, roughness: 0.22, transparent: true, opacity: 0.86, side: THREE.DoubleSide, clamp: true });
+  wingMat.alphaTest = 0.15;
+
+  const flies = [];
+  const s = scale;
+  for (let i = 0; i < count; i++) {
+    const f = new THREE.Group();
+    const head = new THREE.Mesh(new THREE.SphereGeometry(0.011 * s, 8, 6), bodyMat);
+    head.position.set(0.018 * s, 0.002 * s, 0);
+    f.add(head);
+    const thorax = new THREE.Mesh(new THREE.SphereGeometry(0.015 * s, 8, 6), bodyMat);
+    thorax.scale.set(1.15, 0.95, 0.95);
+    f.add(thorax);
+    const abdomen = new THREE.Mesh(new THREE.SphereGeometry(0.019 * s, 8, 6), bodyMat);
+    abdomen.scale.set(1.45, 0.92, 0.92);
+    abdomen.position.set(-0.024 * s, -0.003 * s, 0);
+    f.add(abdomen);
+    const wingL = new THREE.Mesh(new THREE.PlaneGeometry(0.040 * s, 0.022 * s), wingMat);
+    wingL.position.set(-0.004 * s, 0.014 * s, -0.018 * s);
+    wingL.rotation.y = 0.42;
+    f.add(wingL);
+    const wingR = new THREE.Mesh(new THREE.PlaneGeometry(0.040 * s, 0.022 * s), wingMat);
+    wingR.position.set(-0.004 * s, 0.014 * s, 0.018 * s);
+    wingR.rotation.y = -0.42;
+    f.add(wingR);
+    // Initialize strictly at (0, 0, 0) before any Box3 grounding check (F-016!)
+    f.position.set(0, 0, 0);
+    grp.add(f);
+    flies.push({
+      mesh: f,
+      wingL,
+      wingR,
+      phase: i * 2.17,
+      rx: spread * (0.55 + (i % 3) * 0.22),
+      ry: spread * (0.38 + (i % 2) * 0.20),
+      rz: spread * 0.30,
+      speed: 2.8 + i * 0.65,
+    });
+  }
+
+  grp.userData.update = (t) => {
+    for (const fl of flies) {
+      const a = t * fl.speed + fl.phase;
+      fl.mesh.position.set(
+        Math.sin(a) * fl.rx + Math.cos(a * 2.3) * 0.04,
+        Math.sin(a * 1.7 + 0.5) * fl.ry,
+        Math.cos(a * 0.9) * fl.rz,
+      );
+      fl.mesh.rotation.y = Math.cos(a) > 0 ? 0.15 : Math.PI - 0.15;
+      const flap = Math.sin(t * 48 + fl.phase) * 0.60;
+      fl.wingL.rotation.x = 0.42 + flap;
+      fl.wingR.rotation.x = -0.42 - flap;
+    }
+  };
+  grp.userData.update(0);
+  return grp;
+}
+
+/**
+ * Reusable `H1_p1p4_bold`-styled 2.5D close-up insert hand/wrist mesh for macro beats
+ * (`pinch_bills` for Cut 02 mailbox envelopes, `grip_cutter` for Cut 14 utility cutter, `grip_box` for box corners).
+ * Uses #e3ab82 kayumanggi skin, 14px #241715 ink outline, and #9a5b44 cuff with front/back sandwich planes.
+ */
+export function buildInsertHand({
+  side = 'right',
+  pose = 'pinch_bills',
+  skinHex = '#e3ab82',
+  shadeHex = '#bf845a',
+  inkHex = '#241715',
+  cuffHex = '#9a5b44',
+  knuckleTension = false,
+  scale = 1.0,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = `insert_hand_25d_${pose}`;
+  const lw = 14;
+
+  if (pose === 'pinch_bills') {
+    // Back plane (z = -0.015): 4 curled fingers supporting behind the right edge of utilityBills
+    const backMat = makeCanvasPBR((ctx, cw, ch) => {
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+      ctx.strokeStyle = inkHex;
+      ctx.fillStyle = shadeHex;
+      const fingers = [
+        [92, 118, 22, 132, 30],
+        [98, 152, 18, 166, 30],
+        [94, 184, 24, 198, 28],
+        [88, 214, 34, 226, 24],
+      ];
+      for (const [x0, y0, x1, y1, fw] of fingers) {
+        ctx.beginPath();
+        ctx.moveTo(x0, y0);
+        ctx.lineTo(x1, y1);
+        ctx.lineWidth = fw + lw * 1.4;
+        ctx.strokeStyle = inkHex;
+        ctx.stroke();
+        ctx.lineWidth = fw;
+        ctx.strokeStyle = shadeHex;
+        ctx.stroke();
+      }
+      ctx.beginPath();
+      ctx.ellipse(132, 168, 56, 62, 0.25, 0, Math.PI * 2);
+      ctx.lineWidth = lw;
+      ctx.strokeStyle = inkHex;
+      ctx.stroke();
+      ctx.fillStyle = shadeHex;
+      ctx.fill();
+    }, { w: 256, h: 256, roughness: 0.88, bumpScale: 0.006, side: THREE.DoubleSide, clamp: true });
+    backMat.alphaTest = 0.40;
+    const backPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.18, 0.16), backMat);
+    backPlane.position.set(0.095, 0.018, -0.016);
+    backPlane.castShadow = true;
+    grp.add(backPlane);
+
+    // Front plane (z = +0.028): forearm w/ #9a5b44 pambahay cuff, wrist, and front pinching thumb/index
+    const frontMat = makeCanvasPBR((ctx, cw, ch) => {
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Forearm skin connecting cuff to hand
+      ctx.beginPath();
+      ctx.moveTo(392, 68);
+      ctx.lineTo(222, 238);
+      ctx.lineWidth = 108 + lw * 2;
+      ctx.strokeStyle = inkHex;
+      ctx.stroke();
+      ctx.lineWidth = 108;
+      ctx.strokeStyle = skinHex;
+      ctx.stroke();
+
+      // Pambahay tee sleeve cuff (#9a5b44) at upper-right entry
+      ctx.save();
+      ctx.translate(418, 52);
+      ctx.rotate(-0.74);
+      ctx.fillStyle = cuffHex;
+      ctx.strokeStyle = inkHex;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.roundRect(-78, -68, 178, 136, 20);
+      ctx.fill();
+      ctx.stroke();
+      ctx.strokeStyle = 'rgba(255,255,255,0.16)';
+      ctx.lineWidth = 5;
+      ctx.beginPath();
+      ctx.moveTo(-64, -52);
+      ctx.lineTo(-64, 52);
+      ctx.stroke();
+      ctx.restore();
+
+      // Thumb heel + front pinching thumb gripping right edge of envelopes
+      ctx.beginPath();
+      ctx.ellipse(208, 258, 66, 48, -0.45, 0, Math.PI * 2);
+      ctx.fillStyle = skinHex;
+      ctx.strokeStyle = inkHex;
+      ctx.lineWidth = lw;
+      ctx.fill();
+      ctx.stroke();
+
+      // Pinching thumb pad reaching onto front face of envelopes
+      ctx.beginPath();
+      ctx.moveTo(205, 256);
+      ctx.quadraticCurveTo(152, 272, 118, 286);
+      ctx.lineWidth = 44 + lw * 1.4;
+      ctx.strokeStyle = inkHex;
+      ctx.stroke();
+      ctx.lineWidth = 44;
+      ctx.strokeStyle = skinHex;
+      ctx.stroke();
+
+      // Thumbnail accent & knuckle crease
+      ctx.fillStyle = 'rgba(255, 238, 222, 0.55)';
+      ctx.beginPath();
+      ctx.ellipse(112, 288, 13, 9, -0.25, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = inkHex;
+      ctx.lineWidth = 6;
+      ctx.beginPath();
+      ctx.moveTo(158, 256);
+      ctx.lineTo(166, 282);
+      ctx.stroke();
+    }, { w: 512, h: 512, roughness: 0.86, bumpScale: 0.008, side: THREE.DoubleSide, clamp: true });
+    frontMat.alphaTest = 0.40;
+    const frontPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.30), frontMat);
+    frontPlane.position.set(0.145, 0.068, 0.028);
+    frontPlane.castShadow = true;
+    grp.add(frontPlane);
+  } else {
+    // 'grip_cutter' or 'grip_box': close-up wrapped hand + forearm cuff
+    const gripMat = makeCanvasPBR((ctx, cw, ch) => {
+      ctx.clearRect(0, 0, cw, ch);
+      ctx.lineCap = 'round';
+      ctx.lineJoin = 'round';
+
+      // Forearm & #9a5b44 cuff entering from left-rear
+      ctx.beginPath();
+      ctx.moveTo(58, 146);
+      ctx.lineTo(228, 238);
+      ctx.lineWidth = 104 + lw * 2;
+      ctx.strokeStyle = inkHex;
+      ctx.stroke();
+      ctx.lineWidth = 104;
+      ctx.strokeStyle = skinHex;
+      ctx.stroke();
+
+      ctx.save();
+      ctx.translate(64, 148);
+      ctx.rotate(0.50);
+      ctx.fillStyle = cuffHex;
+      ctx.strokeStyle = inkHex;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.roundRect(-92, -64, 160, 128, 18);
+      ctx.fill();
+      ctx.stroke();
+      ctx.restore();
+
+      // Clenched palm + 4 fingers wrapped tightly over cutter handle / corner
+      ctx.fillStyle = skinHex;
+      ctx.strokeStyle = inkHex;
+      ctx.lineWidth = lw;
+      ctx.beginPath();
+      ctx.roundRect(198, 168, 164, 144, 52);
+      ctx.fill();
+      ctx.stroke();
+
+      // Clamping thumb on top slider
+      ctx.beginPath();
+      ctx.ellipse(278, 174, 62, 30, 0.16, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.stroke();
+
+      // Curled finger ridges
+      ctx.strokeStyle = inkHex;
+      ctx.lineWidth = 8;
+      for (const fy of [212, 246, 280]) {
+        ctx.beginPath();
+        ctx.moveTo(234, fy);
+        ctx.lineTo(342, fy);
+        ctx.stroke();
+      }
+      if (knuckleTension) {
+        ctx.fillStyle = 'rgba(255, 246, 234, 0.88)';
+        for (const fy of [196, 230, 264]) {
+          ctx.beginPath();
+          ctx.ellipse(308, fy, 18, 10, 0, 0, Math.PI * 2);
+          ctx.fill();
+        }
+      }
+    }, { w: 512, h: 512, roughness: 0.86, bumpScale: 0.008, side: THREE.DoubleSide, clamp: true });
+    gripMat.alphaTest = 0.40;
+    const gripPlane = new THREE.Mesh(new THREE.PlaneGeometry(0.32, 0.30), gripMat);
+    gripPlane.position.set(-0.04, 0.02, 0.024);
+    gripPlane.castShadow = true;
+    grp.add(gripPlane);
+  }
+
+  if (side === 'left') {
+    grp.scale.set(-scale, scale, scale);
+  } else {
+    grp.scale.setScalar(scale);
+  }
+  return grp;
+}
+
+

@@ -8,17 +8,17 @@
   },
   "counts": {
     "themes": 2,
-    "cross_theme_props": 45,
+    "cross_theme_props": 56,
     "character_presets": 14,
     "hairstyles": 12,
-    "outfits": 13,
-    "poses": 37,
+    "outfits": 14,
+    "poses": 40,
     "hand_shapes": 7,
     "lighting_presets": 6,
     "staging_recipes": 6,
     "audio_music": 19,
     "audio_ambience": 17,
-    "audio_sfx": 80
+    "audio_sfx": 83
   },
   "themes": {
     "ph_barrio_dusk": {
@@ -144,6 +144,12 @@
           "doc": "Reusable Hero Vintage Square PH Biscuit Tin (`biskwit`) — hollowed open rim, uneven cracker stacks,"
         },
         {
+          "name": "buildBuzzingFlies",
+          "kind": "function",
+          "params": "{ count = 3, spread = 0.40, scale = 1.85, } = {}",
+          "doc": "Reusable Animated Cluster of 2-3 Hovering Flies (`userData.update(t)`), initialized at `(0,0)` before Box3 (`F-016`)."
+        },
+        {
           "name": "buildCeilingCrackPovFrame",
           "kind": "function",
           "params": "{ woodHex = 0x1a120d, slats = null, } = {}",
@@ -228,6 +234,24 @@
           "doc": ""
         },
         {
+          "name": "buildGarageShelf",
+          "kind": "function",
+          "params": "{ w = 1.45, h = 1.85, d = 0.48, steelHex = 0x454c54, woodHex ...",
+          "doc": "Reusable Cluttered Concrete Garage Steel/Plywood Shelving Unit with cans, oil jug & storage bin."
+        },
+        {
+          "name": "buildGardenHose",
+          "kind": "function",
+          "params": "{ radius = 0.25, coils = 5, hoseHex = '#2e6e3e', } = {}",
+          "doc": "Reusable Coiled Hanging Garden Hose on rusted wall hook with brass spray nozzle."
+        },
+        {
+          "name": "buildGateMailbox",
+          "kind": "function",
+          "params": "{ w = 0.34, h = 0.40, d = 0.16, bodyHex = '#3b4b41', rustHex ...",
+          "doc": "Reusable Rusty Gate-Mounted Metal Mailbox with single front `MAIL` label & wide hinged lid (`setOpen(u)`)."
+        },
+        {
           "name": "buildGiftBag",
           "kind": "function",
           "params": "{ w = 0.28, h = 0.34, d = 0.16, bagHex = '#c29b6c', badgeHex ...",
@@ -240,6 +264,12 @@
           "doc": "Reusable house-number or name plaque with framed metal/enamel border."
         },
         {
+          "name": "buildInsertHand",
+          "kind": "function",
+          "params": "{ side = 'right', pose = 'pinch_bills', skinHex = '#e3ab82', ...",
+          "doc": "Reusable `H1_p1p4_bold`-styled 2.5D close-up insert hand/wrist mesh for macro beats"
+        },
+        {
           "name": "buildInsulationRoll",
           "kind": "function",
           "params": "{ length = 0.88, radius = 0.21, foamHex = '#d89a9e', wrapHex ...",
@@ -250,6 +280,12 @@
           "kind": "function",
           "params": "{ w = 1.56, h = 1.44, frameHex = 0x523622, slats = 10, skyHex...",
           "doc": "Reusable authentic Filipino glass-blade jalousie window with overcast/moonlit glass slats & wood frame."
+        },
+        {
+          "name": "buildKeyProp",
+          "kind": "function",
+          "params": "{ scale = 1.0, tagText = 'DAN', tagHex = '#c2410c', } = {}",
+          "doc": "Reusable Brass Spare Key + Keyring + Plastic Tag (`attachToActorHand` compatible)."
         },
         {
           "name": "buildMailbox",
@@ -300,10 +336,22 @@
           "doc": "Reusable readable handheld story props: 'letter' | 'phone' | 'id_card' | 'note'."
         },
         {
+          "name": "buildReturnToSenderBox",
+          "kind": "function",
+          "params": "{ w = 0.88, h = 0.68, d = 0.72, stampText = 'RETURN TO SENDER...",
+          "doc": "Reusable Hero Oversized Corrugated Cardboard Box with crooked crimson `RETURN TO SENDER` stamp,"
+        },
+        {
           "name": "buildRoastChickenPlatter",
           "kind": "function",
           "params": "{ radius = 0.28, halfMissing = true, plateHex = '#ece6da', } ...",
           "doc": "Reusable Hero-Quality Ceramic Platter with Golden-Crispy PH Roast Chicken (`litsong manok`) —"
+        },
+        {
+          "name": "buildRollUpGarageDoor",
+          "kind": "function",
+          "params": "{ w = 3.4, h = 2.6, slats = 16, baseHex = '#66716e', rustHex ...",
+          "doc": "Reusable Weathered Rusty Corrugated Metal Roll-Up Garage Door with corroded steel guide tracks,"
         },
         {
           "name": "buildSandwichPlate",
@@ -370,6 +418,24 @@
           "kind": "function",
           "params": "{ w = 0.36, h = 0.17, d = 0.21, } = {}",
           "doc": "Reusable Handcrafted PH Sliced Bread Loaf in Torn Striped Bakery Plastic Bag (`tasty`)."
+        },
+        {
+          "name": "buildTravelDuffelBag",
+          "kind": "function",
+          "params": "{ w = 0.58, h = 0.30, d = 0.28, bodyHex = '#374c5e', trimHex ...",
+          "doc": "Reusable Canvas Travel Duffel Bag with leather end caps, top zipper & carry straps."
+        },
+        {
+          "name": "buildUtilityBills",
+          "kind": "function",
+          "params": "{ count = 3, w = 0.24, h = 0.115, } = {}",
+          "doc": "Reusable Fanned Stack of 2-3 Crisp Plain White Utility Bill Envelopes (for close-up mail beats)."
+        },
+        {
+          "name": "buildUtilityCutter",
+          "kind": "function",
+          "params": "{ length = 0.24, bodyHex = '#d99b16', bladeExtended = 1.0, } ...",
+          "doc": "Reusable Retractable Utility / Box Cutter with exposed metallic snap-off blade (`attachToActorHand` compatible)."
         },
         {
           "name": "buildWateringCan",
@@ -1067,6 +1133,7 @@
     "outfits": [
       "apron_home",
       "barong_casual",
+      "casual_polo",
       "chicken_costume",
       "floral_daster",
       "hunter_coat",
@@ -1084,6 +1151,7 @@
       "arms_out",
       "beckon",
       "climb",
+      "cover_nose",
       "cry_crouch",
       "door_knock",
       "door_open",
@@ -1096,6 +1164,7 @@
       "hold_prop",
       "hold_two_hands",
       "idle",
+      "kick",
       "kneel",
       "lean",
       "peek",
@@ -1108,6 +1177,7 @@
       "reach_cheeks",
       "reach_up",
       "run",
+      "scratch_head",
       "shrug",
       "sit",
       "sit_sad",
@@ -1278,6 +1348,7 @@
       "flashlight_click",
       "floorboard_creak",
       "fluorescent_flicker",
+      "fly_buzz",
       "footstep_gravel",
       "footstep_leaves",
       "footstep_mall",
@@ -1318,6 +1389,8 @@
       "phone_vibrate",
       "power_drill",
       "school_bell",
+      "sfx_crack",
+      "sfx_screech",
       "shock_stinger",
       "shop_bell",
       "sigh",

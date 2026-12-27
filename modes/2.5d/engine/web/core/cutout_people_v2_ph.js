@@ -233,7 +233,7 @@ function draw2SegLimb(ctx, sx, sy, ex, ey, hx, hy, w, fill, stroke, lw, shadeCol
  * Shapes: 'relaxed' | 'open' | 'point' | 'wave' | 'grip' | 'fist' | 'cover_face'
  * RATIONALE: Keeps thick #241715 14px outer silhouette so hands stay razor-clear on phones.
  */
-function drawPHHand(ctx, x, y, angle, shape, size, fill, ink, lw, side = 1) {
+function drawPHHand(ctx, x, y, angle, shape, size, fill, ink, lw, side = 1, knuckleTension = false) {
   ctx.save();
   ctx.translate(x, y);
   ctx.rotate(angle);
@@ -332,6 +332,15 @@ function drawPHHand(ctx, x, y, angle, shape, size, fill, ink, lw, side = 1) {
     ctx.beginPath();
     ctx.ellipse(-r * 0.02, -r * 0.46, r * 0.56, r * 0.30, 0.22, 0, Math.PI * 2);
     strokeAndFill();
+    if (knuckleTension) {
+      // Straining white-knuckle highlights under heavy load (Cut 06)
+      ctx.fillStyle = 'rgba(255, 245, 232, 0.80)';
+      for (const fy of [-r * 0.36, -r * 0.06, r * 0.25]) {
+        ctx.beginPath();
+        ctx.ellipse(r * 0.34, fy, r * 0.16, r * 0.11, 0, 0, Math.PI * 2);
+        ctx.fill();
+      }
+    }
   } else if (shape === 'fist') {
     // Tight clenched angry fist with angled knuckles
     ctx.beginPath();
@@ -569,6 +578,25 @@ function drawPHMouth(ctx, cx, my, scale, expr, talk, strokeCol, lw, softLips = f
     ctx.lineWidth = lw;
     ctx.strokeStyle = strokeCol;
     ctx.stroke();
+  } else if (expr === 'disgust') {
+    // Wrinkled, tense downturned grimace for foul odor / revulsion (Cut 13)
+    if (softLips) {
+      ctx.beginPath();
+      ctx.ellipse(cx, my + 12 * scale, 22 * scale, 6 * scale, -0.06, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(162, 86, 76, 0.50)';
+      ctx.fill();
+    }
+    ctx.beginPath();
+    ctx.moveTo(cx - 26 * scale, my + 14 * scale);
+    ctx.bezierCurveTo(cx - 10 * scale, my + 1 * scale, cx + 6 * scale, my + 14 * scale, cx + 25 * scale, my + 7 * scale);
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = strokeCol;
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx - 2 * scale, my + 20 * scale, 10 * scale, Math.PI * 0.15, Math.PI * 0.85);
+    ctx.lineWidth = Math.max(3.2, lw * 0.48);
+    ctx.strokeStyle = 'rgba(92, 52, 34, 0.55)';
+    ctx.stroke();
   } else {
     if (softLips) {
       ctx.beginPath();
@@ -655,6 +683,59 @@ function drawPHOutfitDetails(ctx, cx, bodyTopY, bodyW, bodyH, opts, ink, lw) {
     ctx.fillStyle = '#ffffff';
     ctx.fill();
     ctx.lineWidth = Math.max(4, lw * 0.65);
+    ctx.strokeStyle = ink;
+    ctx.stroke();
+  } else if (outfit === 'casual_polo') {
+    // Clean collared short-sleeve casual PH polo — ZERO office/BPO ID lanyard!
+    const accent = opts.accentHex || '#f4ead5';
+    ctx.save();
+    ctx.globalAlpha = 0.28;
+    ctx.fillStyle = accent;
+    ctx.fillRect(cx - bodyW * 0.5, bodyTopY + 124, bodyW, 38);
+    ctx.restore();
+    // Open polo collar V-placket
+    ctx.beginPath();
+    ctx.moveTo(cx - 46, bodyTopY + 10);
+    ctx.lineTo(cx, bodyTopY + 72);
+    ctx.lineTo(cx + 46, bodyTopY + 10);
+    ctx.closePath();
+    ctx.fillStyle = opts.skinShade || '#a46a42';
+    ctx.fill();
+    // Crisp folded collar wings
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      ctx.moveTo(cx + s * 48, bodyTopY + 10);
+      ctx.lineTo(cx + s * 74, bodyTopY + 42);
+      ctx.lineTo(cx + s * 22, bodyTopY + 66);
+      ctx.lineTo(cx, bodyTopY + 46);
+      ctx.closePath();
+      ctx.fillStyle = accent;
+      ctx.fill();
+      ctx.lineWidth = Math.max(4, lw * 0.68);
+      ctx.strokeStyle = ink;
+      ctx.stroke();
+    }
+    // Button placket + 2 buttons
+    roundRect(ctx, cx - 12, bodyTopY + 56, 24, 72, 6);
+    ctx.fillStyle = 'rgba(0,0,0,0.10)';
+    ctx.fill();
+    ctx.lineWidth = Math.max(3.5, lw * 0.55);
+    ctx.strokeStyle = ink;
+    ctx.stroke();
+    for (const by of [76, 106]) {
+      ctx.beginPath();
+      ctx.arc(cx, bodyTopY + by, 5.5, 0, Math.PI * 2);
+      ctx.fillStyle = accent;
+      ctx.fill();
+      ctx.lineWidth = 2.5;
+      ctx.strokeStyle = ink;
+      ctx.stroke();
+    }
+    // Casual chest pocket
+    roundRect(ctx, cx + 44, bodyTopY + 104, 52, 56, 8);
+    ctx.fillStyle = 'rgba(0,0,0,0.10)';
+    ctx.fill();
+    ctx.lineWidth = Math.max(3.5, lw * 0.58);
     ctx.strokeStyle = ink;
     ctx.stroke();
   } else if (outfit === 'street_hoodie') {
@@ -885,8 +966,215 @@ function drawPHOutfitDetails(ctx, cx, bodyTopY, bodyW, bodyH, opts, ink, lw) {
   }
 }
 
-function drawPHFootwear(ctx, lx, ly, s, footwear, ink, lw) {
-  if (footwear === 'tsinelas') {
+function drawPHOutfitDetailsBack(ctx, cx, bodyTopY, bodyW, bodyH, opts, ink, lw) {
+  const outfit = opts.outfit || 'pambahay_tee';
+  const accent = opts.accentHex || '#f4ead5';
+  ctx.save();
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // Subtle back collar ribbing / neckline at nape
+  ctx.beginPath();
+  ctx.arc(cx, bodyTopY + 10, 44, 0.14 * Math.PI, 0.86 * Math.PI);
+  ctx.lineWidth = Math.max(5.5, lw * 0.72);
+  ctx.strokeStyle = 'rgba(0, 0, 0, 0.22)';
+  ctx.stroke();
+
+  if (outfit === 'floral_daster') {
+    const petals = [
+      [-74, 110], [68, 138], [-18, 215], [82, 275], [-82, 298],
+    ];
+    for (const [dx, dy] of petals) {
+      if (dy > bodyH - 25) continue;
+      ctx.save();
+      ctx.translate(cx + dx, bodyTopY + dy);
+      ctx.fillStyle = accent;
+      for (let k = 0; k < 5; k++) {
+        const a = (k / 5) * Math.PI * 2;
+        ctx.beginPath();
+        ctx.arc(Math.cos(a) * 10, Math.sin(a) * 10, 6.5, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.fillStyle = '#f97316';
+      ctx.beginPath();
+      ctx.arc(0, 0, 5.5, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+  } else if (outfit === 'casual_polo' || outfit === 'office_polo') {
+    // Crisp back collar band + horizontal shoulder yoke seam
+    ctx.beginPath();
+    ctx.moveTo(cx - 52, bodyTopY + 10);
+    ctx.quadraticCurveTo(cx, bodyTopY + 26, cx + 52, bodyTopY + 10);
+    ctx.lineTo(cx + 46, bodyTopY + 34);
+    ctx.quadraticCurveTo(cx, bodyTopY + 46, cx - 46, bodyTopY + 34);
+    ctx.closePath();
+    ctx.fillStyle = outfit === 'casual_polo' ? accent : '#f8fafc';
+    ctx.fill();
+    ctx.lineWidth = Math.max(3.5, lw * 0.58);
+    ctx.strokeStyle = ink;
+    ctx.stroke();
+  } else if (outfit === 'street_hoodie') {
+    // Draped hood across upper back
+    ctx.beginPath();
+    ctx.moveTo(cx - 72, bodyTopY + 12);
+    ctx.quadraticCurveTo(cx, bodyTopY + 118, cx + 72, bodyTopY + 12);
+    ctx.closePath();
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.16)';
+    ctx.fill();
+    ctx.lineWidth = Math.max(4, lw * 0.6);
+    ctx.strokeStyle = ink;
+    ctx.stroke();
+  } else if (outfit === 'sando_shorts') {
+    ctx.fillStyle = 'rgba(255, 255, 255, 0.28)';
+    for (let y = bodyTopY + 60; y < bodyTopY + bodyH - 35; y += 52) {
+      ctx.fillRect(cx - bodyW * 0.44, y, bodyW * 0.88, 18);
+    }
+  }
+
+  // Shoulder-blade yoke seam + subtle center-back fabric tension fold (shared across tees/shirts)
+  ctx.beginPath();
+  ctx.moveTo(cx - bodyW * 0.36, bodyTopY + 58);
+  ctx.quadraticCurveTo(cx, bodyTopY + 72, cx + bodyW * 0.36, bodyTopY + 58);
+  ctx.lineWidth = Math.max(3.5, lw * 0.42);
+  ctx.strokeStyle = 'rgba(26, 16, 12, 0.22)';
+  ctx.stroke();
+
+  ctx.beginPath();
+  ctx.moveTo(cx - 6, bodyTopY + 78);
+  ctx.quadraticCurveTo(cx + 4, bodyTopY + bodyH * 0.52, cx - 2, bodyTopY + bodyH - 28);
+  ctx.lineWidth = Math.max(3.2, lw * 0.36);
+  ctx.strokeStyle = 'rgba(26, 16, 12, 0.14)';
+  ctx.stroke();
+
+  ctx.restore();
+}
+
+function drawPHBackViewHair(ctx, cx, headCY, rx, ry, hs, hair, ink, lw, sway = 0, darkRoom = false) {
+  ctx.save();
+  ctx.lineJoin = 'round';
+  ctx.lineCap = 'round';
+
+  // Full rear cranium hair cap (covers back of head cleanly — zero front bangs!)
+  ctx.beginPath();
+  if (hs === 'teen_fade') {
+    // Textured lifted crown tapering smoothly down to a clean faded nape
+    ctx.moveTo(cx - rx * 0.94, headCY + ry * 0.46);
+    ctx.bezierCurveTo(cx - rx * 1.04, headCY - ry * 0.92, cx - rx * 0.56, headCY - ry * 1.28, cx, headCY - ry * 1.26);
+    ctx.bezierCurveTo(cx + rx * 0.56, headCY - ry * 1.28, cx + rx * 1.04, headCY - ry * 0.92, cx + rx * 0.94, headCY + ry * 0.46);
+    ctx.quadraticCurveTo(cx + rx * 0.62, headCY + ry * 0.56, cx, headCY + ry * 0.54);
+    ctx.quadraticCurveTo(cx - rx * 0.62, headCY + ry * 0.56, cx - rx * 0.94, headCY + ry * 0.46);
+    ctx.closePath();
+    ctx.fillStyle = hair;
+    ctx.fill();
+    if (lw > 0) {
+      ctx.lineWidth = lw;
+      ctx.strokeStyle = ink;
+      ctx.stroke();
+    }
+    // Tapered fade transition at lower occipital / nape
+    const fg = ctx.createLinearGradient(cx, headCY + ry * 0.38, cx, headCY + ry * 0.88);
+    fg.addColorStop(0, hair);
+    fg.addColorStop(0.55, 'rgba(36, 25, 22, 0.52)');
+    fg.addColorStop(1, 'rgba(36, 25, 22, 0.0)');
+    ctx.beginPath();
+    ctx.moveTo(cx - rx * 0.84, headCY + ry * 0.42);
+    ctx.quadraticCurveTo(cx, headCY + ry * 0.52, cx + rx * 0.84, headCY + ry * 0.42);
+    ctx.lineTo(cx + rx * 0.62, headCY + ry * 0.88);
+    ctx.quadraticCurveTo(cx, headCY + ry * 0.96, cx - rx * 0.62, headCY + ry * 0.88);
+    ctx.closePath();
+    ctx.fillStyle = fg;
+    ctx.fill();
+  } else if (hs === 'curly_kulot') {
+    ctx.beginPath();
+    ctx.arc(cx, headCY - ry * 0.14, rx * 1.04, 0, Math.PI * 2);
+    ctx.fillStyle = hair;
+    ctx.fill();
+    if (lw > 0) {
+      ctx.lineWidth = lw;
+      ctx.strokeStyle = ink;
+      ctx.stroke();
+    }
+  } else {
+    // Full rear coverage for barbers_part / boy_crop / tatay_short / female styles
+    const botRatio = (hs === 'long_wavy' || hs === 'bob_cut') ? 0.95 : 0.62;
+    ctx.moveTo(cx - rx * 0.96, headCY + ry * botRatio);
+    ctx.bezierCurveTo(cx - rx * 1.06, headCY - ry * 1.18, cx + rx * 1.06, headCY - ry * 1.18, cx + rx * 0.96, headCY + ry * botRatio);
+    ctx.quadraticCurveTo(cx, headCY + ry * (botRatio + 0.12), cx - rx * 0.96, headCY + ry * botRatio);
+    ctx.closePath();
+    ctx.fillStyle = hair;
+    ctx.fill();
+    if (lw > 0) {
+      ctx.lineWidth = lw;
+      ctx.strokeStyle = ink;
+      ctx.stroke();
+    }
+  }
+
+  // Subtle rear hair grain & crown rim arc (natural hair sheen — never a bright bike-helmet band!)
+  ctx.beginPath();
+  ctx.arc(cx, headCY - ry * 0.12, rx * 0.84, Math.PI * 1.22, Math.PI * 1.78);
+  ctx.lineWidth = darkRoom ? 6 : 5;
+  ctx.strokeStyle = darkRoom ? 'rgba(182, 210, 250, 0.24)' : 'rgba(208, 188, 172, 0.22)';
+  ctx.stroke();
+
+  if (hs === 'messy_pusod' || hs === 'nanay_bun' || hs === 'high_ponytail' || hs === 'long_wavy' || hs === 'bata_bangs') {
+    drawPHBackHair(ctx, cx, headCY, rx, ry, hs, hair, ink, lw, sway);
+  }
+  ctx.restore();
+}
+
+function drawPHFootwear(ctx, lx, ly, s, footwear, ink, lw, tiltRad = 0, isBackView = false, isBackKick = false) {
+  ctx.save();
+  if (tiltRad) {
+    ctx.translate(lx, ly);
+    ctx.rotate(tiltRad);
+    ctx.translate(-lx, -ly);
+  }
+  if (isBackKick) {
+    // Rear/underside sneaker sole kicking forward toward door (-Z) in Cut 08!
+    ctx.beginPath();
+    ctx.ellipse(lx, ly, 46, 30, -0.18, 0, Math.PI * 2);
+    ctx.fillStyle = '#334155';
+    ctx.fill();
+    if (lw > 0) {
+      ctx.lineWidth = Math.max(4, lw * 0.85);
+      ctx.strokeStyle = ink;
+      ctx.stroke();
+    }
+    // Crisp white midsole rim & tread grooves so sole reads immediately as a forward kick
+    ctx.beginPath();
+    ctx.ellipse(lx, ly - 4, 38, 22, -0.18, 0, Math.PI * 2);
+    ctx.lineWidth = 5.5;
+    ctx.strokeStyle = '#e2e8f0';
+    ctx.stroke();
+    ctx.strokeStyle = '#1e293b';
+    ctx.lineWidth = 4;
+    for (const ty of [-8, 0, 8]) {
+      ctx.beginPath();
+      ctx.moveTo(lx - 22, ly + ty);
+      ctx.lineTo(lx + 22, ly + ty);
+      ctx.stroke();
+    }
+  } else if (isBackView) {
+    // Compact rear heel silhouette when facing away from camera
+    const heelCol = footwear === 'tsinelas' ? '#1d4ed8' : '#e2e8f0';
+    ctx.beginPath();
+    ctx.ellipse(lx, ly, 40, 20, 0, 0, Math.PI * 2);
+    ctx.fillStyle = heelCol;
+    ctx.fill();
+    if (lw > 0) {
+      ctx.lineWidth = Math.max(4, lw * 0.82);
+      ctx.strokeStyle = ink;
+      ctx.stroke();
+    }
+    ctx.beginPath();
+    ctx.moveTo(lx - 32, ly + 8);
+    ctx.quadraticCurveTo(lx, ly + 15, lx + 32, ly + 8);
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = '#334155';
+    ctx.stroke();
+  } else if (footwear === 'tsinelas') {
     // Authentic Filipino rubber tsinelas (flip-flops)!
     ctx.beginPath();
     ctx.ellipse(lx + s * 8, ly + 2, 46, 17, 0, 0, Math.PI * 2);
@@ -912,7 +1200,14 @@ function drawPHFootwear(ctx, lx, ly, s, footwear, ink, lw) {
       ctx.strokeStyle = ink;
       ctx.stroke();
     }
+    ctx.beginPath();
+    ctx.moveTo(lx + s * 10 - 42, ly + 10);
+    ctx.quadraticCurveTo(lx + s * 10, ly + 18, lx + s * 10 + 42, ly + 10);
+    ctx.lineWidth = 6;
+    ctx.strokeStyle = '#334155';
+    ctx.stroke();
   }
+  ctx.restore();
 }
 
 function drawPHBackHair(ctx, cx, headCY, rx, ry, hs, hair, ink, lw, sway = 0) {
@@ -1207,13 +1502,26 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   const rawPoseBlend = state.poseBlend !== undefined ? Math.max(0, Math.min(1, state.poseBlend)) : 1;
   const pBlend = rawPoseBlend * rawPoseBlend * (3 - 2 * rawPoseBlend);
   const effectivePose = (state.poseFrom && pBlend < 0.5) ? state.poseFrom : pose;
+  const isBackView = Boolean(state.backView);
   const isKneel = effectivePose === 'kneel' || effectivePose === 'cry_crouch';
   const isSit = effectivePose === 'sit' || effectivePose === 'sit_typing' || effectivePose === 'sit_sad';
   const isRun = effectivePose === 'run';
   const isSneak = effectivePose === 'walk_sneak';
   const isWalkCarry = effectivePose === 'walk_carry';
   const isWalk = effectivePose === 'walk' || isWalkCarry || isSneak;
+  const isKick = effectivePose === 'kick';
+  const isReachUp = effectivePose === 'reach_up';
+  const isScratchHead = effectivePose === 'scratch_head';
+  const isCoverNose = effectivePose === 'cover_nose';
   const isTremble = effectivePose === 'tremble_fear';
+  const kickU = isKick
+    ? (state.kickPhase !== undefined
+      ? Math.max(0, Math.min(1, state.kickPhase))
+      : (0.82 + 0.18 * Math.sin(t * 4.8)))
+    : 0;
+  const doorCrouchU = (isReachUp && state.doorBottomY !== undefined)
+    ? Math.max(0, Math.min(1, (1.45 - Number(state.doorBottomY)) / 1.25))
+    : 0;
   const walkSpeed = state.speed !== undefined ? Math.max(0.4, Math.min(2.4, state.speed)) : 1.0;
   const walkPhase = state.walkPhase !== undefined
     ? state.walkPhase
@@ -1232,21 +1540,29 @@ export function paintPHCutout(ctx, styleId, opts, state) {
 
   const hop = isRun
     ? Math.abs(Math.sin(walkPhase)) * 34
-    : (isSneak ? Math.abs(Math.sin(walkPhase)) * 12 : (isWalk ? Math.abs(Math.sin(walkPhase)) * 22 : Math.abs(breath) * 0.6));
+    : (isWalkCarry
+      ? Math.abs(Math.sin(walkPhase)) * 11
+      : (isSneak ? Math.abs(Math.sin(walkPhase)) * 12 : (isWalk ? Math.abs(Math.sin(walkPhase)) * 22 : Math.abs(breath) * 0.6)));
   const footY = CH - 24;
-  const legLen = cfg.legLen * sChild * (isKneel ? 0.48 : (isSit ? 0.56 : (isSneak ? 0.84 : 1.0)));
-  const bodyH = cfg.bodyH * sChild;
+  const legLen = cfg.legLen * sChild * (isKneel ? 0.48 : (isSit ? 0.56 : (isSneak ? 0.84 : (1.0 - 0.34 * doorCrouchU))));
+  const bodyH = cfg.bodyH * sChild * (1.0 - 0.12 * doorCrouchU);
   const bodyW = cfg.bodyW * sChild * (cfg.richTraits ? (o.shoulderScale || 1.0) : 1.0);
   const headRX = cfg.headRX * (isChild ? 0.88 : 1.0);
   const headRY = cfg.headRY * (isChild ? 0.88 : 1.0);
-  const legTopY = footY - legLen - hop + (effectivePose === 'pickup' ? 28 * sChild : (effectivePose === 'sit_sad' ? 12 * sChild : 0)) + tremorY;
-  const bodyTopY = legTopY - bodyH + 22 - breath * 0.45 + (effectivePose === 'shrug' ? -10 : 0);
+  const legTopY = footY - legLen - hop
+    + (effectivePose === 'pickup' ? 28 * sChild : (effectivePose === 'sit_sad' ? 12 * sChild : (isWalkCarry ? 22 * sChild : (isKick ? 12 * kickU * sChild : 0))))
+    + tremorY;
+  const bodyTopY = legTopY - bodyH + 22 - breath * 0.45 + ((effectivePose === 'shrug' || isScratchHead) ? -8 : 0);
   const neckH = cfg.tag === 'P1' ? 8 : (cfg.tag === 'P3' ? 42 : (cfg.tag.startsWith('H') ? 14 : 24));
   const headCY = bodyTopY - headRY - neckH + 14 + (effectivePose === 'sit_sad' ? 14 : 0);
-  const bodyLeanRad = effectivePose === 'lean' ? 0.08
-    : (effectivePose === 'peek' || effectivePose === 'peek_corner') ? 0.13
-    : (effectivePose === 'pickup' || isSneak) ? 0.11
-    : (isRun ? 0.09 * Math.sign(walkDir || 1) : (isWalk ? 0.055 * walkDir : 0));
+  const bodyLeanRad = isBackView
+    ? (isKick ? (-0.05 * kickU) : 0)
+    : (effectivePose === 'lean' ? 0.08
+      : (effectivePose === 'peek' || effectivePose === 'peek_corner') ? 0.13
+      : (effectivePose === 'pickup' || isSneak) ? 0.11
+      : isWalkCarry ? (0.115 * (Math.abs(walkDir) > 0.1 ? walkDir : 0.72))
+      : isKick ? (-0.075 * kickU)
+      : (isRun ? 0.09 * Math.sign(walkDir || 1) : (isWalk ? 0.055 * walkDir : 0)));
   const headOffsetX = Math.sin(bodyLeanRad) * 90 + tremorX;
   const headCX = cx + headOffsetX;
 
@@ -1254,31 +1570,55 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
 
-  // 1. Back hair layer (with deterministic secondary sway!)
-  drawPHBackHair(ctx, cx + tremorX, headCY, headRX, headRY, o.hairStyle, o.hairHex, cfg.ink, cfg.lw, hairSway);
+  // 1. Back hair layer (front-view only; rear-view draws full back hair after cranium)
+  if (!isBackView) {
+    drawPHBackHair(ctx, cx + tremorX, headCY, headRX, headRY, o.hairStyle, o.hairHex, cfg.ink, cfg.lw, hairSway);
+  }
 
-  // 2. Two-Segment Knee-IK Legs & Footwear (directional 3/4 depth shading + anti-foot-sliding!)
+  // 2. Two-Segment Knee-IK Legs & Footwear (directional 3/4 depth shading + rear-view & anti-foot-sliding!)
   const stride = isRun
     ? Math.sin(walkPhase) * 108
-    : (isSneak ? Math.sin(walkPhase) * 48 : (isWalk ? Math.sin(walkPhase) * 74 : (effectivePose === 'climb' ? Math.sin(t * 6) * 44 : 0)));
+    : (isSneak ? Math.sin(walkPhase) * 48 : (isWalkCarry ? Math.sin(walkPhase) * 58 : (isWalk ? Math.sin(walkPhase) * 74 : (effectivePose === 'climb' ? Math.sin(t * 6) * 44 : 0))));
   // Draw back leg first when walking in 3/4 so front stride cleanly overlaps!
   const legOrder = walkDir >= 0 ? [-1, 1] : [1, -1];
   for (const s of legOrder) {
     const isBackLimb = (isWalk || isRun) && Math.abs(walkDir) > 0.25 && (s === (walkDir >= 0 ? -1 : 1));
-    const hipX = cx + tremorX + s * (bodyW * (isKneel ? 0.28 : (isSit ? 0.26 : (isBackLimb ? 0.18 : 0.23)))) + walkDir * 8;
+    const isKickingLeg = isKick && s === 1;
+    const isKickPlantLeg = isKick && s === -1;
+    const hipX = isKickingLeg
+      ? (cx + tremorX + bodyW * 0.22)
+      : (isKickPlantLeg
+        ? (cx + tremorX - bodyW * 0.24 - 10 * kickU)
+        : (cx + tremorX + s * (bodyW * (isKneel ? 0.28 : (isSit ? 0.26 : (isBackLimb ? 0.18 : 0.23)))) + walkDir * 8));
     const hipY = legTopY - 4;
     const phaseOff = s === -1 ? 0 : Math.PI;
     const lift = isRun
       ? Math.max(0, Math.sin(walkPhase + phaseOff)) * 56
-      : (isSneak ? Math.max(0, Math.sin(walkPhase + phaseOff)) * 34 : (isWalk ? Math.max(0, Math.sin(walkPhase + phaseOff)) * 34 : (effectivePose === 'climb' ? Math.max(0, Math.sin(t * 6 + phaseOff)) * 42 : 0)));
-    const footX = hipX + (s === -1 ? -stride * 0.56 : stride * 0.56) + (isSit ? s * 8 : 0);
-    const lyBot = footY - 12 - lift;
+      : (isSneak ? Math.max(0, Math.sin(walkPhase + phaseOff)) * 34 : (isWalk ? Math.max(0, Math.sin(walkPhase + phaseOff)) * (isWalkCarry ? 26 : 34) : (effectivePose === 'climb' ? Math.max(0, Math.sin(t * 6 + phaseOff)) * 42 : 0)));
+    const footX = isKickingLeg
+      ? (isBackView ? (hipX + 54 * kickU) : (hipX + 225 * kickU))
+      : (isKickPlantLeg
+        ? (hipX - 14 * kickU)
+        : (hipX + (s === -1 ? -stride * 0.56 : stride * 0.56) + (isSit ? s * 8 : 0)));
+    const lyBot = isKickingLeg
+      ? (isBackView ? (footY - 16 - 148 * kickU) : (footY - 12 - 122 * kickU))
+      : (footY - 12 - lift);
     const ankleY = lyBot - 14;
     const distLeg = Math.max(10, Math.hypot(footX - hipX, ankleY - hipY));
-    const bendRatio = (isSit || isKneel) ? 0.535 : (isSneak ? 0.53 : (isRun ? 0.522 : (isWalk ? 0.512 : 0.5002)));
+    const bendRatio = (isSit || isKneel)
+      ? 0.535
+      : (isKickingLeg
+        ? (isBackView ? (0.558 - 0.03 * kickU) : (0.536 - 0.032 * kickU))
+        : (isKickPlantLeg
+          ? 0.520
+          : (doorCrouchU > 0.05
+            ? (0.502 + 0.048 * doorCrouchU)
+            : (isSneak ? 0.53 : (isWalkCarry ? 0.528 : (isRun ? 0.522 : (isWalk ? 0.512 : 0.5002)))))));
     const segL = distLeg * bendRatio;
-    // Directional forward knee bend during 3/4 walk/run; outward clean bend when static/sit/kneel
-    const outwardSign = (isWalk || isRun) && Math.abs(walkDir) > 0.3 ? (walkDir >= 0 ? -1 : 1) : -s;
+    // Directional forward knee bend during 3/4 walk/run or kick; outward clean bend when static/sit/kneel/crouch
+    const outwardSign = isKick
+      ? (isBackView ? 1 : -1)
+      : ((isWalk || isRun) && Math.abs(walkDir) > 0.3 ? (walkDir >= 0 ? -1 : 1) : -s);
     const [kneeX, kneeY] = solve2SegJoint(hipX, hipY, footX, ankleY, segL, segL, outwardSign);
     const legW = cfg.tag === 'P3' ? 62 : 58;
     const legFill = (isDress || isShorts) ? o.skinHex : o.pantsHex;
@@ -1291,7 +1631,8 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       drawLimb(ctx, hipX, hipY, shortX, shortY, legW * 1.12, o.pantsHex, cfg.ink, cfg.lw, backShade);
     }
     if (!isKneel) {
-      drawPHFootwear(ctx, footX, lyBot, s, o.footwear, cfg.ink, cfg.lw);
+      const kickTilt = isKickingLeg ? (isBackView ? (-0.36 * kickU) : (-0.52 * kickU)) : 0;
+      drawPHFootwear(ctx, footX, lyBot, s, o.footwear, cfg.ink, cfg.lw, kickTilt, isBackView, isBackView && isKickingLeg && kickU > 0.15);
     } else {
       ctx.beginPath();
       ctx.ellipse(footX + s * 18, lyBot - 4, 34, 18, 0, 0, Math.PI * 2);
@@ -1347,15 +1688,31 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       rT = [cx + bodyW * 0.68, bodyTopY + bodyH * 0.72];
       hL = 'point'; bendL = 1; bendR = -1;
     } else if (pName === 'reach_up') {
-      // High two-hand overhead reach for physically touching & prying open ceiling hatches (fixes D13!)
-      const pry = Math.sin(t * 5.2) * 18;
-      lT = [cx - bodyW * 0.56, headCY - headRY - 76 + pry];
-      rT = [cx + bodyW * 0.56, headCY - headRY - 88 - pry];
-      hL = 'grip'; hR = 'grip'; bendL = 1; bendR = -1;
+      if (state.doorBottomY !== undefined) {
+        const actorH = o.height || 2.84;
+        const clampedDoorY = Math.max(0.14, Math.min(actorH * 0.94, Number(state.doorBottomY)));
+        const handTargetY = CH * (1 - clampedDoorY / actorH);
+        const tremor = Math.sin(t * 22) * 5;
+        lT = [cx - bodyW * 0.56, handTargetY + tremor];
+        rT = [cx + bodyW * 0.56, handTargetY - tremor];
+        hL = 'grip'; hR = 'grip'; bendL = 1; bendR = -1;
+      } else {
+        // High two-hand overhead reach for physically touching & prying open ceiling hatches (fixes D13!)
+        const pry = Math.sin(t * 5.2) * 18;
+        lT = [cx - bodyW * 0.56, headCY - headRY - 76 + pry];
+        rT = [cx + bodyW * 0.56, headCY - headRY - 88 - pry];
+        hL = 'grip'; hR = 'grip'; bendL = 1; bendR = -1;
+      }
     } else if (pName === 'hold_two_hands') {
-      // Two-handed front hold for framed portraits, letters, or boxes (fixes D07 levitating portrait!)
-      lT = [cx - bodyW * 0.46, bodyTopY + bodyH * 0.50 + Math.sin(t * 2.2) * 4];
-      rT = [cx + bodyW * 0.46, bodyTopY + bodyH * 0.50 + Math.sin(t * 2.2) * 4];
+      if (isBackView) {
+        // Gripping front-held wide box from behind: elbows & white-knuckle hands visible at outer box corners
+        lT = [cx - bodyW * 0.82, bodyTopY + bodyH * 0.54 + Math.sin(t * 2.2) * 4];
+        rT = [cx + bodyW * 0.82, bodyTopY + bodyH * 0.54 + Math.sin(t * 2.2) * 4];
+      } else {
+        // Two-handed front hold for framed portraits, letters, or boxes (fixes D07 levitating portrait!)
+        lT = [cx - bodyW * 0.46, bodyTopY + bodyH * 0.50 + Math.sin(t * 2.2) * 4];
+        rT = [cx + bodyW * 0.46, bodyTopY + bodyH * 0.50 + Math.sin(t * 2.2) * 4];
+      }
       hL = 'grip'; hR = 'grip'; bendL = 1; bendR = -1;
     } else if (pName === 'gasp_recoil') {
       // Asymmetric horrified hand-over-mouth + braced defensive hand (replaces stiff crab-claw in D24!)
@@ -1370,16 +1727,35 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       rT = [cx + bodyW * 0.72 + swingR + walkDir * 22, bodyTopY + bodyH * 0.66 - Math.abs(swingR) * 0.28];
       bendL = 1; bendR = -1;
     } else if (pName === 'walk_carry') {
-      // Carrying a box/bag cleanly with BOTH hands gripping left & right outer edges (fixes D05 hand-in-box!)
-      const carryShift = walkDir * 34;
-      lT = [cx - bodyW * 0.40 + carryShift, bodyTopY + bodyH * 0.50 + Math.sin(walkPhase) * 6];
-      rT = [cx + bodyW * 0.54 + carryShift, bodyTopY + bodyH * 0.50 + Math.sin(walkPhase) * 6];
+      // Heavy-load two-handed outer-corner box grip (Cut 05 & Cut 06 — clears box edges & chin!)
+      const carryShift = (Math.abs(walkDir) > 0.1 ? walkDir : 0) * 28;
+      const heave = Math.sin(walkPhase) * 5;
+      lT = [cx - bodyW * 0.86 + carryShift, bodyTopY + bodyH * 0.70 + heave];
+      rT = [cx + bodyW * 0.90 + carryShift, bodyTopY + bodyH * 0.70 + heave];
       hL = 'grip'; hR = 'grip'; bendL = 1; bendR = -1;
+    } else if (pName === 'kick') {
+      // Box-carry grip maintained while kicking garage door; sharp asymmetric slip droop with kickU (Cut 08)
+      const slipDrop = kickU * 48;
+      const xShift = isBackView ? 0 : 12;
+      lT = [cx - bodyW * 0.78 + xShift, bodyTopY + bodyH * 0.56 + slipDrop * 0.55];
+      rT = [cx + bodyW * 0.80 + xShift, bodyTopY + bodyH * 0.62 + slipDrop];
+      hL = 'grip'; hR = 'grip'; bendL = 1; bendR = -1;
+    } else if (pName === 'scratch_head') {
+      // Awkward wince: left hand half-shrugs, right hand scratches behind head (Cut 10)
+      const scratchBob = Math.sin(t * 8.5) * 8;
+      lT = [cx - bodyW * 0.88, bodyTopY + bodyH * 0.44];
+      rT = [headCX + headRX * 0.78, headCY - headRY * 0.22 + scratchBob];
+      hL = 'open'; hR = 'grip'; bendL = -1; bendR = 1;
+    } else if (pName === 'cover_nose') {
+      // One hand pulls collar/forearm over nose & mouth in disgust (Cut 13 — distinct from hold_face goggles!)
+      lT = [cx - bodyW * 0.72, bodyTopY + bodyH * 0.64];
+      rT = [cx + 16, headCY + headRY * 0.22];
+      hL = 'open'; hR = 'grip'; bendL = 1; bendR = 1;
     } else if (pName === 'walk_sneak') {
-      // Crouched tiptoe cautious walk with lifted balanced hands
-      lT = [cx - bodyW * 0.88 - stride * 0.35, bodyTopY + bodyH * 0.38];
-      rT = [cx + bodyW * 0.96 + stride * 0.35, bodyTopY + bodyH * 0.32];
-      hL = 'open'; hR = 'open'; bendL = -1; bendR = 1;
+      // Crouched cautious walk with naturally tucked bent arms (zero T-pose!)
+      lT = [cx - bodyW * 0.62 - stride * 0.35, bodyTopY + bodyH * 0.58];
+      rT = [cx + bodyW * 0.66 + stride * 0.35, bodyTopY + bodyH * 0.54];
+      hL = 'open'; hR = 'open'; bendL = 1; bendR = -1;
     } else if (pName === 'run') {
       const swingL = stride * 0.82;
       const swingR = -stride * 0.82;
@@ -1472,6 +1848,16 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     } else if (expr === 'angry') {
       hL = 'fist'; hR = 'fist';
     }
+    if (state.armReachTarget) {
+      if (Array.isArray(state.armReachTarget.l)) {
+        lT = [cx + state.armReachTarget.l[0] * bodyW, bodyTopY + state.armReachTarget.l[1] * bodyH];
+        if (state.armReachTarget.l[2]) hL = state.armReachTarget.l[2];
+      }
+      if (Array.isArray(state.armReachTarget.r)) {
+        rT = [cx + state.armReachTarget.r[0] * bodyW, bodyTopY + state.armReachTarget.r[1] * bodyH];
+        if (state.armReachTarget.r[2]) hR = state.armReachTarget.r[2];
+      }
+    }
     return { lT, rT, hL, hR, bendL, bendR, syBase };
   };
 
@@ -1482,9 +1868,10 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   const rEnd = lerp2(fromP.rT, curP.rT, pBlend);
   const handShapeL = state.handL || curP.hL;
   const handShapeR = state.handR || curP.hR;
-  const drawArmsOverHead = effectivePose === 'hold_face' || effectivePose === 'gasp_recoil';
+  const knuckleTension = Boolean(state.knuckleTension || state.sweat);
+  const drawArmsOverHead = !isBackView && (effectivePose === 'hold_face' || effectivePose === 'gasp_recoil' || effectivePose === 'cover_nose');
   const armW = (cfg.tag === 'P1' || cfg.tag.startsWith('H')) ? 62 : (cfg.tag === 'P3' ? 52 : 58);
-  const shortSleeve = o.outfit === 'pambahay_tee' || o.outfit === 'floral_daster' || o.outfit === 'sando_shorts' || o.outfit === 'barong_casual';
+  const shortSleeve = o.outfit === 'pambahay_tee' || o.outfit === 'floral_daster' || o.outfit === 'sando_shorts' || o.outfit === 'barong_casual' || o.outfit === 'casual_polo';
   const handFill = o.outfit === 'chicken_costume' ? '#f59e0b' : (o.outfit === 'skeleton_costume' ? '#f8fafc' : o.skinHex);
   const handSize = armW * 0.56;
 
@@ -1497,8 +1884,14 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     { side: 1, sx: cx + bodyW * 0.46 + headOffsetX * 0.35, sy: bodyTopY + 56, end: rEnd, bend: curP.bendR, shape: handShapeR },
   ];
   const isArmInFrontOfTorso = (a) => {
+    if (isBackView) {
+      // In back view, front-reaching box/door arms extend away from camera behind the torso
+      return false;
+    }
+    if (state.armReachTarget?.inFront) return true;
     if (
       effectivePose === 'walk_carry' || effectivePose === 'hold_two_hands' ||
+      effectivePose === 'kick' || (effectivePose === 'scratch_head' && a.side > 0) ||
       effectivePose === 'sit_typing' || effectivePose === 'sit_sad' ||
       effectivePose === 'cry_crouch' || effectivePose === 'reach_up' ||
       effectivePose === 'point_up' || effectivePose === 'point_up_left' || effectivePose === 'point_up_right'
@@ -1516,7 +1909,7 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     const isBackArm = (isWalk || isRun) && Math.abs(walkDir) > 0.25 && (a.side === (walkDir >= 0 ? -1 : 1));
     const armShade = isBackArm ? 'rgba(26, 16, 12, 0.22)' : null;
     const distArm = Math.max(10, Math.hypot(a.end[0] - a.sx, a.end[1] - a.sy));
-    const isHeroBent = (pose === 'wave' || pose === 'point' || pose === 'hold_prop' || pose === 'hand_off' || pose === 'handshake' || pose === 'peek' || pose === 'peek_corner' || pose === 'lean' || pose === 'run' || pose === 'arms_out' || pose === 'door_knock' || pose === 'door_open' || pose === 'shrug' || pose === 'beckon' || pose === 'walk_carry' || pose === 'sit_typing' || pose === 'sit_sad') && (a.shape !== 'relaxed');
+    const isHeroBent = (pose === 'wave' || pose === 'point' || pose === 'hold_prop' || pose === 'hand_off' || pose === 'handshake' || pose === 'peek' || pose === 'peek_corner' || pose === 'lean' || pose === 'run' || pose === 'arms_out' || pose === 'door_knock' || pose === 'door_open' || pose === 'shrug' || pose === 'beckon' || pose === 'walk_carry' || pose === 'kick' || pose === 'scratch_head' || pose === 'cover_nose' || pose === 'sit_typing' || pose === 'sit_sad' || pose === 'reach_up') && (a.shape !== 'relaxed');
     const armRatio = isHeroBent ? 0.514 : (isWalk ? 0.510 : 0.503);
     const segA = distArm * armRatio;
     const [ex, ey] = solve2SegJoint(a.sx, a.sy, a.end[0], a.end[1], segA, segA, a.bend);
@@ -1531,7 +1924,7 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       draw2SegLimb(ctx, a.sx, a.sy, ex, ey, a.end[0], a.end[1], armW, o.topHex, cfg.ink, cfg.lw, armShade);
     }
     const ang = Math.atan2(a.end[1] - ey, a.end[0] - ex);
-    drawPHHand(ctx, a.end[0], a.end[1], ang, a.shape, handSize, handFill, cfg.ink, cfg.lw, a.side);
+    drawPHHand(ctx, a.end[0], a.end[1], ang, a.shape, handSize, handFill, cfg.ink, cfg.lw, a.side, knuckleTension);
     if (a.side < 0) leftHandPx = [a.end[0], a.end[1]];
     else rightHandPx = [a.end[0], a.end[1]];
   }
@@ -1561,7 +1954,11 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   ctx.fill();
   ctx.save();
   ctx.clip();
-  drawPHOutfitDetails(ctx, cx, bodyTopY, bodyW, bodyH, o, cfg.innerInk || cfg.ink, cfg.innerLw || cfg.lw);
+  if (isBackView) {
+    drawPHOutfitDetailsBack(ctx, cx, bodyTopY, bodyW, bodyH, o, cfg.innerInk || cfg.ink, cfg.innerLw || cfg.lw);
+  } else {
+    drawPHOutfitDetails(ctx, cx, bodyTopY, bodyW, bodyH, o, cfg.innerInk || cfg.ink, cfg.innerLw || cfg.lw);
+  }
   if (cfg.celShadow) {
     ctx.fillStyle = (cfg.tag === 'P4' || cfg.tag.startsWith('H')) ? 'rgba(60, 32, 22, 0.16)' : 'rgba(20, 16, 24, 0.20)';
     ctx.fillRect(cx + bodyW * 0.14, bodyTopY, bodyW * 0.6, bodyH + 10);
@@ -1709,9 +2106,14 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       ctx.fillRect(cx - headRX, headCY - headRY, 26, headRY * 2.1);
     }
   }
-  // Warm Filipino cheek glow (gently softened when tiredEyes=true — keeps face 100% canon across episodes!)
-  {
-    const blushMul = o.tiredEyes ? 0.50 : 1.0;
+  // Warm Filipino cheek glow (gently softened when tiredEyes=true — front view only!)
+  if (!isBackView) {
+    const paleAmt = Math.max(0, Math.min(1, state.paleAmt ?? 0));
+    if (paleAmt > 0.02) {
+      ctx.fillStyle = `rgba(218, 224, 232, ${(paleAmt * 0.36).toFixed(2)})`;
+      ctx.fillRect(cx - headRX * 1.15, headCY - headRY * 1.15, headRX * 2.3, headRY * 2.3);
+    }
+    const blushMul = (o.tiredEyes ? 0.50 : 1.0) * (1 - paleAmt * 0.85);
     for (const s of [-1, 1]) {
       ctx.beginPath();
       const blushR = (cfg.richTraits && o.ageGroup === 'child') ? 34 : 30;
@@ -1732,11 +2134,10 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     ctx.stroke();
   }
 
-  // 8. Authentic Warm Dark-Brown Filipino Eyes + Expressive Brows!
-  // Deterministic expr transition + subtle micro-saccades + 3/4 walk profile parallax + vertical lookY gaze!
+  // 8. Authentic Warm Dark-Brown Filipino Eyes + Expressive Brows! (Skipped cleanly when state.backView === true)
   const rawExprBlend = state.exprBlend !== undefined ? Math.max(0, Math.min(1, state.exprBlend)) : 1;
   const eBlinkDip = (state.exprFrom && rawExprBlend > 0.35 && rawExprBlend < 0.65) ? 0.88 : 0;
-  const blink = Math.max(state.blink || 0, eBlinkDip);
+  const blink = (state.blink === false || state.noBlink || isBackView) ? 0 : Math.max(state.blink || 0, eBlinkDip);
   const blinkStyle = getBlinkStyleForExpr(expr);
   const microSaccade = Math.sin(t * 0.7) * 0.10 + Math.sin(t * 2.3) * 0.04;
   const baseLook = (state.lookX !== undefined ? state.lookX : (walkDir * 0.65)) + microSaccade;
@@ -1753,6 +2154,12 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   const eyeSep = headRX * (0.38 - Math.abs(profileTurn) * 0.045);
   const faceInk = cfg.innerInk || cfg.ink;
   const faceLw = cfg.innerLw || Math.max(5.5, cfg.lw * 0.72);
+  const fcx = cx + faceParallaxX;
+
+  if (isBackView) {
+    // Rear / 3-4 Back-of-Head Hair & Tapered Nape (NO front eyes, nose, or mouth!)
+    drawPHBackViewHair(ctx, cx + tremorX, headCY, headRX, headRY, o.hairStyle, o.hairHex, cfg.ink, cfg.lw, hairSway, Boolean(state.darkRoom));
+  } else {
 
   for (const s of [-1, 1]) {
     const isFarEye = (profileTurn > 0.25 && s === 1) || (profileTurn < -0.25 && s === -1);
@@ -1889,7 +2296,7 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       const isKidEye = o.ageGroup === 'child';
       const farShrink = isFarEye ? (1 - Math.abs(profileTurn) * 0.16) : 1.0;
       const erx = (isKidEye ? 34 : (o.gender === 'male' ? 29 : 32)) * farShrink;
-      const ery = expr === 'shocked' ? 36 : (isKidEye ? 31 : (o.gender === 'male' ? 23 : 27));
+      const ery = expr === 'shocked' ? 36 : (expr === 'disgust' ? 15 : (isKidEye ? 31 : (o.gender === 'male' ? 23 : 27)));
 
       // Sclera + clipped multi-tone warm dark-brown iris
       ctx.save();
@@ -1964,6 +2371,20 @@ export function paintPHCutout(ctx, styleId, opts, state) {
         ctx.ellipse(ex, eyeY + ery + 12, erx * 1.15, ery * 0.58, 0, 0, Math.PI * 2);
         ctx.fillStyle = o.skinHex;
         ctx.fill();
+      } else if (expr === 'disgust') {
+        // Grimacing squinted upper & lower lids for foul odor (Cut 13)
+        ctx.beginPath();
+        ctx.moveTo(ex - s * (erx + 8), eyeY - ery - 10);
+        ctx.lineTo(ex + s * (erx + 8), eyeY - ery - 10);
+        ctx.lineTo(ex + s * (erx + 8), eyeY - ery * 0.35);
+        ctx.lineTo(ex - s * (erx + 8), eyeY - ery * 0.08);
+        ctx.closePath();
+        ctx.fillStyle = o.skinHex;
+        ctx.fill();
+        ctx.beginPath();
+        ctx.ellipse(ex, eyeY + ery + 6, erx * 1.12, ery * 0.62, 0, 0, Math.PI * 2);
+        ctx.fillStyle = o.skinHex;
+        ctx.fill();
       }
       ctx.restore();
 
@@ -1972,6 +2393,9 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       if (expr === 'angry') {
         ctx.moveTo(ex - s * (erx + 2), eyeY - ery * 0.04);
         ctx.lineTo(ex + s * (erx + 4), eyeY - ery * 0.58);
+      } else if (expr === 'disgust') {
+        ctx.moveTo(ex - s * (erx + 3), eyeY - ery * 0.05);
+        ctx.quadraticCurveTo(ex, eyeY - ery * 0.42, ex + s * (erx + 5), eyeY - ery * 0.36);
       } else if (expr === 'suspicious') {
         ctx.moveTo(ex - s * (erx + 2), eyeY - ery * 0.08);
         ctx.quadraticCurveTo(ex, eyeY - ery * 0.22, ex + s * (erx + 4), eyeY - ery * 0.30);
@@ -2032,6 +2456,10 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     if (expr === 'angry') {
       ctx.moveTo(ex - s * bw, by + 13);
       ctx.lineTo(ex + s * (bw + 4), by - 12);
+    } else if (expr === 'disgust') {
+      // Furrowed pinched inner brow + asymmetrical revulsion arch
+      ctx.moveTo(ex - s * bw, by + (s < 0 ? 15 : 11));
+      ctx.quadraticCurveTo(ex, by - 4, ex + s * (bw + 3), by + (s < 0 ? -5 : 4));
     } else if (expr === 'suspicious') {
       ctx.moveTo(ex - s * bw, by + 11);
       ctx.lineTo(ex + s * (bw + 4), by - 4);
@@ -2078,14 +2506,20 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     }
   }
 
-  // Subtle nose-bridge furrow crease on angry/worried for P1xP4 expressiveness
-  const fcx = cx + faceParallaxX;
-  if (cfg.eyeStyle === 'p1p4_expressive' && (expr === 'angry' || expr === 'suspicious' || expr === 'worried')) {
+  // Subtle nose-bridge furrow crease on angry/worried/disgust for P1xP4 expressiveness
+  if (cfg.eyeStyle === 'p1p4_expressive' && (expr === 'angry' || expr === 'suspicious' || expr === 'worried' || expr === 'disgust')) {
     ctx.beginPath();
     ctx.moveTo(fcx - 7, eyeY - 38);
     ctx.lineTo(fcx - 5, eyeY - 22);
     ctx.moveTo(fcx + 7, eyeY - 38);
     ctx.lineTo(fcx + 5, eyeY - 22);
+    if (expr === 'disgust') {
+      // Squinted nose-bridge scrunch wrinkles
+      ctx.moveTo(fcx - 11, eyeY + 18);
+      ctx.quadraticCurveTo(fcx, eyeY + 13, fcx + 11, eyeY + 18);
+      ctx.moveTo(fcx - 8, eyeY + 26);
+      ctx.quadraticCurveTo(fcx, eyeY + 22, fcx + 8, eyeY + 26);
+    }
     ctx.lineWidth = 3.5;
     ctx.strokeStyle = 'rgba(110, 62, 38, 0.65)';
     ctx.stroke();
@@ -2183,6 +2617,7 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     }
     ctx.restore();
   }
+  } // end front-view face & front hair
 
   // 11A. Hunter Coat Draped Over Shoulders (Scene 9 aftermath)
   if (state.coatDrape) {
@@ -2415,8 +2850,46 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     ctx.restore();
   }
 
-  // 11E. Hold-Face & Asymmetric Gasp-Recoil Over-Head Arm Poses
-  if (effectivePose === 'hold_face') {
+  // 11D2. H1-Styled Temple & Forehead Sweat Beads (Cut 06/07/08/11 heavy strain)
+  if (state.sweat || o.sweat) {
+    ctx.save();
+    const dropSlide = ((t * 0.85) % 1.0) * 14;
+    const beads = isBackView
+      ? [
+          { bx: cx - headRX * 0.80, by: headCY + headRY * 0.08 + dropSlide * 0.5, sc: 0.92 },
+          { bx: cx + headRX * 0.82, by: headCY - headRY * 0.12 + dropSlide * 0.4, sc: 0.80 },
+        ]
+      : [
+          { bx: fcx - headRX * 0.64, by: headCY - headRY * 0.22 + dropSlide * 0.6, sc: 1.0 },
+          { bx: fcx + headRX * 0.66, by: headCY - headRY * 0.34 + dropSlide * 0.4, sc: 0.82 },
+          { bx: fcx - headRX * 0.50, by: headCY + headRY * 0.04 + dropSlide, sc: 0.74 },
+        ];
+    for (const b of beads) {
+      const w = 13 * b.sc;
+      const h = 24 * b.sc;
+      ctx.beginPath();
+      ctx.moveTo(b.bx, b.by - h * 0.65);
+      ctx.bezierCurveTo(b.bx + w, b.by - h * 0.05, b.bx + w * 0.95, b.by + h * 0.55, b.bx, b.by + h * 0.55);
+      ctx.bezierCurveTo(b.bx - w * 0.95, b.by + h * 0.55, b.bx - w, b.by - h * 0.05, b.bx, b.by - h * 0.65);
+      ctx.closePath();
+      const sg = ctx.createLinearGradient(b.bx, b.by - h * 0.5, b.bx, b.by + h * 0.5);
+      sg.addColorStop(0, '#e0f2fe');
+      sg.addColorStop(1, '#7dd3fc');
+      ctx.fillStyle = sg;
+      ctx.fill();
+      ctx.lineWidth = Math.max(3.5, faceLw * 0.52);
+      ctx.strokeStyle = cfg.ink;
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(b.bx - w * 0.24, b.by + h * 0.06, 2.8 * b.sc, 0, Math.PI * 2);
+      ctx.fillStyle = '#ffffff';
+      ctx.fill();
+    }
+    ctx.restore();
+  }
+
+  // 11E. Hold-Face, Asymmetric Gasp-Recoil & Cover-Nose Over-Head Arm Poses
+  if (!isBackView && effectivePose === 'hold_face') {
     const tremor = Math.sin(t * 28) * 4;
     for (const s of [-1, 1]) {
       const sx = cx + s * (bodyW * 0.46);
@@ -2431,7 +2904,7 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       if (s < 0) leftHandPx = [hx, hy];
       else rightHandPx = [hx, hy];
     }
-  } else if (effectivePose === 'gasp_recoil') {
+  } else if (!isBackView && effectivePose === 'gasp_recoil') {
     // Asymmetric horrified recoil: left hand braces defensively near chest, right hand covers mouth!
     drawOneArm(armsSpec[0]);
     const sx = armsSpec[1].sx;
@@ -2443,6 +2916,78 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     draw2SegLimb(ctx, sx, sy, ex, ey, hx, hy, armW * 0.88, o.topHex, cfg.ink, cfg.lw);
     const ang = Math.atan2(hy - ey, hx - ex);
     drawPHHand(ctx, hx, hy, ang, 'cover_face', handSize * 1.02, handFill, cfg.ink, cfg.lw, 1);
+    rightHandPx = [hx, hy];
+  } else if (!isBackView && effectivePose === 'cover_nose') {
+    // Disgusted odor recoil: left arm braces, right hand pinches continuous raised shirt collar seamlessly over mouth & nose (Cut 13)
+    drawOneArm(armsSpec[0]);
+    const sx = armsSpec[1].sx;
+    const sy = armsSpec[1].sy;
+    const peakX = fcx + 4;
+    const peakY = eyeY + 20;
+    const hx = fcx + 18;
+    const hy = eyeY + 46;
+    const shL = cx - bodyW * 0.34;
+    const shR = cx + bodyW * 0.34;
+    const shY = bodyTopY + 14;
+
+    ctx.save();
+    ctx.beginPath();
+    ctx.moveTo(shL, shY);
+    ctx.quadraticCurveTo(cx - bodyW * 0.18, headCY + headRY * 0.65, peakX - 24, peakY + 6);
+    ctx.quadraticCurveTo(peakX, peakY - 4, peakX + 24, peakY + 8);
+    ctx.quadraticCurveTo(cx + bodyW * 0.20, headCY + headRY * 0.65, shR, shY);
+    ctx.lineTo(cx + bodyW * 0.30, bodyTopY + 92);
+    ctx.quadraticCurveTo(cx, bodyTopY + 108, cx - bodyW * 0.30, bodyTopY + 92);
+    ctx.closePath();
+    ctx.fillStyle = o.topHex;
+    ctx.fill();
+
+    // Ribbed collar rim + taut fabric tension folds converging toward hand pinch
+    ctx.save();
+    ctx.clip();
+    ctx.strokeStyle = 'rgba(0, 0, 0, 0.22)';
+    ctx.lineWidth = Math.max(4, cfg.lw * 0.45);
+    ctx.beginPath();
+    ctx.moveTo(shL + 8, shY + 6);
+    ctx.quadraticCurveTo(peakX, peakY + 8, shR - 8, shY + 6);
+    ctx.stroke();
+    ctx.lineWidth = Math.max(3, cfg.lw * 0.30);
+    ctx.strokeStyle = 'rgba(30, 18, 12, 0.20)';
+    for (const [fx, fy] of [[-46, 74], [0, 82], [44, 74]]) {
+      ctx.beginPath();
+      ctx.moveTo(peakX + fx * 0.18, peakY + 28);
+      ctx.quadraticCurveTo(cx + fx * 0.6, bodyTopY + 34, cx + fx, bodyTopY + fy);
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    // Stroke only the outer pulled-up collar silhouette rising from shoulders (zero detached bottom seam)
+    if (cfg.lw > 0) {
+      ctx.beginPath();
+      ctx.moveTo(shL, shY);
+      ctx.quadraticCurveTo(cx - bodyW * 0.18, headCY + headRY * 0.65, peakX - 24, peakY + 6);
+      ctx.quadraticCurveTo(peakX, peakY - 4, peakX + 24, peakY + 8);
+      ctx.quadraticCurveTo(cx + bodyW * 0.20, headCY + headRY * 0.65, shR, shY);
+      ctx.lineWidth = Math.max(5.5, cfg.lw * 0.78);
+      ctx.strokeStyle = cfg.ink;
+      ctx.stroke();
+    }
+    ctx.restore();
+
+    const segH = Math.max(10, Math.hypot(hx - sx, hy - sy)) * 0.53;
+    const [ex, ey] = solve2SegJoint(sx, sy, hx, hy, segH, segH, 1);
+    if (shortSleeve) {
+      draw2SegLimb(ctx, sx, sy, ex, ey, hx, hy, armW * 0.86, o.skinHex, cfg.ink, cfg.lw);
+      if (o.outfit !== 'sando_shorts') {
+        const slX = sx + (ex - sx) * 0.72;
+        const slY = sy + (ey - sy) * 0.72;
+        drawLimb(ctx, sx, sy, slX, slY, armW * 1.04, o.topHex, cfg.ink, cfg.lw);
+      }
+    } else {
+      draw2SegLimb(ctx, sx, sy, ex, ey, hx, hy, armW * 0.88, o.topHex, cfg.ink, cfg.lw);
+    }
+    const ang = Math.atan2(hy - ey, hx - ex);
+    drawPHHand(ctx, hx, hy, ang, 'grip', handSize * 0.96, handFill, cfg.ink, cfg.lw, 1, knuckleTension);
     rightHandPx = [hx, hy];
   }
 
@@ -2569,7 +3114,9 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
     canvasH: CH,
   };
 
+  let lastSetPoseState = {};
   function setPose(state = {}) {
+    lastSetPoseState = { ...state };
     // Max-2s pose-hold micro-acting guard (fixes D12 static >2s pose freezes!):
     // Pure deterministic function of shotElapsedSec / t — 100% parallel-render safe.
     const nextState = { ...state };
@@ -2578,9 +3125,9 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
       const shiftPhase = Math.sin((elapsed - 1.85) * 1.9);
       if (nextState.lookX === undefined) nextState.lookX = shiftPhase * 0.28;
       else nextState.lookX = Number(nextState.lookX) + shiftPhase * 0.14;
-      // Subtle emotion-gated natural blink around t_elapsed ~ 2.3s (NEVER ^ ^ in dark moods, and NEVER close eyes during shocked/scared terror!)
+      // Subtle emotion-gated natural blink around t_elapsed ~ 2.3s (NEVER ^ ^ in dark moods, and NEVER close eyes during shocked/scared terror or explicit blink:false!)
       const activeExpr = String(nextState.expr || 'neutral').toLowerCase();
-      const allowAutoBlink = activeExpr !== 'shocked' && activeExpr !== 'scared';
+      const allowAutoBlink = activeExpr !== 'shocked' && activeExpr !== 'scared' && nextState.blink !== false && !nextState.noBlink;
       const blinkWindow = Math.abs((elapsed % 3.4) - 2.35);
       if (allowAutoBlink && blinkWindow < 0.085 && (nextState.blink === undefined || nextState.blink < 0.7)) {
         nextState.blink = 0.92;
@@ -2603,6 +3150,10 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
     root.userData.gogglesPoseViolation = gogglesWarn;
     tex.needsUpdate = true;
     return lastAnchors;
+  }
+
+  function patchPoseState(patch = {}) {
+    return setPose({ ...lastSetPoseState, ...patch });
   }
 
   function _pxToWorld(px, localZ = 0.04, outVec = new THREE.Vector3()) {
@@ -2699,6 +3250,7 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
 
   setPose(opts.initialState || { expr: 'happy', pose: 'wave', talk: 0.35, t: 0.3 });
   root.userData.setPose = setPose;
+  root.userData.patchPoseState = patchPoseState;
   root.userData.getHandWorldPos = getHandWorldPos;
   root.userData.getCarryCenterWorldPos = getCarryCenterWorldPos;
   root.userData.getTopReachWorldPos = getTopReachWorldPos;

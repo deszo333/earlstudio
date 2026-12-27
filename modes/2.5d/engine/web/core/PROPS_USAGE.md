@@ -24,8 +24,19 @@ import {
   buildMailbox,
   buildReadableProp,
   makeYardPhotoBackdrop,
-  buildBed,
-  buildStairs,
+  buildDarkDripDrop,
+  buildSpreadingCeilingStain,
+  buildReturnToSenderBox,
+  buildRollUpGarageDoor,
+  buildGateMailbox,
+  buildUtilityBills,
+  buildTravelDuffelBag,
+  buildKeyProp,
+  buildGarageShelf,
+  buildGardenHose,
+  buildUtilityCutter,
+  buildBuzzingFlies,
+  buildInsertHand,
 } from '../core/props_25d_kit.js';
 ```
 
@@ -39,7 +50,7 @@ import {
 | `makeYardPhotoBackdrop(ctx, w, h)` | `portrait`, `backdrop` | Callback for `buildFramedPortrait({ drawBackdrop })` | Sunny PH sky + lawn + house backdrop |
 | `buildDetailedWindow(opts)` | `architecture`, `window` | `{ w=1.75, h=1.45, curtainBase='#e9e4d9', curtainStripe='#8ab0c9', lace=false, glassAlpha=0.55 }` | Guarantees `curtainZ >= mullionFrontZ + 0.025` (`F-007`); exposes `userData.curtains` |
 | `buildMissingCurtainWindow(opts)` | `architecture`, `window`, `horror` | `{ w=1.92, h=1.56, missingSide='right', curtainBase='#ddd6c8', lace=true }` | Bare curtain rod + brass rings + black glass void; exposes `userData.remainingCurtain` |
-| `buildSwingDoor(opts)` | `architecture`, `door` | `{ w=1.36, h=2.76, woodHex=0x5b3b24, knobHex=0xd9a74a, withRecess=true, swingOut=true, recessDepth=0.72 }` | Built-in dark interior recess (`hasInteriorRecess=true`); works with `guard.registerDoor()` + `applyDoorwayExit()` |
+| `buildSwingDoor(opts)` | `architecture`, `door` | `{ w=1.36, h=2.76, woodHex=0x5b3b24, knobHex=0xd9a74a, withRecess=true, swingOut=true, hingeSide='left', recessDepth=0.72 }` | Built-in dark interior recess (`hasInteriorRecess=true`); supports left/right hinge & inward/outward swing; works with `guard.registerDoor()` |
 | `buildTable(opts)` | `furniture`, `solid` | `{ w=1.5, h=0.88, d=0.82, woodHex=0x6b4528, runner=true, apron=true }` | Exposes `userData.surfaceY` for `guard.placeOnTop()` |
 | `buildChair(opts)` | `furniture`, `solid` | `{ seatH=0.52, woodHex=0x5d3b22 }` | Exposes `userData.surfaceY` |
 | `buildFence(opts)` | `exterior`, `fence`, `solid` | `{ length=8.0, height=1.35, style='plank'\|'picket', sightlineSafe=true }` | Clamps height `<= 1.40m` when `sightlineSafe: true` (`F-006`) |
@@ -80,6 +91,17 @@ import {
 | `buildSandwichPlate(opts)` | `kitchen`, `food`, `handheld` | `{ radius=0.19, plateHex='#ece6da' }` | Ceramic plate holding bread & roast chicken slice for feeding/domestic beats |
 | `buildDarkDripDrop(opts)` | `horror`, `fx`, `prop` | `{ radius=0.048, hex=0x100c0a }` | Glossy viscous dark liquid droplet for ceiling leaks & horror drips |
 | `buildSpreadingCeilingStain(opts)` | `horror`, `architecture`, `animated` | `{ w=2.6, d=2.6 }` | Animated blooming wet dark ceiling stain w/ gathering center drop (`userData.setSpread(u)`) |
+| `buildReturnToSenderBox(opts)` | `prop`, `hero`, `horror`, `solid` | `{ w=0.88, h=0.68, d=0.72, stampText='RETURN TO SENDER', dented=false, stained=false, flapOpen=0, interiorMode=false, carriedGrip=false }` | Multi-state hollow corrugated hero box w/ tape-overlaid crimson stamp, `setDented` (L+R top corners), `setStained`, `setTapeCut`, `setFlapOpen`, `setCarriedGrip`, `setInteriorMode` |
+| `buildRollUpGarageDoor(opts)` | `exterior`, `architecture`, `hero` | `{ w=3.4, h=2.6, slats=16, baseHex='#66716e', rustHex='#6e3218', openAmount=0, jamTilt=0 }` | Weathered rusty corrugated metal roll-up garage door w/ solid light-tight backing plate, overlapped tracks, `setOpenAmount(u)` & `setJamTilt(rad)` |
+| `buildGateMailbox(opts)` | `exterior`, `prop`, `hero` | `{ w=0.34, h=0.40, d=0.16, bodyHex='#3b4b41', rustHex='#75381c', open=0 }` | Rusty gate/wall-mounted metal mailbox w/ single front `MAIL` plate, wide-clearance hinged lid (`userData.setOpen(u)`) & inner cavity |
+| `buildUtilityBills(opts)` | `handheld`, `prop` | `{ count=3, w=0.24, h=0.115 }` | Fanned stack of 2–3 crisp plain white utility bill envelopes w/ address window & postmark |
+| `buildTravelDuffelBag(opts)` | `handheld`, `prop`, `solid` | `{ w=0.58, h=0.30, d=0.28, bodyHex='#374c5e', trimHex='#231f1c' }` | Canvas travel duffel bag w/ leather end caps, zipper, carry handles & `surfaceY` |
+| `buildKeyProp(opts)` | `handheld`, `prop` | `{ scale=1.0, tagText='DAN', tagHex='#c2410c' }` | Brass spare key + steel keyring + labeled tag (`attachToActorHand` compatible) |
+| `buildGarageShelf(opts)` | `interior`, `furniture`, `solid` | `{ w=1.45, h=1.85, d=0.48, steelHex=0x454c54, woodHex=0x6f553b }` | Cluttered garage shelving unit w/ paint can, oil jug & storage bin (`surfaceY`) |
+| `buildGardenHose(opts)` | `exterior`, `interior`, `prop` | `{ radius=0.25, coils=5, hoseHex='#2e6e3e' }` | Coiled hanging rubber garden hose on rusted wall hook w/ brass spray nozzle |
+| `buildUtilityCutter(opts)` | `handheld`, `tool`, `hero` | `{ length=0.24, bodyHex='#d99b16', bladeExtended=1.0 }` | Retractable utility/box cutter w/ segmented snap-off metallic blade (`setBladeExtended(u)`) |
+| `buildBuzzingFlies(opts)` | `horror`, `fx`, `animated` | `{ count=3, spread=0.40, scale=1.85 }` | Articulated hovering flies w/ distinct thorax/abdomen/veined wings & deterministic `userData.update(t)` (`(0,0)` Box3-safe) |
+| `buildInsertHand(opts)` | `handheld`, `insert`, `hero` | `{ side='right', pose='pinch_bills'\|'grip_cutter'\|'grip_box', skinHex='#e3ab82', inkHex='#241715', cuffHex='#9a5b44', knuckleTension=false }` | `H1_p1p4_bold`-styled 2.5D close-up hand/wrist insert mesh w/ front/back sandwich grip planes for macro envelope & cutter beats |
 
 ## Copy-Paste Example
 ```js
