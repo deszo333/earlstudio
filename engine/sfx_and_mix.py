@@ -1897,6 +1897,22 @@ def _load_cc0_manifest(repo_root: Path) -> tuple[set[str], set[str]]:
         except Exception as exc:
             print(f"[LICENSE WARN] Failed parsing _freesound_sources.json: {exc}", flush=True)
 
+    kaino_p = audio_root / "_kaino_sources.json"
+    if kaino_p.exists():
+        try:
+            kdata = json.loads(kaino_p.read_text(encoding="utf-8"))
+            top_lic = str(kdata.get("license", "")).upper()
+            for item in kdata.get("items", []):
+                lic = str(item.get("license", top_lic)).upper()
+                if ("CC0" in lic or "PUBLIC DOMAIN" in lic) and item.get("downloaded", False):
+                    rel_f = str(item.get("file", "")).replace("\\", "/").strip()
+                    if rel_f.startswith("assets/audio/"):
+                        rel_f = rel_f[len("assets/audio/"):]
+                    if rel_f.startswith("kaino/"):
+                        fs_files.add(rel_f)
+        except Exception as exc:
+            print(f"[LICENSE WARN] Failed parsing _kaino_sources.json: {exc}", flush=True)
+
     return oga_packs, fs_files
 
 
@@ -1918,7 +1934,7 @@ def _verify_audio_license(path: Path, repo_root: Path, oga_packs: set[str], fs_f
         pack_key = f"{parts[0]}/{parts[1]}"
         file_key = f"{parts[0]}/{parts[1]}/{parts[2]}"
         if file_key in fs_files:
-            return True, "cc0_freesound"
+            return True, ("cc0_kaino" if parts[0] == "kaino" else "cc0_freesound")
         if pack_key in oga_packs:
             return True, "cc0_opengameart"
     return False, "unlisted_in_cc0_manifest"
