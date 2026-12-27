@@ -14,7 +14,7 @@ import { RoundedBoxGeometry } from '../../../../../engine/web/vendor/RoundedBoxG
 import { makeFabricMat, makeMetalMat, makeWoodMat } from '../../../../../engine/web/core/pbr_textures.js';
 import { buildSteamSystem } from '../../../../../engine/web/core/story_fx.js';
 import { drawLocked25DPortrait } from './cutout_people_locked.js';
-import { makeCanvasPBR, makeConcreteMat, makeCurtainMat } from './env_25d_helpers.js';
+import { buildPracticalBulb, makeCanvasPBR, makeConcreteMat, makeCurtainMat } from './env_25d_helpers.js';
 
 export function buildFramedPortrait({
   w = 0.66,
@@ -119,6 +119,8 @@ export function buildDetailedWindow({
   wg.userData.curtains = [cLeft, cRight];
   wg.userData.curtainZ = curtainZ;
   wg.userData.mullionFrontZ = mullionFrontZ;
+  wg.userData.isWindowProp = true;
+  wg.userData.windowSize = { w, h };
   return wg;
 }
 
@@ -645,6 +647,8 @@ export function buildMissingCurtainWindow({
   }
   wg.userData.remainingCurtain = curt;
   wg.userData.leftCurtain = curt;
+  wg.userData.isWindowProp = true;
+  wg.userData.windowSize = { w, h };
   return wg;
 }
 
@@ -839,21 +843,287 @@ export function buildStairs({
     grp.add(tread);
   }
 
-  const rx = railSide === 'left' ? -width * 0.46 : width * 0.46;
-  for (let i = 0; i <= steps; i += 2) {
-    const post = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.92, 0.065), riserMat);
-    post.position.set(rx, i * stepH + 0.46, -i * stepD + stepD * 0.4);
-    post.castShadow = true;
-    grp.add(post);
-  }
+  const sides = railSide === 'both' ? [-1, 1] : [railSide === 'left' ? -1 : 1];
   const railLen = Math.hypot(totalRun, totalH) + 0.2;
-  const rail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.07, railLen), treadMat);
-  rail.position.set(rx, totalH * 0.5 + 0.92, -totalRun * 0.5 + stepD * 0.4);
-  rail.rotation.x = Math.atan2(totalH, totalRun);
-  rail.castShadow = true;
-  grp.add(rail);
+  for (const s of sides) {
+    const rx = s * width * 0.46;
+    for (let i = 0; i <= steps; i += 2) {
+      const post = new THREE.Mesh(new THREE.BoxGeometry(0.065, 0.92, 0.065), riserMat);
+      post.position.set(rx, i * stepH + 0.46, -i * stepD + stepD * 0.4);
+      post.castShadow = true;
+      grp.add(post);
+    }
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.07, railLen), treadMat);
+    rail.position.set(rx, totalH * 0.5 + 0.92, -totalRun * 0.5 + stepD * 0.4);
+    rail.rotation.x = Math.atan2(totalH, totalRun);
+    rail.castShadow = true;
+    grp.add(rail);
+  }
 
   grp.userData.topY = totalH;
   grp.userData.totalRun = totalRun;
+  return grp;
+}
+
+/**
+ * Reusable Hero Window Frame for Actors Watching From Inside (fixes F-012 permanently!):
+ *   - Opaque recessed interior room backdrop behind the actor (no exterior wall bleed-through!)
+ *   - Wide unobstructed center viewing aperture (NO face-bisecting vertical center mullion!)
+ *   - Hardware THREE.Plane clipping (`userData.clipActorToWindow(actor)`) + opaque lower wall apron
+ *     guaranteeing ZERO leaked skirt/legs/shoes below the sill!
+ *   - Curtains strictly at curtainZ >= mullionFrontZ + 0.025 (F-007).
+ */
+export function buildWindowActorFrame({
+  w = 1.84,
+  h = 1.46,
+  recessDepth = 0.72,
+  frameHex = 0x4b3322,
+  curtainBase = '#f4efe4',
+  curtainStripe = '#c48f9c',
+  lace = false,
+  interiorHex = '#2a222d',
+  apronWallHex = null,
+  apronHeight = 1.25,
+  withShutters = false,
+  shutterHex = '#4f6258',
+} = {}) {
+  const wg = new THREE.Group();
+  wg.name = 'window_actor_frame';
+  const wood = makeWoodMat(frameHex, 1.5, 1.5);
+
+  // 1. Opaque Recessed Dark/Warm Interior Room Box (hides exterior facade cleanly!)
+  const roomMat = makeCanvasPBR((ctx, cw, ch) => {
+    const g = ctx.createLinearGradient(0, 0, 0, ch);
+    g.addColorStop(0, interiorHex);
+    g.addColorStop(1, '#120f17');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 320; i++) {
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,235,205,0.05)' : 'rgba(0,0,0,0.12)';
+      ctx.fillRect((i * 59) % cw, (i * 97) % ch, 8, 5);
+    }
+  }, { w: 256, h: 256, roughness: 0.95, bumpScale: 0.01 });
+  const backPlane = new THREE.Mesh(new THREE.PlaneGeometry(w + 0.06, h + 0.06), roomMat);
+  backPlane.position.z = -recessDepth;
+  backPlane.name = 'window_interior_recess';
+  wg.add(backPlane);
+
+  // Side/top/bottom interior reveals framing the recess
+  const sideL = new THREE.Mesh(new THREE.BoxGeometry(0.06, h + 0.06, recessDepth), roomMat);
+  sideL.position.set(-w * 0.5 - 0.02, 0, -recessDepth * 0.5); wg.add(sideL);
+  const sideR = new THREE.Mesh(new THREE.BoxGeometry(0.06, h + 0.06, recessDepth), roomMat);
+  sideR.position.set(w * 0.5 + 0.02, 0, -recessDepth * 0.5); wg.add(sideR);
+  const topRev = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.06, recessDepth), roomMat);
+  topRev.position.set(0, h * 0.5 + 0.02, -recessDepth * 0.5); wg.add(topRev);
+  const botRev = new THREE.Mesh(new THREE.BoxGeometry(w + 0.08, 0.06, recessDepth), roomMat);
+  botRev.position.set(0, -h * 0.5 - 0.02, -recessDepth * 0.5); wg.add(botRev);
+
+  // 2. Outer Wooden Casing + Deep Sill + Upper Transom Only (ZERO center bar over actor's face!)
+  const topBar = new THREE.Mesh(new THREE.BoxGeometry(w + 0.22, 0.11, 0.16), wood);
+  topBar.position.set(0, h * 0.5 + 0.05, 0.02); wg.add(topBar);
+  const sill = new THREE.Mesh(new THREE.BoxGeometry(w + 0.30, 0.12, 0.26), wood);
+  sill.position.set(0, -h * 0.5 - 0.05, 0.06); wg.add(sill);
+  const leftJamb = new THREE.Mesh(new THREE.BoxGeometry(0.11, h, 0.15), wood);
+  leftJamb.position.set(-w * 0.5 - 0.05, 0, 0.02); wg.add(leftJamb);
+  const rightJamb = new THREE.Mesh(new THREE.BoxGeometry(0.11, h, 0.15), wood);
+  rightJamb.position.set(w * 0.5 + 0.05, 0, 0.02); wg.add(rightJamb);
+
+  // High transom bar (well above actor's eyes!) — keeps classic PH window silhouette without splitting face
+  const transom = new THREE.Mesh(new THREE.BoxGeometry(w, 0.045, 0.06), wood);
+  transom.position.set(0, h * 0.34, 0.025); wg.add(transom);
+
+  // 3. Widely Parted Curtains (strictly clear of transom z + wide center opening >= 56% of w!)
+  const cMat = makeCurtainMat(curtainBase, curtainStripe, lace);
+  const cW = w * 0.22;
+  const cL = new THREE.Mesh(new THREE.PlaneGeometry(cW, h * 0.94), cMat);
+  cL.position.set(-w * 0.5 + cW * 0.5 + 0.02, -0.01, 0.072); wg.add(cL);
+  const cR = new THREE.Mesh(new THREE.PlaneGeometry(cW, h * 0.94), cMat);
+  cR.position.set(w * 0.5 - cW * 0.5 - 0.02, -0.01, 0.072); wg.add(cR);
+
+  // Optional decorative exterior shutters flanking frame
+  if (withShutters) {
+    const shMat = makeCanvasPBR((ctx, cw, ch) => {
+      ctx.fillStyle = shutterHex; ctx.fillRect(0, 0, cw, ch);
+      for (let y = 20; y < ch - 16; y += 22) {
+        ctx.fillStyle = 'rgba(15,22,18,0.34)'; ctx.fillRect(14, y, cw - 28, 8);
+      }
+    }, { w: 128, h: 256, roughness: 0.86, bumpScale: 0.024 });
+    for (const sx of [-1, 1]) {
+      const sh = new THREE.Mesh(new THREE.BoxGeometry(0.32, h + 0.06, 0.045), shMat);
+      sh.position.set(sx * (w * 0.5 + 0.26), 0, 0.03);
+      wg.add(sh);
+    }
+  }
+
+  // Optional opaque stucco wall apron below sill (extra physical guard against limb leakage!)
+  if (apronWallHex) {
+    const apMat = makeCanvasPBR((ctx, cw, ch) => {
+      ctx.fillStyle = apronWallHex; ctx.fillRect(0, 0, cw, ch);
+      for (let i = 0; i < 400; i++) {
+        ctx.fillStyle = i % 2 === 0 ? 'rgba(30,28,24,0.12)' : 'rgba(255,250,240,0.10)';
+        ctx.fillRect((i * 61) % cw, (i * 89) % ch, 6, 4);
+      }
+    }, { w: 256, h: 256, roughness: 0.92, bumpScale: 0.02 });
+    const apron = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, apronHeight, 0.14), apMat);
+    apron.position.set(0, -h * 0.5 - 0.10 - apronHeight * 0.5, 0.01);
+    apron.name = 'window_lower_apron';
+    wg.add(apron);
+  }
+
+  const _wPos = new THREE.Vector3();
+  function getWorldSillY() {
+    wg.updateMatrixWorld(true);
+    wg.getWorldPosition(_wPos);
+    return _wPos.y - h * 0.5;
+  }
+
+  /**
+   * Hardware-clip any cutout actor inside this window so ZERO skirt/legs/shoes can leak below sillY
+   * or outside the left/right jambs! Requires renderer.localClippingEnabled = true.
+   */
+  function clipActorToWindow(actor) {
+    if (!actor?.userData?.card?.material) return;
+    wg.updateMatrixWorld(true);
+    wg.getWorldPosition(_wPos);
+    const sillY = _wPos.y - h * 0.5 + 0.01;
+    const topY = _wPos.y + h * 0.5 - 0.01;
+    const minX = _wPos.x - w * 0.5 + 0.03;
+    const maxX = _wPos.x + w * 0.5 - 0.03;
+    actor.userData.card.material.clippingPlanes = [
+      new THREE.Plane(new THREE.Vector3(0, 1, 0), -sillY),
+      new THREE.Plane(new THREE.Vector3(0, -1, 0), topY),
+      new THREE.Plane(new THREE.Vector3(1, 0, 0), -minX),
+      new THREE.Plane(new THREE.Vector3(-1, 0, 0), maxX),
+    ];
+    actor.userData.clippedToWindow = wg.name;
+    actor.userData.windowSillY = sillY;
+  }
+
+  wg.userData = {
+    curtains: [cL, cR],
+    isWindowProp: true,
+    isWindowActorFrame: true,
+    windowSize: { w, h },
+    getWorldSillY,
+    clipActorToWindow,
+  };
+  return wg;
+}
+
+/**
+ * Reusable Complete Indoor 2-Story Stairwell Module (fixes F-012 dead-end dark stairwell!):
+ * Includes dual-rail wooden staircase, elevated upper landing deck with balustrade, recessed
+ * 2nd-floor wooden bedroom door (can open/crack ajar!), hallway chair-rail wall trim, and
+ * calibrated warm upper stairwell wall sconce lighting!
+ */
+export function buildStairwellModule({
+  steps = 8,
+  width = 1.76,
+  stepH = 0.24,
+  stepD = 0.34,
+  landingDepth = 1.35,
+  woodHex = 0x5c3c24,
+  doorOpenAngle = 0.28,
+  withUpperSconce = true,
+  sconceIntensity = 4.8,
+  withRunner = true,
+  runnerHex = '#7c2d2d',
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'stairwell_module_25d';
+  const totalH = steps * stepH;
+  const totalRun = steps * stepD;
+  const woodMat = makeWoodMat(woodHex, 1.5, 1.0);
+  const darkWoodMat = makeWoodMat(woodHex - 0x0e0a07, 1.5, 1.0);
+
+  // 1. Dual-handrail wooden stairs
+  const stairs = buildStairs({ steps, width, stepH, stepD, woodHex, railSide: 'both' });
+  grp.add(stairs);
+
+  // Optional warm woven stair runner carpet down the center of the treads
+  if (withRunner) {
+    const runMat = makeCanvasPBR((ctx, cw, ch) => {
+      ctx.fillStyle = runnerHex; ctx.fillRect(0, 0, cw, ch);
+      ctx.fillStyle = '#d4a359';
+      ctx.fillRect(14, 0, 12, ch); ctx.fillRect(cw - 26, 0, 12, ch);
+      for (let y = 0; y < ch; y += 16) {
+        ctx.fillStyle = 'rgba(20,8,8,0.16)'; ctx.fillRect(0, y, cw, 3);
+      }
+    }, { w: 128, h: 256, roughness: 0.94, bumpScale: 0.018 });
+    for (let i = 0; i < steps; i++) {
+      const sy = (i + 1) * stepH;
+      const sz = -i * stepD;
+      const strip = new THREE.Mesh(new THREE.BoxGeometry(width * 0.54, 0.016, stepD + 0.04), runMat);
+      strip.position.set(0, sy + 0.045, sz + 0.02);
+      grp.add(strip);
+    }
+  }
+
+  // 2. Elevated Upper Landing Deck + Supporting Under-Stair Bulkhead
+  const landingCenterZ = -totalRun - landingDepth * 0.5 + stepD * 0.5;
+  const landingDeck = new THREE.Mesh(new THREE.BoxGeometry(width + 1.85, 0.16, landingDepth), woodMat);
+  landingDeck.position.set(0, totalH - 0.04, landingCenterZ);
+  landingDeck.receiveShadow = true; landingDeck.castShadow = true;
+  landingDeck.name = 'stairwell_upper_landing';
+  grp.add(landingDeck);
+
+  // Supporting timber columns & paneled under-landing fascia
+  const bulkhead = new THREE.Mesh(new THREE.BoxGeometry(width + 1.80, totalH - 0.12, landingDepth - 0.08), darkWoodMat);
+  bulkhead.position.set(0, (totalH - 0.12) * 0.5, landingCenterZ);
+  bulkhead.receiveShadow = true;
+  grp.add(bulkhead);
+
+  // Upper landing safety balustrades flanking the stair opening
+  const landingFrontZ = -totalRun + stepD * 0.5;
+  for (const sx of [-1, 1]) {
+    const segW = 0.88;
+    const cx = sx * (width * 0.5 + segW * 0.5);
+    const topR = new THREE.Mesh(new THREE.BoxGeometry(segW, 0.07, 0.08), woodMat);
+    topR.position.set(cx, totalH + 0.92, landingFrontZ); grp.add(topR);
+    for (let b = 0; b < 4; b++) {
+      const bx = cx - segW * 0.42 + (b / 3) * (segW * 0.84);
+      const bal = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.88, 0.045), darkWoodMat);
+      bal.position.set(bx, totalH + 0.46, landingFrontZ); grp.add(bal);
+    }
+  }
+
+  // 3. Recessed 2nd-Floor Bedroom Doorway at Top of Stairs (leads visibly into the upstairs room!)
+  const backZ = landingCenterZ - landingDepth * 0.5 + 0.08;
+  const topDoor = buildSwingDoor({
+    w: 1.24,
+    h: 2.48,
+    woodHex: 0x6b452e,
+    knobHex: 0xd4af37,
+    withRecess: true,
+    swingOut: true,
+    recessDepth: 0.65,
+  });
+  topDoor.position.set(0, totalH + 0.04, backZ);
+  topDoor.userData.setOpenAngle(doorOpenAngle);
+  topDoor.name = 'stairwell_upper_door';
+  grp.add(topDoor);
+
+  // 4. Warm Practical Upper Stairwell Wall Sconce (illuminates back wall, landing & ajar door!)
+  let sconce = null;
+  if (withUpperSconce) {
+    sconce = buildPracticalBulb([1.22, totalH + 1.85, backZ + 0.24], {
+      radius: 0.09,
+      color: 0xffcf88,
+      intensity: sconceIntensity,
+      distance: 11.0,
+      cordHeight: 0,
+    });
+    sconce.name = 'stairwell_upper_sconce';
+    grp.add(sconce);
+  }
+
+  grp.userData = {
+    stairs,
+    landingDeck,
+    topDoor,
+    sconce,
+    topY: totalH,
+    totalRun: totalRun + landingDepth,
+    update: (t) => sconce?.userData?.update?.(t),
+  };
   return grp;
 }

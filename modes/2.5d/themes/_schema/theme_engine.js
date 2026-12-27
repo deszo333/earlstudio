@@ -42,16 +42,18 @@ function makePlaqueMat(text, bgHex = '#23303d', fgHex = '#f5ecd9', borderHex = '
  */
 export function buildThemeHouseFacade(textures, guard, {
   set = 'exterior',
+  stories = 1, // 1 | 2 (true 2-story facade support — eliminates floating fake upper windows, F-012!)
   houseX = 0,
   wallZ = -4.2,
   wallWidth = 9.4,
-  wallHeight = 4.9,
+  wallHeight = null,
   porchDepth = 2.1,
   porchHeight = 0.22,
   porchWidth = 8.4,
   doorOffsetX = -0.95,
   doorWidth = 1.24,
   doorHeight = 2.68,
+  withWindow = true, // set false when mounting a custom buildWindowActorFrame() on the facade!
   windowOffsetX = 1.85,
   windowWidth = 1.85,
   windowHeight = 1.48,
@@ -60,6 +62,8 @@ export function buildThemeHouseFacade(textures, guard, {
   windowGlowHex = '#ffe2a6',
   windowGlowIntensity = 0.72,
   windowShutters = true,
+  upperWindowOffsetX = 1.65,
+  withUpperWindow = true,
   houseNumber = '26',
   plaqueOffsetX = 0.32,
   withColumns = true,
@@ -69,14 +73,16 @@ export function buildThemeHouseFacade(textures, guard, {
   railingGapX = [-1.65, 0.25], // clear walkway opening in front of doorway & steps
   isBarrio = false,
 } = {}) {
+  const isTwoStory = stories >= 2;
+  const effWallH = wallHeight ?? (isTwoStory ? 7.45 : 4.9);
   const grp = new THREE.Group();
   grp.name = `${set}_house_facade`;
   const frontWallZ = wallZ;
   const porchFrontZ = wallZ + porchDepth;
 
   // 1. Main Facade Wall
-  const wall = new THREE.Mesh(new THREE.BoxGeometry(wallWidth, wallHeight, 0.44), textures.wall);
-  wall.position.set(houseX, wallHeight * 0.5, frontWallZ - 0.22);
+  const wall = new THREE.Mesh(new THREE.BoxGeometry(wallWidth, effWallH, 0.44), textures.wall);
+  wall.position.set(houseX, effWallH * 0.5, frontWallZ - 0.22);
   wall.name = `${set}_facade_wall`;
   grp.add(wall);
   if (guard) guard.registerSolid(wall, `${set}_facade_wall`, { set, margin: 0.04 });
@@ -94,32 +100,47 @@ export function buildThemeHouseFacade(textures, guard, {
 
   // Corner pilasters for architectural framing
   for (const sx of [-1, 1]) {
-    const pil = new THREE.Mesh(new THREE.BoxGeometry(0.24, wallHeight, 0.09), textures.trim);
-    pil.position.set(houseX + sx * (wallWidth * 0.5 - 0.12), wallHeight * 0.5, frontWallZ + 0.02);
+    const pil = new THREE.Mesh(new THREE.BoxGeometry(0.24, effWallH, 0.09), textures.trim);
+    pil.position.set(houseX + sx * (wallWidth * 0.5 - 0.12), effWallH * 0.5, frontWallZ + 0.02);
     grp.add(pil);
+  }
+
+  // Optional 2nd-story horizontal concrete belt-course trim & lower porch awning roof
+  const porchRoofY = isTwoStory ? 4.05 : effWallH;
+  if (isTwoStory) {
+    const belt = new THREE.Mesh(new THREE.BoxGeometry(wallWidth + 0.18, 0.18, 0.14), textures.trim);
+    belt.position.set(houseX, 3.92, frontWallZ + 0.05);
+    grp.add(belt);
   }
 
   // 3. Pitched Roof Overhang + Fascia Board + Gutter
   const roofDepth = porchDepth + 1.15;
   const roof = new THREE.Mesh(new THREE.BoxGeometry(wallWidth + 0.9, 0.26, roofDepth), textures.roof);
-  roof.position.set(houseX, wallHeight - 0.08, frontWallZ + porchDepth * 0.5 + 0.12);
+  roof.position.set(houseX, porchRoofY - 0.08, frontWallZ + porchDepth * 0.5 + 0.12);
   roof.rotation.x = 0.21;
   roof.name = `${set}_roof`;
   grp.add(roof);
 
+  if (isTwoStory) {
+    const topRoof = new THREE.Mesh(new THREE.BoxGeometry(wallWidth + 0.9, 0.26, 2.2), textures.roof);
+    topRoof.position.set(houseX, effWallH - 0.06, frontWallZ + 0.35);
+    topRoof.rotation.x = 0.20;
+    grp.add(topRoof);
+  }
+
   // Trim fascia & gutter along front overhang edge
   const fasciaZ = frontWallZ + porchDepth + 0.52;
   const fascia = new THREE.Mesh(new THREE.BoxGeometry(wallWidth + 0.92, 0.18, 0.08), textures.trim);
-  fascia.position.set(houseX, wallHeight - 0.34, fasciaZ);
+  fascia.position.set(houseX, porchRoofY - 0.34, fasciaZ);
   grp.add(fascia);
 
   if (!isBarrio) {
     const gutter = new THREE.Mesh(new THREE.BoxGeometry(wallWidth + 0.96, 0.09, 0.11), textures.metal);
-    gutter.position.set(houseX, wallHeight - 0.42, fasciaZ + 0.06);
+    gutter.position.set(houseX, porchRoofY - 0.42, fasciaZ + 0.06);
     grp.add(gutter);
     // Downspout on far right corner
-    const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, wallHeight - 0.5, 8), textures.metal);
-    spout.position.set(houseX + wallWidth * 0.5 - 0.06, (wallHeight - 0.5) * 0.5, frontWallZ + 0.14);
+    const spout = new THREE.Mesh(new THREE.CylinderGeometry(0.042, 0.042, porchRoofY - 0.5, 8), textures.metal);
+    spout.position.set(houseX + wallWidth * 0.5 - 0.06, (porchRoofY - 0.5) * 0.5, frontWallZ + 0.14);
     grp.add(spout);
   }
 
@@ -162,7 +183,7 @@ export function buildThemeHouseFacade(textures, guard, {
     houseX - porchWidth * 0.5 + 0.24,
     houseX + porchWidth * 0.5 - 0.24,
   ];
-  const colH = wallHeight - 0.38 - porchHeight;
+  const colH = porchRoofY - 0.38 - porchHeight;
   if (withColumns) {
     for (const cx of colPositions) {
       const colGeo = isBarrio
@@ -228,31 +249,53 @@ export function buildThemeHouseFacade(textures, guard, {
     guard.registerDoor(door, `${set}_front_door`, { set });
   }
 
-  // 7. Detailed Window with Sill, Mullions, Guaranteed Curtain Z-Gap & Optional Shutters
-  const win = buildDetailedWindow({
-    w: windowWidth,
-    h: windowHeight,
-    curtainBase: isBarrio ? '#e8d9be' : '#ece6da',
-    curtainStripe: isBarrio ? '#a8764c' : '#8aaac4',
-    lace: !isBarrio && windowCurvedCurtain && !windowMissingCurtain,
-    glassAlpha: windowMissingCurtain ? 0.15 : 0.58,
-    frameHex: isBarrio ? 0x4d321d : 0xd8d0c0,
-  });
-  win.position.set(houseX + windowOffsetX, porchHeight + 1.65, frontWallZ + 0.05);
-  win.name = `${set}_front_window`;
-  grp.add(win);
+  // 7. Detailed Ground-Floor Window (optional: set withWindow: false when mounting buildWindowActorFrame!)
+  let win = null;
+  if (withWindow) {
+    win = buildDetailedWindow({
+      w: windowWidth,
+      h: windowHeight,
+      curtainBase: isBarrio ? '#e8d9be' : '#ece6da',
+      curtainStripe: isBarrio ? '#a8764c' : '#8aaac4',
+      lace: !isBarrio && windowCurvedCurtain && !windowMissingCurtain,
+      glassAlpha: windowMissingCurtain ? 0.15 : 0.58,
+      frameHex: isBarrio ? 0x4d321d : 0xd8d0c0,
+    });
+    win.position.set(houseX + windowOffsetX, porchHeight + 1.65, frontWallZ + 0.05);
+    win.name = `${set}_front_window`;
+    win.userData.isWindowProp = true;
+    grp.add(win);
 
-  if (windowShutters) {
-    const shW = 0.34;
-    for (const sx of [-1, 1]) {
-      const sh = new THREE.Mesh(new THREE.BoxGeometry(shW, windowHeight + 0.04, 0.045), textures.shutter);
-      sh.position.set(
-        houseX + windowOffsetX + sx * (windowWidth * 0.5 + shW * 0.5 + 0.04),
-        porchHeight + 1.65,
-        frontWallZ + 0.06,
-      );
-      grp.add(sh);
+    if (windowShutters) {
+      const shW = 0.34;
+      for (const sx of [-1, 1]) {
+        const sh = new THREE.Mesh(new THREE.BoxGeometry(shW, windowHeight + 0.04, 0.045), textures.shutter);
+        sh.position.set(
+          houseX + windowOffsetX + sx * (windowWidth * 0.5 + shW * 0.5 + 0.04),
+          porchHeight + 1.65,
+          frontWallZ + 0.06,
+        );
+        grp.add(sh);
+      }
     }
+  }
+
+  // Optional 2nd-story window (cleanly above belt-course — zero overlap with ground floor!)
+  let upperWin = null;
+  if (isTwoStory && withUpperWindow) {
+    upperWin = buildDetailedWindow({
+      w: windowWidth,
+      h: windowHeight * 0.96,
+      curtainBase: isBarrio ? '#e8d9be' : '#f4efe4',
+      curtainStripe: isBarrio ? '#a8764c' : '#c48f9c',
+      lace: !isBarrio,
+      glassAlpha: 0.45,
+      frameHex: isBarrio ? 0x4d321d : 0xd8d0c0,
+    });
+    upperWin.position.set(houseX + upperWindowOffsetX, 5.45, frontWallZ + 0.05);
+    upperWin.name = `${set}_upper_window`;
+    upperWin.userData.isWindowProp = true;
+    grp.add(upperWin);
   }
 
   // 8. House Number Plaque
@@ -290,9 +333,11 @@ export function buildThemeHouseFacade(textures, guard, {
     porchTopY: porchHeight,
     porchFrontZ,
     wallZ: frontWallZ,
+    stories: isTwoStory ? 2 : 1,
     bulb,
     lightPool,
     window: win,
+    upperWindow: upperWin,
     plaque,
   };
   return grp;
