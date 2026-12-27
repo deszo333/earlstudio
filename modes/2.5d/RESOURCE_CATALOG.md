@@ -4,7 +4,7 @@
 > **Context-Window Safe Tiered Index:** Scan this compact map first, then open only the `USAGE.md` you need — or query via `python engine/query_catalog.py --kind <prop|theme|character|recipe|pose|audio> --search <term>`.
 > **Style Locks:** People `H1_p1p4_bold` × Environment `E3_cinematic_mood_25d` × Subtitles `earl_bold_gold_pop`.
 
-**Inventory:** `2` Themes · `28` Cross-Theme Props · `14` Character Presets · `12` Hairstyles · `13` Outfits · `31` Poses · `7` Hand Shapes · `5` Lighting Presets · `6` Staging Recipes · `17/17/66` CC0 Music/Amb/SFX.
+**Inventory:** `2` Themes · `31` Cross-Theme Props · `14` Character Presets · `12` Hairstyles · `13` Outfits · `37` Poses · `7` Hand Shapes · `5` Lighting Presets · `6` Staging Recipes · `17/17/66` CC0 Music/Amb/SFX.
 
 ## 1. Reusable Theme Packs (`modes/2.5d/themes/`)
 Load via `import { loadThemePack } from '../../../themes/_schema/theme_loader.js';` | Scaffold new: `python engine/scaffold_asset.py theme --id <id> --label "<Label>"`
@@ -17,7 +17,7 @@ Load via `import { loadThemePack } from '../../../themes/_schema/theme_loader.js
 ## 2. Cross-Theme Props Kit (`modes/2.5d/engine/web/core/props_25d_kit.js`)
 Full parameters & copy-paste snippets: [`PROPS_USAGE.md`](./engine/web/core/PROPS_USAGE.md)
 
-`buildBed`, `buildCeilingHatch`, `buildChair`, `buildDetailedWindow`, `buildFence`, `buildFlashlight`, `buildFramedPortrait`, `buildGiftBag`, `buildHousePlaque`, `buildJalousieWindow`, `buildMailbox`, `buildMissingCurtainWindow`, `buildMovingBox`, `buildPaperStack`, `buildReadableProp`, `buildShrub`, `buildSketchSheet`, `buildStairs`, `buildStairwellModule`, `buildSteamingMug`, `buildStepLadder`, `buildSwingDoor`, `buildTable`, `buildWateringCan`, `buildWindowActorFrame`, `buildWrappedGift`, `buildWroughtIronGate`, `makeYardPhotoBackdrop`
+`buildBed`, `buildCeilingHatch`, `buildCeilingWithPortal`, `buildChair`, `buildDetailedWindow`, `buildEmptyWallNailMark`, `buildFence`, `buildFlashlight`, `buildForSaleSign`, `buildFramedPortrait`, `buildGiftBag`, `buildHousePlaque`, `buildJalousieWindow`, `buildMailbox`, `buildMissingCurtainWindow`, `buildMovingBox`, `buildPaperStack`, `buildReadableProp`, `buildShrub`, `buildSketchSheet`, `buildStairs`, `buildStairwellModule`, `buildSteamingMug`, `buildStepLadder`, `buildSwingDoor`, `buildTable`, `buildWateringCan`, `buildWindowActorFrame`, `buildWrappedGift`, `buildWroughtIronGate`, `makeYardPhotoBackdrop`
 
 ## 3. Character Presets & Cutout Rig (`modes/2.5d/assets/characters/`)
 Load via `buildCharacterPreset(id, overrides)` | Full table & copy-paste: [`characters/USAGE.md`](./assets/characters/USAGE.md) | Scaffold new: `python engine/scaffold_asset.py character ...`
@@ -41,7 +41,7 @@ Load via `buildCharacterPreset(id, overrides)` | Full table & copy-paste: [`char
 
 - **Hairstyles (`12`):** Female: `bata_bangs`, `bob_cut`, `high_ponytail`, `lola_wave`, `long_wavy`, `messy_pusod`, `nanay_bun` | Male: `barbers_part`, `boy_crop`, `tatay_short`, `teen_fade` | Unisex: `curly_kulot`
 - **Outfits (`13`):** `apron_home`, `barong_casual`, `chicken_costume`, `floral_daster`, `hunter_coat`, `mailman`, `office_polo`, `pambahay_tee`, `raincoat`, `sando_shorts`, `school_uniform`, `skeleton_costume`, `street_hoodie`
-- **Poses (`31`):** `aim_rifle`, `arms_out`, `beckon`, `climb`, `cry_crouch`, `door_knock`, `door_open`, `hand_off`, `handshake`, `head_turn_look`, `hold_face`, `hold_hands`, `hold_prop`, `idle`, `kneel`, `lean`, `peek`, `peek_corner`, `pickup`, `point`, `reach_cheeks`, `run`, `shrug`, `sit`, `sit_sad`, `sit_typing`, `tremble_fear`, `walk`, `walk_carry`, `walk_sneak`, `wave`
+- **Poses (`37`):** `aim_rifle`, `arms_out`, `beckon`, `climb`, `cry_crouch`, `door_knock`, `door_open`, `gasp_recoil`, `hand_off`, `handshake`, `head_turn_look`, `hold_face`, `hold_hands`, `hold_prop`, `hold_two_hands`, `idle`, `kneel`, `lean`, `peek`, `peek_corner`, `pickup`, `point`, `point_up`, `point_up_left`, `point_up_right`, `reach_cheeks`, `reach_up`, `run`, `shrug`, `sit`, `sit_sad`, `sit_typing`, `tremble_fear`, `walk`, `walk_carry`, `walk_sneak`, `wave`
 - **Hand Shapes (`7`):** `cover_face`, `fist`, `grip`, `open`, `point`, `relaxed`, `wave`
 
 ## 4. Proven Staging & Cinematography Recipes (`modes/2.5d/library/staging_recipes.json`)
@@ -59,8 +59,12 @@ Full camera coords & actor lanes: [`library/USAGE.md`](./library/USAGE.md)
 ## 5. Core Engine APIs & Lighting (`modes/2.5d/engine/web/core/`)
 - **Lighting Presets (`SKY_PRESETS`):** `dusk_amber_indigo`, `golden_afternoon`, `moonlit_night`, `sunny_morning`, `warm_interior`
 - **`env_25d_helpers.js`:** `SKY_PRESETS`, `applyE3LightingPreset`, `applyEndCardScrim`, `buildDriftingClouds`, `buildLightPoolDecal`, `buildPracticalBulb`, `buildRainStreaks`, `buildSkyBackdrop`, `buildWindowLightShaft`, `computeCanvasLuminanceStats`, `makeCanvasPBR`, `makeConcreteMat`, `makeCurtainMat`, `makeGrassMat`, `makeRoofTileMat`, `makeSubtleAsphaltMat`, `setup25DSet`
-- **`spatial_guard_25d.js`:** `createSpatialGuard25D()` → `registerSolid`, `registerWalkableSurface`, `registerDoor`, `snapActorToSupport`, `snapPropToSupport`, `applyDoorwayExit`, `attachToActorHand`, `placeOnTop`, `resolveActorCollisions`, `auditScene`
-- **`camera_25d.js`:** `applyCameraMotion`, `checkHeadClearance`, `frameActorsSafe`
+- **`lighting_engine_25d.js` (v5):** `applyMotivatedDarkRoomLighting`, `makeContactAOShadow`, `makePlywoodListonCeilingMat`, `makeSmoothMattePlasterMat`, `sampleActorHeadRimContrast`, `updateActorMotivatedShading`
+- **`illustration_renderer_25d.js` (v5):** `buildOverheadSketchSheet`, `buildTopDownSleepingBedOverlay`
+- **`scene_state_ledger_25d.js` (v5):** `createSceneStateLedger`
+- **`captions_25d.js` (v5):** `SAFE_ZONE_9_16`, `applyCleanEndCard`, `buildSafeCaptionChunks`, `renderSafeCaptionChunk`, `sanitizeViewerText`
+- **`spatial_guard_25d.js`:** `createSpatialGuard25D()` → `registerSolid`, `registerWalkableSurface`, `registerDoor`, `snapActorToSupport`, `snapPropToSupport`, `applyDoorwayExit`, `attachToActorHand`, `attachToActorTwoHands`, `placeOnTop`, `resolveActorCollisions`, `auditScene`
+- **`camera_25d.js`:** `applyCameraMotion`, `checkHeadClearance`, `frameActorsSafe`, `projectObjectScreenRect`
 
 ## 6. Verified CC0 Audio Library (`assets/audio/cue_map.json`)
 - **Beat-Indexed Library (`1,397` Kaino CC0 + OGA + Freesound):** [`SFX_BEATS_INDEX.md`](../../assets/audio/SFX_BEATS_INDEX.md) · [`SFX_RESEARCH_INDEX.md`](../../assets/audio/SFX_RESEARCH_INDEX.md) · CLI: `python engine/query_catalog.py --kind audio --search <beat>`

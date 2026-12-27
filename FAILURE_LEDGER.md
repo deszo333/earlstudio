@@ -12,8 +12,8 @@
 
 | Metric | Count | Notes |
 | :--- | :---: | :--- |
-| **Total Recorded Failures** | **`12`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) + `F-011`–`F-012` (EP02 Pt 3) |
-| **2.5D Failures** | **`10`** | `F-001`, `F-002`, `F-003`, `F-006`, `F-007`, `F-008`, `F-009`, `F-010`, `F-011`, `F-012` |
+| **Total Recorded Failures** | **`23`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) + `F-011`–`F-012` (EP02 Pt 3) + `F-013`–`F-023` (EP03 Pt 1 Forensic Audit) |
+| **2.5D Failures** | **`21`** | `F-001`, `F-002`, `F-003`, `F-006`–`F-023` |
 | **Pipeline / Shared Failures** | **`2`** | `F-004`, `F-005` |
 | **3D Failures (Pre-Ledger Archive)** | *see `DECISIONS.md`* | Earlier 3D `C+` lessons distilled in `design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` |
 | **Target For Next Part (Submission #1)** | **`0`** | **Every defect or polish pass = `+1` failure logged here** |
@@ -160,6 +160,94 @@ Before writing **any** scene code, set file, prop texture, or `episode.json` for
   3. **New Hard QA Gates (`spatial_guard_25d.js`, `env_25d_helpers.js`, `qa_env_audit.py`, `c38c2e7`):** Added `WINDOW_OVERLAP`, `WINDOW_ACTOR_LEAKED_LIMBS`, and 3×3 `REGIONAL_CRUSHED_BLACK` (`minMidLuma < 10.0` & `midBandMean < 20.0` on interior sets) — proven live against unfixed EP02 Pt 3 BEFORE applying the fix!
   4. **Role 2 Strictness (`ORCHESTRATOR_QA_PROTOCOL.md`):** Any visible overlapping architecture, leaked limb, face-bisecting bar, or dead-end dark wall is an automatic `FAIL` (never `"minor_polish"`).
 - **Rule Location:** `modes/2.5d/AGENT_RULES.md` §0; `modes/2.5d/design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` §13; `modes/2.5d/design-system/ORCHESTRATOR_QA_PROTOCOL.md` #12.
+
+### `F-013` — Emotion-Ungated Joyful `^ ^` Blink Arcs Inside Grief & Terror Beats (EP03 Pt 1 Forensic Audit `D06`)
+- **Date:** `2026-12-27` | **Mode:** `2.5D` | **Episode:** `ep03-ang-mantsa-sa-kisame` | **Part:** `Pt 1` | **Status:** `Fixed & Re-Verified (Engine v5)`
+- **Exact Oversight:** Automatic blinking in `cutout_people_v2_ph.js` drew upward-curving cheerful `^ ^` anime blink arcs during horror/shock/grief beats (`S21`, `00:56.0`), breaking emotional tension.
+- **Evidence:** Independent 27-page Theatrical QA Audit PDF (`def_06`, `00:56.000`); `cutout_people_v2_ph.js` eye renderer.
+- **Why It Was Overlooked:** Blink arc curvature ignored `expr`, and no automated QA check verified blink style against scene mood.
+- **Permanent Prevention (Engine v5):** Exported `getBlinkStyleForExpr(expr)` in `cutout_people_v2_ph.js` (strictly `tense_flat` for scared/shocked/angry, `downward_lid` for sad/worried/neutral/sleep; `happy_arc` permitted ONLY on `happy`/`warm`) + hard QA gate `HAPPY_BLINK_IN_DARK_MOOD` in `spatial_guard_25d.js` & `qa_env_audit.py`.
+- **Rule Location:** `modes/2.5d/engine/web/core/cutout_people_v2_ph.js`; `modes/2.5d/engine/web/core/spatial_guard_25d.js`; `engine/qa_env_audit.py`.
+
+### `F-014` — Unpunched Solid Ceiling Tiles Occluding Open Attic Hatch, Geometric Water Stain & Unreachable Ladder (`D12`–`D14`)
+- **Date:** `2026-12-27` | **Mode:** `2.5D` | **Episode:** `ep03-ang-mantsa-sa-kisame` | **Part:** `Pt 1` | **Status:** `Fixed & Re-Verified (Engine v5)`
+- **Exact Oversight:** `buildCeilingHatch()` sat underneath an unpunched single-quad ceiling plane so opening the lid exposed unbroken ceiling tiles (`00:20.5`); the water stain used 3 smooth concentric ellipses (`00:13.5`); and Narrator on the ladder had a ~1m vertical reach gap below the hatch (`00:20.0`).
+- **Evidence:** Forensic Audit PDF (`def_12` `00:13.5`, `def_13` `00:20.0`, `def_14` `00:20.5`).
+- **Why It Was Overlooked:** `upstairs_hallway` used a solid `PlaneGeometry` ceiling without a portal cutout, and `spatial_guard_25d.js` did not validate ceiling portal cutouts or climbing reach envelopes.
+- **Permanent Prevention (Engine v5):** Promoted `buildCeilingWithPortal()` (4-panel punched-through ceiling cutout) + upgraded `buildCeilingHatch()` (multi-octave fBm water seepage noise + transparent center hole + deep pitch-black attic cavity w/ joists) in `props_25d_kit.js`; added `getTopReachWorldPos()` in `cutout_people_v2_ph.js`; added hard QA gates `HATCH_NO_CAVITY` & `CLIMB_UNREACHABLE_PORTAL` in `spatial_guard_25d.js` & `qa_env_audit.py`.
+- **Rule Location:** `modes/2.5d/engine/web/core/props_25d_kit.js`; `modes/2.5d/engine/web/core/spatial_guard_25d.js`.
+
+### `F-015` — Reversed Flashlight Emitter/Grip Axis & Non-Illuminating Beam Cone (`D16`)
+- **Date:** `2026-12-27` | **Mode:** `2.5D` | **Episode:** `ep03-ang-mantsa-sa-kisame` | **Part:** `Pt 1` | **Status:** `Fixed & Re-Verified (Engine v5)`
+- **Exact Oversight:** Handheld flashlight in `S11` (`00:31.5`) mounted handle and emitter inconsistently so the beam cone aimed backward/off-axis and failed to light attic floorboards or surfaces.
+- **Evidence:** Forensic Audit PDF (`def_16`, `00:31.500`).
+- **Why It Was Overlooked:** `buildFlashlight()` lacked explicit `gripSocket` vs `emitterSocket` forward-axis enforcement and had no live alignment telemetry check.
+- **Permanent Prevention (Engine v5):** Refactored `buildFlashlight()` with unified `gripSocket -> emitterSocket` (`-Z` forward axis, flared front bezel, live `SpotLight`, `aimAt(worldTarget)`, `getEmitterTelemetry()`) + hard QA gate `FLASHLIGHT_EMITTER_MISMATCH` (`alignmentDot < 0.98`).
+- **Rule Location:** `modes/2.5d/engine/web/core/props_25d_kit.js`; `modes/2.5d/engine/web/core/spatial_guard_25d.js`.
+
+### `F-016` — Detached Held-Prop Sockets, Floating Stacked Boxes, Glowing Paper Stack & Uninitialized Steam-Mug Bounds (`D05`, `D07`, `D10`, `D18`)
+- **Date:** `2026-12-27` | **Mode:** `2.5D` | **Episode:** `ep03-ang-mantsa-sa-kisame` & `ep02-mang-brian/pt2` | **Status:** `Fixed & Re-Verified (Engine v5)`
+- **Exact Oversight:** Framed portrait floated detached from hanging arms (`00:07.5`), stacked cardboard box had a visible Z/Y air gap (`00:14.0`), attic paper stack glowed clean white without Contact-AO (`00:36.0`), and Engine v5 regression audit caught legacy `offset > 0.24m` letter holds in `ep02/pt2` & `ep02/pt3` plus uninitialized `buildSteamingMug()` steam particles lifting the mug `0.349m` above the table during `placeOnTop()`.
+- **Evidence:** Forensic Audit PDF (`def_05`, `def_07`, `def_10`, `def_18`); `qa_env_audit.py` live run on `ep02/pt2` (`PROP_FLOATING: steaming_mug_25d gap=0.349m`).
+- **Why It Was Overlooked:** `placeOnTop()` did not auto-register stacked props for `checkPropGrounding()`, `attachToActorHand()` did not clamp/audit socket offset distance, and `buildSteamingMug()` did not call `steam.update(0, 0)` before returning.
+- **Permanent Prevention (Engine v5):** Added `attachToActorTwoHands()`, `placeOnTop()` auto-registration (`tolerance: 0.025m`), hard QA gate `HELD_PROP_DETACHED` (`offset > 0.24m` or `idle` arms), weathered curled `buildPaperStack({ withContactAO: true })`, and `steam.update(0, 0)` inside `buildSteamingMug()`.
+- **Rule Location:** `modes/2.5d/engine/web/core/spatial_guard_25d.js`; `modes/2.5d/engine/web/core/props_25d_kit.js`.
+
+### `F-017` — Unmotivated Dark-Room Studio Lighting, Crushed Hair-to-Wall Contrast & Dark Shins Blending Into Floor (`D02`, `D15`, `D17`)
+- **Date:** `2026-12-27` | **Mode:** `2.5D` | **Episode:** `ep03-ang-mantsa-sa-kisame` | **Part:** `Pt 1` | **Status:** `Fixed & Re-Verified (Engine v5)`
+- **Exact Oversight:** Narrator stood brightly studio-lit inside the "pitch-black" attic (`00:25.0`), dark hair merged into crushed walls (`00:01.0`), and dark trousers merged into dark attic floorboards (`00:31.0`).
+- **Evidence:** Forensic Audit PDF (`def_02`, `def_15`, `def_17`).
+- **Why It Was Overlooked:** No dedicated lighting engine coupled actor shading to real active emitters or sampled pixel-level head-crown-vs-background rim contrast.
+- **Permanent Prevention (Engine v5):** Created `modes/2.5d/engine/web/core/lighting_engine_25d.js` (`applyMotivatedDarkRoomLighting()` capping `darkRoom` fill `<= 0.12`, inverse-square `updateActorMotivatedShading()`, `sampleActorHeadRimContrast()` reading exact rig head anchors) + hair-crown rim stroke in `cutout_people_v2_ph.js` + hard QA gates `DARK_ROOM_UNMOTIVATED_LIGHT` & `HEAD_BG_CONTRAST_LOW` (`medianDelta < 0.08`).
+- **Rule Location:** `modes/2.5d/engine/web/core/lighting_engine_25d.js`; `engine/qa_env_audit.py`.
+
+### `F-018` — Illustration Pillow-Over-Eyes Z-Stack Bug, Front-Bust Ceiling-POV Mismatch, Zero 6-Year Aging & Fake Ken Burns Zoom (`D23`–`D29`)
+- **Date:** `2026-12-27` | **Mode:** `2.5D` | **Episode:** `ep03-ang-mantsa-sa-kisame` | **Part:** `Pt 1` | **Status:** `Fixed & Re-Verified (Engine v5)`
+- **Exact Oversight:** Graphite sketches composited semi-transparent faces over pillow lines so pillow edges sliced through kids' eyes (`00:49.5`); sketches and night bedroom bed pasted 0° front passport busts contradicting the ceiling viewpoint (`01:01.0`); `Peb. 1998` vs `Abr. 2004` showed zero child aging; and progressive clarity (`S27`–`S28`) was faked via a Ken Burns zoom on one image.
+- **Evidence:** Forensic Audit PDF (`def_23`, `def_25`, `def_27`, `def_28`, `def_29`).
+- **Why It Was Overlooked:** `buildSketchSheet()` lacked an opaque silhouette mask layer, overhead perspective metadata, multi-stage LOD presets, and distinct age-bracket cast variants.
+- **Permanent Prevention (Engine v5):** Created `modes/2.5d/engine/web/core/illustration_renderer_25d.js` (`buildOverheadSketchSheet()` with strict opaque Z-stack `paper < floor < pillow < opaque_mask < foreshortened_subject < draped_blanket < hatching < safe_zone_date`, 4 progressive LODs `1..4`, `perspective: 'TOP_DOWN_90'`, and `buildTopDownSleepingBedOverlay()`) + hard QA gate `ILLUSTRATION_PERSPECTIVE_MISMATCH`.
+- **Rule Location:** `modes/2.5d/engine/web/core/illustration_renderer_25d.js`; `engine/qa_env_audit.py`.
+
+### `F-019` — Cross-Cut Scene-Graph Continuity Failures: Room Morphing, Cloned Rooms, Rehung Portrait, Premature Reveal, Early Flashlight & Vanishing Co-Actor (`D08`, `D19`, `D20`, `D22`, `D25`)
+- **Date:** `2026-12-27` | **Mode:** `2.5D` | **Episode:** `ep03-ang-mantsa-sa-kisame` | **Part:** `Pt 1` | **Status:** `Fixed & Re-Verified (Engine v5)`
+- **Exact Oversight:** `S03` morphed floor tiles to wood planks before narration moved upstairs (`00:06.5`) while cloning identical left-window layouts across downstairs and upstairs; Tatay's removed wall portrait reappeared in `hallway_table_reveal` (`00:41.0`); the horror drawing sat face-up 5s before the page-flip beat (`00:40.0`); the flashlight appeared 3s before narration mentioned it (`00:28.5`); and Ate Bea vanished on `S17` MCU (`00:47.0`).
+- **Evidence:** Forensic Audit PDF (`def_08`, `def_19`, `def_20`, `def_22`, `def_25`).
+- **Why It Was Overlooked:** Episodes had no deterministic scene-state timeline ledger or same-set cast continuity audit.
+- **Permanent Prevention (Engine v5):** Created `modes/2.5d/engine/web/core/scene_state_ledger_25d.js` (`createSceneStateLedger()` with `isPropMountedAt`, `isPropRevealedAt`, `isPropEquippedAt`, `validateLocationUniqueness`, `auditFrameState`) + `buildEmptyWallNailMark()` + hard QA gates `PREMATURE_REVEAL_PROP`, `REHUNG_REMOVED_PROP`, `EARLY_EQUIPPED_PROP`, `CLONED_ROOM_LAYOUT`, `LOCATION_MISMATCH`, and `CO_ACTOR_VANISHED_SAME_SET`.
+- **Rule Location:** `modes/2.5d/engine/web/core/scene_state_ledger_25d.js`; `engine/qa_env_audit.py`.
+
+### `F-020` — 9:16 Platform UI Dead-Zone Collisions, Sentence-Merged Captions & Internal Build ID Leak (`D01`, `D16`, `D25`, `D28`)
+- **Date:** `2026-12-27` | **Mode:** `2.5D` | **Episode:** `ep03-ang-mantsa-sa-kisame` | **Part:** `Pt 1` | **Status:** `Fixed & Re-Verified (Engine v5)`
+- **Exact Oversight:** `#part-pill` sat at `<14%` top dead zone (`00:00.5`); sketch dates sat at `cw - 36` inside TikTok's right icon dead zone (`>80% W`); captions merged adjacent sentences (`"NAMIN. PLANO"`, `"PAPEL. IBINABA"`); and the closing card exposed internal build code `"2.5D (H1 × E3)"` in tiny text.
+- **Evidence:** Forensic Audit PDF (`def_01`, `def_16`, `def_25`, `def_28`).
+- **Why It Was Overlooked:** Caption chunker ignored `line_id` and `. ! ?` sentence endings, and no QA gate checked DOM safe-zone rects, diegetic text projection, or internal code regexes.
+- **Permanent Prevention (Engine v5):** Created `modes/2.5d/engine/web/core/captions_25d.js` (`SAFE_ZONE_9_16`, `buildSafeCaptionChunks()`, `renderSafeCaptionChunk()`, `applyCleanEndCard()`, `sanitizeViewerText()`) + `projectObjectScreenRect()` in `camera_25d.js` + hard QA gates `TOP_BADGE_DEADZONE`, `CAPTION_SENTENCE_MERGE`, `END_CARD_INTERNAL_ID_LEAK`, and `DIEGETIC_TEXT_DEADZONE`.
+- **Rule Location:** `modes/2.5d/engine/web/core/captions_25d.js`; `modes/2.5d/engine/web/core/camera_25d.js`; `engine/qa_env_audit.py`.
+
+### `F-021` — Commercial Office Drop-Ceiling in PH Home, Red LED Stair Strips, Narrow Top Door & Underwater Caustic Wall Noise (`D03`, `D19`, `D27`, `D30`)
+- **Date:** `2026-12-27` | **Mode:** `2.5D` | **Episode:** `ep03-ang-mantsa-sa-kisame` | **Part:** `Pt 1` | **Status:** `Fixed & Re-Verified (Engine v5)`
+- **Exact Oversight:** 1998 Filipino ancestral house rooms used commercial 2×2 acoustic office drop-ceilings (`00:03.5`); `buildStairwellModule()` runner read as emissive red LED strips with a narrow top door (`00:41.0`); and `makePlasterMat()` high-frequency noise produced wavy underwater caustics on night bedroom walls (`01:01.0`).
+- **Evidence:** Forensic Audit PDF (`def_03`, `def_19`, `def_27`, `def_30`).
+- **Why It Was Overlooked:** No residential PH plywood+*liston* ceiling helper or clean matte plaster shader existed, and door widths were unchecked.
+- **Permanent Prevention (Engine v5):** Added `makePlywoodListonCeilingMat()` & `makeSmoothMattePlasterMat()` in `lighting_engine_25d.js`; defaulted `buildStairwellModule({ withRunner: false })` with `>= 1.32m` jambed top door; added hard QA gate `DOOR_NARROW_WIDTH` (`< 0.95m`).
+- **Rule Location:** `modes/2.5d/engine/web/core/lighting_engine_25d.js`; `modes/2.5d/engine/web/core/props_25d_kit.js`; `modes/2.5d/engine/web/core/spatial_guard_25d.js`.
+
+### `F-022` — Frame-1 Actor Edge Crop, Missing Dual-Sole Contact-AO & Static `>2s` Pose Freezes (`D04`, `D12`, `D14`)
+- **Date:** `2026-12-27` | **Mode:** `2.5D` | **Episode:** `ep03-ang-mantsa-sa-kisame` | **Part:** `Pt 1` | **Status:** `Fixed & Re-Verified (Engine v5)`
+- **Exact Oversight:** Narrator entered half-cropped on `S14` Frame 1 (`x = -1.58`, `00:39.15`); shoes lacked crisp under-sole Contact-AO grounding (`00:11.0`); and static shots held identical gazes past `2.0s` (`00:13.5`).
+- **Evidence:** Forensic Audit PDF (`def_04`, `def_12`, `def_14`).
+- **Why It Was Overlooked:** `qa_env_audit.py` checked frustum margin at shot midpoint rather than strict 5% inner margin on Frame 1 (`actorNdcStart`), and `cutout_people_v2_ph.js` had no max-2s micro-acting variation.
+- **Permanent Prevention (Engine v5):** Added dual-sole Contact-AO + `hasContactShadow: true` and deterministic `shotElapsedSec > 1.85` micro-acting gaze/blink variation in `cutout_people_v2_ph.js`; added `hasFivePctMargin` in `camera_25d.js`; added hard QA gates `FRAME1_ACTOR_EDGE_CROP` & `MISSING_CONTACT_AO`.
+- **Rule Location:** `modes/2.5d/engine/web/core/cutout_people_v2_ph.js`; `modes/2.5d/engine/web/core/camera_25d.js`; `engine/qa_env_audit.py`.
+
+### `F-023` — Front-Locked Ice-Skating Walks, Misdirected Sideways Pointing at Co-Actors & Banned Crab-Claw Goggles Pose (`D05`, `D09`, `D11`, `D21`, `D24`)
+- **Date:** `2026-12-27` | **Mode:** `2.5D` | **Episode:** `ep03-ang-mantsa-sa-kisame` | **Part:** `Pt 1` | **Status:** `Fixed & Re-Verified (Engine v5)`
+- **Exact Oversight:** Lateral walks looked front-locked (`00:04.5`, `00:10.5`); `point` aimed horizontally into moving boxes (`00:15.0`) and Ate Bea's torso (`00:57.0`) instead of UP at the ceiling; and `hold_face` drew symmetrical crab-claw hands over Ate Bea's eyes like goggles (`00:57.0`).
+- **Evidence:** Forensic Audit PDF (`def_05`, `def_09`, `def_11`, `def_21`, `def_24`).
+- **Why It Was Overlooked:** `cutout_people_v2_ph.js` lacked true 3/4 facial parallax (far-ear tuck + far-eye foreshortening), world-vector deictic IK (`pointVec`, `lookY`), and hand-to-face exclusion guards.
+- **Permanent Prevention (Engine v5):** Upgraded `cutout_people_v2_ph.js` with 3/4 directional walk profile, `computeAimVectorToTarget()` + `pointVec` / `lookY` deictic IK (`point_up`, `reach_up`, `hold_two_hands`, `gasp_recoil`), and automatic `hold_face` goggles block + hard QA gates `MISDIRECTED_POINTING` (`dot < 0.80` or pointing at co-actor) & `HAND_FACE_GOGGLES_POSE`.
+- **Rule Location:** `modes/2.5d/engine/web/core/cutout_people_v2_ph.js`; `modes/2.5d/engine/web/core/spatial_guard_25d.js`; `engine/qa_env_audit.py`.
 
 ---
 

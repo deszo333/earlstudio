@@ -69,7 +69,8 @@ def _run_live_inspect(ep_dir: Path) -> dict[str, Any]:
         page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=0.5)
         page.on("pageerror", lambda e: errors.append(f"[pageerror] {e}"))
         page.on("console", lambda m: errors.append(f"[console] {m.text}") if m.type == "error" else None)
-        page.goto(f"http://127.0.0.1:{port}/{stage_html}", wait_until="networkidle")
+        sep = "&" if "?" in stage_html else "?"
+        page.goto(f"http://127.0.0.1:{port}/{stage_html}{sep}scale=0.5", wait_until="networkidle")
         page.wait_for_function("() => typeof window.loadEpisodeData === 'function'", timeout=30000)
         page.evaluate("async ([e, t]) => await window.loadEpisodeData(e, t)", [ep_url, tm_url])
         has_qa_hook = bool(page.evaluate("() => typeof window.__qaInspectScene === 'function'"))

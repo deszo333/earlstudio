@@ -396,6 +396,7 @@ export function buildSteamingMug({ bodyHex = '#ebe5d8', stripeHex = '#3e5f7c', w
   const handle = new THREE.Mesh(new THREE.TorusGeometry(0.042, 0.011, 6, 12, Math.PI * 1.3), mugMat);
   handle.position.set(0.075, 0.07, 0); handle.rotation.z = -Math.PI * 0.65; grp.add(handle);
   const steam = withSteam ? buildSteamSystem(grp, [0, 0.15, 0], { count: 8, height: 0.42 }) : null;
+  if (steam) steam.update(0, 0); // Initialize steam strictly above mug rim so placeOnTop() measures ceramic base (never floats!)
   grp.userData.updateSteam = (t, rawU) => { if (steam) steam.update(t, rawU); };
   return grp;
 }
@@ -1276,13 +1277,13 @@ export function buildFlashlight({
   grp.add(emitterSocket);
 
   const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, length, 14), bodyMat);
-  barrel.rotation.x = Math.PI / 2;
+  barrel.rotation.x = -Math.PI / 2;
   barrel.position.z = -length * 0.36; // Handle centered at gripSocket (z=0), front extends along -Z!
   barrel.castShadow = true;
   grp.add(barrel);
 
   const bezel = new THREE.Mesh(new THREE.CylinderGeometry(0.048, 0.030, 0.065, 16), bodyMat);
-  bezel.rotation.x = Math.PI / 2;
+  bezel.rotation.x = -Math.PI / 2;
   bezel.position.z = -length * 0.85 - 0.025;
   bezel.castShadow = true;
   grp.add(bezel);
@@ -1301,14 +1302,15 @@ export function buildFlashlight({
   if (withBeam) {
     const beamMat = makeCanvasPBR((ctx, w, h) => {
       const grad = ctx.createLinearGradient(0, 0, 0, h);
-      grad.addColorStop(0, 'rgba(255,244,210,0.22)');
-      grad.addColorStop(0.36, 'rgba(255,236,188,0.09)');
+      grad.addColorStop(0, 'rgba(255,248,220,0.44)');
+      grad.addColorStop(0.35, 'rgba(255,238,190,0.20)');
+      grad.addColorStop(0.75, 'rgba(255,228,165,0.06)');
       grad.addColorStop(1, 'rgba(255,228,165,0.0)');
       ctx.fillStyle = grad;
       ctx.fillRect(0, 0, w, h);
     }, {
-      w: 128, h: 256, roughness: 1.0, transparent: true, opacity: 0.44,
-      emissive: beamColor, emissiveIntensity: 0.65, side: THREE.DoubleSide,
+      w: 128, h: 256, roughness: 1.0, transparent: true, opacity: 0.72,
+      emissive: beamColor, emissiveIntensity: 1.0, side: THREE.DoubleSide,
     });
     beamMat.depthWrite = false;
     beamMat.blending = THREE.AdditiveBlending;

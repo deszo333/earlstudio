@@ -309,12 +309,13 @@ window.setFrame = (t, skipRender = false) => {
     };
   }
 
-  // Attach Mang Brian's letter directly to Dad's right hand in S21–S22 (elevated cleanly above gate rail — QA-PT2-002!)
+  // Attach Mang Brian's letter directly to Dad's right hand in S21–S22 (tight <=0.24m hand socket lock!)
   if (sh.set === 'front_gate_note' && activeSet.userData.brianNote) {
     const note = activeSet.userData.brianNote;
     if (sh.holdNote && actors.dad?.visible) {
-      spatialGuard.attachToActorHand(actors.dad, 'right', note, [-0.04, 0.28, 0.24], [0, 0, Math.sin(t * 12) * 0.04]);
+      spatialGuard.attachToActorHand(actors.dad, 'right', note, [-0.04, 0.18, 0.22], [0, 0, Math.sin(t * 12) * 0.04]);
     } else {
+      note.userData.attachedToHand = false;
       const rp = activeSet.userData.noteRestPos;
       const rr = activeSet.userData.noteRestRot;
       note.position.set(rp[0], rp[1], rp[2]);

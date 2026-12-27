@@ -63,6 +63,9 @@ import {
 | `buildCeilingHatch(opts)` | `interior`, `architecture`, `horror` | `{ w=1.28, d=1.24, frameHex=0x523723, stainIntensity=0.9, openAngle=0 }` | Recessed attic access panel w/ dark upper void, spreading brown water stain & animated `userData.setOpenAngle(rad)` |
 | `buildJalousieWindow(opts)` | `architecture`, `window`, `ph` | `{ w=1.56, h=1.44, frameHex=0x523622, slats=10, nightMode=false }` | Authentic PH frosted-glass-blade jalousie window w/ louver tracks, crank & overcast/night sky backing |
 | `buildSketchSheet(opts)` | `interior`, `portrait`, `hero`, `horror` | `{ w=0.78, h=1.02, subjects=[], mode='sleeping_kids', detailLevel=1.0, paperHex='#e7d7b2' }` | Graphite/charcoal sketch on aged paper compositing real locked `H1_p1p4_bold` cutouts (`usesLockedCutout: true`, `F-001` compliant) |
+| `buildCeilingWithPortal(opts)` | `interior`, `architecture`, `horror` | `{ roomW=10, roomD=12, centerZ=0.5, ceilingY=3.45, portalX=0, portalZ=-1.65, portalW=1.28, portalD=1.24, ceilingMat }` | 4-panel punched-through ceiling cutout eliminating unbroken ceiling tiles over open ceiling hatches (`F-014`) |
+| `buildForSaleSign(opts)` | `interior`, `exterior`, `sign`, `hero` | `{ w=0.72, h=0.52, title='FOR SALE', sub='IBINEBENTA ANG BAHAY' }` | Weathered Filipino house-sale placard communicating selling intent visually even with captions OFF |
+| `buildEmptyWallNailMark(opts)` | `interior`, `continuity`, `prop` | `{ w=0.78, h=0.58 }` | Faded rectangular wall dust outline + bare nail proving removed wall-portrait continuity across cuts (`F-018`) |
 
 ## Copy-Paste Example
 ```js

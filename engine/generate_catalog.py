@@ -154,6 +154,10 @@ def build_catalog_data(root: Path = ROOT) -> dict:
         "camera_25d.js",
         "cutout_people_locked.js",
         "cutout_people_v2_ph.js",
+        "lighting_engine_25d.js",
+        "illustration_renderer_25d.js",
+        "scene_state_ledger_25d.js",
+        "captions_25d.js",
     ]
     core_modules: dict[str, dict] = {}
     for fname in core_files:
@@ -305,12 +309,20 @@ def render_resource_catalog_md(cat: dict) -> str:
 
     env_ex = ", ".join(f"`{e['name']}`" for e in cat["core_modules"]["env_25d_helpers.js"]["exports"])
     cam_ex = ", ".join(f"`{e['name']}`" for e in cat["core_modules"]["camera_25d.js"]["exports"])
+    lit_ex = ", ".join(f"`{e['name']}`" for e in cat["core_modules"]["lighting_engine_25d.js"]["exports"])
+    ill_ex = ", ".join(f"`{e['name']}`" for e in cat["core_modules"]["illustration_renderer_25d.js"]["exports"])
+    led_ex = ", ".join(f"`{e['name']}`" for e in cat["core_modules"]["scene_state_ledger_25d.js"]["exports"])
+    cap_ex = ", ".join(f"`{e['name']}`" for e in cat["core_modules"]["captions_25d.js"]["exports"])
     lines += [
         "",
         "## 5. Core Engine APIs & Lighting (`modes/2.5d/engine/web/core/`)",
         f"- **Lighting Presets (`SKY_PRESETS`):** {', '.join(f'`{x}`' for x in cat['lighting_presets'])}",
         f"- **`env_25d_helpers.js`:** {env_ex}",
-        f"- **`spatial_guard_25d.js`:** `createSpatialGuard25D()` → `registerSolid`, `registerWalkableSurface`, `registerDoor`, `snapActorToSupport`, `snapPropToSupport`, `applyDoorwayExit`, `attachToActorHand`, `placeOnTop`, `resolveActorCollisions`, `auditScene`",
+        f"- **`lighting_engine_25d.js` (v5):** {lit_ex}",
+        f"- **`illustration_renderer_25d.js` (v5):** {ill_ex}",
+        f"- **`scene_state_ledger_25d.js` (v5):** {led_ex}",
+        f"- **`captions_25d.js` (v5):** {cap_ex}",
+        f"- **`spatial_guard_25d.js`:** `createSpatialGuard25D()` → `registerSolid`, `registerWalkableSurface`, `registerDoor`, `snapActorToSupport`, `snapPropToSupport`, `applyDoorwayExit`, `attachToActorHand`, `attachToActorTwoHands`, `placeOnTop`, `resolveActorCollisions`, `auditScene`",
         f"- **`camera_25d.js`:** {cam_ex}",
         "",
         "## 6. Verified CC0 Audio Library (`assets/audio/cue_map.json`)",

@@ -1120,7 +1120,7 @@ function drawPHFrontHair(ctx, cx, headCY, rx, ry, hs, hair, ink, lw, styleTag) {
   ctx.lineWidth = (styleTag === 'P4' || styleTag.startsWith('H')) ? 14 : 11;
   ctx.strokeStyle = (styleTag === 'P5' || styleTag === 'H3')
     ? 'rgba(255, 224, 172, 0.36)'
-    : 'rgba(130, 102, 92, 0.34)';
+    : 'rgba(154, 134, 128, 0.42)';
   ctx.stroke();
   ctx.restore();
 }
@@ -2594,6 +2594,14 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
     return _pxToWorld(lastAnchors.topReachPx || lastAnchors.headTopPx, 0.04, outVec);
   }
 
+  function getHeadCenterWorldPos(outVec = new THREE.Vector3()) {
+    return _pxToWorld(lastAnchors.headCenterPx || [CW * 0.5, CH * 0.43], 0.04, outVec);
+  }
+
+  function getHeadTopWorldPos(outVec = new THREE.Vector3()) {
+    return _pxToWorld(lastAnchors.headTopPx || [CW * 0.5, CH * 0.31], 0.04, outVec);
+  }
+
   /**
    * Normalized world-space pointing/arm direction vector (for MISDIRECTED_POINTING QA gate!).
    */
@@ -2650,6 +2658,8 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
   root.userData.getHandWorldPos = getHandWorldPos;
   root.userData.getCarryCenterWorldPos = getCarryCenterWorldPos;
   root.userData.getTopReachWorldPos = getTopReachWorldPos;
+  root.userData.getHeadCenterWorldPos = getHeadCenterWorldPos;
+  root.userData.getHeadTopWorldPos = getHeadTopWorldPos;
   root.userData.getArmWorldDir = getArmWorldDir;
   root.userData.getShoulderWorldPos = getShoulderWorldPos;
   root.userData.computeAimVectorToTarget = computeAimVectorToTarget;

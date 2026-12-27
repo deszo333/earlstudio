@@ -1,4 +1,4 @@
-import * as THREE from '../vendor/three.module.js';
+import * as THREE from '../../../../../engine/web/vendor/three.module.js';
 import { makeCanvasPBR } from './env_25d_helpers.js';
 import { paintPHCutout } from './cutout_people_v2_ph.js';
 import { LOCKED_PEOPLE_STYLE_ID } from './cutout_people_locked.js';

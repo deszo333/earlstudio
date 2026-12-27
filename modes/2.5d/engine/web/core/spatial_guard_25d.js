@@ -1058,7 +1058,7 @@ export function createSpatialGuard25D() {
    */
   function checkDoorProportions(activeSet) {
     const violations = [];
-    for (const d of doors) {
+    for (const d of registeredDoors) {
       if (d.set !== '*' && d.set !== activeSet) continue;
       if (!isObjectVisibleInTree(d.obj)) continue;
       const dw = d.obj.userData?.doorWidth;

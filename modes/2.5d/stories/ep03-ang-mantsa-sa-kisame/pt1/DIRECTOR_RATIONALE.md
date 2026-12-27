@@ -1,22 +1,22 @@
 # EP03 Part 1: "Ang Mantsa sa Kisame" — Director Rationale & Asset Reuse Plan
 
-> **Mode:** `2.5D` Engine v4.1 (`H1_p1p4_bold` People + `E3_cinematic_mood_25d` Environment — LOCKED per `DP25-004` / `DP25-012`)
+> **Mode:** `2.5D` Engine v5 (`H1_p1p4_bold` People + `E3_cinematic_mood_25d` Environment — LOCKED per `DP25-004` / `DP25-013`)
 > **Episode / Part:** `ep03-ang-mantsa-sa-kisame` / `pt1` (`ep03-ang-mantsa-sa-kisame-pt1-25d`) — **Part 1 of Horror Mystery Series**
 > **Voiceover:** Locked user-supplied ElevenLabs male narrator (`78.916s` raw + `0.15s` lead + `3.20s` dread tail = **`82.266s`** total, `172` words, `2.09 wps`)
-> **Target:** Submission #1 **`0` new failures, `0` polish passes**
+> **Target:** Engine v5 Forensic Rebuild — **100/100 across all 32 forensic PDF timestamps & Captions-OFF `S01`–`S10` Story-Sync**
 
 ---
 
 ## Failure-Ledger Acknowledgment (Anti-Skim Proof of Read)
 
-- **Current Total Recorded Failures in [`FAILURE_LEDGER.md`](../../../../../FAILURE_LEDGER.md):** **`12`** (`10` 2.5D + `2` Shared: `F-001`–`F-012`)
+- **Current Total Recorded Failures in [`FAILURE_LEDGER.md`](../../../../../FAILURE_LEDGER.md):** **`23`** (`21` 2.5D + `2` Shared: `F-001`–`F-023`, including all 11 distinct systemic failure classes from the 27-page Theatrical QA Audit PDF)
 - **3 Most Relevant Past Failures & Concrete Preventions in This Part:**
-  1. **`F-001` (Simplified / Placeholder Hero Photo Instead of Real Character Cutout):**
-     - *Concrete Prevention:* Every single framed family photo (`buildFramedPortrait`) AND every single graphite sketch sheet (`buildSketchSheet` showing the sleeping kids and sleeping Tatay) AND the top-down sleeping-kids bed portrait in `night_bedroom_pov` composites the **REAL locked `H1_p1p4_bold` cast** (`paintPHCutout` / `drawLocked25DPortrait`), explicitly tagging `userData.portraitProp = { usesLockedCutout: true }`. Zero geometric circles/rects or blank frames!
-  2. **`F-008` (Hardcoded `solidCollisions: []` & Detached Floating Held Props):**
-     - *Concrete Prevention:* Real `createSpatialGuard25D()` registers every solid (`registerSolid`: walls, tables, chairs, moving-box stacks, step ladder, stairwell, attic posts, bed, paper stacks) and returns `spatialGuard.auditScene(actors, camera, sh.set, { t, movingActorIds })` with `solidGuardActive: true`. Handheld props (framed photo, flashlight, moving box, sketch sheet) lock directly to the actor's animated hand via `spatialGuard.attachToActorHand()` — never floating world coordinates!
-  3. **`F-012` (Dead-End Dark Interior Wall / `REGIONAL_CRUSHED_BLACK` & Overlapping Window Architecture):**
-     - *Concrete Prevention:* Every dark horror interior (`hidden_attic_room`, `night_bedroom_pov`, `hallway_table_reveal`, `sketch_macro_table`) uses calibrated E3 bounce fill, practical tungsten sconces/bulbs, jalousie daylight/moonlight shafts, or flashlight pools so `meanLuma >= 15.0`, `midBandMean >= 20.0`, and `minMidLuma >= 10.5` across all 3×3 interior bands — genuinely moody horror darkness with ZERO dead-black walls! The stairwell uses the complete `buildStairwellModule()` (dual handrails, stair runner, upper landing, recessed top door, warm upper sconce).
+  1. **`F-013`–`F-017` (Rig, Ceiling Portal, Flashlight Sockets, Held Props & Motivated Dark-Room Lighting):**
+     - *Concrete Prevention:* Emotion-gated blinking (`getBlinkStyleForExpr`), 3/4 walk parallax, world-vector upward pointing IK (`computeAimVectorToTarget`), `buildCeilingWithPortal()` punched hole over `buildCeilingHatch()` (fBm water stain + attic void joists) with reachable `S07` ladder (`y=1.24m`), unified-socket `buildFlashlight({ aimAt })`, two-hand `attachToActorTwoHands()` for moving box / mourning-ribbon portrait / paper stack, and `applyMotivatedDarkRoomLighting()` (`darkRoom` fill cap `<= 0.09`) + `updateActorMotivatedShading()` + `sampleActorHeadRimContrast()` (`medianDelta >= 0.08`).
+  2. **`F-018`–`F-020` (Overhead Illustration Z-Stack & Multi-Stage Aging, Persistent Scene-State Ledger & 9:16 Safe-Zone UI/Captions):**
+     - *Concrete Prevention:* `buildOverheadSketchSheet()` strict opaque Z-stack across 4 distinct progressive LODs (`Peb. 1998` kids -> `Abr. 2004` 6-year aged `teen_narrator_2004`/`teen_bea_2004` -> `Ene. 2005` Tatay overhead -> `Peb. 2005` hyper-detailed charcoal study), `buildTopDownSleepingBedOverlay()` under steep ~70° night ceiling slats, `createSceneStateLedger()` enforcing downstairs `S03` lock + removed portrait (`buildEmptyWallNailMark`) + beat-gated `topOpenSketch` (`>= 44.60s`) + `handFlashlight` (`>= 30.37s`) + persistent `ate_bea` on `S17` MCU (`enforceCastContinuity: true`), `#part-pill` at `14.7%` H, sentence-safe `renderSafeCaptionChunk()`, and sanitized `applyCleanEndCard()` stripping internal build IDs.
+  3. **`F-021`–`F-023` (PH Plywood+*Liston* Ceilings, Matte Stairwell, Clean Plaster, Frame-1 Margin & Goggles Guard):**
+     - *Concrete Prevention:* `makePlywoodListonCeilingMat()` on all ancestral home rooms, matte natural narra `buildStairwellModule({ withRunner: false })` offset right-rear with `1.32m` door, `makeSmoothMattePlasterMat()` (zero underwater caustics), `enforceFrame1Margin: true` (`|headX| <= 0.90` on Frame 1), dual-sole Contact-AO, `shotElapsedSec` max-2s micro-acting, and asymmetric single-hand `gasp_recoil` replacing `hold_face`.
 - **Additional Protections (`F-006`, `F-007`, `F-009`, `F-010`, `F-011`):**
   - 9:16 portrait frustum-safe actor placement (`x ∈ [-0.72, +0.72]` on two-shots, `z_actor <= z_furniture - 0.42`, `|dx| >= 1.20` side-by-side).
   - 100% gender-validated character presets from `character_presets.js` (`kuya_teen`, `ate_home`, `tatay_barong`, `boy_kid`, `girl_kid`).

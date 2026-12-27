@@ -1,4 +1,4 @@
-import * as THREE from '../vendor/three.module.js';
+import * as THREE from '../../../../../engine/web/vendor/three.module.js';
 import { makeCanvasPBR } from './env_25d_helpers.js';
 
 /**
@@ -127,6 +127,9 @@ export function updateActorMotivatedShading(actor, {
  * QA Gate Helper (D02): Sample 32 perimeter points around every visible actor's head-crown
  * directly from the rendered WebGL canvas and assert median(|lum(head_edge) - lum(bg)|) >= 0.08.
  */
+let _rimSampleCanvas = null;
+let _rimSampleCtx = null;
+
 export function sampleActorHeadRimContrast(renderer, camera, actorsMap = {}) {
   const results = [];
   try {
@@ -135,12 +138,14 @@ export function sampleActorHeadRimContrast(renderer, camera, actorsMap = {}) {
 
     const sw = 180;
     const sh = 320;
-    const c = document.createElement('canvas');
-    c.width = sw;
-    c.height = sh;
-    const ctx = c.getContext('2d', { willReadFrequently: true });
-    ctx.drawImage(glCanvas, 0, 0, sw, sh);
-    const data = ctx.getImageData(0, 0, sw, sh).data;
+    if (!_rimSampleCanvas) {
+      _rimSampleCanvas = document.createElement('canvas');
+      _rimSampleCanvas.width = sw;
+      _rimSampleCanvas.height = sh;
+      _rimSampleCtx = _rimSampleCanvas.getContext('2d', { willReadFrequently: true });
+    }
+    _rimSampleCtx.drawImage(glCanvas, 0, 0, sw, sh);
+    const data = _rimSampleCtx.getImageData(0, 0, sw, sh).data;
 
     const lumaAt = (px, py) => {
       const ix = Math.max(0, Math.min(sw - 1, Math.round(px)));
@@ -156,9 +161,13 @@ export function sampleActorHeadRimContrast(renderer, camera, actorsMap = {}) {
         : { height: 2.75, width: 1.83 };
       actor.updateMatrixWorld(true);
       actor.getWorldPosition(_tmpPos);
-      // Project head center + head top to canvas pixel coordinates
-      const headCenter = _tmpPos.clone().add(new THREE.Vector3(0, dims.height * 0.74, 0));
-      const headTop = _tmpPos.clone().add(new THREE.Vector3(0, dims.height * 0.90, 0));
+      // Use EXACT rig-computed headCenter & headTop world coordinates (never guess 0.74*H above actual hair!)
+      const headCenter = typeof actor.userData?.getHeadCenterWorldPos === 'function'
+        ? actor.userData.getHeadCenterWorldPos(new THREE.Vector3())
+        : _tmpPos.clone().add(new THREE.Vector3(0, dims.height * 0.568, 0));
+      const headTop = typeof actor.userData?.getHeadTopWorldPos === 'function'
+        ? actor.userData.getHeadTopWorldPos(new THREE.Vector3())
+        : _tmpPos.clone().add(new THREE.Vector3(0, dims.height * 0.689, 0));
       headCenter.project(camera);
       headTop.project(camera);
       if (headCenter.z > 1 || headCenter.z < -1 || Math.abs(headCenter.x) > 1.05 || Math.abs(headCenter.y) > 1.05) {
@@ -166,23 +175,23 @@ export function sampleActorHeadRimContrast(renderer, camera, actorsMap = {}) {
       }
       const cx = (headCenter.x * 0.5 + 0.5) * sw;
       const cy = (-headCenter.y * 0.5 + 0.5) * sh;
-      const rad = Math.max(6, Math.min(48, Math.abs(cy - (-headTop.y * 0.5 + 0.5) * sh) * 0.95));
+      const rad = Math.max(6, Math.min(48, Math.abs(cy - (-headTop.y * 0.5 + 0.5) * sh) * 1.02));
 
       const deltas = [];
       let bgSum = 0;
       let edgeSum = 0;
-      // Sample 32 points along upper/side head perimeter (where dark hair meets back wall!)
+      // Sample 32 points along upper/side hair-crown perimeter (where dark hair meets back wall!)
       for (let k = 0; k < 32; k++) {
-        const ang = Math.PI * 0.95 + (k / 31) * Math.PI * 1.10; // left ear -> crown -> right ear
+        const ang = Math.PI * 1.02 + (k / 31) * Math.PI * 0.96; // left temple -> crown -> right temple
         const dx = Math.cos(ang);
         const dy = Math.sin(ang);
-        const lIn = lumaAt(cx + dx * rad * 0.84, cy + dy * rad * 0.84);
-        const lRim = lumaAt(cx + dx * rad * 1.02, cy + dy * rad * 1.02);
-        const lBg = lumaAt(cx + dx * rad * 1.42, cy + dy * rad * 1.42);
+        const lIn = lumaAt(cx + dx * rad * 0.82, cy + dy * rad * 0.82);
+        const lRim = lumaAt(cx + dx * rad * 1.00, cy + dy * rad * 1.00);
+        const lBg = lumaAt(cx + dx * rad * 1.48, cy + dy * rad * 1.48);
         const delta = Math.max(Math.abs(lIn - lBg), Math.abs(lRim - lBg));
         deltas.push(delta);
         bgSum += lBg;
-        edgeSum += Math.max(lIn, lRim);
+        edgeSum += Math.min(lIn, lRim);
       }
       deltas.sort((a, b) => a - b);
       const medianDelta = deltas[Math.floor(deltas.length / 2)] || 0;

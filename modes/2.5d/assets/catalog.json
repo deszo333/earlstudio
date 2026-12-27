@@ -8,11 +8,11 @@
   },
   "counts": {
     "themes": 2,
-    "cross_theme_props": 28,
+    "cross_theme_props": 31,
     "character_presets": 14,
     "hairstyles": 12,
     "outfits": 13,
-    "poses": 31,
+    "poses": 37,
     "hand_shapes": 7,
     "lighting_presets": 5,
     "staging_recipes": 6,
@@ -138,8 +138,14 @@
         {
           "name": "buildCeilingHatch",
           "kind": "function",
-          "params": "{ w = 1.28, d = 1.24, frameHex = 0x523723, stainIntensity = 0...",
-          "doc": "Reusable recessed ceiling access hatch with aged water stain, dark interior attic void & animated lid."
+          "params": "{ w = 1.28, d = 1.24, frameHex = 0x452d1b, stainIntensity = 0...",
+          "doc": "Reusable recessed ceiling access hatch with organic multi-octave procedural water seepage stain"
+        },
+        {
+          "name": "buildCeilingWithPortal",
+          "kind": "function",
+          "params": "{ roomW = 10, roomD = 12, centerZ = 0.5, ceilingY = 3.45, por...",
+          "doc": "Reusable 4-Panel Ceiling with a REAL Punched-Through Rectangular Portal Cutout (fixes D14!)."
         },
         {
           "name": "buildChair",
@@ -154,6 +160,12 @@
           "doc": ""
         },
         {
+          "name": "buildEmptyWallNailMark",
+          "kind": "function",
+          "params": "{ w = 0.72, h = 0.54 } = {}",
+          "doc": "Reusable faded rectangular wall dust outline + bare rusted nail where a framed photo"
+        },
+        {
           "name": "buildFence",
           "kind": "function",
           "params": "{ length = 9.0, height = 1.32, style = 'picket', sightlineSaf...",
@@ -162,8 +174,14 @@
         {
           "name": "buildFlashlight",
           "kind": "function",
-          "params": "{ length = 0.28, bodyHex = '#2a303a', beamLength = 4.2, beamR...",
-          "doc": "Reusable handheld flashlight with textured metallic grip, glowing lens & optional volumetric cone."
+          "params": "{ length = 0.28, bodyHex = '#2a303a', beamLength = 4.6, beamR...",
+          "doc": "Reusable Unified-Socket Handheld Flashlight (Engine v5 — fixes D16 backwards flashlight!)."
+        },
+        {
+          "name": "buildForSaleSign",
+          "kind": "function",
+          "params": "{ w = 0.72, h = 0.52, title = 'FOR SALE', sub = 'IBINEBENTA A...",
+          "doc": "Reusable Filipino \"FOR SALE / BAHAY NA IBINEBENTA\" cardboard/plywood house sale placard"
         },
         {
           "name": "buildFramedPortrait",
@@ -211,7 +229,7 @@
           "name": "buildPaperStack",
           "kind": "function",
           "params": "{ w = 0.42, d = 0.54, thickness = 0.16, sheets = 9, tintHex =...",
-          "doc": "Reusable weathered stack of yellowed paper / archived sketches / dossiers with staggered sheets."
+          "doc": "Reusable weathered stack of aged yellowed hand-drawn sketches / archived dossiers with"
         },
         {
           "name": "buildReadableProp",
@@ -443,6 +461,12 @@
           "kind": "function",
           "params": "actorList, { fov = 50, aspect = 1080 / 1920, padX = 1.25, yOf...",
           "doc": "Compute a safe 9:16 vertical portrait camera pose framing every actor comfortably"
+        },
+        {
+          "name": "projectObjectScreenRect",
+          "kind": "function",
+          "params": "obj, camera",
+          "doc": "Project any 3D prop/object's world Box3 into normalized 2D screen coordinates [0..1] x [0..1]"
         }
       ]
     },
@@ -521,6 +545,12 @@
           "doc": "Pure deterministic walk/run kinematics solver (ZERO frame-to-frame mutable state!)."
         },
         {
+          "name": "getBlinkStyleForExpr",
+          "kind": "function",
+          "params": "expr = 'neutral'",
+          "doc": "Emotion-Gated Blink Table (Engine v5 — eliminates D06 joyful ^ ^ blinks in grief/horror!)."
+        },
+        {
           "name": "paintPHCutout",
           "kind": "function",
           "params": "ctx, styleId, opts, state",
@@ -531,6 +561,110 @@
           "kind": "function",
           "params": "hairStyle, gender",
           "doc": ""
+        }
+      ]
+    },
+    "lighting_engine_25d.js": {
+      "path": "modes/2.5d/engine/web/core/lighting_engine_25d.js",
+      "exports": [
+        {
+          "name": "applyMotivatedDarkRoomLighting",
+          "kind": "function",
+          "params": "scene, hemi, keyLight, { darkRoom = false, ambientCap = 0.11,...",
+          "doc": "Apply motivated dark-room lighting discipline:"
+        },
+        {
+          "name": "makeContactAOShadow",
+          "kind": "function",
+          "params": "rx = 0.55, rz = 0.35, opacity = 0.72",
+          "doc": "Reusable Grounded Contact-AO Shadow Ellipse for any grounded floor/table prop (fixes D04 & D18!)."
+        },
+        {
+          "name": "makePlywoodListonCeilingMat",
+          "kind": "function",
+          "params": "{ panelHex = '#b9a88c', battenHex = '#3c2718', rx = 3, ry = 3...",
+          "doc": "Authentic 1998 Filipino ancestral house ceiling: aged cream/warm-taupe plywood panels framed"
+        },
+        {
+          "name": "makeSmoothMattePlasterMat",
+          "kind": "function",
+          "params": "hex = 0x7c7262, rx = 2, ry = 2, { emissiveLift = 0.06, agedSp...",
+          "doc": "Clean fine-grain matte Filipino painted plaster/concrete wall material (Engine v5)."
+        },
+        {
+          "name": "sampleActorHeadRimContrast",
+          "kind": "function",
+          "params": "renderer, camera, actorsMap = {}",
+          "doc": "QA Gate Helper (D02): Sample 32 perimeter points around every visible actor's head-crown"
+        },
+        {
+          "name": "updateActorMotivatedShading",
+          "kind": "function",
+          "params": "actor, { darkRoom = false, baseAmbient = 0.88, emitters = [],...",
+          "doc": "Compute real inverse-square actor shading directly from active scene emitters!"
+        }
+      ]
+    },
+    "illustration_renderer_25d.js": {
+      "path": "modes/2.5d/engine/web/core/illustration_renderer_25d.js",
+      "exports": [
+        {
+          "name": "buildOverheadSketchSheet",
+          "kind": "function",
+          "params": "{ w = 0.86, h = 1.14, subjects = [], mode = 'sleeping_kids_19...",
+          "doc": "Reusable True Overhead Ceiling-POV Graphite Sketch Sheet (Engine v5)."
+        },
+        {
+          "name": "buildTopDownSleepingBedOverlay",
+          "kind": "function",
+          "params": "{ w = 1.76, l = 2.12, subjects = [], lampSide = 'left', } = {}",
+          "doc": "Reusable True Overhead Top-Down Sleeping Bed Surface (for night ceiling-POV shots like S22–S24)."
+        }
+      ]
+    },
+    "scene_state_ledger_25d.js": {
+      "path": "modes/2.5d/engine/web/core/scene_state_ledger_25d.js",
+      "exports": [
+        {
+          "name": "createSceneStateLedger",
+          "kind": "function",
+          "params": "{ locations = {}, propTimeline = {}, beatLocationLocks = [], ...",
+          "doc": "Pure deterministic function of timestamp `t` (100% parallel-render safe!)."
+        }
+      ]
+    },
+    "captions_25d.js": {
+      "path": "modes/2.5d/engine/web/core/captions_25d.js",
+      "exports": [
+        {
+          "name": "SAFE_ZONE_9_16",
+          "kind": "const",
+          "params": "",
+          "doc": ""
+        },
+        {
+          "name": "applyCleanEndCard",
+          "kind": "function",
+          "params": "scrimEl, { kicker = 'ABANGAN · PART 2', quote = '', credit = ...",
+          "doc": "Render a clean, viewer-ready theatrical end card with readable typography (>= 32px)"
+        },
+        {
+          "name": "buildSafeCaptionChunks",
+          "kind": "function",
+          "params": "allWords = [], { maxWords = 2, maxChars = 14 } = {}",
+          "doc": "Build deterministic punctuation-safe caption chunks (<= 2 words, <= 14 chars)."
+        },
+        {
+          "name": "renderSafeCaptionChunk",
+          "kind": "function",
+          "params": "capWrap, allWords, t, { dangerWords = new Set(), suppress = f...",
+          "doc": "Render locked `earl_bold_gold_pop` word chunk cleanly without sentence merges."
+        },
+        {
+          "name": "sanitizeViewerText",
+          "kind": "function",
+          "params": "text = ''",
+          "doc": "Strip internal build/style IDs from any viewer-facing text (D28 guard)."
         }
       ]
     }
@@ -831,12 +965,14 @@
       "cry_crouch",
       "door_knock",
       "door_open",
+      "gasp_recoil",
       "hand_off",
       "handshake",
       "head_turn_look",
       "hold_face",
       "hold_hands",
       "hold_prop",
+      "hold_two_hands",
       "idle",
       "kneel",
       "lean",
@@ -844,7 +980,11 @@
       "peek_corner",
       "pickup",
       "point",
+      "point_up",
+      "point_up_left",
+      "point_up_right",
       "reach_cheeks",
+      "reach_up",
       "run",
       "shrug",
       "sit",

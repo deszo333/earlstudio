@@ -109,4 +109,23 @@
 - **Actors Watching Inside Windows (`buildWindowActorFrame`):**
   - Always use `buildWindowActorFrame()` (flush opaque interior room recess, wide unobstructed center opening with NO face-bisecting vertical center mullion) and call `win.userData.clipActorToWindow(actor)` every frame (with `renderer.localClippingEnabled = true`) so ZERO skirt/legs/shoes leak below the sill (`WINDOW_ACTOR_LEAKED_LIMBS` hard fail!).
 - **Complete Indoor Stairwells (`buildStairwellModule`):**
-  - Never place a bare `buildStairs()` climbing into an empty dark back wall! Use `buildStairwellModule()` (dual handrails, woven stair runner, elevated upper landing + balustrade, recessed 2nd-floor wooden doorway, and warm upper stairwell wall sconce) so interior mid-wall regions pass `REGIONAL_CRUSHED_BLACK` (`minMidLuma >= 10.0`).
+  - Never place a bare `buildStairs()` climbing into an empty dark back wall! Use `buildStairwellModule()` (dual handrails, matte wood default `withRunner: false`, elevated upper landing + balustrade, recessed `>= 1.32m` 2nd-floor wooden doorway, and warm upper stairwell wall sconce) so interior mid-wall regions pass `REGIONAL_CRUSHED_BLACK` (`minMidLuma >= 10.0`) and `DOOR_NARROW_WIDTH` (`>= 0.95m`).
+
+## 14. 2.5D Engine v5 Forensic Architecture, Lighting, Overhead Illustration & Scene-State Continuity (`F-013`–`F-023`, `DP25-013`)
+- **Emotion-Gated Blinks, 3/4 Walks, Deictic World-Vector IK & Max-2s Micro-Acting (`cutout_people_v2_ph.js`):**
+  - NEVER allow joyful `^ ^` blink arcs in dark/sad/scared/shocked/angry beats (`getBlinkStyleForExpr()`, hard fail `HAPPY_BLINK_IN_DARK_MOOD`).
+  - Use `pointVec = actor.userData.computeAimVectorToTarget(worldTarget, 'right')` + `lookY` for every upward/downward pointing or gazing beat (`MISDIRECTED_POINTING` enforces `dot >= 0.80` and bans pointing sideways at co-actors unless accusing!).
+  - Pass `shotElapsedSec` to `setPose()` so poses held `> 1.85s` receive deterministic gaze/blink micro-acting variation, and NEVER use symmetrical `hold_face` goggles poses (auto-routed to `gasp_recoil`, hard fail `HAND_FACE_GOGGLES_POSE`).
+- **Motivated Dark-Room Lighting & Head-Rim Contrast (`lighting_engine_25d.js`):**
+  - Pitch-dark interiors (`darkRoom: true`) MUST cap global fill `<= 0.12` via `applyMotivatedDarkRoomLighting()` (`DARK_ROOM_UNMOTIVATED_LIGHT`), couple actor shading to active scene emitters via `updateActorMotivatedShading()`, and pass `sampleActorHeadRimContrast()` (`medianDelta >= 0.08`, `HEAD_BG_CONTRAST_LOW`).
+  - Use `makePlywoodListonCeilingMat()` for authentic PH residential ceilings (never commercial 2×2 office drop-ceilings) and `makeSmoothMattePlasterMat()` for clean matte interior walls (zero wavy underwater caustic noise).
+- **Overhead Illustration & Top-Down Bed Renderer (`illustration_renderer_25d.js`):**
+  - All ceiling-POV drawings and sleeping-bed views MUST use `buildOverheadSketchSheet()` (strict opaque back-to-front Z-stack preventing pillow strokes over eyes, multi-stage `lodStage: 1..4` instead of single-image Ken Burns zooms, `perspective: 'TOP_DOWN_90'`, top-left safe-zone dates) and `buildTopDownSleepingBedOverlay()` (`ILLUSTRATION_PERSPECTIVE_MISMATCH`). Include aged character variants across `>= 4`-year story gaps!
+- **Persistent Scene-Graph State Ledger & Virtual Camera (`scene_state_ledger_25d.js`, `camera_25d.js`):**
+  - Drive cross-cut prop visibility (`removedAt`, `revealAt`, `equippedAt`, `onAt`) and room-uniqueness locks through `createSceneStateLedger()` (`PREMATURE_REVEAL_PROP`, `REHUNG_REMOVED_PROP`, `EARLY_EQUIPPED_PROP`, `CLONED_ROOM_LAYOUT`, `LOCATION_MISMATCH`). Use `buildEmptyWallNailMark()` when wall art is removed.
+  - Enable `enforceCastContinuity: true` in `episode.json` so co-actors NEVER vanish on MCU cuts (`CO_ACTOR_VANISHED_SAME_SET`), and verify strict 5% inner actor margin on Frame 1 (`FRAME1_ACTOR_EDGE_CROP`, `|headX| <= 0.90`).
+- **Ceiling Portals, Unified Flashlight Sockets & Grounded Props (`props_25d_kit.js`, `spatial_guard_25d.js`):**
+  - Pair every open `buildCeilingHatch()` with `buildCeilingWithPortal()` (`HATCH_NO_CAVITY`) and verify climbing reach via `getTopReachWorldPos()` (`CLIMB_UNREACHABLE_PORTAL`).
+  - Aim every `buildFlashlight()` via `userData.aimAt(worldTarget)` (`FLASHLIGHT_EMITTER_MISMATCH`, `alignmentDot >= 0.98`), lock two-handed props via `attachToActorTwoHands()` (`HELD_PROP_DETACHED`, `offset <= 0.24m`), and place stacked props via `placeOnTop()` (auto-registered `tolerance: 0.025m`).
+- **Safe-Zone UI, Sentence-Safe Captions & Clean End Cards (`captions_25d.js`):**
+  - Place top pills `>= 14% H` (`TOP_BADGE_DEADZONE`), keep diegetic dates inside `maxX <= 0.80, maxY <= 0.78` (`DIEGETIC_TEXT_DEADZONE`), render captions via `renderSafeCaptionChunk()` preserving `line_id` + hard sentence breaks (`CAPTION_SENTENCE_MERGE`), and strip all internal IDs (`H1 × E3`, `2.5D`) via `applyCleanEndCard()` (`END_CARD_INTERNAL_ID_LEAK`).

@@ -1,5 +1,5 @@
 {
-  "job_id": "ep03-ang-mantsa-sa-kisame-pt1-25d-v1",
+  "job_id": "ep03-ang-mantsa-sa-kisame-pt1-25d-v2",
   "branch": "production",
   "mode": "episode",
   "target": "modes/2.5d/stories/ep03-ang-mantsa-sa-kisame/pt1",
@@ -14,6 +14,6 @@
   "subtitle_style": "earl_bold_gold_pop",
   "output_drive_dir": "EarlStudio/outputs/ep03-ang-mantsa-sa-kisame-pt1-25d",
   "push_back_to_github": true,
-  "release_tag": "run-ep03-ang-mantsa-sa-kisame-pt1-25d-v1",
-  "notes": "2.5D Engine v4.1 EP03 Part 1 'Ang Mantsa sa Kisame' (H1_p1p4_bold + E3_cinematic_mood_25d), 82.266s, 29 shots, 6 E3 interior sets, promoted 6 reusable horror/interior props into props_25d_kit.js (buildStepLadder, buildFlashlight, buildPaperStack, buildCeilingHatch, buildJalousieWindow, buildSketchSheet -> 28 total exports, 0 trapped builders), 21/21 CC0 SFX cues (0.255 cues/sec), 3 CC0 music tracks, 3 CC0 ambience beds. Verified: qa_env_audit PASS (29/29, 0 err, 0 warn), validate_library --audit-episode PASS (0 err, 0 warn), validate_themes PASS, audio alignment & CC0 license PASS (0 mismatches), full 29-shot contact-sheet visual inspection complete."
+  "release_tag": "run-ep03-ang-mantsa-sa-kisame-pt1-25d-v2",
+  "notes": "2.5D Engine v5 Forensic 100/100 Rebuild of EP03 Part 1 'Ang Mantsa sa Kisame' (H1_p1p4_bold + E3_cinematic_mood_25d), 82.266s, 29 shots, 6 enclosed E3 sets, powered by 4 new Engine v5 core subsystems (lighting_engine_25d.js, illustration_renderer_25d.js, scene_state_ledger_25d.js, captions_25d.js), 31 promoted props (incl. buildCeilingWithPortal, buildForSaleSign, buildEmptyWallNailMark, unified-socket buildFlashlight, organic fBm buildCeilingHatch), 21/21 CC0 SFX cues, 3 CC0 music tracks, 3 CC0 ambience beds. Verified: 21/21 adversarial negative QA gates PASS, ALL 32 forensic timestamps + 12-frame Captions-OFF S01-S10 Story-Sync visually inspected clean, live qa_env_audit PASS across ALL 4 episodes (ep03/pt1 29/29, ep02/pt3 24/24, ep02/pt2 22/22, stress-test-25d 9/9 -> 84/84 shots, 0 err, 0 warn), validate_library & validate_themes PASS."
 }

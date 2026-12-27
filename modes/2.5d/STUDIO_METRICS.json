@@ -2,7 +2,7 @@
   "_comment": "Earl Studio 2.5D Self-Learning Telemetry Scorecard. Updated after every episode QA pass. Auto-escalation law: any failure category occurring >= 2 times MUST be promoted into a hard automated code gate in qa_env_audit.py or validate_library.py.",
   "schema_version": "1.0.0",
   "last_updated": "2026-12-27",
-  "engine_version": "2.5D Engine v4",
+  "engine_version": "2.5D Engine v5",
   "auto_escalation_threshold": 2,
   "episodes": [
     {
@@ -25,7 +25,7 @@
     },
     {
       "id": "ep02-mang-brian/pt2",
-      "engine_version": "v2 -> v3 -> v4",
+      "engine_version": "v2 -> v3 -> v4 -> v5",
       "shots": 22,
       "first_pass_qa": false,
       "final_grade": "A",
@@ -36,23 +36,40 @@
         "applyDoorwayExit + recessed buildSwingDoor",
         "computeWalkState + 12 v3 poses",
         "buildHousePlaque + buildShrub + buildMissingCurtainWindow + buildWroughtIronGate + buildGiftBag + makeYardPhotoBackdrop",
-        "5 staging recipes + 5 character presets"
+        "5 staging recipes + 5 character presets",
+        "buildSteamingMug steam.update(0,0) grounding fix (v5)"
+      ]
+    },
+    {
+      "id": "ep02-mang-brian/pt3",
+      "engine_version": "v4 -> v4.1 -> v5",
+      "shots": 24,
+      "first_pass_qa": false,
+      "final_grade": "A",
+      "failures_logged": ["F-011", "F-012"],
+      "assets_promoted": [
+        "buildBed + buildStairs (props_25d_kit.js)",
+        "buildWindowActorFrame + buildStairwellModule (props_25d_kit.js)",
+        "stories 1|2 + withWindow flag (theme_engine.js)"
       ]
     },
     {
       "id": "ep03-ang-mantsa-sa-kisame/pt1",
-      "engine_version": "v4.1",
+      "engine_version": "v4.1 -> v5",
       "shots": 29,
-      "first_pass_qa": true,
-      "final_grade": "A",
-      "failures_logged": [],
+      "first_pass_qa": false,
+      "final_grade": "A+ (Forensic 100/100)",
+      "failures_logged": [
+        "F-013", "F-014", "F-015", "F-016", "F-017", "F-018",
+        "F-019", "F-020", "F-021", "F-022", "F-023"
+      ],
       "assets_promoted": [
-        "buildStepLadder (props_25d_kit.js)",
-        "buildFlashlight (props_25d_kit.js)",
-        "buildPaperStack (props_25d_kit.js)",
-        "buildCeilingHatch (props_25d_kit.js)",
-        "buildJalousieWindow (props_25d_kit.js)",
-        "buildSketchSheet (props_25d_kit.js)"
+        "lighting_engine_25d.js (v5)",
+        "illustration_renderer_25d.js (v5)",
+        "scene_state_ledger_25d.js (v5)",
+        "captions_25d.js (v5)",
+        "buildStepLadder + buildFlashlight (unified sockets) + buildPaperStack + buildCeilingHatch (fBm) + buildCeilingWithPortal + buildJalousieWindow + buildSketchSheet + buildForSaleSign + buildEmptyWallNailMark (props_25d_kit.js)",
+        "21 Engine v5 Forensic Hard QA Gates (spatial_guard_25d.js + qa_env_audit.py)"
       ]
     }
   ],
@@ -66,6 +83,17 @@
     { "defect": "v4 stale catalog / unverified library", "gate": "CATALOG_STALE + ES_IMPORT_BROKEN + MISSING_USAGE_MD (validate_library.py)" },
     { "defect": "F-012 double overlapping windows", "gate": "WINDOW_OVERLAP (spatial_guard_25d.js + qa_env_audit.py)" },
     { "defect": "F-012 window actor leaked lower limbs", "gate": "WINDOW_ACTOR_LEAKED_LIMBS (spatial_guard_25d.js + qa_env_audit.py)" },
-    { "defect": "F-012 dead-black interior back wall behind bright floor/ceiling", "gate": "REGIONAL_CRUSHED_BLACK 3x3 luma grid (env_25d_helpers.js + qa_env_audit.py)" }
+    { "defect": "F-012 dead-black interior back wall behind bright floor/ceiling", "gate": "REGIONAL_CRUSHED_BLACK 3x3 luma grid (env_25d_helpers.js + qa_env_audit.py)" },
+    { "defect": "F-013 happy blink arcs in grief/horror", "gate": "HAPPY_BLINK_IN_DARK_MOOD (cutout_people_v2_ph.js + spatial_guard_25d.js + qa_env_audit.py)" },
+    { "defect": "F-014 unpunched ceiling portal & unreachable climb ladder", "gate": "HATCH_NO_CAVITY + CLIMB_UNREACHABLE_PORTAL (spatial_guard_25d.js + qa_env_audit.py)" },
+    { "defect": "F-015 reversed flashlight emitter/grip rig", "gate": "FLASHLIGHT_EMITTER_MISMATCH (props_25d_kit.js + spatial_guard_25d.js + qa_env_audit.py)" },
+    { "defect": "F-016 detached held props & stacked-box air gap", "gate": "HELD_PROP_DETACHED + auto-registered placeOnTop PROP_FLOATING (spatial_guard_25d.js + qa_env_audit.py)" },
+    { "defect": "F-017 unmotivated dark-room fill & crushed hair rim contrast", "gate": "DARK_ROOM_UNMOTIVATED_LIGHT + HEAD_BG_CONTRAST_LOW (lighting_engine_25d.js + qa_env_audit.py)" },
+    { "defect": "F-018 front-bust overhead sketch mismatch", "gate": "ILLUSTRATION_PERSPECTIVE_MISMATCH (illustration_renderer_25d.js + qa_env_audit.py)" },
+    { "defect": "F-019 cross-cut continuity & vanishing co-actor", "gate": "PREMATURE_REVEAL_PROP + REHUNG_REMOVED_PROP + EARLY_EQUIPPED_PROP + CLONED_ROOM_LAYOUT + LOCATION_MISMATCH + CO_ACTOR_VANISHED_SAME_SET (scene_state_ledger_25d.js + qa_env_audit.py)" },
+    { "defect": "F-020 platform dead-zone UI/dates, merged captions & internal ID leak", "gate": "TOP_BADGE_DEADZONE + CAPTION_SENTENCE_MERGE + END_CARD_INTERNAL_ID_LEAK + DIEGETIC_TEXT_DEADZONE (captions_25d.js + camera_25d.js + qa_env_audit.py)" },
+    { "defect": "F-021 narrow architectural door", "gate": "DOOR_NARROW_WIDTH (spatial_guard_25d.js + qa_env_audit.py)" },
+    { "defect": "F-022 Frame-1 actor edge crop & missing sole Contact-AO", "gate": "FRAME1_ACTOR_EDGE_CROP + MISSING_CONTACT_AO (camera_25d.js + cutout_people_v2_ph.js + qa_env_audit.py)" },
+    { "defect": "F-023 sideways pointing at co-actor & crab-claw goggles pose", "gate": "MISDIRECTED_POINTING + HAND_FACE_GOGGLES_POSE (cutout_people_v2_ph.js + spatial_guard_25d.js + qa_env_audit.py)" }
   ]
 }
