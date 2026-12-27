@@ -288,6 +288,15 @@ def validate_library(
                 "[CATALOG_STALE] modes/2.5d/assets/catalog.json or RESOURCE_CATALOG.md is out of sync — run `python engine/generate_catalog.py`"
             )
 
+    # 7. Permanent Engine v5 Negative QA Gate Suite (tests/test_engine_v5_qa_gates.py)
+    qa_tests_p = root / "tests" / "test_engine_v5_qa_gates.py"
+    if qa_tests_p.exists():
+        res_t = subprocess.run([sys.executable, str(qa_tests_p)], cwd=root, capture_output=True, text=True)
+        if res_t.returncode != 0:
+            errors.append(f"[QA_GATE_TESTS_FAIL] tests/test_engine_v5_qa_gates.py failed: {(res_t.stdout + res_t.stderr).strip()[:300]}")
+    else:
+        errors.append("[QA_GATE_TESTS_MISSING] Missing permanent negative gate suite: tests/test_engine_v5_qa_gates.py")
+
     return len(errors) == 0, errors, warnings
 
 
@@ -305,7 +314,14 @@ def audit_episode_reuse(ep_dir: Path, root: Path = ROOT) -> list[str]:
     if ep_json_p.exists():
         ep = json.loads(ep_json_p.read_text(encoding="utf-8"))
         stage_html = ep.get("stage_html", "")
-        stem = Path(stage_html).stem if stage_html else ""
+        stem = ""
+        if "scene=" in stage_html:
+            q_scene = stage_html.split("scene=", 1)[1].split("&", 1)[0].strip()
+            stem = Path(q_scene).stem
+            if stem.endswith("_scene"):
+                stem = stem[:-6]
+        elif stage_html:
+            stem = Path(stage_html.split("?", 1)[0]).stem
         sets_js = root / "modes" / "2.5d" / "engine" / "web" / "episodes" / f"{stem}_sets.js"
         if sets_js.exists():
             local_fns = LOCAL_BUILDER_RE.findall(sets_js.read_text(encoding="utf-8"))

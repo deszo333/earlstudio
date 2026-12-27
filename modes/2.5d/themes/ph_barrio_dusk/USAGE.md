@@ -13,6 +13,7 @@
 - `buildBarrioHouse(guard, opts)` → sawali-and-concrete hybrid facade with *nipa* thatch overhang, rustic wood porch (`porchHeight=0.24m`, auto-registered via `guard.registerWalkableSurface`), wooden posts/railings, sawali shutters, recessed outward-swinging doorway (`guard.registerDoor`), warm porch bulb & spill pool.
 - `buildBarrioGround(opts)` → tamped earth barrio lane + tropical grass yard + dirt walkway (no city curb).
 - `buildBambooFence(guard, opts)` → sightline-safe bamboo pole fence (`height=1.18m <= 1.40m`, supports `gapRange: [x0, x1]`), auto-registered in `guard`.
+- `buildBarrioInterior(guard, opts)` → enclosed rural PH wood-floor interior shell defaulting to `makeSmoothMattePlasterMat()` + `makePlywoodListonCeilingMat()`.
 
 ### `props.js`
 - `buildWoodenBangko({ width, height, depth, woodHex })` — classic Philippine wooden bench (`userData.surfaceY` exposed).

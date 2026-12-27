@@ -1,7 +1,7 @@
 # Earl Studio (2.5D Mode) — Live Agent Handover State
 
-> **Last Updated:** `2026-12-27` (**2.5D Engine v5 Forensic Architecture (`DP25-013`)** — 4 new core engines, `31` cross-theme props, `21` hard forensic QA gates verified `21/21` negative PASS, EP03 Part 1 rebuilt ground-up to **100/100** across all 32 forensic timestamps & Captions-OFF `S01`–`S10` Story-Sync, full studio regression **`84/84` shots PASS across 4 episodes, 0 errors, 0 warnings**)
-> **Current Gate:** **`EP03 PART 1 (Engine v5) READY FOR COLAB 24FPS RENDER (production/manifest.json -> ep03-ang-mantsa-sa-kisame-pt1-25d-v2)`**
+> **Last Updated:** `2026-12-27` (**2.5D Engine v5.1 Generalization Cleanup (`DP25-014`)** — Shared `core/runtime_25d.js` + `stage_25d.html?scene=<mod>` + `stage_25d.css`, `buildInteriorRoomShell()` in `theme_engine.js` (+ `buildSuburbanInterior` / `buildBarrioInterior`), `34` cross-theme props, automatic dark-room fill caps in `applyE3LightingPreset()`, tightened `<= 0.14m` / `<= 0.09m` palm-to-prop Box3 socket gate, permanent `tests/test_engine_v5_qa_gates.py` (`22/22` negative + control PASS) wired into `validate_library.py`, full studio regression **`84/84` shots PASS across 4 episodes, 0 errors, 0 warnings**; paused on local `main` awaiting user eyes-on QA before pushing)
+> **Current Gate:** **`LOCAL MAIN PAUSED FOR USER EYES-ON VISUAL QA OF REBUILT EP03 PART 1 (DO NOT PUSH UNTIL APPROVED)`**
 > **Turn-1 Resource Map:** **[`modes/2.5d/RESOURCE_CATALOG.md`](./RESOURCE_CATALOG.md)** (`catalog.json` + `engine/query_catalog.py`)
 > **Locked Visual Stack:** **`H1_p1p4_bold`** (People + `drawLocked25DPortrait`) + **`E3_cinematic_mood_25d`** (Environment)
 > **Live Failure Ledger Count:** **`23`** (`FAILURE_LEDGER.md` — `F-001`–`F-023`)
@@ -9,16 +9,17 @@
 ## Reusable 2.5D Engine v5 Core Modules & Self-Growing Library
 | Module / Tool | Purpose |
 | :--- | :--- |
-| `RESOURCE_CATALOG.md` + `assets/catalog.json` | Auto-generated compact Turn-1 index (`81 lines`) + machine-readable JSON catalog (`engine/generate_catalog.py`, `engine/query_catalog.py`) |
-| `core/lighting_engine_25d.js` **(NEW v5)** | `applyMotivatedDarkRoomLighting()` (`darkRoom` fill cap `<=0.12`), inverse-square `updateActorMotivatedShading()`, pixel-level `sampleActorHeadRimContrast()`, `makeSmoothMattePlasterMat()`, `makePlywoodListonCeilingMat()`, `makeContactAOShadow()` |
+| `RESOURCE_CATALOG.md` + `assets/catalog.json` | Auto-generated compact Turn-1 index (`82 lines`) + machine-readable JSON catalog (`engine/generate_catalog.py`, `engine/query_catalog.py`) |
+| `stage_25d.html?scene=<mod>` + `stage_25d.css` + `core/runtime_25d.js` **(NEW v5.1)** | Shared HTML shell (`14.7%` safe-zone `#part-pill`, locked `earl_bold_gold_pop`, `#final-card`, post-FX) + `createEpisodeRuntime25D()` harness so EVERY future episode (EP04+) inherits all 21 Engine v5 forensic QA gates, motivated dark-room lighting, deictic IK, safe captions & head-rim sampling with zero copy-paste |
+| `core/lighting_engine_25d.js` **(NEW v5)** | `applyMotivatedDarkRoomLighting()` (`darkRoom` fill cap `<=0.12`, now auto-enforced inside `applyE3LightingPreset()`), inverse-square `updateActorMotivatedShading()`, pixel-level `sampleActorHeadRimContrast()`, `makeSmoothMattePlasterMat()`, `makePlywoodListonCeilingMat()`, `makeContactAOShadow()` |
 | `core/illustration_renderer_25d.js` **(NEW v5)** | `buildOverheadSketchSheet()` (strict opaque back-to-front Z-stack, 4 progressive LODs `1..4`, `perspective: 'TOP_DOWN_90'`, top-left safe-zone dates) & `buildTopDownSleepingBedOverlay()` |
 | `core/scene_state_ledger_25d.js` **(NEW v5)** | Deterministic `createSceneStateLedger()` tracking `isPropMountedAt`, `isPropRevealedAt`, `isPropEquippedAt`, `isEmitterOnAt`, `validateLocationUniqueness()`, and `auditFrameState()` |
 | `core/captions_25d.js` **(NEW v5)** | `SAFE_ZONE_9_16`, sentence-boundary-safe `buildSafeCaptionChunks()` / `renderSafeCaptionChunk()`, `sanitizeViewerText()`, and internal-ID-stripped `applyCleanEndCard()` |
-| `core/{cutout_people_*, spatial_guard_25d, env_25d_helpers, props_25d_kit, camera_25d}.js` | `31` cross-theme props (`PROPS_USAGE.md`, incl. `buildCeilingWithPortal`, `buildForSaleSign`, `buildEmptyWallNailMark`, unified-socket `buildFlashlight`, organic fBm `buildCeilingHatch`, grounded `buildSteamingMug`), emotion-gated blinks, 3/4 walk parallax, world-vector deictic IK, max-2s micro-acting, dual-sole Contact-AO, and `21` hard Engine v5 QA gates |
+| `core/{cutout_people_*, spatial_guard_25d, env_25d_helpers, props_25d_kit, camera_25d}.js` | `34` cross-theme props (`PROPS_USAGE.md`, incl. `buildFloorEntryHatch`, `buildPitchedAtticTrusses`, `buildCeilingCrackPovFrame`, `buildCeilingWithPortal`, `buildForSaleSign`, `buildEmptyWallNailMark`, unified-socket `buildFlashlight`, organic fBm `buildCeilingHatch`, grounded `buildSteamingMug`), tightened `<= 0.14m` / `<= 0.09m` palm-to-prop Box3 socket gate, and `21` hard Engine v5 QA gates |
 | `assets/characters/{characters.json, character_presets.js, USAGE.md}` | `14` verified, gender-validated `H1_p1p4_bold` PH archetypes (`buildCharacterPreset(id, overrides)`) + `12` hairstyles, `13` outfits, `35` poses, `7` hand shapes |
 | `library/{staging_recipes.json, USAGE.md}` + `STUDIO_METRICS.json` | `6` Grade-A frustum-safe camera/blocking/audio recipes + compounding self-learning studio telemetry & auto-escalation rules |
-| `themes/{_schema, _template, ph_suburban_home, ph_barrio_dusk}` | DRY parametric Theme Pack system with per-theme `USAGE.md` guides, `_template/` starter skeleton, and `engine/scaffold_asset.py` CLI |
-| `engine/validate_library.py` & `engine/validate_themes.py` | Enforces `USAGE.md`, ES import/export resolution, `PH_HAIR_CATALOG` gender match, `characters.json`↔JS sync, CC0 audio disk checks, `CATALOG_STALE`, and `--audit-episode` trapped-builder checks |
+| `themes/{_schema, _template, ph_suburban_home, ph_barrio_dusk}` | DRY parametric Theme Pack system (exteriors + `buildInteriorRoomShell` / `buildSuburbanInterior` / `buildBarrioInterior`), per-theme `USAGE.md`, `_template/`, and `engine/scaffold_asset.py` CLI |
+| `engine/validate_library.py` & `tests/test_engine_v5_qa_gates.py` | Enforces `USAGE.md`, ES import/export resolution, `PH_HAIR_CATALOG` gender match, `characters.json`↔JS sync, CC0 audio disk checks, `CATALOG_STALE`, `--audit-episode` trapped-builder checks, AND automatically runs all `22` permanent adversarial Engine v5 QA gate tests! |
 
 ## Active 2.5D Episodes & Suites
 | Episode / Part | Status | Duration / Shots | Verification |
@@ -31,5 +32,5 @@
 | `stress-test-25d` | **`regression_v5_pass`** | `28.5s` / 9 shots (7 sets) | **PASS** `qa_env_audit` (`9/9, errors=0, warnings=0` on Engine v5), both Theme Packs + elevation + doorway exit verified |
 
 ## Next Step
-- Render **EP03 Part 1 (Engine v5): Ang Mantsa sa Kisame** via `colab/runner.ipynb` (`production/manifest.json` -> `ep03-ang-mantsa-sa-kisame-pt1-25d-v2`, `82.266s` @ 24fps MP4).
-- Studio library now holds **`31` promoted cross-theme props**, **`4` dedicated Engine v5 core subsystems**, **`14` character presets**, **`2` Theme Packs**, **`6` staging recipes**, and **`100` wired CC0 audio cues + `1,397` beat-indexed Kaino CC0 SFX**.
+- **PAUSE BEFORE PUSHING:** Present rebuilt EP03 Part 1 visual QA sheets (Sheet A, Sheet B, Sheet C Captions-OFF) for independent eyes-on review; push to `origin` and begin approved Path 1 Engine v6 (`GLTFLoader` + `<= 1K` CC0 `.glb` props & ambientCG PBR maps; staying on Three.js, rejecting Godot/Blender/Rive) only after user sign-off.
+- Studio library now holds **`34` promoted cross-theme props**, **`5` dedicated Engine v5 core subsystems (incl. shared `runtime_25d.js` + `stage_25d.html`)**, **`14` character presets**, **`2` Theme Packs (exteriors + interiors)**, **`6` staging recipes**, **`22` permanent adversarial QA gate tests**, and **`100` wired CC0 audio cues + `1,397` beat-indexed Kaino CC0 SFX**.

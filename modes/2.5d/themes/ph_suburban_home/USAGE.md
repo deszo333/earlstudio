@@ -14,6 +14,7 @@
   - Returns `{ group, userData: { door, porch, porchTopY, porchFrontZ, wallZ, bulb, lightPool, window, plaque } }`.
 - `buildSuburbanYard(opts)` → matte asphalt street (zero garish yellow stripes), concrete curb, grass lawn, concrete front walkway.
 - `buildSuburbanFence(guard, opts)` → sightline-safe concrete-picket fence (`height <= 1.40m`), auto-registered in `guard`.
+- `buildSuburbanInterior(guard, opts)` → enclosed PH interior room shell defaulting to `makeSmoothMattePlasterMat()` + `makePlywoodListonCeilingMat()` (supports `portalCutout`, `floorType: 'tile'|'wood'`, wainscot/trim, and auto-registered walls).
 
 ### `props.js`
 - `buildPottedPlant({ potHex, leafHex, height })`

@@ -158,6 +158,7 @@ def build_catalog_data(root: Path = ROOT) -> dict:
         "illustration_renderer_25d.js",
         "scene_state_ledger_25d.js",
         "captions_25d.js",
+        "runtime_25d.js",
     ]
     core_modules: dict[str, dict] = {}
     for fname in core_files:
@@ -313,9 +314,11 @@ def render_resource_catalog_md(cat: dict) -> str:
     ill_ex = ", ".join(f"`{e['name']}`" for e in cat["core_modules"]["illustration_renderer_25d.js"]["exports"])
     led_ex = ", ".join(f"`{e['name']}`" for e in cat["core_modules"]["scene_state_ledger_25d.js"]["exports"])
     cap_ex = ", ".join(f"`{e['name']}`" for e in cat["core_modules"]["captions_25d.js"]["exports"])
+    run_ex = ", ".join(f"`{e['name']}`" for e in cat["core_modules"]["runtime_25d.js"]["exports"])
     lines += [
         "",
         "## 5. Core Engine APIs & Lighting (`modes/2.5d/engine/web/core/`)",
+        f"- **Shared Stage & Runtime (`stage_25d.html?scene=<mod>`):** `runtime_25d.js` → {run_ex}",
         f"- **Lighting Presets (`SKY_PRESETS`):** {', '.join(f'`{x}`' for x in cat['lighting_presets'])}",
         f"- **`env_25d_helpers.js`:** {env_ex}",
         f"- **`lighting_engine_25d.js` (v5):** {lit_ex}",

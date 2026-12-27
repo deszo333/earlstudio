@@ -6,6 +6,7 @@ import {
   buildThemeHouseFacade,
   buildThemeGround,
   buildThemeFence,
+  buildInteriorRoomShell,
 } from '../_schema/theme_engine.js';
 import { createSuburbanTextures } from './textures.js';
 
@@ -38,6 +39,17 @@ export function buildSuburbanFence(guard, opts = {}) {
     set: 'suburban_exterior',
     style: 'concrete_picket',
     height: 1.08,
+    ...opts,
+  });
+}
+
+export function buildSuburbanInterior(guard, opts = {}) {
+  return buildInteriorRoomShell(guard, {
+    set: 'suburban_interior',
+    wallHex: 0x8c7b65,
+    ceilingPanelHex: '#b8a586',
+    ceilingBattenHex: '#3c2617',
+    floorType: 'tile',
     ...opts,
   });
 }

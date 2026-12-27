@@ -6,6 +6,7 @@ import {
   buildThemeHouseFacade,
   buildThemeGround,
   buildThemeFence,
+  buildInteriorRoomShell,
 } from '../_schema/theme_engine.js';
 import { createBarrioTextures } from './textures.js';
 
@@ -41,6 +42,18 @@ export function buildBambooFence(guard, opts = {}) {
     set: 'barrio_exterior',
     style: 'bamboo',
     height: 1.18,
+    ...opts,
+  });
+}
+
+export function buildBarrioInterior(guard, opts = {}) {
+  return buildInteriorRoomShell(guard, {
+    set: 'barrio_interior',
+    wallHex: 0x7c6e5b,
+    ceilingPanelHex: '#a99374',
+    ceilingBattenHex: '#382315',
+    floorType: 'wood',
+    floorHex: 0x5c3e26,
     ...opts,
   });
 }

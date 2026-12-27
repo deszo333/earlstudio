@@ -297,13 +297,13 @@ window.setFrame = (t, skipRender = false) => {
     win.userData.clipActorToWindow(actors.girl);
   }
 
-  // Attach crinkled Mang Brian letter directly to Dad's right hand when held (tight <=0.24m hand socket lock!)
+  // Attach crinkled Mang Brian letter directly to Dad's right hand when held (tight <=0.14m hand socket lock!)
   if (activeSet?.userData?.heldLetter) {
     const letter = activeSet.userData.heldLetter;
     const showLetter = Boolean(sh.holdLetter && actors.dad?.visible);
     letter.visible = showLetter;
     if (showLetter) {
-      spatialGuard.attachToActorHand(actors.dad, 'right', letter, [-0.04, 0.18, 0.20], [0, 0, Math.sin(t * 14) * 0.05]);
+      spatialGuard.attachToActorHand(actors.dad, 'right', letter, [-0.03, 0.12, 0.18], [0, 0, Math.sin(t * 14) * 0.05]);
     } else {
       letter.userData.attachedToHand = false;
     }

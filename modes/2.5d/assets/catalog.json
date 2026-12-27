@@ -8,13 +8,13 @@
   },
   "counts": {
     "themes": 2,
-    "cross_theme_props": 31,
+    "cross_theme_props": 34,
     "character_presets": 14,
     "hairstyles": 12,
     "outfits": 13,
     "poses": 37,
     "hand_shapes": 7,
-    "lighting_presets": 5,
+    "lighting_presets": 6,
     "staging_recipes": 6,
     "audio_music": 17,
     "audio_ambience": 17,
@@ -41,7 +41,8 @@
         "architecture": [
           "buildBambooFence",
           "buildBarrioGround",
-          "buildBarrioHouse"
+          "buildBarrioHouse",
+          "buildBarrioInterior"
         ],
         "props": [
           "buildBarrioLampPost",
@@ -90,6 +91,7 @@
         "architecture": [
           "buildSuburbanFence",
           "buildSuburbanHouse",
+          "buildSuburbanInterior",
           "buildSuburbanYard"
         ],
         "props": [
@@ -136,6 +138,12 @@
           "doc": "Reusable PBR bedroom bed (frame, headboard, footboard, mattress, blanket, pillow)."
         },
         {
+          "name": "buildCeilingCrackPovFrame",
+          "kind": "function",
+          "params": "{ woodHex = 0x1a120d, slats = null, } = {}",
+          "doc": "Reusable Foreground Overhead Wooden Ceiling-Crack / Vent Slat Frame (Engine v5 — promoted from EP03!)."
+        },
+        {
           "name": "buildCeilingHatch",
           "kind": "function",
           "params": "{ w = 1.28, d = 1.24, frameHex = 0x452d1b, stainIntensity = 0...",
@@ -176,6 +184,12 @@
           "kind": "function",
           "params": "{ length = 0.28, bodyHex = '#2a303a', beamLength = 4.6, beamR...",
           "doc": "Reusable Unified-Socket Handheld Flashlight (Engine v5 — fixes D16 backwards flashlight!)."
+        },
+        {
+          "name": "buildFloorEntryHatch",
+          "kind": "function",
+          "params": "{ w = 1.24, d = 1.12, frameHex = 0x47301e, ladderHex = 0x7c53...",
+          "doc": "Reusable Reciprocal Open Floor Entry Hatch (Engine v5 — promoted from EP03 attic!)."
         },
         {
           "name": "buildForSaleSign",
@@ -230,6 +244,12 @@
           "kind": "function",
           "params": "{ w = 0.42, d = 0.54, thickness = 0.16, sheets = 9, tintHex =...",
           "doc": "Reusable weathered stack of aged yellowed hand-drawn sketches / archived dossiers with"
+        },
+        {
+          "name": "buildPitchedAtticTrusses",
+          "kind": "function",
+          "params": "{ zPositions = [-3.6, -2.0, -0.4, 1.2], spanWidth = 9.2, tieY...",
+          "doc": "Reusable Exposed Pitched Timber Roof Trusses & Collar Beams (Engine v5 — promoted from EP03!)."
         },
         {
           "name": "buildReadableProp",
@@ -667,9 +687,27 @@
           "doc": "Strip internal build/style IDs from any viewer-facing text (D28 guard)."
         }
       ]
+    },
+    "runtime_25d.js": {
+      "path": "modes/2.5d/engine/web/core/runtime_25d.js",
+      "exports": [
+        {
+          "name": "createEpisodeRuntime25D",
+          "kind": "function",
+          "params": "config = {}",
+          "doc": ""
+        },
+        {
+          "name": "isVisibleInTree",
+          "kind": "function",
+          "params": "obj",
+          "doc": ""
+        }
+      ]
     }
   },
   "lighting_presets": [
+    "dark_attic",
     "dusk_amber_indigo",
     "golden_afternoon",
     "moonlit_night",

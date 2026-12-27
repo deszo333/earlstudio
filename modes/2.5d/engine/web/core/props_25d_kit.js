@@ -15,7 +15,7 @@ import { makeFabricMat, makeMetalMat, makeWoodMat } from '../../../../../engine/
 import { buildSteamSystem } from '../../../../../engine/web/core/story_fx.js';
 import { drawLocked25DPortrait, LOCKED_PEOPLE_STYLE_ID } from './cutout_people_locked.js';
 import { paintPHCutout } from './cutout_people_v2_ph.js';
-import { buildPracticalBulb, makeCanvasPBR, makeConcreteMat, makeCurtainMat } from './env_25d_helpers.js';
+import { buildLightPoolDecal, buildPracticalBulb, buildWindowLightShaft, makeCanvasPBR, makeConcreteMat, makeCurtainMat } from './env_25d_helpers.js';
 import { makeContactAOShadow } from './lighting_engine_25d.js';
 
 export function buildFramedPortrait({
@@ -2050,5 +2050,161 @@ export function buildSketchSheet({
   grp.add(sheet);
 
   grp.userData.sheet = sheet;
+  return grp;
+}
+
+/**
+ * Reusable Reciprocal Open Floor Entry Hatch (Engine v5 — promoted from EP03 attic!).
+ * Includes framed floor opening, hinged propped wooden lid (opening clear of walking lane),
+ * peeking top ladder rails/rung, glowing floor spill pool, upward light shaft, and optional
+ * motivated warm PointLight illuminating emerging actors from below.
+ */
+export function buildFloorEntryHatch({
+  w = 1.24,
+  d = 1.12,
+  frameHex = 0x47301e,
+  ladderHex = 0x7c5332,
+  lidSide = 'left', // 'left' | 'right' | 'back'
+  glowHex = '#ffd28a',
+  glowOpacity = 0.72,
+  withUpLight = true,
+  upLightIntensity = 5.4,
+  upLightPos = [0.10, 1.04, 0.64],
+  withShaft = true,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'floor_entry_hatch_25d';
+  const hatchRimMat = makeWoodMat(frameHex, 2, 1);
+
+  for (const [rx, rz, rw, rd] of [
+    [0, -d * 0.5, w, 0.10],
+    [0, d * 0.5, w, 0.10],
+    [-w * 0.5 + 0.05, 0, 0.10, d - 0.06],
+    [w * 0.5 - 0.05, 0, 0.10, d - 0.06],
+  ]) {
+    const rim = new THREE.Mesh(new THREE.BoxGeometry(rw, 0.08, rd), hatchRimMat);
+    rim.position.set(rx, 0.04, rz);
+    rim.castShadow = true;
+    rim.receiveShadow = true;
+    grp.add(rim);
+  }
+
+  const openLid = new THREE.Mesh(new THREE.BoxGeometry(w - 0.18, 0.055, d - 0.06), hatchRimMat);
+  if (lidSide === 'right') {
+    openLid.position.set(w * 0.78, 0.14, 0);
+    openLid.rotation.z = -0.24;
+  } else if (lidSide === 'back') {
+    openLid.position.set(0, 0.42, -d * 0.68);
+    openLid.rotation.x = -1.18;
+  } else {
+    openLid.position.set(-w * 0.78, 0.14, 0);
+    openLid.rotation.z = 0.24;
+  }
+  openLid.castShadow = true;
+  openLid.receiveShadow = true;
+  grp.add(openLid);
+
+  const hatchGlowPool = buildLightPoolDecal([0, 0.015, 0], { radius: Math.max(w, d) * 0.58, colorHex: glowHex, opacity: glowOpacity });
+  grp.add(hatchGlowPool);
+
+  const ladderTopMat = makeWoodMat(ladderHex, 1, 1);
+  for (const sx of [-0.24, 0.24]) {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.42, 0.052), ladderTopMat);
+    rail.position.set(sx, 0.19, -0.22);
+    rail.rotation.x = 0.22;
+    rail.castShadow = true;
+    grp.add(rail);
+  }
+  const topRung = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.038, 0.09), ladderTopMat);
+  topRung.position.set(0, 0.30, -0.19);
+  topRung.castShadow = true;
+  grp.add(topRung);
+
+  let hatchUpLight = null;
+  if (withUpLight) {
+    hatchUpLight = new THREE.PointLight(0xffcb80, upLightIntensity, 6.8, 1.35);
+    hatchUpLight.position.set(upLightPos[0], upLightPos[1], upLightPos[2]);
+    grp.add(hatchUpLight);
+  }
+
+  let hatchShaft = null;
+  if (withShaft) {
+    hatchShaft = buildWindowLightShaft(1.45, 3.2, '#ffd696', 0.22);
+    hatchShaft.position.set(0, 1.54, 0);
+    hatchShaft.rotation.x = 0.14;
+    hatchShaft.rotation.y = 0.18;
+    grp.add(hatchShaft);
+  }
+
+  grp.userData = {
+    openLid,
+    hatchGlowPool,
+    hatchUpLight,
+    hatchShaft,
+    update: (t) => {
+      if (hatchShaft) hatchShaft.rotation.z = Math.sin(t * 0.65) * 0.02;
+    },
+  };
+  return grp;
+}
+
+/**
+ * Reusable Exposed Pitched Timber Roof Trusses & Collar Beams (Engine v5 — promoted from EP03!).
+ * Gives attics, barns, bahay-kubo lofts, and abandoned warehouses architectural silhouette depth.
+ */
+export function buildPitchedAtticTrusses({
+  zPositions = [-3.6, -2.0, -0.4, 1.2],
+  spanWidth = 9.2,
+  tieY = 3.65,
+  rafterHeight = 4.3,
+  rafterOffsetX = 2.55,
+  rafterSlopeRad = 0.44,
+  woodHex = 0x3b291c,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'pitched_attic_trusses_25d';
+  const beamMat = makeWoodMat(woodHex, 2, 2);
+  for (const bz of zPositions) {
+    const tie = new THREE.Mesh(new THREE.BoxGeometry(spanWidth, 0.20, 0.20), beamMat);
+    tie.position.set(0, tieY, bz);
+    tie.castShadow = true;
+    tie.receiveShadow = true;
+    grp.add(tie);
+    for (const sx of [-1, 1]) {
+      const raf = new THREE.Mesh(new THREE.BoxGeometry(0.20, rafterHeight, 0.18), beamMat);
+      raf.position.set(sx * rafterOffsetX, rafterHeight * 0.5, bz);
+      raf.rotation.z = sx * rafterSlopeRad;
+      raf.castShadow = true;
+      raf.receiveShadow = true;
+      grp.add(raf);
+    }
+  }
+  return grp;
+}
+
+/**
+ * Reusable Foreground Overhead Wooden Ceiling-Crack / Vent Slat Frame (Engine v5 — promoted from EP03!).
+ * Frames steep ~70 deg top-down surveillance/voyeur POV cameras without obstructing center subjects.
+ */
+export function buildCeilingCrackPovFrame({
+  woodHex = 0x1a120d,
+  slats = null,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'ceiling_crack_pov_frame_25d';
+  const crackTimber = makeWoodMat(woodHex, 2, 2);
+  const spec = slats || [
+    [-0.96, 3.05, -0.78, 0.34, 2.15, 0.95, 0.06],
+    [0.96, 3.05, -0.78, 0.34, 2.15, 0.95, -0.06],
+    [0.0, 3.44, -1.18, 2.35, 0.32, 0.95, 0.02],
+    [0.0, 2.54, -0.32, 2.35, 0.34, 0.95, -0.025],
+  ];
+  for (const [cx, cy, cz, cw, ch, rx, rz] of spec) {
+    const slat = new THREE.Mesh(new THREE.BoxGeometry(cw, ch, 0.12), crackTimber);
+    slat.position.set(cx, cy, cz);
+    slat.rotation.set(rx, 0, rz);
+    slat.castShadow = false;
+    grp.add(slat);
+  }
   return grp;
 }

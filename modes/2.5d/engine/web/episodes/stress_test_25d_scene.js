@@ -411,7 +411,7 @@ window.setFrame = (t, skipRender = false) => {
   if (sSub.userData.carryBox) {
     sSub.userData.carryBox.visible = (sh.set === 'theme_suburban_porch' && actors.tatay?.visible);
     if (sSub.userData.carryBox.visible) {
-      spatialGuard.attachToActorHand(actors.tatay, 'right', sSub.userData.carryBox, [-0.14, 0.08, 0.18]);
+      spatialGuard.attachToActorTwoHands(actors.tatay, sSub.userData.carryBox, [0, 0.02, 0.14]);
     }
   }
   if (sBarrio.userData.rain) {

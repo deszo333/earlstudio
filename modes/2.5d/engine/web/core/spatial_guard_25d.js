@@ -857,23 +857,49 @@ export function createSpatialGuard25D() {
   }
 
   /**
-   * Engine v5 Hard Check (D07): Detects held props floating detached from an actor's hand socket
-   * or carried while the actor is in a hanging-arms `idle` pose.
+   * Engine v5 Hard Check (D07 — Tightened): Detects held props floating detached from an actor's hand socket
+   * via BOTH strict center-offset cap (<= 0.14m) AND live palm-to-prop Box3 XY surface proximity (<= 0.09m),
+   * or props carried while the actor is in a hanging-arms `idle` pose.
    */
   function checkHeldPropSockets(activeSetGroup) {
     const violations = [];
     if (!activeSetGroup) return violations;
+    const _palmW = new THREE.Vector3();
+    const _propBox = new THREE.Box3();
     activeSetGroup.traverse((o) => {
       if (!o.userData?.attachedToHand || !o.userData?._handAttachment || !isObjectVisibleInTree(o)) return;
       const att = o.userData._handAttachment;
       const actor = att.actor;
       if (!actor || !isObjectVisibleInTree(actor)) return;
-      if ((att.offsetDistM ?? 0) > 0.24) {
+      if ((att.offsetDistM ?? 0) > 0.14) {
         violations.push({
           propName: o.name || 'held_prop',
           offsetDistM: att.offsetDistM,
-          reason: 'offset_exceeds_hand_socket_24cm',
+          reason: 'offset_exceeds_hand_socket_14cm',
         });
+      }
+      // Live world-space palm-to-prop Box3 XY surface proximity check (catches floating props even with small offsets!)
+      o.updateMatrixWorld(true);
+      actor.updateMatrixWorld(true);
+      _propBox.setFromObject(o);
+      if (Number.isFinite(_propBox.min.x)) {
+        const hasPalm = att.twoHands && typeof actor.userData?.getCarryCenterWorldPos === 'function'
+          ? Boolean(actor.userData.getCarryCenterWorldPos(_palmW))
+          : (typeof actor.userData?.getHandWorldPos === 'function'
+            ? Boolean(actor.userData.getHandWorldPos(att.handSide || 'right', _palmW))
+            : false);
+        if (hasPalm) {
+          const dxGap = Math.max(0, _propBox.min.x - _palmW.x, _palmW.x - _propBox.max.x);
+          const dyGap = Math.max(0, _propBox.min.y - _palmW.y, _palmW.y - _propBox.max.y);
+          const xyGapM = Math.hypot(dxGap, dyGap);
+          if (xyGapM > 0.09) {
+            violations.push({
+              propName: o.name || 'held_prop',
+              offsetDistM: Number(xyGapM.toFixed(3)),
+              reason: 'palm_to_prop_air_gap_exceeds_9cm',
+            });
+          }
+        }
       }
       if (actor.userData?.lastPose === 'idle') {
         violations.push({

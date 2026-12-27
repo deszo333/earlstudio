@@ -4,20 +4,20 @@
 > **Context-Window Safe Tiered Index:** Scan this compact map first, then open only the `USAGE.md` you need — or query via `python engine/query_catalog.py --kind <prop|theme|character|recipe|pose|audio> --search <term>`.
 > **Style Locks:** People `H1_p1p4_bold` × Environment `E3_cinematic_mood_25d` × Subtitles `earl_bold_gold_pop`.
 
-**Inventory:** `2` Themes · `31` Cross-Theme Props · `14` Character Presets · `12` Hairstyles · `13` Outfits · `37` Poses · `7` Hand Shapes · `5` Lighting Presets · `6` Staging Recipes · `17/17/66` CC0 Music/Amb/SFX.
+**Inventory:** `2` Themes · `34` Cross-Theme Props · `14` Character Presets · `12` Hairstyles · `13` Outfits · `37` Poses · `7` Hand Shapes · `6` Lighting Presets · `6` Staging Recipes · `17/17/66` CC0 Music/Amb/SFX.
 
 ## 1. Reusable Theme Packs (`modes/2.5d/themes/`)
 Load via `import { loadThemePack } from '../../../themes/_schema/theme_loader.js';` | Scaffold new: `python engine/scaffold_asset.py theme --id <id> --label "<Label>"`
 
 | Theme ID | Label | Default Lighting | Architecture & Props Exports | Usage Guide |
 | :--- | :--- | :--- | :--- | :--- |
-| `ph_barrio_dusk` | PH Rural Barrio / Province Dusk | `dusk_amber_indigo` | `buildBambooFence, buildBarrioGround, buildBarrioHouse, buildBarrioLampPost, buildClayBangaPot, buildWoodenBangko` | [`USAGE.md`](./themes/ph_barrio_dusk/USAGE.md) |
-| `ph_suburban_home` | PH Suburban Concrete Subdivision Home | `dusk_amber_indigo` | `buildSuburbanFence, buildSuburbanHouse, buildSuburbanYard, buildMailbox, buildMovingBox, buildPottedPlant` | [`USAGE.md`](./themes/ph_suburban_home/USAGE.md) |
+| `ph_barrio_dusk` | PH Rural Barrio / Province Dusk | `dusk_amber_indigo` | `buildBambooFence, buildBarrioGround, buildBarrioHouse, buildBarrioInterior, buildBarrioLampPost, buildClayBangaPot, buildWoodenBangko` | [`USAGE.md`](./themes/ph_barrio_dusk/USAGE.md) |
+| `ph_suburban_home` | PH Suburban Concrete Subdivision Home | `dusk_amber_indigo` | `buildSuburbanFence, buildSuburbanHouse, buildSuburbanInterior, buildSuburbanYard, buildMailbox, buildMovingBox, buildPottedPlant` | [`USAGE.md`](./themes/ph_suburban_home/USAGE.md) |
 
 ## 2. Cross-Theme Props Kit (`modes/2.5d/engine/web/core/props_25d_kit.js`)
 Full parameters & copy-paste snippets: [`PROPS_USAGE.md`](./engine/web/core/PROPS_USAGE.md)
 
-`buildBed`, `buildCeilingHatch`, `buildCeilingWithPortal`, `buildChair`, `buildDetailedWindow`, `buildEmptyWallNailMark`, `buildFence`, `buildFlashlight`, `buildForSaleSign`, `buildFramedPortrait`, `buildGiftBag`, `buildHousePlaque`, `buildJalousieWindow`, `buildMailbox`, `buildMissingCurtainWindow`, `buildMovingBox`, `buildPaperStack`, `buildReadableProp`, `buildShrub`, `buildSketchSheet`, `buildStairs`, `buildStairwellModule`, `buildSteamingMug`, `buildStepLadder`, `buildSwingDoor`, `buildTable`, `buildWateringCan`, `buildWindowActorFrame`, `buildWrappedGift`, `buildWroughtIronGate`, `makeYardPhotoBackdrop`
+`buildBed`, `buildCeilingCrackPovFrame`, `buildCeilingHatch`, `buildCeilingWithPortal`, `buildChair`, `buildDetailedWindow`, `buildEmptyWallNailMark`, `buildFence`, `buildFlashlight`, `buildFloorEntryHatch`, `buildForSaleSign`, `buildFramedPortrait`, `buildGiftBag`, `buildHousePlaque`, `buildJalousieWindow`, `buildMailbox`, `buildMissingCurtainWindow`, `buildMovingBox`, `buildPaperStack`, `buildPitchedAtticTrusses`, `buildReadableProp`, `buildShrub`, `buildSketchSheet`, `buildStairs`, `buildStairwellModule`, `buildSteamingMug`, `buildStepLadder`, `buildSwingDoor`, `buildTable`, `buildWateringCan`, `buildWindowActorFrame`, `buildWrappedGift`, `buildWroughtIronGate`, `makeYardPhotoBackdrop`
 
 ## 3. Character Presets & Cutout Rig (`modes/2.5d/assets/characters/`)
 Load via `buildCharacterPreset(id, overrides)` | Full table & copy-paste: [`characters/USAGE.md`](./assets/characters/USAGE.md) | Scaffold new: `python engine/scaffold_asset.py character ...`
@@ -57,7 +57,8 @@ Full camera coords & actor lanes: [`library/USAGE.md`](./library/USAGE.md)
 | `window_reveal_impact_punch` | `ph_suburban_home` / `moonlit_night` | `ep02-mang-brian/pt2 S18 (v3)` | Moonlit Missing-Curtain Window Discovery Push-In (Impact Punch <= 0.35s) |
 
 ## 5. Core Engine APIs & Lighting (`modes/2.5d/engine/web/core/`)
-- **Lighting Presets (`SKY_PRESETS`):** `dusk_amber_indigo`, `golden_afternoon`, `moonlit_night`, `sunny_morning`, `warm_interior`
+- **Shared Stage & Runtime (`stage_25d.html?scene=<mod>`):** `runtime_25d.js` → `createEpisodeRuntime25D`, `isVisibleInTree`
+- **Lighting Presets (`SKY_PRESETS`):** `dark_attic`, `dusk_amber_indigo`, `golden_afternoon`, `moonlit_night`, `sunny_morning`, `warm_interior`
 - **`env_25d_helpers.js`:** `SKY_PRESETS`, `applyE3LightingPreset`, `applyEndCardScrim`, `buildDriftingClouds`, `buildLightPoolDecal`, `buildPracticalBulb`, `buildRainStreaks`, `buildSkyBackdrop`, `buildWindowLightShaft`, `computeCanvasLuminanceStats`, `makeCanvasPBR`, `makeConcreteMat`, `makeCurtainMat`, `makeGrassMat`, `makeRoofTileMat`, `makeSubtleAsphaltMat`, `setup25DSet`
 - **`lighting_engine_25d.js` (v5):** `applyMotivatedDarkRoomLighting`, `makeContactAOShadow`, `makePlywoodListonCeilingMat`, `makeSmoothMattePlasterMat`, `sampleActorHeadRimContrast`, `updateActorMotivatedShading`
 - **`illustration_renderer_25d.js` (v5):** `buildOverheadSketchSheet`, `buildTopDownSleepingBedOverlay`

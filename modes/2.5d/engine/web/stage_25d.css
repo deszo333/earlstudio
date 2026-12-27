@@ -1,0 +1,96 @@
+/* Earl Studio (2.5D Mode) — Canonical Shared Stage Stylesheet (Engine v5)
+ * Single source of truth for 1080x1920 9:16 framing, 14.7% top safe-zone badge (D01),
+ * locked earl_bold_gold_pop subtitle typography, clean theatrical end card (D28),
+ * and E3 post-FX overlays (halation, grade, vignette, film grain).
+ */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body {
+  width: 1080px;
+  height: 1920px;
+  overflow: hidden;
+  background: #090c14;
+  font-family: "DejaVu Sans", "Arial Black", system-ui, sans-serif;
+}
+#stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+canvas#gl { position: absolute; inset: 0; width: 1080px; height: 1920px; display: block; }
+#halation {
+  position: absolute; inset: 0; pointer-events: none;
+  mix-blend-mode: screen;
+  opacity: 0.16;
+  background: radial-gradient(circle at 50% 30%, rgba(255,212,140,0.34) 0%, rgba(255,180,98,0.08) 36%, rgba(0,0,0,0) 68%);
+}
+#grade {
+  position: absolute; inset: 0; pointer-events: none;
+  mix-blend-mode: soft-light;
+  opacity: 0.24;
+  background: transparent;
+}
+#vignette {
+  position: absolute; inset: 0; pointer-events: none;
+  background: radial-gradient(circle at 50% 46%, rgba(0,0,0,0) 48%, rgba(5,7,14,0.62) 100%);
+}
+canvas#film-grain {
+  position: absolute; inset: 0; width: 1080px; height: 1920px;
+  pointer-events: none;
+  opacity: 0.032;
+  mix-blend-mode: overlay;
+}
+/* Safe-Zone Clamped Top Badge (top >= 14.7% of 1920px = 282px, clears TikTok/Reels/Shorts top UI — D01!) */
+#part-pill {
+  position: absolute;
+  top: 282px; left: 50%; transform: translateX(-50%);
+  padding: 13px 32px; border-radius: 999px;
+  background: rgba(12, 16, 26, 0.88);
+  border: 2.5px solid rgba(255, 216, 61, 0.86);
+  color: #f8fafc; font-size: 26px; font-weight: 700;
+  letter-spacing: 0.9px;
+  pointer-events: none; white-space: nowrap; opacity: 0;
+  text-transform: uppercase;
+}
+#part-pill span { color: #ffd83d; font-weight: 900; }
+/* Locked earl_bold_gold_pop subtitle style (assets/subtitles/styles.json) */
+#caption-wrap {
+  position: absolute;
+  left: 48px; right: 48px;
+  top: 73%;
+  transform: translateY(-50%);
+  transform-origin: center center;
+  display: flex;
+  flex-wrap: nowrap;
+  justify-content: center;
+  align-items: center;
+  gap: 28px;
+  pointer-events: none;
+  text-align: center;
+  white-space: nowrap;
+}
+.cap-word {
+  display: inline-block;
+  font-family: "Montserrat Black", "Arial Black", "DejaVu Sans", sans-serif;
+  font-size: 78px;
+  font-weight: 900;
+  letter-spacing: 0px;
+  line-height: 1.05;
+  color: #ffffff;
+  text-transform: uppercase;
+  -webkit-text-stroke: 14px #0b0b0f;
+  paint-order: stroke fill;
+  filter: drop-shadow(0 8px 0 rgba(0, 0, 0, 0.55));
+  transform-origin: center center;
+}
+.cap-word.active { color: #ffd83d; transform: scale(1.06); }
+.cap-word.danger.active { color: #ff4d3d; }
+/* Clean Theatrical End Card Container (readable >= 30px, sanitized via applyCleanEndCard — D28!) */
+#final-card {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  padding: 96px 84px;
+  text-align: center;
+  background: radial-gradient(circle at 50% 42%, rgba(14, 16, 24, 0.90) 0%, rgba(4, 6, 10, 0.98) 78%);
+  pointer-events: none;
+  opacity: 0;
+}

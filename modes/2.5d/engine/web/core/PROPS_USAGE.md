@@ -66,6 +66,9 @@ import {
 | `buildCeilingWithPortal(opts)` | `interior`, `architecture`, `horror` | `{ roomW=10, roomD=12, centerZ=0.5, ceilingY=3.45, portalX=0, portalZ=-1.65, portalW=1.28, portalD=1.24, ceilingMat }` | 4-panel punched-through ceiling cutout eliminating unbroken ceiling tiles over open ceiling hatches (`F-014`) |
 | `buildForSaleSign(opts)` | `interior`, `exterior`, `sign`, `hero` | `{ w=0.72, h=0.52, title='FOR SALE', sub='IBINEBENTA ANG BAHAY' }` | Weathered Filipino house-sale placard communicating selling intent visually even with captions OFF |
 | `buildEmptyWallNailMark(opts)` | `interior`, `continuity`, `prop` | `{ w=0.78, h=0.58 }` | Faded rectangular wall dust outline + bare nail proving removed wall-portrait continuity across cuts (`F-018`) |
+| `buildFloorEntryHatch(opts)` | `interior`, `architecture`, `horror` | `{ w=1.24, d=1.12, lidSide='left', withUpLight=true, withShaft=true }` | Reciprocal open attic floor hatch w/ hinged lid, peeking ladder rails, warm spill decal & motivated up-light (`F-014`) |
+| `buildPitchedAtticTrusses(opts)` | `interior`, `architecture`, `horror` | `{ zPositions=[-3.6,-2,-0.4,1.2], spanWidth=9.2, tieY=3.65 }` | Exposed dark timber collar beams & pitched roof rafters for attics, lofts & barns |
+| `buildCeilingCrackPovFrame(opts)` | `interior`, `architecture`, `horror` | `{ woodHex=0x1a120d, slats=null }` | Foreground overhead dark wooden ceiling-crack/vent slats framing steep ~70deg top-down POV cameras |
 
 ## Copy-Paste Example
 ```js

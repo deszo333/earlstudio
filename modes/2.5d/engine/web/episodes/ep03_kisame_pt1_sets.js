@@ -1,17 +1,16 @@
 /**
  * Earl Studio (2.5D Mode) — EP03 Part 1: "Ang Mantsa sa Kisame" Enclosed E3 Sets (Engine v5)
  *
- * 100% built from promoted studio modules (`props_25d_kit.js`, `lighting_engine_25d.js`,
- * `illustration_renderer_25d.js`, `env_25d_helpers.js`, `pbr_textures.js`, `story_fx.js`).
- * ZERO trapped local prop builders! ZERO commercial office drop-ceilings! ZERO caustic noise!
+ * 100% composed from promoted studio Theme Pack & Kit builders:
+ *   - `themes/ph_suburban_home/architecture.js` (`buildSuburbanInterior` -> `theme_engine.js:buildInteriorRoomShell`)
+ *   - `core/props_25d_kit.js` (`buildFloorEntryHatch`, `buildPitchedAtticTrusses`, `buildCeilingCrackPovFrame`, etc.)
+ *   - `core/lighting_engine_25d.js`, `core/illustration_renderer_25d.js`, `core/env_25d_helpers.js`
+ * ZERO duplicated raw room shells! ZERO trapped prop builders! ZERO caustic noise!
  */
 import * as THREE from '../../../../../engine/web/vendor/three.module.js';
-import {
-  makeTileFloorMat,
-  makeWainscotMat,
-  makeWoodMat,
-} from '../../../../../engine/web/core/pbr_textures.js';
+import { makeWoodMat } from '../../../../../engine/web/core/pbr_textures.js';
 import { buildAmbientMotes } from '../../../../../engine/web/core/story_fx.js';
+import { buildSuburbanInterior } from '../../../themes/ph_suburban_home/architecture.js';
 import {
   buildPracticalBulb,
   buildWindowLightShaft,
@@ -29,16 +28,18 @@ import {
 } from '../core/illustration_renderer_25d.js';
 import {
   buildBed,
+  buildCeilingCrackPovFrame,
   buildCeilingHatch,
-  buildCeilingWithPortal,
   buildChair,
   buildEmptyWallNailMark,
   buildFlashlight,
+  buildFloorEntryHatch,
   buildForSaleSign,
   buildFramedPortrait,
   buildJalousieWindow,
   buildMovingBox,
   buildPaperStack,
+  buildPitchedAtticTrusses,
   buildStairwellModule,
   buildStepLadder,
   buildSwingDoor,
@@ -49,50 +50,22 @@ import { KISAME_CAST } from './ep03_kisame_cast.js';
 
 // ============================================================================
 // SET 1: ancestral_living_room (S01, S02, S03)
-// Downstairs PH sala: Machuca tile floor, warm matte plaster + narra wainscot,
-// authentic plywood + liston ceiling (y=3.85), black mourning ribbon on Tatay's
-// portrait, "FOR SALE" placard, stacked boxes strictly grounded via placeOnTop().
 // ============================================================================
 export function buildAncestralLivingRoomSet(guard) {
   const g = new THREE.Group();
   g.name = 'ancestral_living_room';
 
-  const ceilMat = makePlywoodListonCeilingMat({ panelHex: '#b8a586', battenHex: '#3c2617', rx: 3, ry: 3 });
-  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(11, 13), ceilMat);
-  ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 3.85, 0.5);
-  ceil.userData.isCeiling = true; ceil.name = 'living_plywood_liston_ceiling';
-  g.add(ceil);
+  g.add(buildSuburbanInterior(guard, {
+    set: 'ancestral_living_room',
+    width: 11, depth: 13, height: 3.85, centerZ: 0.5,
+    backWallZ: -3.7, sideWallX: 4.6, plusZWallZ: 6.4,
+    wallHex: 0x8c7b65, wallEmissiveLift: 0.10,
+    ceilingPanelHex: '#b8a586', ceilingBattenHex: '#3c2617',
+    floorType: 'tile', floorHex: 0xc0b098, floorGroutHex: 0x766756, floorRepeat: [6, 6],
+    withWainscot: true, withSideWainscot: true, wainscotH: 1.08, wainscotHex: 0x4b3322,
+    withChairRail: true, withCrown: true, trimHex: 0x3a2415,
+  }));
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(11, 13), makeTileFloorMat(0xc0b098, 0x766756, 6, 6));
-  floor.rotation.x = -Math.PI / 2; floor.position.z = 0.5; floor.receiveShadow = true;
-  g.add(floor);
-
-  // Calibrated warm matte plaster (RGB floor >= 40 so dark hair ALWAYS separates from walls — fixes D02!)
-  const wallMat = makeSmoothMattePlasterMat(0x8c7b65, 2, 2, { emissiveLift: 0.10 });
-  const wainMat = makeWainscotMat(0x4b3322, 4, 1);
-  const trimWood = makeWoodMat(0x3a2415, 3, 1);
-
-  const backW = new THREE.Mesh(new THREE.BoxGeometry(11, 3.85, 0.24), wallMat);
-  backW.position.set(0, 1.925, -3.7); backW.receiveShadow = true; g.add(backW);
-  const backWain = new THREE.Mesh(new THREE.BoxGeometry(11, 1.08, 0.28), wainMat);
-  backWain.position.set(0, 0.54, -3.64); g.add(backWain);
-  const chairRail = new THREE.Mesh(new THREE.BoxGeometry(11, 0.08, 0.32), trimWood);
-  chairRail.position.set(0, 1.10, -3.62); g.add(chairRail);
-  const crown = new THREE.Mesh(new THREE.BoxGeometry(11, 0.14, 0.32), trimWood);
-  crown.position.set(0, 3.78, -3.62); g.add(crown);
-  guard.registerSolid(backW, 'living_back_wall', { set: 'ancestral_living_room', margin: 0.05 });
-
-  for (const sx of [-4.6, 4.6]) {
-    const sw = new THREE.Mesh(new THREE.BoxGeometry(0.24, 3.85, 13), wallMat);
-    sw.position.set(sx, 1.925, 0.5); sw.receiveShadow = true; g.add(sw);
-    const swWain = new THREE.Mesh(new THREE.BoxGeometry(0.28, 1.08, 13), wainMat);
-    swWain.position.set(sx - Math.sign(sx) * 0.04, 0.54, 0.5); g.add(swWain);
-    guard.registerSolid(sw, `living_side_${sx > 0 ? 'R' : 'L'}`, { set: 'ancestral_living_room', margin: 0.05 });
-  }
-  const revW = new THREE.Mesh(new THREE.BoxGeometry(11, 3.85, 0.24), wallMat);
-  revW.position.set(0, 1.925, 6.4); revW.name = 'living_plus_z_wall'; g.add(revW);
-
-  // Left overcast PH Jalousie window (downstairs ONLY — upstairs uses completely distinct right window!)
   const jalWin = buildJalousieWindow({ w: 1.56, h: 1.50, slats: 10, nightMode: false });
   jalWin.position.set(-2.25, 2.24, -3.52);
   g.add(jalWin);
@@ -101,12 +74,10 @@ export function buildAncestralLivingRoomSet(guard) {
   winShaft.rotation.y = 0.28;
   g.add(winShaft);
 
-  // Empty faded wall dust outline + bare nail (permanently behind the wall portrait; revealed once removed in S03!)
   const wallNailMark = buildEmptyWallNailMark({ w: 0.84, h: 0.64 });
   wallNailMark.position.set(0.32, 2.48, -3.55);
   g.add(wallNailMark);
 
-  // HERO Wall Portrait of Tatay & kids with authentic Filipino black mourning ribbon (removed at S03!)
   const familyWallPortrait = buildFramedPortrait({
     w: 0.80, h: 0.60, titleText: 'TATAY · 1998',
     mourningRibbon: true,
@@ -121,7 +92,6 @@ export function buildAncestralLivingRoomSet(guard) {
   familyWallPortrait.name = 'living_tatay_wall_portrait';
   g.add(familyWallPortrait);
 
-  // Handheld version of the SAME mourning-ribbon Tatay portrait (gripped two-handed in S03!)
   const heldPortrait = buildFramedPortrait({
     w: 0.66, h: 0.50, titleText: 'TATAY · 1998',
     mourningRibbon: true,
@@ -136,19 +106,16 @@ export function buildAncestralLivingRoomSet(guard) {
   heldPortrait.name = 'held_tatay_portrait';
   g.add(heldPortrait);
 
-  // Side console table + wooden dining chair on right
   const sideTbl = buildTable({ w: 1.55, h: 0.78, d: 0.62, woodHex: 0x523420, runner: true, apron: true });
   sideTbl.position.set(1.85, 0, -2.85);
   g.add(sideTbl);
   guard.registerSolid(sideTbl, 'living_console_table', { set: 'ancestral_living_room', margin: 0.04 });
 
-  // HERO "FOR SALE" Filipino house placard propped visibly on console table (reads visually with captions OFF!)
   const forSaleSign = buildForSaleSign({ w: 0.76, h: 0.54, title: 'FOR SALE', sub: 'IBINEBENTA ANG BAHAY' });
   guard.placeOnTop(forSaleSign, sideTbl, { x: 1.72, z: -2.82, set: 'ancestral_living_room', name: 'living_for_sale_sign' });
   forSaleSign.rotation.y = -0.24;
   g.add(forSaleSign);
 
-  // Stacked cardboard moving boxes — ALL stacked boxes strictly locked via guard.placeOnTop(..., { alignZ: true })!
   const boxL1 = buildMovingBox({ w: 0.66, h: 0.52, d: 0.56, label: 'TATAY' });
   boxL1.position.set(-1.95, 0, -2.55); boxL1.rotation.y = 0.18;
   boxL1.add(makeContactAOShadow(0.42, 0.36, 0.68));
@@ -167,13 +134,11 @@ export function buildAncestralLivingRoomSet(guard) {
   g.add(boxOpen);
   guard.registerSolid(boxOpen, 'living_box_open', { set: 'ancestral_living_room', margin: 0.03 });
 
-  // Handheld moving box gripped two-handed during S02 walk_carry
   const carryBox = buildMovingBox({ w: 0.54, h: 0.42, d: 0.42, label: 'KAHON' });
   carryBox.visible = false;
   carryBox.name = 'narrator_carry_box';
   g.add(carryBox);
 
-  // Warm tungsten pendant + back wall fill sconce so walls & actors have rich warm separation!
   const bulb = buildPracticalBulb([0.15, 3.22, -1.65], { radius: 0.11, color: 0xffd08c, intensity: 4.8, distance: 12.5, cordHeight: 0.65 });
   g.add(bulb);
   const wallSconce = buildPracticalBulb([2.25, 2.55, -3.42], { radius: 0.085, color: 0xffcf88, intensity: 4.2, distance: 11.0, cordHeight: 0 });
@@ -201,12 +166,6 @@ export function buildAncestralLivingRoomSet(guard) {
 
 // ============================================================================
 // SET 2: upstairs_hallway (S04, S05, S06, S07)
-// Completely distinct upstairs PH corridor: dark narra plank wood floor,
-// RIGHT-side overcast jalousie window + LEFT closed bedroom door, authentic
-// plywood + liston ceiling at realistic 3.38m height with REAL PUNCHED-THROUGH
-// portal cutout (`buildCeilingWithPortal`) + organic water-seepage ceiling hatch
-// + 3/4-angled A-frame wooden stepladder tall enough for Narrator to physically
-// reach and push open the lid!
 // ============================================================================
 export function buildUpstairsHallwaySet(guard) {
   const g = new THREE.Group();
@@ -216,49 +175,18 @@ export function buildUpstairsHallwaySet(guard) {
   const HATCH_X = 0.12;
   const HATCH_Z = -1.65;
 
-  // 1. REAL Punched-Through 4-Panel Plywood + Liston Ceiling (ZERO unbroken ceiling tiles in open hatch — fixes D14!)
-  const ceilMat = makePlywoodListonCeilingMat({ panelHex: '#bca98c', battenHex: '#3c2617', rx: 3, ry: 3 });
-  const ceilPortal = buildCeilingWithPortal({
-    roomW: 10,
-    roomD: 12,
-    centerZ: 0.5,
-    ceilingY: CEIL_Y,
-    portalX: HATCH_X,
-    portalZ: HATCH_Z,
-    portalW: 1.24,
-    portalD: 1.18,
-    ceilingMat: ceilMat,
-  });
-  g.add(ceilPortal);
+  g.add(buildSuburbanInterior(guard, {
+    set: 'upstairs_hallway',
+    width: 10, depth: 12, height: CEIL_Y, centerZ: 0.5,
+    backWallZ: -3.8, sideWallX: 4.2, plusZWallZ: 6.2,
+    wallHex: 0x7c806d, wallEmissiveLift: 0.11,
+    ceilingPanelHex: '#bca98c', ceilingBattenHex: '#3c2617',
+    portalCutout: { x: HATCH_X, z: HATCH_Z, w: 1.24, d: 1.18 },
+    floorType: 'wood', floorHex: 0x5b3d28, floorRepeat: [5, 6],
+    withWainscot: true, withSideWainscot: false, wainscotH: 1.02, wainscotHex: 0x452f20,
+    withChairRail: true, withCrown: false, trimHex: 0x3a2415,
+  }));
 
-  // Dark narra wood plank floor (distinct from downstairs Machuca tile!)
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 12), makeWoodMat(0x5b3d28, 5, 6));
-  floor.rotation.x = -Math.PI / 2; floor.position.z = 0.5; floor.receiveShadow = true;
-  g.add(floor);
-
-  // Sage-ochre aged ancestral hallway plaster (distinct tone from downstairs sala + >= RGB 40 shadow floor!)
-  const wallMat = makeSmoothMattePlasterMat(0x7c806d, 2, 2, { emissiveLift: 0.11 });
-  const wainMat = makeWainscotMat(0x452f20, 4, 1);
-  const trimWood = makeWoodMat(0x3a2415, 3, 1);
-
-  const backW = new THREE.Mesh(new THREE.BoxGeometry(10, CEIL_Y, 0.24), wallMat);
-  backW.position.set(0, CEIL_Y * 0.5, -3.8); backW.receiveShadow = true; g.add(backW);
-  const backWain = new THREE.Mesh(new THREE.BoxGeometry(10, 1.02, 0.28), wainMat);
-  backWain.position.set(0, 0.51, -3.74); g.add(backWain);
-  const chairRail = new THREE.Mesh(new THREE.BoxGeometry(10, 0.075, 0.32), trimWood);
-  chairRail.position.set(0, 1.04, -3.72); g.add(chairRail);
-  guard.registerSolid(backW, 'upstairs_back_wall', { set: 'upstairs_hallway', margin: 0.05 });
-
-  for (const sx of [-4.2, 4.2]) {
-    const sw = new THREE.Mesh(new THREE.BoxGeometry(0.24, CEIL_Y, 12), wallMat);
-    sw.position.set(sx, CEIL_Y * 0.5, 0.5); sw.receiveShadow = true; g.add(sw);
-    guard.registerSolid(sw, `upstairs_side_${sx > 0 ? 'R' : 'L'}`, { set: 'upstairs_hallway', margin: 0.05 });
-  }
-  const revW = new THREE.Mesh(new THREE.BoxGeometry(10, CEIL_Y, 0.24), wallMat);
-  revW.position.set(0, CEIL_Y * 0.5, 6.2); revW.name = 'upstairs_plus_z_wall'; g.add(revW);
-
-  // Distinct Upstairs Architecture (fixes D08 cloned room!):
-  // LEFT closed wooden ancestral bedroom door + RIGHT overcast jalousie window!
   const leftRoomDoor = buildSwingDoor({ w: 1.24, h: 2.38, woodHex: 0x5c3a24, withRecess: true, swingOut: false });
   leftRoomDoor.position.set(-1.95, 0, -3.65);
   leftRoomDoor.userData.setOpenAngle(0);
@@ -274,20 +202,17 @@ export function buildUpstairsHallwaySet(guard) {
   rightShaft.rotation.y = -0.26;
   g.add(rightShaft);
 
-  // 2. HERO Recessed Ceiling Hatch with Organic Perlin Water Seepage Stain & Pitch-Black Attic Cavity!
   const hatch = buildCeilingHatch({ w: 1.24, d: 1.18, stainIntensity: 0.96, openAngle: 0, cavityDepth: 1.55 });
   hatch.position.set(HATCH_X, CEIL_Y, HATCH_Z);
   g.add(hatch);
 
-  // 3. HERO 3/4-Angled Wooden A-Frame Step Ladder (tall enough to physically reach hatchY=3.38m! Fixes D13!)
   const ladder = buildStepLadder({ height: 1.66, width: 0.68, rungs: 5, woodHex: 0x7c5332 });
   ladder.position.set(HATCH_X, 0, HATCH_Z + 0.16);
-  ladder.rotation.y = 0.44; // Clear 3/4 A-frame leg splay + steel spreaders visible!
+  ladder.rotation.y = 0.44;
   ladder.visible = false;
   g.add(ladder);
   guard.registerSolid(ladder, 'upstairs_step_ladder', { set: 'upstairs_hallway', margin: 0.04, ignoreActors: ['narrator'] });
 
-  // Stacked moving boxes — strictly locked on identical Z via guard.placeOnTop() (ZERO floating box air gap — fixes D10!)
   const boxR1 = buildMovingBox({ w: 0.62, h: 0.48, d: 0.52, label: 'ITAAS' });
   boxR1.position.set(1.52, 0, -2.52); boxR1.rotation.y = -0.14;
   boxR1.add(makeContactAOShadow(0.38, 0.34, 0.68));
@@ -328,95 +253,36 @@ export function buildUpstairsHallwaySet(guard) {
 
 // ============================================================================
 // SET 3: hidden_attic_room (S08, S09, S10, S11, S12, S13)
-// Motivated pitch-dark attic: real open wooden FLOOR HATCH with warm hallway
-// spill behind narrator (hatch-entry transition bridge!), exposed dark timber
-// roof rafters, unified forward-axis flashlight (gripSocket -> emitterSocket),
-// and aged yellowed curled paper stack grounded with Contact-AO (ZERO unmotivated
-// spotlight before flashlight ON, ZERO glowing white stack!).
 // ============================================================================
 export function buildHiddenAtticRoomSet(guard) {
   const g = new THREE.Group();
   g.name = 'hidden_attic_room';
 
-  const ceilMat = makeWoodMat(0x281e17, 4, 4);
-  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(11, 13), ceilMat);
-  ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 4.4, 0.5);
-  ceil.userData.isCeiling = true; ceil.name = 'attic_roof_sheathing';
-  g.add(ceil);
+  g.add(buildSuburbanInterior(guard, {
+    set: 'hidden_attic_room',
+    width: 11, depth: 13, height: 4.4, centerZ: 0.5,
+    backWallZ: -4.6, sideWallX: 4.6, plusZWallZ: 6.4,
+    wallMat: makeWoodMat(0x463930, 4, 3),
+    ceilingMat: makeWoodMat(0x281e17, 4, 4),
+    floorType: 'wood', floorHex: 0x3a2b20, floorRepeat: [6, 7],
+    withWainscot: false, withChairRail: false, withCrown: false,
+  }));
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(11, 13), makeWoodMat(0x3a2b20, 6, 7));
-  floor.rotation.x = -Math.PI / 2; floor.position.z = 0.5; floor.receiveShadow = true;
-  g.add(floor);
+  g.add(buildPitchedAtticTrusses({
+    zPositions: [-3.6, -2.0, -0.4, 1.2],
+    spanWidth: 9.2, tieY: 3.65, rafterHeight: 4.3,
+    rafterOffsetX: 2.55, rafterSlopeRad: 0.44, woodHex: 0x3b291c,
+  }));
 
-  const wallMat = makeWoodMat(0x463930, 4, 3);
-  const backW = new THREE.Mesh(new THREE.BoxGeometry(11, 4.4, 0.24), wallMat);
-  backW.position.set(0, 2.2, -4.6); backW.receiveShadow = true; g.add(backW);
-  guard.registerSolid(backW, 'attic_back_wall', { set: 'hidden_attic_room', margin: 0.05 });
-
-  for (const sx of [-4.6, 4.6]) {
-    const sw = new THREE.Mesh(new THREE.BoxGeometry(0.24, 4.4, 13), wallMat);
-    sw.position.set(sx, 2.2, 0.5); sw.receiveShadow = true; g.add(sw);
-    guard.registerSolid(sw, `attic_side_${sx > 0 ? 'R' : 'L'}`, { set: 'hidden_attic_room', margin: 0.05 });
-  }
-  const revW = new THREE.Mesh(new THREE.BoxGeometry(11, 4.4, 0.24), wallMat);
-  revW.position.set(0, 2.2, 6.4); revW.name = 'attic_plus_z_wall'; g.add(revW);
-
-  // Exposed dark timber roof trusses & rafters
-  const beamMat = makeWoodMat(0x3b291c, 2, 2);
-  for (const bz of [-3.6, -2.0, -0.4, 1.2]) {
-    const tie = new THREE.Mesh(new THREE.BoxGeometry(9.2, 0.20, 0.20), beamMat);
-    tie.position.set(0, 3.65, bz); tie.castShadow = true; tie.receiveShadow = true; g.add(tie);
-    for (const sx of [-1, 1]) {
-      const raf = new THREE.Mesh(new THREE.BoxGeometry(0.20, 4.3, 0.18), beamMat);
-      raf.position.set(sx * 2.55, 2.15, bz);
-      raf.rotation.z = sx * 0.44;
-      raf.castShadow = true; raf.receiveShadow = true;
-      g.add(raf);
-    }
-  }
-
-  // HERO Reciprocal Open Floor Hatch + Top Ladder Rungs + Motivated Warm Hallway Up-Spill (fixes D15 & Story Sync S04!)
-  // Positioned cleanly on left-foreground with lid hinged open to the LEFT (-X) so Narrator's S11 walk path & legs stay 100% unobstructed!
-  const floorHatchGrp = new THREE.Group();
-  floorHatchGrp.name = 'attic_floor_entry_hatch';
+  const floorHatchGrp = buildFloorEntryHatch({
+    w: 1.24, d: 1.12, frameHex: 0x47301e, ladderHex: 0x7c5332,
+    lidSide: 'left', glowHex: '#ffd28a', glowOpacity: 0.72,
+    withUpLight: true, upLightIntensity: 5.4, upLightPos: [0.10, 1.04, 0.64],
+    withShaft: true,
+  });
   floorHatchGrp.position.set(-0.98, 0.01, -0.52);
-  const hatchRimMat = makeWoodMat(0x47301e, 2, 1);
-  for (const [rx, rz, rw, rd] of [
-    [0, -0.56, 1.24, 0.10], [0, 0.56, 1.24, 0.10],
-    [-0.57, 0, 0.10, 1.06], [0.57, 0, 0.10, 1.06],
-  ]) {
-    const rim = new THREE.Mesh(new THREE.BoxGeometry(rw, 0.08, rd), hatchRimMat);
-    rim.position.set(rx, 0.04, rz); rim.castShadow = true; floorHatchGrp.add(rim);
-  }
-  // Open hinged wooden hatch lid propped flat to the LEFT (-X) so it never blocks actors walking across mid-attic!
-  const openLid = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.055, 1.06), hatchRimMat);
-  openLid.position.set(-0.96, 0.14, 0);
-  openLid.rotation.z = 0.24;
-  floorHatchGrp.add(openLid);
-  // Warm glowing opening below (lit hallway seen down through the open floor hatch!)
-  const hatchGlowPool = buildLightPoolDecal([0, 0.015, 0], { radius: 0.72, colorHex: '#ffd28a', opacity: 0.72 });
-  floorHatchGrp.add(hatchGlowPool);
-  // Top side rails & rung of step ladder peeking up through the open floor hatch
-  const ladderTopMat = makeWoodMat(0x7c5332, 1, 1);
-  for (const sx of [-0.24, 0.24]) {
-    const rail = new THREE.Mesh(new THREE.BoxGeometry(0.052, 0.42, 0.052), ladderTopMat);
-    rail.position.set(sx, 0.19, -0.22); rail.rotation.x = 0.22; floorHatchGrp.add(rail);
-  }
-  const topRung = new THREE.Mesh(new THREE.BoxGeometry(0.50, 0.038, 0.09), ladderTopMat);
-  topRung.position.set(0, 0.30, -0.19); floorHatchGrp.add(topRung);
   g.add(floorHatchGrp);
 
-  // Motivated warm light spilling UP & slightly forward (+Z) from the open floor hatch so emerging Narrator's face reads clearly!
-  const hatchUpLight = new THREE.PointLight(0xffcb80, 5.4, 6.8, 1.35);
-  hatchUpLight.position.set(-0.88, 1.05, 0.12);
-  g.add(hatchUpLight);
-  const hatchShaft = buildWindowLightShaft(1.45, 3.2, '#ffd696', 0.22);
-  hatchShaft.position.set(-0.98, 1.55, -0.52);
-  hatchShaft.rotation.x = 0.14;
-  hatchShaft.rotation.y = 0.18;
-  g.add(hatchShaft);
-
-  // HERO Aged Yellowed Paper Stack on dusty floorboards (ZERO fake emissive glow + Contact-AO — fixes D18!)
   const paperStack = buildPaperStack({
     w: 0.56, d: 0.70, thickness: 0.24, sheets: 11,
     tintHex: '#d8c08a', weathered: true, withContactAO: true,
@@ -427,12 +293,10 @@ export function buildHiddenAtticRoomSet(guard) {
   g.add(paperStack);
   guard.registerSolid(paperStack, 'attic_paper_stack', { set: 'hidden_attic_room', margin: 0.02 });
 
-  // Dynamic flashlight floor spill decal (ONLY visible & tracking where the real flashlight SpotLight hits!)
   const beamFloorPool = buildLightPoolDecal([0.68, 0.015, -2.55], { radius: 1.48, colorHex: '#ffebba', opacity: 0.62 });
   beamFloorPool.visible = false;
   g.add(beamFloorPool);
 
-  // Unified-Socket Handheld Flashlight (gripSocket -> emitterSocket forward axis — IMPOSSIBLE to flip backwards! Fixes D16!)
   const handFlashlight = buildFlashlight({
     length: 0.30, beamLength: 4.4, beamRadius: 1.05,
     withBeam: true, spotIntensity: 11.5,
@@ -441,7 +305,6 @@ export function buildHiddenAtticRoomSet(guard) {
   handFlashlight.visible = false;
   g.add(handFlashlight);
 
-  // POV Flashlight Rig for S12-S13 floor sweep (real SpotLight + beam sweeping onto aged paper stack!)
   const povFlashlight = buildFlashlight({
     length: 0.28, beamLength: 5.8, beamRadius: 1.32,
     withBeam: true, spotIntensity: 10.5,
@@ -450,7 +313,6 @@ export function buildHiddenAtticRoomSet(guard) {
   povFlashlight.visible = false;
   g.add(povFlashlight);
 
-  // Motivated moonlit attic gable louver vent high on the back timber wall (gives dark-room silhouette separation — Roger Deakins backlighting!)
   const gableVent = buildJalousieWindow({ w: 1.48, h: 0.96, slats: 7, nightMode: true, frameHex: 0x3b281a });
   gableVent.position.set(0.15, 2.55, -4.44);
   gableVent.name = 'attic_moonlit_gable_vent';
@@ -460,11 +322,10 @@ export function buildHiddenAtticRoomSet(guard) {
   atticMoonShaft.rotation.x = 0.22;
   g.add(atticMoonShaft);
 
-  // Calibrated cool moonlight rim bounce from gable vent illuminating dusty timber back wall behind actor silhouette!
-  const atticRimL = new THREE.PointLight(0x8fb4ef, 6.2, 13.5, 1.10);
+  const atticRimL = new THREE.PointLight(0x8fb4ef, 6.8, 13.5, 1.10);
   atticRimL.position.set(-1.35, 2.05, -3.25);
   g.add(atticRimL);
-  const atticRimR = new THREE.PointLight(0x8fb4ef, 6.2, 13.5, 1.10);
+  const atticRimR = new THREE.PointLight(0x8fb4ef, 6.8, 13.5, 1.10);
   atticRimR.position.set(0.85, 2.05, -3.35);
   g.add(atticRimR);
 
@@ -473,14 +334,14 @@ export function buildHiddenAtticRoomSet(guard) {
 
   setup25DSet(g, { isInterior: true });
   g.userData.floorHatchGrp = floorHatchGrp;
-  g.userData.hatchUpLight = hatchUpLight;
-  g.userData.hatchShaft = hatchShaft;
+  g.userData.hatchUpLight = floorHatchGrp.userData.hatchUpLight;
+  g.userData.hatchShaft = floorHatchGrp.userData.hatchShaft;
   g.userData.paperStack = paperStack;
   g.userData.beamFloorPool = beamFloorPool;
   g.userData.handFlashlight = handFlashlight;
   g.userData.povFlashlight = povFlashlight;
   g.userData.updateAmbient = (t, rawU) => {
-    hatchShaft.rotation.z = Math.sin(t * 0.65) * 0.02;
+    floorHatchGrp.userData.update(t);
     motes.update(t, rawU);
   };
   return g;
@@ -488,55 +349,27 @@ export function buildHiddenAtticRoomSet(guard) {
 
 // ============================================================================
 // SET 4: hallway_table_reveal (S14–S17, S20–S21, S26)
-// Asymmetric PH ancestral dining/hallway:
-//  - Matte natural narra stairwell offset to RIGHT-REAR (`x=+1.95`) with ZERO red LEDs
-//    and full-width framed top door (`1.32m`), so ZERO stair lines slice actors' skulls!
-//  - Clean warm plaster wall behind actors' heads (`medianDelta >= 0.14`) with empty wall
-//    nail mark (100% portrait continuity — Tatay's portrait NEVER teleports back!).
-//  - Authentic wooden dining chairs behind table (`buildChair`), beat-gated reveal sketch
-//    (`topOpenSketch` hidden until S16 page flip!), plywood+liston ceiling (`y=3.85`).
 // ============================================================================
 export function buildHallwayTableRevealSet(guard) {
   const g = new THREE.Group();
   g.name = 'hallway_table_reveal';
 
-  const ceilMat = makePlywoodListonCeilingMat({ panelHex: '#b8a586', battenHex: '#3c2617', rx: 3, ry: 3 });
-  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(11, 13), ceilMat);
-  ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 3.85, 0.5);
-  ceil.userData.isCeiling = true; ceil.name = 'reveal_plywood_liston_ceiling';
-  g.add(ceil);
+  g.add(buildSuburbanInterior(guard, {
+    set: 'hallway_table_reveal',
+    width: 11, depth: 13, height: 3.85, centerZ: 0.5,
+    backWallZ: -4.6, sideWallX: 4.6, plusZWallZ: 6.4,
+    wallHex: 0x96856e, wallEmissiveLift: 0.14,
+    ceilingPanelHex: '#b8a586', ceilingBattenHex: '#3c2617',
+    floorType: 'tile', floorHex: 0xc0b098, floorGroutHex: 0x766756, floorRepeat: [6, 6],
+    withWainscot: true, withSideWainscot: false, wainscotH: 1.08, wainscotHex: 0x63452e,
+    withChairRail: true, withCrown: false, trimHex: 0x3a2415,
+  }));
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(11, 13), makeTileFloorMat(0xc0b098, 0x766756, 6, 6));
-  floor.rotation.x = -Math.PI / 2; floor.position.z = 0.5; floor.receiveShadow = true;
-  g.add(floor);
-
-  // Clean warm matte plaster wall directly behind actors' heads (no dark void hair merge, no stair skull tangents!)
-  const wallMat = makeSmoothMattePlasterMat(0x96856e, 2, 2, { emissiveLift: 0.14 });
-  const wainMat = makeWainscotMat(0x63452e, 4, 1);
-  const trimWood = makeWoodMat(0x3a2415, 3, 1);
-
-  const backW = new THREE.Mesh(new THREE.BoxGeometry(11, 3.85, 0.24), wallMat);
-  backW.position.set(0, 1.925, -4.6); backW.receiveShadow = true; g.add(backW);
-  const backWain = new THREE.Mesh(new THREE.BoxGeometry(11, 1.08, 0.28), wainMat);
-  backWain.position.set(0, 0.54, -4.54); g.add(backWain);
-  const chairRail = new THREE.Mesh(new THREE.BoxGeometry(11, 0.08, 0.32), trimWood);
-  chairRail.position.set(0, 1.10, -4.52); g.add(chairRail);
-  guard.registerSolid(backW, 'reveal_back_wall', { set: 'hallway_table_reveal', margin: 0.05 });
-
-  for (const sx of [-4.6, 4.6]) {
-    const sw = new THREE.Mesh(new THREE.BoxGeometry(0.24, 3.85, 13), wallMat);
-    sw.position.set(sx, 1.925, 0.5); sw.receiveShadow = true; g.add(sw);
-    guard.registerSolid(sw, `reveal_side_${sx > 0 ? 'R' : 'L'}`, { set: 'hallway_table_reveal', margin: 0.05 });
-  }
-  const revW = new THREE.Mesh(new THREE.BoxGeometry(11, 3.85, 0.24), wallMat);
-  revW.position.set(0, 1.925, 6.4); revW.name = 'reveal_plus_z_wall'; g.add(revW);
-
-  // Asymmetric matte natural narra stairwell offset to RIGHT-REAR (ZERO red LED strips! ZERO skull tangents! Fixes D19 & D30!)
   const stairwell = buildStairwellModule({
     steps: 7, width: 1.78, stepH: 0.22, stepD: 0.32, landingDepth: 1.25,
     woodHex: 0x5c3c24, doorOpenAngle: 0.22,
     withUpperSconce: true, sconceIntensity: 4.0,
-    withRunner: false, // STRICTLY matte natural narra wood — ZERO glowing red LED risers!
+    withRunner: false,
   });
   stairwell.position.set(2.15, 0, -2.55);
   g.add(stairwell);
@@ -545,19 +378,16 @@ export function buildHallwayTableRevealSet(guard) {
     guard.registerDoor(stairwell.userData.topDoor, 'reveal_upper_door', { set: 'hallway_table_reveal' });
   }
 
-  // Cross-Cut Continuity Mark: empty faded dust outline + bare nail where Tatay's portrait was packed in S03 (Fixes D19!)
   const emptyNail = buildEmptyWallNailMark({ w: 0.80, h: 0.60 });
   emptyNail.position.set(-1.35, 2.52, -4.44);
   g.add(emptyNail);
 
-  // Warm wall sconces illuminating BOTH left & right-center plaster backdrop cleanly behind both actors' hair silhouettes!
   const leftSconce = buildPracticalBulb([-1.35, 3.02, -4.32], { radius: 0.085, color: 0xffd28c, intensity: 4.8, distance: 12.0, cordHeight: 0 });
   g.add(leftSconce);
   const rightWallFill = new THREE.PointLight(0xffd89c, 4.6, 11.0, 1.15);
   rightWallFill.position.set(0.85, 2.15, -3.55);
   g.add(rightWallFill);
 
-  // Authentic wooden dining chairs behind table slots (fixes D21 zero chairs!)
   const chairL = buildChair({ woodHex: 0x4d301c, seatH: 0.48, backH: 1.06 });
   chairL.position.set(-0.62, 0, -1.28);
   chairL.rotation.y = 0.14;
@@ -567,13 +397,11 @@ export function buildHallwayTableRevealSet(guard) {
   chairR.rotation.y = -0.18;
   g.add(chairR);
 
-  // Foreground Dining Table (actors stand/sit cleanly behind at z=-0.88)
   const table = buildTable({ w: 2.18, h: 0.86, d: 0.88, woodHex: 0x4b2f1c, runner: false, apron: true });
   table.position.set(-0.02, 0, -0.04);
   g.add(table);
   guard.registerSolid(table, 'reveal_dining_table', { set: 'hallway_table_reveal', margin: 0.03 });
 
-  // Thick aged yellowed sketch stack placed cleanly on table (hidden until Narrator sets it down in S14!)
   const tableStack = buildPaperStack({
     w: 0.44, d: 0.56, thickness: 0.17, sheets: 10,
     tintHex: '#d8c08a', weathered: true, withContactAO: true,
@@ -582,7 +410,6 @@ export function buildHallwayTableRevealSet(guard) {
   tableStack.rotation.y = 0.12;
   g.add(tableStack);
 
-  // Handheld stack carried by Narrator on S14 arrival before placing onto table!
   const carriedStack = buildPaperStack({
     w: 0.40, d: 0.50, thickness: 0.15, sheets: 8,
     tintHex: '#d8c08a', weathered: true, withContactAO: false,
@@ -591,7 +418,6 @@ export function buildHallwayTableRevealSet(guard) {
   carriedStack.name = 'narrator_carried_paper_stack';
   g.add(carriedStack);
 
-  // BEAT-GATED Reveal Sheet: STRICTLY hidden (visible=false) until S16 page-flip beat (t >= 44.80s — fixes D20!)
   const topOpenSketch = buildOverheadSketchSheet({
     w: 0.44, h: 0.56,
     mode: 'table_revealed_kids',
@@ -606,11 +432,10 @@ export function buildHallwayTableRevealSet(guard) {
   topOpenSketch.rotation.x = -Math.PI / 2;
   topOpenSketch.rotation.z = -0.08;
   topOpenSketch.position.set(0.26, table.userData.surfaceY + 0.015, 0.02);
-  topOpenSketch.visible = false; // Strictly gated by sceneStateLedger!
+  topOpenSketch.visible = false;
   topOpenSketch.name = 'table_revealed_kids_sketch';
   g.add(topOpenSketch);
 
-  // Warm swaying overhead pendant lamp above table
   const bulb = buildPracticalBulb([-0.05, 3.10, -0.20], { radius: 0.105, color: 0xffcd84, intensity: 5.0, distance: 11.5, cordHeight: 0.78 });
   g.add(bulb);
   const tablePool = buildLightPoolDecal([-0.02, table.userData.surfaceY + 0.008, -0.04], { radius: 1.05, colorHex: '#ffdfaa', opacity: 0.24 });
@@ -637,12 +462,6 @@ export function buildHallwayTableRevealSet(guard) {
 
 // ============================================================================
 // SET 5: sketch_macro_table (S18–S19, S25, S27–S29)
-// True Overhead Ceiling-POV Multi-Stage LOD Graphite Sketchbook Studio:
-//  - Stage 1 (`Peb. 1998`): Wide rough overhead charcoal view of bedroom + young kids
-//  - Stage 2 (`Abr. 2004`): Closer overhead graphite of 6-YEAR AGED kids (`teen_narrator_2004` + `teen_bea_2004`!)
-//  - Stage 3 (`Ene. 2005`): Tight shaded overhead graphite shifting onto Tatay's bed/pillow
-//  - Stage 4 (`Peb. 2005`): Hyper-detailed intimate overhead charcoal study of Tatay sleeping on his pillow!
-// All dates strictly in top-left safe frame (ZERO TikTok right-edge dead-zone crop — fixes D23, D25, D28, D29!)
 // ============================================================================
 export function buildSketchMacroTableSet(guard) {
   const g = new THREE.Group();
@@ -661,7 +480,6 @@ export function buildSketchMacroTableSet(guard) {
   const revW = new THREE.Mesh(new THREE.BoxGeometry(8, 4.4, 0.24), makeWoodMat(0x2c1c12, 2, 2));
   revW.position.set(0, 2.2, 4.2); revW.name = 'macro_plus_z_wall'; g.add(revW);
 
-  // Underlying aged paper stack edges strictly recessed BEHIND active macro sheets (z <= -1.42, NEVER clips date stamp!)
   const backSheetMat = makeSmoothMattePlasterMat(0xcbb37e, 1, 1, { emissiveLift: 0.04, agedSpeckles: true });
   for (let b = 0; b < 5; b++) {
     const bs = new THREE.Mesh(new THREE.BoxGeometry(1.74, 2.28, 0.008), backSheetMat);
@@ -672,7 +490,6 @@ export function buildSketchMacroTableSet(guard) {
     g.add(bs);
   }
 
-  // STAGE 1 (Peb. 1998 — Wide Rough Charcoal Overhead of bedroom + young kids, S18-S19)
   const sketchKids1998 = buildOverheadSketchSheet({
     w: 1.66, h: 2.20,
     mode: 'sleeping_kids_1998',
@@ -690,7 +507,6 @@ export function buildSketchMacroTableSet(guard) {
   sketchKids1998.position.set(0, 2.12, -1.35);
   g.add(sketchKids1998);
 
-  // STAGE 2 (Abr. 2004 — Closer Medium Graphite Overhead of 6-YEAR AGED kids! Fixes D28!)
   const sketchAged2004 = buildOverheadSketchSheet({
     w: 1.66, h: 2.20,
     mode: 'sleeping_kids_aged_2004',
@@ -706,7 +522,6 @@ export function buildSketchMacroTableSet(guard) {
     seed: 2004,
   });
 
-  // STAGE 3 (Ene. 2005 — Tight Shaded Overhead Graphite shifting onto Tatay's bed & pillow!)
   const sketchTatay2005Jan = buildOverheadSketchSheet({
     w: 1.66, h: 2.20,
     mode: 'tatay_bed_overhead_2005_jan',
@@ -721,7 +536,6 @@ export function buildSketchMacroTableSet(guard) {
     seed: 2005,
   });
 
-  // STAGE 4 (Peb. 2005 — Hyper-Detailed Intimate Overhead Charcoal Study of Tatay on pillow! Fixes D29!)
   const sketchTatay2005Feb = buildOverheadSketchSheet({
     w: 1.66, h: 2.20,
     mode: 'tatay_pillow_close_2005_feb',
@@ -739,7 +553,6 @@ export function buildSketchMacroTableSet(guard) {
   sketchTatay2005Feb.visible = false;
   g.add(sketchTatay2005Feb);
 
-  // Page-flip montage stack (S25 flips Stage 1 -> Stage 2 Aged 2004 -> Stage 3 Ene. 2005; S27->S28 flips Stage 3 -> Stage 4!)
   const flipPivots = [];
   const flipSheets = [sketchAged2004, sketchTatay2005Jan];
   for (let i = 0; i < flipSheets.length; i++) {
@@ -752,7 +565,7 @@ export function buildSketchMacroTableSet(guard) {
     g.add(piv);
     flipPivots.push(piv);
   }
-  // Extra pivot for Stage 1 flipping away in S25!
+
   const flipStage1Pivot = new THREE.Group();
   flipStage1Pivot.position.set(-0.83, 2.12, -1.30);
   const flipStage1Sheet = buildOverheadSketchSheet({
@@ -799,43 +612,22 @@ export function buildSketchMacroTableSet(guard) {
 
 // ============================================================================
 // SET 6: night_bedroom_pov (S22–S24)
-// Steep Overhead Ceiling-Crack POV looking down through dark attic slats at
-// foreshortened sleeping children on concave pillows under draped moonlit quilt:
-//  - Clean matte walls (ZERO underwater caustic noise — fixes D25/D27!)
-//  - Real illuminated warm bedside lamp on left nightstand casting warm amber spill
-//  - Grounded bed Contact-AO shadow on wooden floorboards
-//  - True steep overhead angle (~72 deg!) + wooden kisame vent slats framing edges!
 // ============================================================================
 export function buildNightBedroomPovSet(guard) {
   const g = new THREE.Group();
   g.name = 'night_bedroom_pov';
 
-  const ceilMat = makePlywoodListonCeilingMat({ panelHex: '#4f4c58', battenHex: '#221c18', rx: 3, ry: 3 });
-  const ceil = new THREE.Mesh(new THREE.PlaneGeometry(10, 11), ceilMat);
-  ceil.rotation.x = Math.PI / 2; ceil.position.set(0, 5.2, 0.5); ceil.userData.isCeiling = true; ceil.name = 'night_bed_ceiling'; g.add(ceil);
+  g.add(buildSuburbanInterior(guard, {
+    set: 'night_bedroom_pov',
+    width: 10, depth: 11, height: 5.2, centerZ: 0.5,
+    backWallZ: -4.4, sideWallX: 4.2, plusZWallZ: 6.2,
+    wallHex: 0x4f5c72, wallEmissiveLift: 0.08, wallAgedSpeckles: false,
+    ceilingPanelHex: '#4f4c58', ceilingBattenHex: '#221c18',
+    floorType: 'wood', floorHex: 0x4b3322, floorRepeat: [5, 5],
+    withWainscot: true, withSideWainscot: false, wainscotH: 1.05, wainscotHex: 0x36281f,
+    withChairRail: false, withCrown: false,
+  }));
 
-  const floor = new THREE.Mesh(new THREE.PlaneGeometry(10, 11), makeWoodMat(0x4b3322, 5, 5));
-  floor.rotation.x = -Math.PI / 2; floor.position.z = 0.5; floor.receiveShadow = true; g.add(floor);
-
-  // Clean smooth matte midnight plaster walls (ZERO wavy caustic noise — fixes D27!)
-  const wallMat = makeSmoothMattePlasterMat(0x4f5c72, 2, 2, { emissiveLift: 0.08, agedSpeckles: false });
-  const wainMat = makeWainscotMat(0x36281f, 4, 1);
-
-  const backW = new THREE.Mesh(new THREE.BoxGeometry(10, 5.2, 0.24), wallMat);
-  backW.position.set(0, 2.6, -4.4); backW.receiveShadow = true; g.add(backW);
-  const backWain = new THREE.Mesh(new THREE.BoxGeometry(10, 1.05, 0.28), wainMat);
-  backWain.position.set(0, 0.525, -4.34); g.add(backWain);
-  guard.registerSolid(backW, 'night_bed_back_wall', { set: 'night_bedroom_pov', margin: 0.05 });
-
-  for (const sx of [-4.2, 4.2]) {
-    const sw = new THREE.Mesh(new THREE.BoxGeometry(0.24, 5.2, 11), wallMat);
-    sw.position.set(sx, 2.6, 0.5); sw.receiveShadow = true; g.add(sw);
-    guard.registerSolid(sw, `night_bed_side_${sx > 0 ? 'R' : 'L'}`, { set: 'night_bedroom_pov', margin: 0.05 });
-  }
-  const revW = new THREE.Mesh(new THREE.BoxGeometry(10, 5.2, 0.24), wallMat);
-  revW.position.set(0, 2.6, 6.2); revW.name = 'night_bed_plus_z_wall'; g.add(revW);
-
-  // Moonlit PH Jalousie window on right back wall
   const jalWin = buildJalousieWindow({ w: 1.56, h: 1.44, slats: 10, nightMode: true });
   jalWin.position.set(1.55, 2.35, -4.24);
   g.add(jalWin);
@@ -844,7 +636,6 @@ export function buildNightBedroomPovSet(guard) {
   moonShaft.rotation.y = -0.22;
   g.add(moonShaft);
 
-  // HERO Family Bed with grounded floor Contact-AO + true foreshortened overhead sleeping kids!
   const bed = buildBed({
     w: 1.92, l: 2.32, h: 0.58,
     frameHex: 0x4b2f1c,
@@ -868,7 +659,6 @@ export function buildNightBedroomPovSet(guard) {
   sleepingLayer.position.set(0.0, 0.745, -1.68);
   g.add(sleepingLayer);
 
-  // Illuminated Warm Bedside Nightstand Lamp (left of bed — visibly glowing & casting warm amber light pool! Fixes D25/D27!)
   const stand = buildTable({ w: 0.68, h: 0.62, d: 0.56, woodHex: 0x4d311e, runner: false, apron: true });
   stand.position.set(-1.42, 0, -2.32);
   stand.add(makeContactAOShadow(0.42, 0.36, 0.68));
@@ -882,27 +672,9 @@ export function buildNightBedroomPovSet(guard) {
   const lampFloorPool = buildLightPoolDecal([-1.25, 0.015, -2.18], { radius: 1.35, colorHex: '#ffca7a', opacity: 0.34 });
   g.add(lampFloorPool);
 
-  // Foreground Wooden Kisame Vent / Ceiling-Crack Slats framing top & bottom edges of the steep overhead sightline!
-  const crackTimber = makeWoodMat(0x1a120d, 2, 2);
-  const crackGrp = new THREE.Group();
-  crackGrp.name = 'ceiling_crack_pov_frame';
-  // Steep overhead camera looks steeply down from (0, 4.68, 0.25) toward (0, 0.70, -1.68).
-  // Frame dark jagged attic ceiling-crack rafters cleanly along top, bottom, and side edges without covering the sleeping kids!
-  for (const [cx, cy, cz, cw, ch, rx, rz] of [
-    [-0.96, 3.05, -0.78, 0.34, 2.15, 0.95, 0.06],
-    [0.96, 3.05, -0.78, 0.34, 2.15, 0.95, -0.06],
-    [0.0, 3.44, -1.18, 2.35, 0.32, 0.95, 0.02],
-    [0.0, 2.54, -0.32, 2.35, 0.34, 0.95, -0.025],
-  ]) {
-    const slat = new THREE.Mesh(new THREE.BoxGeometry(cw, ch, 0.12), crackTimber);
-    slat.position.set(cx, cy, cz);
-    slat.rotation.set(rx, 0, rz);
-    slat.castShadow = false;
-    crackGrp.add(slat);
-  }
+  const crackGrp = buildCeilingCrackPovFrame({ woodHex: 0x1a120d });
   g.add(crackGrp);
 
-  // Calibrated cool moonlight fill from right window
   const moonFillR = new THREE.PointLight(0x88aee6, 3.6, 11.0, 1.2);
   moonFillR.position.set(1.9, 3.1, -1.4);
   g.add(moonFillR);

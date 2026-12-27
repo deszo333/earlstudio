@@ -4,7 +4,7 @@
   "mode": "2.5d",
   "style_people": "H1_p1p4_bold",
   "style_environment": "E3_cinematic_mood_25d",
-  "stage_html": "modes/2.5d/engine/web/ep03_kisame_pt1.html",
+  "stage_html": "modes/2.5d/engine/web/stage_25d.html?scene=ep03_kisame_pt1_scene",
   "voice_provider": "elevenlabs_john_henry_male",
   "subtitle_style": "earl_bold_gold_pop",
   "enforceCastContinuity": true,

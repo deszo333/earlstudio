@@ -19,7 +19,17 @@ import {
   buildSwingDoor,
   buildDetailedWindow,
   buildFence,
+  buildCeilingWithPortal,
 } from '../../engine/web/core/props_25d_kit.js';
+import {
+  makeSmoothMattePlasterMat,
+  makePlywoodListonCeilingMat,
+} from '../../engine/web/core/lighting_engine_25d.js';
+import {
+  makeTileFloorMat,
+  makeWainscotMat,
+  makeWoodMat,
+} from '../../../../engine/web/core/pbr_textures.js';
 
 function makePlaqueMat(text, bgHex = '#23303d', fgHex = '#f5ecd9', borderHex = '#d6b676') {
   return makeCanvasPBR((ctx, w, h) => {
@@ -450,5 +460,141 @@ export function buildThemeFence(textures, guard, {
       guard.registerSolid(seg, seg.name, { set, margin: 0.02 });
     }
   }
+  return grp;
+}
+
+/**
+ * Reusable Enclosed PH Interior Room Shell (Engine v5 — promotes EP03 room architecture!).
+ * Defaults to clean smooth matte plaster (ZERO underwater caustics!) + authentic PH plywood &
+ * hardwood `liston` ceiling (ZERO commercial office drop-ceilings!), optional punched ceiling
+ * portal cutout (`buildCeilingWithPortal`), wainscot/chair-rail/crown trim, enclosed `+Z` wall,
+ * and automatic `guard.registerSolid()` for back and side walls!
+ */
+export function buildInteriorRoomShell(guard, {
+  set = 'interior_room',
+  width = 11,
+  depth = 13,
+  height = 3.85,
+  centerZ = 0.5,
+  backWallZ = -3.7,
+  sideWallX = 4.6,
+  plusZWallZ = 6.4,
+  wallHex = 0x8c7b65,
+  wallEmissiveLift = 0.10,
+  wallAgedSpeckles = true,
+  wallMat = null,
+  ceilingPanelHex = '#b8a586',
+  ceilingBattenHex = '#3c2617',
+  ceilingMat = null,
+  portalCutout = null, // optional { x, z, w, d } -> auto-builds 4-panel punched portal ceiling!
+  floorType = 'tile', // 'tile' | 'wood'
+  floorHex = 0xc0b098,
+  floorGroutHex = 0x766756,
+  floorRepeat = [6, 6],
+  floorMat = null,
+  withWainscot = true,
+  withSideWainscot = false,
+  wainscotH = 1.08,
+  wainscotHex = 0x4b3322,
+  withChairRail = true,
+  withCrown = false,
+  trimHex = 0x3a2415,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = `${set}_room_shell`;
+
+  // 1. Ceiling (standard plywood+liston OR punched 4-panel portal cutout!)
+  const cMat = ceilingMat || makePlywoodListonCeilingMat({
+    panelHex: ceilingPanelHex,
+    battenHex: ceilingBattenHex,
+    rx: 3,
+    ry: 3,
+  });
+  let ceilingObj;
+  if (portalCutout) {
+    ceilingObj = buildCeilingWithPortal({
+      roomW: width,
+      roomD: depth,
+      centerZ,
+      ceilingY: height,
+      portalX: portalCutout.x ?? 0,
+      portalZ: portalCutout.z ?? -1.65,
+      portalW: portalCutout.w ?? 1.24,
+      portalD: portalCutout.d ?? 1.18,
+      ceilingMat: cMat,
+    });
+  } else {
+    ceilingObj = new THREE.Mesh(new THREE.PlaneGeometry(width, depth), cMat);
+    ceilingObj.rotation.x = Math.PI / 2;
+    ceilingObj.position.set(0, height, centerZ);
+    ceilingObj.userData.isCeiling = true;
+    ceilingObj.name = `${set}_plywood_liston_ceiling`;
+  }
+  grp.add(ceilingObj);
+
+  // 2. Floor
+  const fMat = floorMat || (
+    floorType === 'wood'
+      ? makeWoodMat(floorHex, floorRepeat[0], floorRepeat[1])
+      : makeTileFloorMat(floorHex, floorGroutHex, floorRepeat[0], floorRepeat[1])
+  );
+  const floor = new THREE.Mesh(new THREE.PlaneGeometry(width, depth), fMat);
+  floor.rotation.x = -Math.PI / 2;
+  floor.position.z = centerZ;
+  floor.receiveShadow = true;
+  floor.name = `${set}_floor`;
+  grp.add(floor);
+
+  // 3. Matte Plaster Walls + Optional Wainscot, Chair Rail & Crown Molding
+  const wMat = wallMat || makeSmoothMattePlasterMat(wallHex, 2, 2, {
+    emissiveLift: wallEmissiveLift,
+    agedSpeckles: wallAgedSpeckles,
+  });
+  const wainMat = withWainscot ? makeWainscotMat(wainscotHex, 4, 1) : null;
+  const trimWood = (withChairRail || withCrown) ? makeWoodMat(trimHex, 3, 1) : null;
+
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.24), wMat);
+  backWall.position.set(0, height * 0.5, backWallZ);
+  backWall.receiveShadow = true;
+  backWall.name = `${set}_back_wall`;
+  grp.add(backWall);
+  if (guard) guard.registerSolid(backWall, `${set}_back_wall`, { set, margin: 0.05 });
+
+  if (withWainscot && wainMat) {
+    const backWain = new THREE.Mesh(new THREE.BoxGeometry(width, wainscotH, 0.28), wainMat);
+    backWain.position.set(0, wainscotH * 0.5, backWallZ + 0.06);
+    grp.add(backWain);
+  }
+  if (withChairRail && trimWood) {
+    const rail = new THREE.Mesh(new THREE.BoxGeometry(width, 0.075, 0.32), trimWood);
+    rail.position.set(0, wainscotH + 0.02, backWallZ + 0.08);
+    grp.add(rail);
+  }
+  if (withCrown && trimWood) {
+    const crown = new THREE.Mesh(new THREE.BoxGeometry(width, 0.14, 0.32), trimWood);
+    crown.position.set(0, height - 0.07, backWallZ + 0.08);
+    grp.add(crown);
+  }
+
+  for (const sx of [-sideWallX, sideWallX]) {
+    const sw = new THREE.Mesh(new THREE.BoxGeometry(0.24, height, depth), wMat);
+    sw.position.set(sx, height * 0.5, centerZ);
+    sw.receiveShadow = true;
+    sw.name = `${set}_side_${sx > 0 ? 'R' : 'L'}`;
+    grp.add(sw);
+    if (withWainscot && withSideWainscot && wainMat) {
+      const swWain = new THREE.Mesh(new THREE.BoxGeometry(0.28, wainscotH, depth), wainMat);
+      swWain.position.set(sx - Math.sign(sx) * 0.04, wainscotH * 0.5, centerZ);
+      grp.add(swWain);
+    }
+    if (guard) guard.registerSolid(sw, sw.name, { set, margin: 0.05 });
+  }
+
+  const plusZWall = new THREE.Mesh(new THREE.BoxGeometry(width, height, 0.24), wMat);
+  plusZWall.position.set(0, height * 0.5, plusZWallZ);
+  plusZWall.name = `${set}_plus_z_wall`;
+  grp.add(plusZWall);
+
+  grp.userData = { ceiling: ceilingObj, floor, backWall, plusZWall, height, backWallZ };
   return grp;
 }

@@ -248,6 +248,19 @@ export const SKY_PRESETS = {
     halationOpacity: 0.22,
     gradeCss: 'linear-gradient(180deg, rgba(40,28,18,0.20), rgba(12,18,34,0.24))',
   },
+  dark_attic: {
+    // Motivated pitch-dark interior preset (Engine v5): auto-enforces <=0.12 ambient fill cap!
+    topHex: '#0a0e1a', midHex: '#121828', botHex: '#1c2230',
+    clouds: false, stars: true, sunPos: null,
+    emissive: 0x101624, ei: 0.28,
+    bgHex: 0x0b0f18, hemiSky: 0x6e88b8, hemiGround: 0x181c28, hemiInt: 0.14,
+    keyColor: 0x88a8dc, keyInt: 0.12, keyPos: [1.8, 5.2, 3.8],
+    bounceColor: 0x6a84b5, bounceInt: 0.08, bouncePos: [-2.4, 2.2, 4.2],
+    halationOpacity: 0.08,
+    gradeCss: 'linear-gradient(180deg, rgba(6,10,20,0.42), rgba(4,6,12,0.52))',
+    darkRoom: true,
+    ambientCap: 0.09,
+  },
 };
 
 export function buildSkyBackdrop(presetName = 'sunny_morning', { width = 34, height = 18, pos = [0, 6.2, -10.5] } = {}) {
@@ -297,8 +310,12 @@ export function applyE3LightingPreset(scene, hemi, keyLight, presetName, {
   gradeEl = null,
   moodShift = 0,
   bounceLight = null,
+  darkRoom = null,
+  ambientCap = null,
+  emitters = [],
 } = {}) {
   const p = SKY_PRESETS[presetName] || SKY_PRESETS.sunny_morning;
+  const isDark = darkRoom !== null ? Boolean(darkRoom) : Boolean(p.darkRoom);
   scene.background.setHex(p.bgHex);
   hemi.color.setHex(p.hemiSky);
   hemi.groundColor.setHex(p.hemiGround);
@@ -325,6 +342,38 @@ export function applyE3LightingPreset(scene, hemi, keyLight, presetName, {
 
   if (halationEl) halationEl.style.opacity = String(Math.max(0.08, p.halationOpacity - moodShift * 0.04));
   if (gradeEl) gradeEl.style.background = p.gradeCss;
+
+  // Automatic Engine v5 dark-room fill cap enforcement (impossible for future episodes to forget!)
+  const activeEmitters = (emitters || []).filter((e) => e && e.on !== false && (e.intensity ?? 1) > 0.05);
+  const effCap = Math.min(0.12, Math.max(0.04, ambientCap ?? p.ambientCap ?? 0.10));
+  if (isDark) {
+    hemi.color.setHex(0x6e88b8);
+    hemi.groundColor.setHex(0x181c28);
+    hemi.intensity = effCap * 1.45;
+    keyLight.color.setHex(0x88a8dc);
+    keyLight.intensity = effCap * 1.25;
+    if (scene.userData.__e3BounceLight) {
+      scene.userData.__e3BounceLight.color.setHex(0x6a84b5);
+      scene.userData.__e3BounceLight.intensity = effCap * 0.85;
+    }
+    if (halationEl) halationEl.style.opacity = activeEmitters.length > 0 ? '0.11' : '0.04';
+    if (gradeEl) gradeEl.style.background = 'linear-gradient(180deg, rgba(6,10,20,0.42), rgba(4,6,12,0.52))';
+  }
+
+  scene.userData.__lightingState = {
+    preset: presetName,
+    darkRoom: isDark,
+    ambientFillNorm: isDark
+      ? Number(effCap.toFixed(3))
+      : Number(Math.min(1, (hemi.intensity || 0.7) * 0.7).toFixed(3)),
+    activeEmittersCount: activeEmitters.length,
+    emitters: activeEmitters.map((e) => ({
+      name: e.name || e.type || 'emitter',
+      type: e.type || 'point',
+      intensity: Number((e.intensity ?? 1).toFixed(2)),
+    })),
+  };
+  return scene.userData.__lightingState;
 }
 
 /**
