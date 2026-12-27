@@ -8,7 +8,7 @@
   },
   "counts": {
     "themes": 2,
-    "cross_theme_props": 22,
+    "cross_theme_props": 28,
     "character_presets": 14,
     "hairstyles": 12,
     "outfits": 13,
@@ -136,6 +136,12 @@
           "doc": "Reusable PBR bedroom bed (frame, headboard, footboard, mattress, blanket, pillow)."
         },
         {
+          "name": "buildCeilingHatch",
+          "kind": "function",
+          "params": "{ w = 1.28, d = 1.24, frameHex = 0x523723, stainIntensity = 0...",
+          "doc": "Reusable recessed ceiling access hatch with aged water stain, dark interior attic void & animated lid."
+        },
+        {
           "name": "buildChair",
           "kind": "function",
           "params": "{ seatH = 0.52, woodHex = 0x5c3c24 } = {}",
@@ -154,10 +160,16 @@
           "doc": ""
         },
         {
+          "name": "buildFlashlight",
+          "kind": "function",
+          "params": "{ length = 0.28, bodyHex = '#2a303a', beamLength = 4.2, beamR...",
+          "doc": "Reusable handheld flashlight with textured metallic grip, glowing lens & optional volumetric cone."
+        },
+        {
           "name": "buildFramedPortrait",
           "kind": "function",
           "params": "{ w = 0.66, h = 0.50, tiltX = 0, titleText = '', frameHex = 0...",
-          "doc": "- Watering can parents dropsGrp inside itself so droplets track hand-attached cans (F-007/F-008)"
+          "doc": ""
         },
         {
           "name": "buildGiftBag",
@@ -170,6 +182,12 @@
           "kind": "function",
           "params": "{ text = '24', bgHex = '#1e293b', fgHex = '#f8e6a0', w = 0.56...",
           "doc": "Reusable house-number or name plaque with framed metal/enamel border."
+        },
+        {
+          "name": "buildJalousieWindow",
+          "kind": "function",
+          "params": "{ w = 1.56, h = 1.44, frameHex = 0x523622, slats = 10, skyHex...",
+          "doc": "Reusable authentic Filipino glass-blade jalousie window with overcast/moonlit glass slats & wood frame."
         },
         {
           "name": "buildMailbox",
@@ -190,6 +208,12 @@
           "doc": ""
         },
         {
+          "name": "buildPaperStack",
+          "kind": "function",
+          "params": "{ w = 0.42, d = 0.54, thickness = 0.16, sheets = 9, tintHex =...",
+          "doc": "Reusable weathered stack of yellowed paper / archived sketches / dossiers with staggered sheets."
+        },
+        {
           "name": "buildReadableProp",
           "kind": "function",
           "params": "{ kind = 'letter', title = 'PAALALA', body = 'Mag-ingat sa ga...",
@@ -200,6 +224,12 @@
           "kind": "function",
           "params": "{ scale = 1.0, flowerHex = null, baseHex = '#264f22', lightHe...",
           "doc": "Reusable textured garden shrub / bush cluster with optional tropical blossoms."
+        },
+        {
+          "name": "buildSketchSheet",
+          "kind": "function",
+          "params": "{ w = 0.78, h = 1.02, subjects = [], mode = 'sleeping_kids', ...",
+          "doc": "Reusable graphite/charcoal sketch sheet on aged yellowed paper."
         },
         {
           "name": "buildStairs",
@@ -218,6 +248,12 @@
           "kind": "function",
           "params": "{ bodyHex = '#ebe5d8', stripeHex = '#3e5f7c', withSteam = tru...",
           "doc": ""
+        },
+        {
+          "name": "buildStepLadder",
+          "kind": "function",
+          "params": "{ height = 1.92, width = 0.64, rungs = 5, woodHex = 0x7c5432,...",
+          "doc": "Reusable wooden A-frame step ladder for attic/ceiling inspection & maintenance beats."
         },
         {
           "name": "buildSwingDoor",

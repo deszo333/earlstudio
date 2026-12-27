@@ -1,0 +1,2158 @@
+{
+  "episode_id": "ep03-ang-mantsa-sa-kisame-pt1-25d",
+  "voice_provider": "elevenlabs_john_henry_male",
+  "sample_rate": 44100,
+  "voice_lead_s": 0.15,
+  "voice_tail_s": 3.2,
+  "duration": 82.266,
+  "word_count": 172,
+  "wps": 2.09,
+  "lines": [
+    {
+      "id": "L01",
+      "text": "Nang mamatay si Tatay noong Pebrero,",
+      "start": 0.21,
+      "end": 2.31,
+      "gap_after": 0.58,
+      "words": [
+        {
+          "word": "Nang",
+          "start": 0.21,
+          "end": 0.481
+        },
+        {
+          "word": "mamatay",
+          "start": 0.481,
+          "end": 0.955
+        },
+        {
+          "word": "si",
+          "start": 0.955,
+          "end": 1.104
+        },
+        {
+          "word": "Tatay",
+          "start": 1.104,
+          "end": 1.443
+        },
+        {
+          "word": "noong",
+          "start": 1.443,
+          "end": 1.782
+        },
+        {
+          "word": "Pebrero,",
+          "start": 1.782,
+          "end": 2.31
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "text": "kami ni Ate Bea ang nag-ayos ng bahay namin.",
+      "start": 2.89,
+      "end": 5.45,
+      "gap_after": 0.8,
+      "words": [
+        {
+          "word": "kami",
+          "start": 2.89,
+          "end": 3.181
+        },
+        {
+          "word": "ni",
+          "start": 3.181,
+          "end": 3.341
+        },
+        {
+          "word": "Ate",
+          "start": 3.341,
+          "end": 3.559
+        },
+        {
+          "word": "Bea",
+          "start": 3.559,
+          "end": 3.777
+        },
+        {
+          "word": "ang",
+          "start": 3.777,
+          "end": 3.995
+        },
+        {
+          "word": "nag-ayos",
+          "start": 3.995,
+          "end": 4.505
+        },
+        {
+          "word": "ng",
+          "start": 4.505,
+          "end": 4.665
+        },
+        {
+          "word": "bahay",
+          "start": 4.665,
+          "end": 5.028
+        },
+        {
+          "word": "namin.",
+          "start": 5.028,
+          "end": 5.45
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "text": "Plano na kasi naming ibenta 'yung bahay na kinalakihan namin.",
+      "start": 6.25,
+      "end": 9.27,
+      "gap_after": 0.92,
+      "words": [
+        {
+          "word": "Plano",
+          "start": 6.25,
+          "end": 6.545
+        },
+        {
+          "word": "na",
+          "start": 6.545,
+          "end": 6.675
+        },
+        {
+          "word": "kasi",
+          "start": 6.675,
+          "end": 6.911
+        },
+        {
+          "word": "naming",
+          "start": 6.911,
+          "end": 7.265
+        },
+        {
+          "word": "ibenta",
+          "start": 7.265,
+          "end": 7.618
+        },
+        {
+          "word": "'yung",
+          "start": 7.618,
+          "end": 7.854
+        },
+        {
+          "word": "bahay",
+          "start": 7.854,
+          "end": 8.149
+        },
+        {
+          "word": "na",
+          "start": 8.149,
+          "end": 8.279
+        },
+        {
+          "word": "kinalakihan",
+          "start": 8.279,
+          "end": 8.928
+        },
+        {
+          "word": "namin.",
+          "start": 8.928,
+          "end": 9.27
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "text": "Habang nag-iimpake kami sa itaas,",
+      "start": 10.19,
+      "end": 12.13,
+      "gap_after": 0.6,
+      "words": [
+        {
+          "word": "Habang",
+          "start": 10.19,
+          "end": 10.606
+        },
+        {
+          "word": "nag-iimpake",
+          "start": 10.606,
+          "end": 11.299
+        },
+        {
+          "word": "kami",
+          "start": 11.299,
+          "end": 11.576
+        },
+        {
+          "word": "sa",
+          "start": 11.576,
+          "end": 11.728
+        },
+        {
+          "word": "itaas,",
+          "start": 11.728,
+          "end": 12.13
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "text": "may napansin akong malaking mantsa ng tubig sa kisame.",
+      "start": 12.73,
+      "end": 15.67,
+      "gap_after": 0.86,
+      "words": [
+        {
+          "word": "may",
+          "start": 12.73,
+          "end": 12.921
+        },
+        {
+          "word": "napansin",
+          "start": 12.921,
+          "end": 13.43
+        },
+        {
+          "word": "akong",
+          "start": 13.43,
+          "end": 13.748
+        },
+        {
+          "word": "malaking",
+          "start": 13.748,
+          "end": 14.257
+        },
+        {
+          "word": "mantsa",
+          "start": 14.257,
+          "end": 14.639
+        },
+        {
+          "word": "ng",
+          "start": 14.639,
+          "end": 14.779
+        },
+        {
+          "word": "tubig",
+          "start": 14.779,
+          "end": 15.097
+        },
+        {
+          "word": "sa",
+          "start": 15.097,
+          "end": 15.237
+        },
+        {
+          "word": "kisame.",
+          "start": 15.237,
+          "end": 15.67
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "text": "Akala namin tulo lang ng bubong,",
+      "start": 16.53,
+      "end": 18.69,
+      "gap_after": 0.54,
+      "words": [
+        {
+          "word": "Akala",
+          "start": 16.53,
+          "end": 16.93
+        },
+        {
+          "word": "namin",
+          "start": 16.93,
+          "end": 17.33
+        },
+        {
+          "word": "tulo",
+          "start": 17.33,
+          "end": 17.65
+        },
+        {
+          "word": "lang",
+          "start": 17.65,
+          "end": 17.97
+        },
+        {
+          "word": "ng",
+          "start": 17.97,
+          "end": 18.146
+        },
+        {
+          "word": "bubong,",
+          "start": 18.146,
+          "end": 18.69
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "text": "kaya sinilip ko agad 'yung likod ng kisame.",
+      "start": 19.23,
+      "end": 21.35,
+      "gap_after": 0.84,
+      "words": [
+        {
+          "word": "kaya",
+          "start": 19.23,
+          "end": 19.471
+        },
+        {
+          "word": "sinilip",
+          "start": 19.471,
+          "end": 19.892
+        },
+        {
+          "word": "ko",
+          "start": 19.892,
+          "end": 20.025
+        },
+        {
+          "word": "agad",
+          "start": 20.025,
+          "end": 20.266
+        },
+        {
+          "word": "'yung",
+          "start": 20.266,
+          "end": 20.507
+        },
+        {
+          "word": "likod",
+          "start": 20.507,
+          "end": 20.808
+        },
+        {
+          "word": "ng",
+          "start": 20.808,
+          "end": 20.94
+        },
+        {
+          "word": "kisame.",
+          "start": 20.94,
+          "end": 21.35
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "text": "Pero pagbukas ko...",
+      "start": 22.19,
+      "end": 23.27,
+      "gap_after": 0.78,
+      "words": [
+        {
+          "word": "Pero",
+          "start": 22.19,
+          "end": 22.482
+        },
+        {
+          "word": "pagbukas",
+          "start": 22.482,
+          "end": 23.066
+        },
+        {
+          "word": "ko...",
+          "start": 23.066,
+          "end": 23.27
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "text": "may nakatagong kwarto pala sa itaas na hindi namin alam.",
+      "start": 24.05,
+      "end": 27.61,
+      "gap_after": 0.82,
+      "words": [
+        {
+          "word": "may",
+          "start": 24.05,
+          "end": 24.276
+        },
+        {
+          "word": "nakatagong",
+          "start": 24.276,
+          "end": 25.031
+        },
+        {
+          "word": "kwarto",
+          "start": 25.031,
+          "end": 25.483
+        },
+        {
+          "word": "pala",
+          "start": 25.483,
+          "end": 25.785
+        },
+        {
+          "word": "sa",
+          "start": 25.785,
+          "end": 25.951
+        },
+        {
+          "word": "itaas",
+          "start": 25.951,
+          "end": 26.328
+        },
+        {
+          "word": "na",
+          "start": 26.328,
+          "end": 26.494
+        },
+        {
+          "word": "hindi",
+          "start": 26.494,
+          "end": 26.871
+        },
+        {
+          "word": "namin",
+          "start": 26.871,
+          "end": 27.248
+        },
+        {
+          "word": "alam.",
+          "start": 27.248,
+          "end": 27.61
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "text": "Sobrang dilim sa loob,",
+      "start": 28.43,
+      "end": 29.87,
+      "gap_after": 0.5,
+      "words": [
+        {
+          "word": "Sobrang",
+          "start": 28.43,
+          "end": 28.961
+        },
+        {
+          "word": "dilim",
+          "start": 28.961,
+          "end": 29.339
+        },
+        {
+          "word": "sa",
+          "start": 29.339,
+          "end": 29.506
+        },
+        {
+          "word": "loob,",
+          "start": 29.506,
+          "end": 29.87
+        }
+      ]
+    },
+    {
+      "id": "L11",
+      "text": "kaya kumuha agad ako ng flashlight para tingnan.",
+      "start": 30.37,
+      "end": 32.83,
+      "gap_after": 0.74,
+      "words": [
+        {
+          "word": "kaya",
+          "start": 30.37,
+          "end": 30.61
+        },
+        {
+          "word": "kumuha",
+          "start": 30.61,
+          "end": 30.97
+        },
+        {
+          "word": "agad",
+          "start": 30.97,
+          "end": 31.21
+        },
+        {
+          "word": "ako",
+          "start": 31.21,
+          "end": 31.39
+        },
+        {
+          "word": "ng",
+          "start": 31.39,
+          "end": 31.522
+        },
+        {
+          "word": "flashlight",
+          "start": 31.522,
+          "end": 32.122
+        },
+        {
+          "word": "para",
+          "start": 32.122,
+          "end": 32.362
+        },
+        {
+          "word": "tingnan.",
+          "start": 32.362,
+          "end": 32.83
+        }
+      ]
+    },
+    {
+      "id": "L12",
+      "text": "Doon sa sahig,",
+      "start": 33.57,
+      "end": 34.47,
+      "gap_after": 0.56,
+      "words": [
+        {
+          "word": "Doon",
+          "start": 33.57,
+          "end": 33.87
+        },
+        {
+          "word": "sa",
+          "start": 33.87,
+          "end": 34.035
+        },
+        {
+          "word": "sahig,",
+          "start": 34.035,
+          "end": 34.47
+        }
+      ]
+    },
+    {
+      "id": "L13",
+      "text": "may nakita kaming makapal na tumpok ng mga lumang papel.",
+      "start": 35.03,
+      "end": 38.29,
+      "gap_after": 0.78,
+      "words": [
+        {
+          "word": "may",
+          "start": 35.03,
+          "end": 35.237
+        },
+        {
+          "word": "nakita",
+          "start": 35.237,
+          "end": 35.652
+        },
+        {
+          "word": "kaming",
+          "start": 35.652,
+          "end": 36.066
+        },
+        {
+          "word": "makapal",
+          "start": 36.066,
+          "end": 36.549
+        },
+        {
+          "word": "na",
+          "start": 36.549,
+          "end": 36.701
+        },
+        {
+          "word": "tumpok",
+          "start": 36.701,
+          "end": 37.116
+        },
+        {
+          "word": "ng",
+          "start": 37.116,
+          "end": 37.268
+        },
+        {
+          "word": "mga",
+          "start": 37.268,
+          "end": 37.475
+        },
+        {
+          "word": "lumang",
+          "start": 37.475,
+          "end": 37.889
+        },
+        {
+          "word": "papel.",
+          "start": 37.889,
+          "end": 38.29
+        }
+      ]
+    },
+    {
+      "id": "L14",
+      "text": "Ibinaba namin ni Ate Bea 'yung mga papel",
+      "start": 39.07,
+      "end": 41.31,
+      "gap_after": 0.32,
+      "words": [
+        {
+          "word": "Ibinaba",
+          "start": 39.07,
+          "end": 39.557
+        },
+        {
+          "word": "namin",
+          "start": 39.557,
+          "end": 39.905
+        },
+        {
+          "word": "ni",
+          "start": 39.905,
+          "end": 40.058
+        },
+        {
+          "word": "Ate",
+          "start": 40.058,
+          "end": 40.267
+        },
+        {
+          "word": "Bea",
+          "start": 40.267,
+          "end": 40.475
+        },
+        {
+          "word": "'yung",
+          "start": 40.475,
+          "end": 40.753
+        },
+        {
+          "word": "mga",
+          "start": 40.753,
+          "end": 40.962
+        },
+        {
+          "word": "papel",
+          "start": 40.962,
+          "end": 41.31
+        }
+      ]
+    },
+    {
+      "id": "L15",
+      "text": "para tingnan sa maliwanag.",
+      "start": 41.63,
+      "end": 43.01,
+      "gap_after": 0.8,
+      "words": [
+        {
+          "word": "para",
+          "start": 41.63,
+          "end": 41.87
+        },
+        {
+          "word": "tingnan",
+          "start": 41.87,
+          "end": 42.29
+        },
+        {
+          "word": "sa",
+          "start": 42.29,
+          "end": 42.422
+        },
+        {
+          "word": "maliwanag.",
+          "start": 42.422,
+          "end": 43.01
+        }
+      ]
+    },
+    {
+      "id": "L16",
+      "text": "Pagbuklat ko sa unang pahina...",
+      "start": 43.81,
+      "end": 45.61,
+      "gap_after": 0.7,
+      "words": [
+        {
+          "word": "Pagbuklat",
+          "start": 43.81,
+          "end": 44.453
+        },
+        {
+          "word": "ko",
+          "start": 44.453,
+          "end": 44.61
+        },
+        {
+          "word": "sa",
+          "start": 44.61,
+          "end": 44.767
+        },
+        {
+          "word": "unang",
+          "start": 44.767,
+          "end": 45.124
+        },
+        {
+          "word": "pahina...",
+          "start": 45.124,
+          "end": 45.61
+        }
+      ]
+    },
+    {
+      "id": "L17",
+      "text": "bigla akong napahinto.",
+      "start": 46.31,
+      "end": 47.69,
+      "gap_after": 0.8,
+      "words": [
+        {
+          "word": "bigla",
+          "start": 46.31,
+          "end": 46.658
+        },
+        {
+          "word": "akong",
+          "start": 46.658,
+          "end": 47.007
+        },
+        {
+          "word": "napahinto.",
+          "start": 47.007,
+          "end": 47.69
+        }
+      ]
+    },
+    {
+      "id": "L18",
+      "text": "Mga drawing pala 'yon ng pamilya namin",
+      "start": 48.49,
+      "end": 50.75,
+      "gap_after": 0.3,
+      "words": [
+        {
+          "word": "Mga",
+          "start": 48.49,
+          "end": 48.707
+        },
+        {
+          "word": "drawing",
+          "start": 48.707,
+          "end": 49.214
+        },
+        {
+          "word": "pala",
+          "start": 49.214,
+          "end": 49.504
+        },
+        {
+          "word": "'yon",
+          "start": 49.504,
+          "end": 49.721
+        },
+        {
+          "word": "ng",
+          "start": 49.721,
+          "end": 49.881
+        },
+        {
+          "word": "pamilya",
+          "start": 49.881,
+          "end": 50.388
+        },
+        {
+          "word": "namin",
+          "start": 50.388,
+          "end": 50.75
+        }
+      ]
+    },
+    {
+      "id": "L19",
+      "text": "habang mahimbing kaming natutulog.",
+      "start": 51.05,
+      "end": 52.87,
+      "gap_after": 0.78,
+      "words": [
+        {
+          "word": "habang",
+          "start": 51.05,
+          "end": 51.405
+        },
+        {
+          "word": "mahimbing",
+          "start": 51.405,
+          "end": 51.936
+        },
+        {
+          "word": "kaming",
+          "start": 51.936,
+          "end": 52.291
+        },
+        {
+          "word": "natutulog.",
+          "start": 52.291,
+          "end": 52.87
+        }
+      ]
+    },
+    {
+      "id": "L20",
+      "text": "Lalo akong kinilabutan",
+      "start": 53.65,
+      "end": 55.25,
+      "gap_after": 0.36,
+      "words": [
+        {
+          "word": "Lalo",
+          "start": 53.65,
+          "end": 53.97
+        },
+        {
+          "word": "akong",
+          "start": 53.97,
+          "end": 54.37
+        },
+        {
+          "word": "kinilabutan",
+          "start": 54.37,
+          "end": 55.25
+        }
+      ]
+    },
+    {
+      "id": "L21",
+      "text": "nang mapansin ko kung saan nakapwesto 'yung gumuhit.",
+      "start": 55.61,
+      "end": 58.41,
+      "gap_after": 0.8,
+      "words": [
+        {
+          "word": "nang",
+          "start": 55.61,
+          "end": 55.865
+        },
+        {
+          "word": "mapansin",
+          "start": 55.865,
+          "end": 56.374
+        },
+        {
+          "word": "ko",
+          "start": 56.374,
+          "end": 56.514
+        },
+        {
+          "word": "kung",
+          "start": 56.514,
+          "end": 56.768
+        },
+        {
+          "word": "saan",
+          "start": 56.768,
+          "end": 57.023
+        },
+        {
+          "word": "nakapwesto",
+          "start": 57.023,
+          "end": 57.659
+        },
+        {
+          "word": "'yung",
+          "start": 57.659,
+          "end": 57.914
+        },
+        {
+          "word": "gumuhit.",
+          "start": 57.914,
+          "end": 58.41
+        }
+      ]
+    },
+    {
+      "id": "L22",
+      "text": "Lahat ng drawing...",
+      "start": 59.21,
+      "end": 60.65,
+      "gap_after": 0.52,
+      "words": [
+        {
+          "word": "Lahat",
+          "start": 59.21,
+          "end": 59.69
+        },
+        {
+          "word": "ng",
+          "start": 59.69,
+          "end": 59.901
+        },
+        {
+          "word": "drawing...",
+          "start": 59.901,
+          "end": 60.65
+        }
+      ]
+    },
+    {
+      "id": "L23",
+      "text": "nakatingin pababa sa kama namin,",
+      "start": 61.17,
+      "end": 63.17,
+      "gap_after": 0.62,
+      "words": [
+        {
+          "word": "nakatingin",
+          "start": 61.17,
+          "end": 61.884
+        },
+        {
+          "word": "pababa",
+          "start": 61.884,
+          "end": 62.313
+        },
+        {
+          "word": "sa",
+          "start": 62.313,
+          "end": 62.47
+        },
+        {
+          "word": "kama",
+          "start": 62.47,
+          "end": 62.756
+        },
+        {
+          "word": "namin,",
+          "start": 62.756,
+          "end": 63.17
+        }
+      ]
+    },
+    {
+      "id": "L24",
+      "text": "mula mismo sa kisame.",
+      "start": 63.79,
+      "end": 65.41,
+      "gap_after": 0.78,
+      "words": [
+        {
+          "word": "mula",
+          "start": 63.79,
+          "end": 64.15
+        },
+        {
+          "word": "mismo",
+          "start": 64.15,
+          "end": 64.6
+        },
+        {
+          "word": "sa",
+          "start": 64.6,
+          "end": 64.798
+        },
+        {
+          "word": "kisame.",
+          "start": 64.798,
+          "end": 65.41
+        }
+      ]
+    },
+    {
+      "id": "L25",
+      "text": "At habang binubuklat namin 'yung mga sumunod na pahina,",
+      "start": 66.19,
+      "end": 69.17,
+      "gap_after": 0.66,
+      "words": [
+        {
+          "word": "At",
+          "start": 66.19,
+          "end": 66.332
+        },
+        {
+          "word": "habang",
+          "start": 66.332,
+          "end": 66.719
+        },
+        {
+          "word": "binubuklat",
+          "start": 66.719,
+          "end": 67.364
+        },
+        {
+          "word": "namin",
+          "start": 67.364,
+          "end": 67.686
+        },
+        {
+          "word": "'yung",
+          "start": 67.686,
+          "end": 67.944
+        },
+        {
+          "word": "mga",
+          "start": 67.944,
+          "end": 68.138
+        },
+        {
+          "word": "sumunod",
+          "start": 68.138,
+          "end": 68.589
+        },
+        {
+          "word": "na",
+          "start": 68.589,
+          "end": 68.731
+        },
+        {
+          "word": "pahina,",
+          "start": 68.731,
+          "end": 69.17
+        }
+      ]
+    },
+    {
+      "id": "L26",
+      "text": "mas lalo akong nanginig.",
+      "start": 69.83,
+      "end": 71.27,
+      "gap_after": 0.82,
+      "words": [
+        {
+          "word": "mas",
+          "start": 69.83,
+          "end": 70.038
+        },
+        {
+          "word": "lalo",
+          "start": 70.038,
+          "end": 70.315
+        },
+        {
+          "word": "akong",
+          "start": 70.315,
+          "end": 70.661
+        },
+        {
+          "word": "nanginig.",
+          "start": 70.661,
+          "end": 71.27
+        }
+      ]
+    },
+    {
+      "id": "L27",
+      "text": "Habang tumatagal, palinaw nang palinaw...",
+      "start": 72.09,
+      "end": 75.37,
+      "gap_after": 0.34,
+      "words": [
+        {
+          "word": "Habang",
+          "start": 72.09,
+          "end": 72.531
+        },
+        {
+          "word": "tumatagal,",
+          "start": 72.531,
+          "end": 73.25
+        },
+        {
+          "word": "palinaw",
+          "start": 73.87,
+          "end": 74.429
+        },
+        {
+          "word": "nang",
+          "start": 74.429,
+          "end": 74.748
+        },
+        {
+          "word": "palinaw...",
+          "start": 74.748,
+          "end": 75.37
+        }
+      ]
+    },
+    {
+      "id": "L28",
+      "text": "at palapit nang palapit 'yung mga guhit kay Tatay.",
+      "start": 75.71,
+      "end": 78.87,
+      "gap_after": 3.396,
+      "words": [
+        {
+          "word": "at",
+          "start": 75.71,
+          "end": 75.88
+        },
+        {
+          "word": "palapit",
+          "start": 75.88,
+          "end": 76.419
+        },
+        {
+          "word": "nang",
+          "start": 76.419,
+          "end": 76.727
+        },
+        {
+          "word": "palapit",
+          "start": 76.727,
+          "end": 77.267
+        },
+        {
+          "word": "'yung",
+          "start": 77.267,
+          "end": 77.575
+        },
+        {
+          "word": "mga",
+          "start": 77.575,
+          "end": 77.806
+        },
+        {
+          "word": "guhit",
+          "start": 77.806,
+          "end": 78.192
+        },
+        {
+          "word": "kay",
+          "start": 78.192,
+          "end": 78.423
+        },
+        {
+          "word": "Tatay.",
+          "start": 78.423,
+          "end": 78.87
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "line_id": "L01",
+      "word": "Nang",
+      "start": 0.21,
+      "end": 0.481
+    },
+    {
+      "line_id": "L01",
+      "word": "mamatay",
+      "start": 0.481,
+      "end": 0.955
+    },
+    {
+      "line_id": "L01",
+      "word": "si",
+      "start": 0.955,
+      "end": 1.104
+    },
+    {
+      "line_id": "L01",
+      "word": "Tatay",
+      "start": 1.104,
+      "end": 1.443
+    },
+    {
+      "line_id": "L01",
+      "word": "noong",
+      "start": 1.443,
+      "end": 1.782
+    },
+    {
+      "line_id": "L01",
+      "word": "Pebrero,",
+      "start": 1.782,
+      "end": 2.31
+    },
+    {
+      "line_id": "L02",
+      "word": "kami",
+      "start": 2.89,
+      "end": 3.181
+    },
+    {
+      "line_id": "L02",
+      "word": "ni",
+      "start": 3.181,
+      "end": 3.341
+    },
+    {
+      "line_id": "L02",
+      "word": "Ate",
+      "start": 3.341,
+      "end": 3.559
+    },
+    {
+      "line_id": "L02",
+      "word": "Bea",
+      "start": 3.559,
+      "end": 3.777
+    },
+    {
+      "line_id": "L02",
+      "word": "ang",
+      "start": 3.777,
+      "end": 3.995
+    },
+    {
+      "line_id": "L02",
+      "word": "nag-ayos",
+      "start": 3.995,
+      "end": 4.505
+    },
+    {
+      "line_id": "L02",
+      "word": "ng",
+      "start": 4.505,
+      "end": 4.665
+    },
+    {
+      "line_id": "L02",
+      "word": "bahay",
+      "start": 4.665,
+      "end": 5.028
+    },
+    {
+      "line_id": "L02",
+      "word": "namin.",
+      "start": 5.028,
+      "end": 5.45
+    },
+    {
+      "line_id": "L03",
+      "word": "Plano",
+      "start": 6.25,
+      "end": 6.545
+    },
+    {
+      "line_id": "L03",
+      "word": "na",
+      "start": 6.545,
+      "end": 6.675
+    },
+    {
+      "line_id": "L03",
+      "word": "kasi",
+      "start": 6.675,
+      "end": 6.911
+    },
+    {
+      "line_id": "L03",
+      "word": "naming",
+      "start": 6.911,
+      "end": 7.265
+    },
+    {
+      "line_id": "L03",
+      "word": "ibenta",
+      "start": 7.265,
+      "end": 7.618
+    },
+    {
+      "line_id": "L03",
+      "word": "'yung",
+      "start": 7.618,
+      "end": 7.854
+    },
+    {
+      "line_id": "L03",
+      "word": "bahay",
+      "start": 7.854,
+      "end": 8.149
+    },
+    {
+      "line_id": "L03",
+      "word": "na",
+      "start": 8.149,
+      "end": 8.279
+    },
+    {
+      "line_id": "L03",
+      "word": "kinalakihan",
+      "start": 8.279,
+      "end": 8.928
+    },
+    {
+      "line_id": "L03",
+      "word": "namin.",
+      "start": 8.928,
+      "end": 9.27
+    },
+    {
+      "line_id": "L04",
+      "word": "Habang",
+      "start": 10.19,
+      "end": 10.606
+    },
+    {
+      "line_id": "L04",
+      "word": "nag-iimpake",
+      "start": 10.606,
+      "end": 11.299
+    },
+    {
+      "line_id": "L04",
+      "word": "kami",
+      "start": 11.299,
+      "end": 11.576
+    },
+    {
+      "line_id": "L04",
+      "word": "sa",
+      "start": 11.576,
+      "end": 11.728
+    },
+    {
+      "line_id": "L04",
+      "word": "itaas,",
+      "start": 11.728,
+      "end": 12.13
+    },
+    {
+      "line_id": "L05",
+      "word": "may",
+      "start": 12.73,
+      "end": 12.921
+    },
+    {
+      "line_id": "L05",
+      "word": "napansin",
+      "start": 12.921,
+      "end": 13.43
+    },
+    {
+      "line_id": "L05",
+      "word": "akong",
+      "start": 13.43,
+      "end": 13.748
+    },
+    {
+      "line_id": "L05",
+      "word": "malaking",
+      "start": 13.748,
+      "end": 14.257
+    },
+    {
+      "line_id": "L05",
+      "word": "mantsa",
+      "start": 14.257,
+      "end": 14.639
+    },
+    {
+      "line_id": "L05",
+      "word": "ng",
+      "start": 14.639,
+      "end": 14.779
+    },
+    {
+      "line_id": "L05",
+      "word": "tubig",
+      "start": 14.779,
+      "end": 15.097
+    },
+    {
+      "line_id": "L05",
+      "word": "sa",
+      "start": 15.097,
+      "end": 15.237
+    },
+    {
+      "line_id": "L05",
+      "word": "kisame.",
+      "start": 15.237,
+      "end": 15.67
+    },
+    {
+      "line_id": "L06",
+      "word": "Akala",
+      "start": 16.53,
+      "end": 16.93
+    },
+    {
+      "line_id": "L06",
+      "word": "namin",
+      "start": 16.93,
+      "end": 17.33
+    },
+    {
+      "line_id": "L06",
+      "word": "tulo",
+      "start": 17.33,
+      "end": 17.65
+    },
+    {
+      "line_id": "L06",
+      "word": "lang",
+      "start": 17.65,
+      "end": 17.97
+    },
+    {
+      "line_id": "L06",
+      "word": "ng",
+      "start": 17.97,
+      "end": 18.146
+    },
+    {
+      "line_id": "L06",
+      "word": "bubong,",
+      "start": 18.146,
+      "end": 18.69
+    },
+    {
+      "line_id": "L07",
+      "word": "kaya",
+      "start": 19.23,
+      "end": 19.471
+    },
+    {
+      "line_id": "L07",
+      "word": "sinilip",
+      "start": 19.471,
+      "end": 19.892
+    },
+    {
+      "line_id": "L07",
+      "word": "ko",
+      "start": 19.892,
+      "end": 20.025
+    },
+    {
+      "line_id": "L07",
+      "word": "agad",
+      "start": 20.025,
+      "end": 20.266
+    },
+    {
+      "line_id": "L07",
+      "word": "'yung",
+      "start": 20.266,
+      "end": 20.507
+    },
+    {
+      "line_id": "L07",
+      "word": "likod",
+      "start": 20.507,
+      "end": 20.808
+    },
+    {
+      "line_id": "L07",
+      "word": "ng",
+      "start": 20.808,
+      "end": 20.94
+    },
+    {
+      "line_id": "L07",
+      "word": "kisame.",
+      "start": 20.94,
+      "end": 21.35
+    },
+    {
+      "line_id": "L08",
+      "word": "Pero",
+      "start": 22.19,
+      "end": 22.482
+    },
+    {
+      "line_id": "L08",
+      "word": "pagbukas",
+      "start": 22.482,
+      "end": 23.066
+    },
+    {
+      "line_id": "L08",
+      "word": "ko...",
+      "start": 23.066,
+      "end": 23.27
+    },
+    {
+      "line_id": "L09",
+      "word": "may",
+      "start": 24.05,
+      "end": 24.276
+    },
+    {
+      "line_id": "L09",
+      "word": "nakatagong",
+      "start": 24.276,
+      "end": 25.031
+    },
+    {
+      "line_id": "L09",
+      "word": "kwarto",
+      "start": 25.031,
+      "end": 25.483
+    },
+    {
+      "line_id": "L09",
+      "word": "pala",
+      "start": 25.483,
+      "end": 25.785
+    },
+    {
+      "line_id": "L09",
+      "word": "sa",
+      "start": 25.785,
+      "end": 25.951
+    },
+    {
+      "line_id": "L09",
+      "word": "itaas",
+      "start": 25.951,
+      "end": 26.328
+    },
+    {
+      "line_id": "L09",
+      "word": "na",
+      "start": 26.328,
+      "end": 26.494
+    },
+    {
+      "line_id": "L09",
+      "word": "hindi",
+      "start": 26.494,
+      "end": 26.871
+    },
+    {
+      "line_id": "L09",
+      "word": "namin",
+      "start": 26.871,
+      "end": 27.248
+    },
+    {
+      "line_id": "L09",
+      "word": "alam.",
+      "start": 27.248,
+      "end": 27.61
+    },
+    {
+      "line_id": "L10",
+      "word": "Sobrang",
+      "start": 28.43,
+      "end": 28.961
+    },
+    {
+      "line_id": "L10",
+      "word": "dilim",
+      "start": 28.961,
+      "end": 29.339
+    },
+    {
+      "line_id": "L10",
+      "word": "sa",
+      "start": 29.339,
+      "end": 29.506
+    },
+    {
+      "line_id": "L10",
+      "word": "loob,",
+      "start": 29.506,
+      "end": 29.87
+    },
+    {
+      "line_id": "L11",
+      "word": "kaya",
+      "start": 30.37,
+      "end": 30.61
+    },
+    {
+      "line_id": "L11",
+      "word": "kumuha",
+      "start": 30.61,
+      "end": 30.97
+    },
+    {
+      "line_id": "L11",
+      "word": "agad",
+      "start": 30.97,
+      "end": 31.21
+    },
+    {
+      "line_id": "L11",
+      "word": "ako",
+      "start": 31.21,
+      "end": 31.39
+    },
+    {
+      "line_id": "L11",
+      "word": "ng",
+      "start": 31.39,
+      "end": 31.522
+    },
+    {
+      "line_id": "L11",
+      "word": "flashlight",
+      "start": 31.522,
+      "end": 32.122
+    },
+    {
+      "line_id": "L11",
+      "word": "para",
+      "start": 32.122,
+      "end": 32.362
+    },
+    {
+      "line_id": "L11",
+      "word": "tingnan.",
+      "start": 32.362,
+      "end": 32.83
+    },
+    {
+      "line_id": "L12",
+      "word": "Doon",
+      "start": 33.57,
+      "end": 33.87
+    },
+    {
+      "line_id": "L12",
+      "word": "sa",
+      "start": 33.87,
+      "end": 34.035
+    },
+    {
+      "line_id": "L12",
+      "word": "sahig,",
+      "start": 34.035,
+      "end": 34.47
+    },
+    {
+      "line_id": "L13",
+      "word": "may",
+      "start": 35.03,
+      "end": 35.237
+    },
+    {
+      "line_id": "L13",
+      "word": "nakita",
+      "start": 35.237,
+      "end": 35.652
+    },
+    {
+      "line_id": "L13",
+      "word": "kaming",
+      "start": 35.652,
+      "end": 36.066
+    },
+    {
+      "line_id": "L13",
+      "word": "makapal",
+      "start": 36.066,
+      "end": 36.549
+    },
+    {
+      "line_id": "L13",
+      "word": "na",
+      "start": 36.549,
+      "end": 36.701
+    },
+    {
+      "line_id": "L13",
+      "word": "tumpok",
+      "start": 36.701,
+      "end": 37.116
+    },
+    {
+      "line_id": "L13",
+      "word": "ng",
+      "start": 37.116,
+      "end": 37.268
+    },
+    {
+      "line_id": "L13",
+      "word": "mga",
+      "start": 37.268,
+      "end": 37.475
+    },
+    {
+      "line_id": "L13",
+      "word": "lumang",
+      "start": 37.475,
+      "end": 37.889
+    },
+    {
+      "line_id": "L13",
+      "word": "papel.",
+      "start": 37.889,
+      "end": 38.29
+    },
+    {
+      "line_id": "L14",
+      "word": "Ibinaba",
+      "start": 39.07,
+      "end": 39.557
+    },
+    {
+      "line_id": "L14",
+      "word": "namin",
+      "start": 39.557,
+      "end": 39.905
+    },
+    {
+      "line_id": "L14",
+      "word": "ni",
+      "start": 39.905,
+      "end": 40.058
+    },
+    {
+      "line_id": "L14",
+      "word": "Ate",
+      "start": 40.058,
+      "end": 40.267
+    },
+    {
+      "line_id": "L14",
+      "word": "Bea",
+      "start": 40.267,
+      "end": 40.475
+    },
+    {
+      "line_id": "L14",
+      "word": "'yung",
+      "start": 40.475,
+      "end": 40.753
+    },
+    {
+      "line_id": "L14",
+      "word": "mga",
+      "start": 40.753,
+      "end": 40.962
+    },
+    {
+      "line_id": "L14",
+      "word": "papel",
+      "start": 40.962,
+      "end": 41.31
+    },
+    {
+      "line_id": "L15",
+      "word": "para",
+      "start": 41.63,
+      "end": 41.87
+    },
+    {
+      "line_id": "L15",
+      "word": "tingnan",
+      "start": 41.87,
+      "end": 42.29
+    },
+    {
+      "line_id": "L15",
+      "word": "sa",
+      "start": 42.29,
+      "end": 42.422
+    },
+    {
+      "line_id": "L15",
+      "word": "maliwanag.",
+      "start": 42.422,
+      "end": 43.01
+    },
+    {
+      "line_id": "L16",
+      "word": "Pagbuklat",
+      "start": 43.81,
+      "end": 44.453
+    },
+    {
+      "line_id": "L16",
+      "word": "ko",
+      "start": 44.453,
+      "end": 44.61
+    },
+    {
+      "line_id": "L16",
+      "word": "sa",
+      "start": 44.61,
+      "end": 44.767
+    },
+    {
+      "line_id": "L16",
+      "word": "unang",
+      "start": 44.767,
+      "end": 45.124
+    },
+    {
+      "line_id": "L16",
+      "word": "pahina...",
+      "start": 45.124,
+      "end": 45.61
+    },
+    {
+      "line_id": "L17",
+      "word": "bigla",
+      "start": 46.31,
+      "end": 46.658
+    },
+    {
+      "line_id": "L17",
+      "word": "akong",
+      "start": 46.658,
+      "end": 47.007
+    },
+    {
+      "line_id": "L17",
+      "word": "napahinto.",
+      "start": 47.007,
+      "end": 47.69
+    },
+    {
+      "line_id": "L18",
+      "word": "Mga",
+      "start": 48.49,
+      "end": 48.707
+    },
+    {
+      "line_id": "L18",
+      "word": "drawing",
+      "start": 48.707,
+      "end": 49.214
+    },
+    {
+      "line_id": "L18",
+      "word": "pala",
+      "start": 49.214,
+      "end": 49.504
+    },
+    {
+      "line_id": "L18",
+      "word": "'yon",
+      "start": 49.504,
+      "end": 49.721
+    },
+    {
+      "line_id": "L18",
+      "word": "ng",
+      "start": 49.721,
+      "end": 49.881
+    },
+    {
+      "line_id": "L18",
+      "word": "pamilya",
+      "start": 49.881,
+      "end": 50.388
+    },
+    {
+      "line_id": "L18",
+      "word": "namin",
+      "start": 50.388,
+      "end": 50.75
+    },
+    {
+      "line_id": "L19",
+      "word": "habang",
+      "start": 51.05,
+      "end": 51.405
+    },
+    {
+      "line_id": "L19",
+      "word": "mahimbing",
+      "start": 51.405,
+      "end": 51.936
+    },
+    {
+      "line_id": "L19",
+      "word": "kaming",
+      "start": 51.936,
+      "end": 52.291
+    },
+    {
+      "line_id": "L19",
+      "word": "natutulog.",
+      "start": 52.291,
+      "end": 52.87
+    },
+    {
+      "line_id": "L20",
+      "word": "Lalo",
+      "start": 53.65,
+      "end": 53.97
+    },
+    {
+      "line_id": "L20",
+      "word": "akong",
+      "start": 53.97,
+      "end": 54.37
+    },
+    {
+      "line_id": "L20",
+      "word": "kinilabutan",
+      "start": 54.37,
+      "end": 55.25
+    },
+    {
+      "line_id": "L21",
+      "word": "nang",
+      "start": 55.61,
+      "end": 55.865
+    },
+    {
+      "line_id": "L21",
+      "word": "mapansin",
+      "start": 55.865,
+      "end": 56.374
+    },
+    {
+      "line_id": "L21",
+      "word": "ko",
+      "start": 56.374,
+      "end": 56.514
+    },
+    {
+      "line_id": "L21",
+      "word": "kung",
+      "start": 56.514,
+      "end": 56.768
+    },
+    {
+      "line_id": "L21",
+      "word": "saan",
+      "start": 56.768,
+      "end": 57.023
+    },
+    {
+      "line_id": "L21",
+      "word": "nakapwesto",
+      "start": 57.023,
+      "end": 57.659
+    },
+    {
+      "line_id": "L21",
+      "word": "'yung",
+      "start": 57.659,
+      "end": 57.914
+    },
+    {
+      "line_id": "L21",
+      "word": "gumuhit.",
+      "start": 57.914,
+      "end": 58.41
+    },
+    {
+      "line_id": "L22",
+      "word": "Lahat",
+      "start": 59.21,
+      "end": 59.69
+    },
+    {
+      "line_id": "L22",
+      "word": "ng",
+      "start": 59.69,
+      "end": 59.901
+    },
+    {
+      "line_id": "L22",
+      "word": "drawing...",
+      "start": 59.901,
+      "end": 60.65
+    },
+    {
+      "line_id": "L23",
+      "word": "nakatingin",
+      "start": 61.17,
+      "end": 61.884
+    },
+    {
+      "line_id": "L23",
+      "word": "pababa",
+      "start": 61.884,
+      "end": 62.313
+    },
+    {
+      "line_id": "L23",
+      "word": "sa",
+      "start": 62.313,
+      "end": 62.47
+    },
+    {
+      "line_id": "L23",
+      "word": "kama",
+      "start": 62.47,
+      "end": 62.756
+    },
+    {
+      "line_id": "L23",
+      "word": "namin,",
+      "start": 62.756,
+      "end": 63.17
+    },
+    {
+      "line_id": "L24",
+      "word": "mula",
+      "start": 63.79,
+      "end": 64.15
+    },
+    {
+      "line_id": "L24",
+      "word": "mismo",
+      "start": 64.15,
+      "end": 64.6
+    },
+    {
+      "line_id": "L24",
+      "word": "sa",
+      "start": 64.6,
+      "end": 64.798
+    },
+    {
+      "line_id": "L24",
+      "word": "kisame.",
+      "start": 64.798,
+      "end": 65.41
+    },
+    {
+      "line_id": "L25",
+      "word": "At",
+      "start": 66.19,
+      "end": 66.332
+    },
+    {
+      "line_id": "L25",
+      "word": "habang",
+      "start": 66.332,
+      "end": 66.719
+    },
+    {
+      "line_id": "L25",
+      "word": "binubuklat",
+      "start": 66.719,
+      "end": 67.364
+    },
+    {
+      "line_id": "L25",
+      "word": "namin",
+      "start": 67.364,
+      "end": 67.686
+    },
+    {
+      "line_id": "L25",
+      "word": "'yung",
+      "start": 67.686,
+      "end": 67.944
+    },
+    {
+      "line_id": "L25",
+      "word": "mga",
+      "start": 67.944,
+      "end": 68.138
+    },
+    {
+      "line_id": "L25",
+      "word": "sumunod",
+      "start": 68.138,
+      "end": 68.589
+    },
+    {
+      "line_id": "L25",
+      "word": "na",
+      "start": 68.589,
+      "end": 68.731
+    },
+    {
+      "line_id": "L25",
+      "word": "pahina,",
+      "start": 68.731,
+      "end": 69.17
+    },
+    {
+      "line_id": "L26",
+      "word": "mas",
+      "start": 69.83,
+      "end": 70.038
+    },
+    {
+      "line_id": "L26",
+      "word": "lalo",
+      "start": 70.038,
+      "end": 70.315
+    },
+    {
+      "line_id": "L26",
+      "word": "akong",
+      "start": 70.315,
+      "end": 70.661
+    },
+    {
+      "line_id": "L26",
+      "word": "nanginig.",
+      "start": 70.661,
+      "end": 71.27
+    },
+    {
+      "line_id": "L27",
+      "word": "Habang",
+      "start": 72.09,
+      "end": 72.531
+    },
+    {
+      "line_id": "L27",
+      "word": "tumatagal,",
+      "start": 72.531,
+      "end": 73.25
+    },
+    {
+      "line_id": "L27",
+      "word": "palinaw",
+      "start": 73.87,
+      "end": 74.429
+    },
+    {
+      "line_id": "L27",
+      "word": "nang",
+      "start": 74.429,
+      "end": 74.748
+    },
+    {
+      "line_id": "L27",
+      "word": "palinaw...",
+      "start": 74.748,
+      "end": 75.37
+    },
+    {
+      "line_id": "L28",
+      "word": "at",
+      "start": 75.71,
+      "end": 75.88
+    },
+    {
+      "line_id": "L28",
+      "word": "palapit",
+      "start": 75.88,
+      "end": 76.419
+    },
+    {
+      "line_id": "L28",
+      "word": "nang",
+      "start": 76.419,
+      "end": 76.727
+    },
+    {
+      "line_id": "L28",
+      "word": "palapit",
+      "start": 76.727,
+      "end": 77.267
+    },
+    {
+      "line_id": "L28",
+      "word": "'yung",
+      "start": 77.267,
+      "end": 77.575
+    },
+    {
+      "line_id": "L28",
+      "word": "mga",
+      "start": 77.575,
+      "end": 77.806
+    },
+    {
+      "line_id": "L28",
+      "word": "guhit",
+      "start": 77.806,
+      "end": 78.192
+    },
+    {
+      "line_id": "L28",
+      "word": "kay",
+      "start": 78.192,
+      "end": 78.423
+    },
+    {
+      "line_id": "L28",
+      "word": "Tatay.",
+      "start": 78.423,
+      "end": 78.87
+    }
+  ]
+}

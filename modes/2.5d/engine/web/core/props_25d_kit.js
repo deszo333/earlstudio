@@ -13,7 +13,8 @@ import * as THREE from '../../../../../engine/web/vendor/three.module.js';
 import { RoundedBoxGeometry } from '../../../../../engine/web/vendor/RoundedBoxGeometry.js';
 import { makeFabricMat, makeMetalMat, makeWoodMat } from '../../../../../engine/web/core/pbr_textures.js';
 import { buildSteamSystem } from '../../../../../engine/web/core/story_fx.js';
-import { drawLocked25DPortrait } from './cutout_people_locked.js';
+import { drawLocked25DPortrait, LOCKED_PEOPLE_STYLE_ID } from './cutout_people_locked.js';
+import { paintPHCutout } from './cutout_people_v2_ph.js';
 import { buildPracticalBulb, makeCanvasPBR, makeConcreteMat, makeCurtainMat } from './env_25d_helpers.js';
 
 export function buildFramedPortrait({
@@ -1136,5 +1137,615 @@ export function buildStairwellModule({
     totalRun: totalRun + landingDepth,
     update: (t) => sconce?.userData?.update?.(t),
   };
+  return grp;
+}
+
+/**
+ * Reusable wooden A-frame step ladder for attic/ceiling inspection & maintenance beats.
+ */
+export function buildStepLadder({
+  height = 1.92,
+  width = 0.64,
+  rungs = 5,
+  woodHex = 0x7c5432,
+  metalHex = 0x4b5563,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'step_ladder_25d';
+  const wood = makeWoodMat(woodHex, 1.5, 2.5);
+  const darkWood = makeWoodMat(woodHex - 0x16100a, 1.5, 1.5);
+  const metal = makeMetalMat(metalHex, 0.45, 0.72);
+  const spread = height * 0.24;
+  const legLen = Math.hypot(height, spread);
+  const tilt = Math.atan2(spread, height);
+
+  // Front climbing rails & back support rails
+  for (const sx of [-1, 1]) {
+    const fLeg = new THREE.Mesh(new THREE.BoxGeometry(0.065, legLen, 0.055), wood);
+    fLeg.position.set(sx * width * 0.46, height * 0.5, spread * 0.5);
+    fLeg.rotation.x = -tilt;
+    fLeg.castShadow = true; fLeg.receiveShadow = true;
+    grp.add(fLeg);
+
+    const bLeg = new THREE.Mesh(new THREE.BoxGeometry(0.055, legLen, 0.048), darkWood);
+    bLeg.position.set(sx * width * 0.44, height * 0.5, -spread * 0.5);
+    bLeg.rotation.x = tilt;
+    bLeg.castShadow = true; bLeg.receiveShadow = true;
+    grp.add(bLeg);
+
+    // Folding steel spreader hinges
+    const brace = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.028, spread * 1.15), metal);
+    brace.position.set(sx * width * 0.45, height * 0.46, 0);
+    grp.add(brace);
+  }
+
+  // Horizontal treads / steps on front side + rear cross-braces
+  for (let i = 0; i < rungs; i++) {
+    const frac = (i + 1) / (rungs + 1);
+    const ry = frac * height;
+    const rz = (1 - frac) * spread;
+    const tread = new THREE.Mesh(new RoundedBoxGeometry(width * 0.94, 0.042, 0.13, 2, 0.008), wood);
+    tread.position.set(0, ry, rz);
+    tread.castShadow = true; tread.receiveShadow = true;
+    grp.add(tread);
+
+    if (i % 2 === 1) {
+      const rBrace = new THREE.Mesh(new THREE.BoxGeometry(width * 0.88, 0.036, 0.036), darkWood);
+      rBrace.position.set(0, ry, -rz);
+      grp.add(rBrace);
+    }
+  }
+
+  // Top cap platform
+  const topCap = new THREE.Mesh(new RoundedBoxGeometry(width * 1.06, 0.058, 0.24, 2, 0.01), darkWood);
+  topCap.position.set(0, height + 0.01, 0);
+  topCap.castShadow = true; topCap.receiveShadow = true;
+  grp.add(topCap);
+
+  grp.userData.surfaceY = height + 0.04;
+  grp.userData.topRungY = ((rungs - 1) / (rungs + 1)) * height;
+  return grp;
+}
+
+/**
+ * Reusable handheld flashlight with textured metallic grip, glowing lens & optional volumetric cone.
+ * Designed for spatialGuard.attachToActorHand() or standalone placement!
+ */
+export function buildFlashlight({
+  length = 0.28,
+  bodyHex = '#2a303a',
+  beamLength = 4.2,
+  beamRadius = 1.15,
+  beamColor = 0xfff0cc,
+  withBeam = true,
+  spotIntensity = 5.4,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'handheld_flashlight_25d';
+
+  const bodyMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = bodyHex;
+    ctx.fillRect(0, 0, w, h);
+    // Knurled rubber grip diamond ribbing
+    ctx.fillStyle = 'rgba(12,15,20,0.45)';
+    for (let y = 20; y < h - 20; y += 12) {
+      ctx.fillRect(0, y, w, 4);
+    }
+    ctx.fillStyle = 'rgba(220,230,245,0.22)';
+    ctx.fillRect(0, h * 0.06, w, 12);
+    ctx.fillStyle = '#c2410c';
+    ctx.fillRect(w * 0.42, h * 0.34, w * 0.16, h * 0.12);
+  }, { w: 128, h: 256, roughness: 0.48, metalness: 0.38, bumpScale: 0.015 });
+
+  // Oriented along -Z (pointing into scene) when unrotated
+  const barrel = new THREE.Mesh(new THREE.CylinderGeometry(0.028, 0.024, length, 14), bodyMat);
+  barrel.rotation.x = Math.PI / 2;
+  barrel.castShadow = true;
+  grp.add(barrel);
+
+  const bezel = new THREE.Mesh(new THREE.CylinderGeometry(0.046, 0.030, 0.065, 16), bodyMat);
+  bezel.rotation.x = Math.PI / 2;
+  bezel.position.z = -length * 0.5 - 0.025;
+  bezel.castShadow = true;
+  grp.add(bezel);
+
+  const lensMat = new THREE.MeshBasicMaterial({ color: beamColor });
+  const lens = new THREE.Mesh(new THREE.CircleGeometry(0.040, 14), lensMat);
+  lens.position.z = -length * 0.5 - 0.060;
+  lens.rotation.y = Math.PI;
+  lens.userData.allowEmissiveSolid = true;
+  lens.userData.isPracticalLight = true;
+  grp.add(lens);
+
+  let beamCone = null;
+  let spot = null;
+  let spotTarget = null;
+  if (withBeam) {
+    const beamMat = makeCanvasPBR((ctx, w, h) => {
+      const grad = ctx.createLinearGradient(0, 0, 0, h);
+      grad.addColorStop(0, 'rgba(255,244,210,0.42)');
+      grad.addColorStop(0.45, 'rgba(255,236,188,0.18)');
+      grad.addColorStop(1, 'rgba(255,228,165,0.0)');
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, w, h);
+    }, {
+      w: 128, h: 256, roughness: 1.0, transparent: true, opacity: 0.72,
+      emissive: beamColor, emissiveIntensity: 0.9, side: THREE.DoubleSide,
+    });
+    beamMat.depthWrite = false;
+    beamMat.blending = THREE.AdditiveBlending;
+
+    const coneGeo = new THREE.ConeGeometry(beamRadius, beamLength, 20, 1, true);
+    coneGeo.translate(0, -beamLength * 0.5, 0);
+    coneGeo.rotateX(Math.PI / 2);
+    beamCone = new THREE.Mesh(coneGeo, beamMat);
+    beamCone.position.z = -length * 0.5 - 0.058;
+    beamCone.userData.allowEmissiveSolid = true;
+    beamCone.userData.isPracticalLight = true;
+    beamCone.name = 'flashlight_beam_cone';
+    grp.add(beamCone);
+
+    spot = new THREE.SpotLight(beamColor, spotIntensity, beamLength * 2.4, Math.PI / 5.2, 0.55, 1.1);
+    spot.position.set(0, 0, -length * 0.5 - 0.05);
+    spotTarget = new THREE.Object3D();
+    spotTarget.position.set(0, 0, -beamLength);
+    grp.add(spot, spotTarget);
+    spot.target = spotTarget;
+  }
+
+  grp.userData.beamCone = beamCone;
+  grp.userData.spot = spot;
+  grp.userData.lens = lens;
+  grp.userData.setOn = (on, intensityScale = 1.0) => {
+    const active = Boolean(on);
+    if (beamCone) beamCone.visible = active;
+    if (spot) spot.intensity = active ? spotIntensity * intensityScale : 0;
+    lensMat.color.setHex(active ? beamColor : 0x3b424c);
+  };
+  return grp;
+}
+
+/**
+ * Reusable weathered stack of yellowed paper / archived sketches / dossiers with staggered sheets.
+ */
+export function buildPaperStack({
+  w = 0.42,
+  d = 0.54,
+  thickness = 0.16,
+  sheets = 9,
+  tintHex = '#e6d6b0',
+  weathered = true,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'weathered_paper_stack_25d';
+
+  const paperMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = tintHex;
+    ctx.fillRect(0, 0, cw, ch);
+    if (weathered) {
+      // Aged coffee/foxing blotches & paper fibers
+      for (let i = 0; i < 420; i++) {
+        const x = (i * 89 + ((i * i) % 137)) % cw;
+        const y = (i * 127 + (i % 31) * 13) % ch;
+        ctx.fillStyle = i % 3 === 0 ? 'rgba(130,96,52,0.14)' : 'rgba(255,248,225,0.16)';
+        ctx.fillRect(x, y, 4 + (i % 10), 2 + (i % 5));
+      }
+      // Subtle weathered charcoal edge smudge & faint graphite lines on top sheet
+      const vig = ctx.createRadialGradient(cw * 0.5, ch * 0.5, cw * 0.22, cw * 0.5, ch * 0.5, cw * 0.65);
+      vig.addColorStop(0, 'rgba(0,0,0,0)');
+      vig.addColorStop(1, 'rgba(92,66,34,0.34)');
+      ctx.fillStyle = vig;
+      ctx.fillRect(0, 0, cw, ch);
+      ctx.strokeStyle = 'rgba(42,38,34,0.28)';
+      ctx.lineWidth = 2;
+      for (let k = 0; k < 14; k++) {
+        ctx.beginPath();
+        ctx.moveTo(cw * (0.18 + (k % 3) * 0.05), ch * (0.18 + k * 0.045));
+        ctx.lineTo(cw * (0.76 - (k % 4) * 0.06), ch * (0.20 + k * 0.043));
+        ctx.stroke();
+      }
+    }
+  }, { w: 256, h: 320, roughness: 0.94, bumpScale: 0.012 });
+
+  const layerH = thickness / sheets;
+  for (let i = 0; i < sheets; i++) {
+    const yaw = ((i % 5) - 2) * 0.032 + Math.sin(i * 1.9) * 0.018;
+    const ox = Math.sin(i * 2.3) * 0.014;
+    const oz = Math.cos(i * 1.7) * 0.014;
+    const slab = new THREE.Mesh(new THREE.BoxGeometry(w, layerH * 0.94, d), paperMat);
+    slab.position.set(ox, (i + 0.5) * layerH, oz);
+    slab.rotation.y = yaw;
+    slab.castShadow = true;
+    slab.receiveShadow = true;
+    grp.add(slab);
+  }
+
+  grp.userData.surfaceY = thickness;
+  return grp;
+}
+
+/**
+ * Reusable recessed ceiling access hatch with aged water stain, dark interior attic void & animated lid.
+ */
+export function buildCeilingHatch({
+  w = 1.28,
+  d = 1.24,
+  frameHex = 0x523723,
+  stainIntensity = 0.9,
+  openAngle = 0,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'ceiling_access_hatch_25d';
+  const frameWood = makeWoodMat(frameHex, 1.5, 1.0);
+
+  // Dark textured interior attic void box extending UPWARD (+Y) above ceiling
+  const voidMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#0d1018';
+    ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 180; i++) {
+      ctx.fillStyle = 'rgba(34,40,56,0.22)';
+      ctx.fillRect((i * 53) % cw, (i * 89) % ch, 12, 4);
+    }
+  }, { w: 256, h: 256, roughness: 0.98, side: THREE.BackSide, bumpScale: 0.01 });
+  const voidBox = new THREE.Mesh(new THREE.BoxGeometry(w - 0.06, 0.95, d - 0.06), voidMat);
+  voidBox.position.set(0, 0.48, 0);
+  grp.add(voidBox);
+
+  // Outer perimeter wooden trim molding
+  const trimT = 0.09;
+  const trimH = 0.08;
+  const barN = new THREE.Mesh(new THREE.BoxGeometry(w + trimT * 2, trimH, trimT), frameWood);
+  barN.position.set(0, -0.02, -d * 0.5 - trimT * 0.5);
+  const barS = new THREE.Mesh(new THREE.BoxGeometry(w + trimT * 2, trimH, trimT), frameWood);
+  barS.position.set(0, -0.02, d * 0.5 + trimT * 0.5);
+  const barW = new THREE.Mesh(new THREE.BoxGeometry(trimT, trimH, d), frameWood);
+  barW.position.set(-w * 0.5 - trimT * 0.5, -0.02, 0);
+  const barE = new THREE.Mesh(new THREE.BoxGeometry(trimT, trimH, d), frameWood);
+  barE.position.set(w * 0.5 + trimT * 0.5, -0.02, 0);
+  for (const b of [barN, barS, barW, barE]) {
+    b.castShadow = true; b.receiveShadow = true;
+    grp.add(b);
+  }
+
+  // Water-stained ceiling drywall patch surrounding the hatch (plane facing downward -Y)
+  const stainMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.clearRect(0, 0, cw, ch);
+    ctx.fillStyle = '#ddd4c4';
+    ctx.fillRect(0, 0, cw, ch);
+    // Subtle plaster grain
+    for (let i = 0; i < 650; i++) {
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(90,78,64,0.08)' : 'rgba(255,250,240,0.09)';
+      ctx.fillRect((i * 71) % cw, (i * 113) % ch, 6, 4);
+    }
+    if (stainIntensity > 0) {
+      // Multi-ring brown creeping water stain radiating out from hatch corner
+      const rings = [
+        { cx: cw * 0.48, cy: ch * 0.52, rx: cw * 0.42, ry: ch * 0.38, col: `rgba(92,58,30,${0.48 * stainIntensity})` },
+        { cx: cw * 0.56, cy: ch * 0.44, rx: cw * 0.31, ry: ch * 0.28, col: `rgba(74,42,18,${0.56 * stainIntensity})` },
+        { cx: cw * 0.44, cy: ch * 0.58, rx: cw * 0.24, ry: ch * 0.21, col: `rgba(54,28,12,${0.66 * stainIntensity})` },
+      ];
+      for (const r of rings) {
+        const g = ctx.createRadialGradient(r.cx, r.cy, r.rx * 0.1, r.cx, r.cy, r.rx);
+        g.addColorStop(0, r.col);
+        g.addColorStop(0.78, r.col);
+        g.addColorStop(0.92, `rgba(42,22,10,${0.72 * stainIntensity})`);
+        g.addColorStop(1, 'rgba(92,58,30,0)');
+        ctx.fillStyle = g;
+        ctx.beginPath();
+        ctx.ellipse(r.cx, r.cy, r.rx, r.ry, 0.24, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      // Hairline drywall damp cracks
+      ctx.strokeStyle = `rgba(38,24,14,${0.65 * stainIntensity})`;
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cw * 0.34, ch * 0.42);
+      ctx.lineTo(cw * 0.48, ch * 0.55);
+      ctx.lineTo(cw * 0.64, ch * 0.49);
+      ctx.stroke();
+    }
+  }, { w: 512, h: 512, roughness: 0.94, bumpScale: 0.024 });
+
+  // Animated hinged ceiling lid pivoting upward/inward on -Z edge
+  const hinge = new THREE.Group();
+  hinge.position.set(0, 0.01, -d * 0.5);
+  const lid = new THREE.Mesh(new THREE.BoxGeometry(w - 0.04, 0.055, d - 0.04), stainMat);
+  lid.position.set(0, 0, d * 0.5);
+  lid.castShadow = true; lid.receiveShadow = true;
+  lid.name = 'ceiling_hatch_lid';
+  hinge.add(lid);
+  grp.add(hinge);
+
+  // Extended spreading water-stain halo decal flush just below the surrounding ceiling
+  const haloMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.clearRect(0, 0, cw, ch);
+    const blobs = [
+      { cx: cw * 0.50, cy: ch * 0.50, rx: cw * 0.46, ry: ch * 0.42, a: 0.78 },
+      { cx: cw * 0.62, cy: ch * 0.42, rx: cw * 0.34, ry: ch * 0.30, a: 0.64 },
+      { cx: cw * 0.38, cy: ch * 0.58, rx: cw * 0.30, ry: ch * 0.28, a: 0.60 },
+    ];
+    for (const b of blobs) {
+      const g = ctx.createRadialGradient(b.cx, b.cy, b.rx * 0.12, b.cx, b.cy, b.rx);
+      g.addColorStop(0, `rgba(62,32,12,${b.a * stainIntensity})`);
+      g.addColorStop(0.65, `rgba(88,50,22,${b.a * 0.72 * stainIntensity})`);
+      g.addColorStop(0.86, `rgba(48,26,10,${b.a * 0.85 * stainIntensity})`);
+      g.addColorStop(1, 'rgba(88,50,22,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath();
+      ctx.ellipse(b.cx, b.cy, b.rx, b.ry, 0.28, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }, { w: 512, h: 512, roughness: 0.96, transparent: true, opacity: 0.96, bumpScale: 0.015 });
+  haloMat.depthWrite = false;
+  const halo = new THREE.Mesh(new THREE.PlaneGeometry(w * 2.75, d * 2.55), haloMat);
+  halo.rotation.x = Math.PI / 2;
+  halo.position.set(0.22, -0.014, 0.16);
+  halo.name = 'ceiling_water_stain_halo';
+  grp.add(halo);
+
+  grp.userData.hinge = hinge;
+  grp.userData.setOpenAngle = (rad) => {
+    hinge.rotation.x = -Math.max(0, rad);
+  };
+  grp.userData.setOpenAngle(openAngle);
+  return grp;
+}
+
+/**
+ * Reusable authentic Filipino glass-blade jalousie window with overcast/moonlit glass slats & wood frame.
+ */
+export function buildJalousieWindow({
+  w = 1.56,
+  h = 1.44,
+  frameHex = 0x523622,
+  slats = 10,
+  skyHex = '#8ea2b8',
+  skyDarkHex = '#4b5e75',
+  nightMode = false,
+} = {}) {
+  const wg = new THREE.Group();
+  wg.name = 'ph_jalousie_window_25d';
+  const wood = makeWoodMat(frameHex, 1.5, 1.5);
+  const metal = makeMetalMat(0x7c8590, 0.35, 0.72);
+
+  // Outer timber frame & deep Filipino wooden sill
+  const top = new THREE.Mesh(new THREE.BoxGeometry(w + 0.16, 0.09, 0.16), wood); top.position.y = h * 0.5 + 0.04; wg.add(top);
+  const bot = new THREE.Mesh(new THREE.BoxGeometry(w + 0.24, 0.11, 0.24), wood); bot.position.set(0, -h * 0.5 - 0.045, 0.04); wg.add(bot);
+  const lx = new THREE.Mesh(new THREE.BoxGeometry(0.09, h, 0.15), wood); lx.position.x = -w * 0.5 - 0.04; wg.add(lx);
+  const rx = new THREE.Mesh(new THREE.BoxGeometry(0.09, h, 0.15), wood); rx.position.x = w * 0.5 + 0.04; wg.add(rx);
+
+  // Aluminum side louver tracks + crank handle
+  for (const sx of [-1, 1]) {
+    const track = new THREE.Mesh(new THREE.BoxGeometry(0.036, h - 0.04, 0.07), metal);
+    track.position.set(sx * (w * 0.5 - 0.025), 0, 0.01);
+    wg.add(track);
+  }
+  const crank = new THREE.Mesh(new THREE.BoxGeometry(0.045, 0.12, 0.06), metal);
+  crank.position.set(w * 0.5 - 0.02, -h * 0.28, 0.06);
+  wg.add(crank);
+
+  // Back overcast/night exterior sky backing pane
+  const backMat = makeCanvasPBR((ctx, cw, ch) => {
+    const g = ctx.createLinearGradient(0, 0, 0, ch);
+    g.addColorStop(0, nightMode ? '#1c2b48' : skyHex);
+    g.addColorStop(0.65, nightMode ? '#293d61' : skyDarkHex);
+    g.addColorStop(1, nightMode ? '#18243a' : '#6c7c8c');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+    // Faint distant tropical foliage / clouds silhouette
+    ctx.fillStyle = nightMode ? 'rgba(12,18,30,0.45)' : 'rgba(225,235,244,0.22)';
+    for (let i = 0; i < 6; i++) {
+      ctx.beginPath();
+      ctx.ellipse(cw * (0.14 + i * 0.16), ch * (nightMode ? 0.82 : 0.35 + (i % 2) * 0.14), 56, 24, 0, 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }, {
+    w: 256, h: 256, roughness: 0.45,
+    emissive: nightMode ? 0x263c66 : 0x8da4ba,
+    emissiveIntensity: nightMode ? 0.52 : 0.62,
+    bumpScale: 0.004,
+  });
+  const backPane = new THREE.Mesh(new THREE.PlaneGeometry(w - 0.04, h - 0.04), backMat);
+  backPane.position.z = -0.055;
+  wg.add(backPane);
+
+  // Individual angled frosted glass jalousie louver blades
+  const bladeMat = makeCanvasPBR((ctx, cw, ch) => {
+    const g = ctx.createLinearGradient(0, 0, cw, ch);
+    g.addColorStop(0, nightMode ? 'rgba(130,165,215,0.42)' : 'rgba(235,244,252,0.52)');
+    g.addColorStop(0.5, nightMode ? 'rgba(65,92,135,0.26)' : 'rgba(185,204,220,0.34)');
+    g.addColorStop(1, nightMode ? 'rgba(155,185,230,0.38)' : 'rgba(240,248,255,0.48)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(255,255,255,0.45)';
+    ctx.fillRect(0, ch - 6, cw, 6);
+  }, { w: 256, h: 64, roughness: 0.22, transparent: true, opacity: 0.72, bumpScale: 0.003 });
+
+  const bladeStep = (h - 0.08) / slats;
+  const bladeMeshes = [];
+  for (let i = 0; i < slats; i++) {
+    const by = -h * 0.5 + 0.04 + (i + 0.5) * bladeStep;
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(w - 0.09, bladeStep * 0.82, 0.012), bladeMat);
+    blade.position.set(0, by, 0.005);
+    blade.rotation.x = 0.28;
+    wg.add(blade);
+    bladeMeshes.push(blade);
+  }
+  wg.userData.blades = bladeMeshes;
+  return wg;
+}
+
+/**
+ * Reusable graphite/charcoal sketch sheet on aged yellowed paper.
+ * Composites REAL locked H1_p1p4_bold character cutouts (`paintPHCutout`) through a charcoal/graphite
+ * hatching shader pass — 100% F-001 compliant (`usesLockedCutout: true`)!
+ */
+export function buildSketchSheet({
+  w = 0.78,
+  h = 1.02,
+  subjects = [],
+  mode = 'sleeping_kids',
+  detailLevel = 1.0,
+  paperHex = '#e7d7b2',
+  titleNote = '',
+  withBedFrame = true,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = `graphite_sketch_${mode}`;
+  grp.userData.portraitProp = { usesLockedCutout: true, subjectCount: subjects.length, mode };
+
+  const mat = makeCanvasPBR((ctx, cw, ch) => {
+    // 1. Aged yellowed paper base + organic stains & fibers
+    ctx.fillStyle = paperHex;
+    ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 950; i++) {
+      const px = (i * 97 + ((i * i * 7) % 149)) % cw;
+      const py = (i * 131 + (i % 53) * 19) % ch;
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(128,96,54,0.12)' : 'rgba(255,250,235,0.14)';
+      ctx.fillRect(px, py, 3 + (i % 9), 2 + (i % 4));
+    }
+    // Crease fold & aged vignette around paper border
+    const vig = ctx.createRadialGradient(cw * 0.5, ch * 0.5, cw * 0.24, cw * 0.5, ch * 0.5, cw * 0.72);
+    vig.addColorStop(0, 'rgba(0,0,0,0)');
+    vig.addColorStop(0.75, 'rgba(116,84,44,0.14)');
+    vig.addColorStop(1, 'rgba(72,48,22,0.42)');
+    ctx.fillStyle = vig;
+    ctx.fillRect(0, 0, cw, ch);
+
+    // 2. Hand-drawn graphite bed / room perspective lines (bird's-eye ceiling POV!)
+    const pad = 44;
+    if (withBedFrame) {
+      ctx.save();
+      ctx.strokeStyle = 'rgba(26,24,22,0.72)';
+      ctx.lineWidth = 4;
+      // Overhead perspective room walls converging inward toward bed
+      ctx.beginPath();
+      ctx.moveTo(pad, pad); ctx.lineTo(cw * 0.14, ch * 0.16);
+      ctx.moveTo(cw - pad, pad); ctx.lineTo(cw * 0.86, ch * 0.16);
+      ctx.moveTo(pad, ch - pad); ctx.lineTo(cw * 0.14, ch * 0.86);
+      ctx.moveTo(cw - pad, ch - pad); ctx.lineTo(cw * 0.86, ch * 0.86);
+      ctx.stroke();
+
+      // Overhead bed frame & headboard
+      ctx.lineWidth = 5;
+      ctx.strokeRect(cw * 0.14, ch * 0.15, cw * 0.72, ch * 0.71);
+      ctx.fillStyle = 'rgba(42,38,34,0.10)';
+      ctx.fillRect(cw * 0.16, ch * 0.17, cw * 0.68, ch * 0.22);
+      // Pillows drawn in shaky graphite
+      ctx.lineWidth = 3.5;
+      if (mode === 'sleeping_kids') {
+        ctx.strokeRect(cw * 0.18, ch * 0.20, cw * 0.28, ch * 0.16);
+        ctx.strokeRect(cw * 0.54, ch * 0.20, cw * 0.28, ch * 0.16);
+      } else {
+        ctx.strokeRect(cw * 0.22, ch * 0.18, cw * 0.56, ch * 0.22);
+      }
+      // Blanket fold lines across lower half
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.moveTo(cw * 0.14, ch * 0.52);
+      ctx.quadraticCurveTo(cw * 0.50, ch * 0.47, cw * 0.86, ch * 0.54);
+      ctx.moveTo(cw * 0.14, ch * 0.66);
+      ctx.quadraticCurveTo(cw * 0.45, ch * 0.72, cw * 0.86, ch * 0.64);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    // 3. Composite REAL H1_p1p4_bold characters into an offscreen buffer, convert to high-contrast charcoal/graphite!
+    const scratch = document.createElement('canvas');
+    scratch.width = 1024;
+    scratch.height = 1536;
+    const sctx = scratch.getContext('2d');
+
+    const sketchLayer = document.createElement('canvas');
+    sketchLayer.width = cw;
+    sketchLayer.height = ch;
+    const kctx = sketchLayer.getContext('2d');
+
+    for (const subj of subjects) {
+      sctx.clearRect(0, 0, 1024, 1536);
+      paintPHCutout(sctx, LOCKED_PEOPLE_STYLE_ID, subj.opts || {}, {
+        expr: 'neutral',
+        pose: 'idle',
+        talk: 0,
+        blink: 0.98, // Eyes shut — deeply asleep!
+        t: 0.15,
+        ...(subj.state || {}),
+      });
+      const isChild = (subj.opts?.ageGroup === 'child') || (subj.opts?.role === 'bata');
+      const srcX = 200;
+      const srcY = isChild ? 570 : 370;
+      const srcW = 624;
+      const srcH = isChild ? 620 : 680;
+      const sc = subj.scale ?? 0.58;
+      const dw = cw * sc;
+      const dh = dw * (srcH / srcW);
+      const dx = (subj.cx ?? 0.5) * cw - dw * 0.5;
+      const dy = (subj.cy ?? 0.48) * ch - dh * 0.5;
+      kctx.drawImage(scratch, srcX, srcY, srcW, srcH, dx, dy, dw, dh);
+    }
+
+    // Transform composited H1 character pixels into gritty charcoal/graphite strokes on transparent layer
+    const img = kctx.getImageData(0, 0, cw, ch);
+    const d = img.data;
+    const contrast = 1.25 + detailLevel * 0.65;
+    for (let y = 0; y < ch; y++) {
+      for (let x = 0; x < cw; x++) {
+        const idx = (y * cw + x) * 4;
+        const a = d[idx + 3];
+        if (a < 20) continue;
+        const luma = 0.299 * d[idx] + 0.587 * d[idx + 1] + 0.114 * d[idx + 2];
+        // Diagonal pencil hatching grain modulates midtones
+        const hatch = (((x + y) % 7) < 2 || ((x - y + 1024) % 11) < 2) ? -22 : 10;
+        let gVal = (luma - 128) * contrast + 118 + hatch;
+        gVal = Math.max(16, Math.min(228, gVal));
+        // Dark ink outlines & shadows stay rich charcoal, light skin becomes paper-blended shaded graphite
+        const inkAlpha = Math.min(255, Math.round((1 - gVal / 245) * 255 * (0.76 + detailLevel * 0.24)));
+        d[idx] = 28;
+        d[idx + 1] = 25;
+        d[idx + 2] = 24;
+        d[idx + 3] = Math.round((a / 255) * inkAlpha);
+      }
+    }
+    kctx.putImageData(img, 0, 0);
+    ctx.drawImage(sketchLayer, 0, 0);
+
+    // 4. Expressive diagonal graphite cross-hatching & frantic shadow strokes around the edges
+    ctx.save();
+    const strokes = Math.round(70 + detailLevel * 130);
+    for (let i = 0; i < strokes; i++) {
+      const side = i % 4;
+      let sx; let sy;
+      if (side === 0) { sx = 24 + ((i * 37) % (cw - 48)); sy = 20 + ((i * 19) % 110); }
+      else if (side === 1) { sx = 24 + ((i * 43) % (cw - 48)); sy = ch - 130 + ((i * 23) % 110); }
+      else if (side === 2) { sx = 18 + ((i * 17) % 95); sy = 30 + ((i * 59) % (ch - 60)); }
+      else { sx = cw - 115 + ((i * 29) % 95); sy = 30 + ((i * 61) % (ch - 60)); }
+      ctx.strokeStyle = `rgba(22,20,19,${(0.16 + (i % 4) * 0.07) * Math.min(1.2, detailLevel)})`;
+      ctx.lineWidth = 1.5 + (i % 3) * 0.8;
+      ctx.beginPath();
+      ctx.moveTo(sx, sy);
+      ctx.lineTo(sx + 38 + (i % 34), sy + 26 + (i % 28));
+      ctx.stroke();
+    }
+
+    // Subtle hand-scrawled date/note in corner if requested
+    if (titleNote) {
+      ctx.fillStyle = 'rgba(32,26,22,0.72)';
+      ctx.font = 'italic 28px Georgia, serif';
+      ctx.textAlign = 'right';
+      ctx.fillText(titleNote, cw - 36, ch - 30);
+    }
+
+    // Crisp graphite border
+    ctx.strokeStyle = 'rgba(42,32,22,0.45)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(12, 12, cw - 24, ch - 24);
+    ctx.restore();
+  }, { w: 768, h: 960, roughness: 0.92, bumpScale: 0.014, side: THREE.DoubleSide });
+
+  const sheet = new THREE.Mesh(new THREE.PlaneGeometry(w, h), mat);
+  sheet.name = 'graphite_sketch_plane';
+  sheet.castShadow = true;
+  sheet.receiveShadow = true;
+  grp.add(sheet);
+
+  grp.userData.sheet = sheet;
   return grp;
 }

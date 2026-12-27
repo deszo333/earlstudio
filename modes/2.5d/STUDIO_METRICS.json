@@ -38,6 +38,22 @@
         "buildHousePlaque + buildShrub + buildMissingCurtainWindow + buildWroughtIronGate + buildGiftBag + makeYardPhotoBackdrop",
         "5 staging recipes + 5 character presets"
       ]
+    },
+    {
+      "id": "ep03-ang-mantsa-sa-kisame/pt1",
+      "engine_version": "v4.1",
+      "shots": 29,
+      "first_pass_qa": true,
+      "final_grade": "A",
+      "failures_logged": [],
+      "assets_promoted": [
+        "buildStepLadder (props_25d_kit.js)",
+        "buildFlashlight (props_25d_kit.js)",
+        "buildPaperStack (props_25d_kit.js)",
+        "buildCeilingHatch (props_25d_kit.js)",
+        "buildJalousieWindow (props_25d_kit.js)",
+        "buildSketchSheet (props_25d_kit.js)"
+      ]
     }
   ],
   "hard_gates_escalated": [

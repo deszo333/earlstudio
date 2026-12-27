@@ -57,6 +57,12 @@ import {
 | `buildStairs(opts)` | `interior`, `architecture` | `{ steps=8, width=1.65, stepH=0.24, stepD=0.32, woodHex, railSide='left'\|'right'\|'both' }` | Exposes `userData.{topY, totalRun}` |
 | `buildWindowActorFrame(opts)` | `architecture`, `window`, `hero` | `{ w=1.84, h=1.46, frameHex, curtainBase, interiorHex, withShutters }` | Dedicated window for actors watching from inside: flush opaque room recess, NO face-bisecting center mullion, hardware `userData.clipActorToWindow(actor)` (`F-012`) |
 | `buildStairwellModule(opts)` | `interior`, `architecture`, `hero` | `{ steps=8, width=1.76, stepH=0.24, stepD=0.34, landingDepth=1.35, doorOpenAngle=0.28, withUpperSconce=true, withRunner=true }` | Complete 2-story stairwell w/ dual rails, runner, upper landing + balustrade, recessed top door & warm upper sconce (`F-012`) |
+| `buildStepLadder(opts)` | `interior`, `prop`, `solid` | `{ height=1.92, width=0.64, rungs=5, woodHex=0x7c5432 }` | Folding wooden A-frame step ladder w/ treads, steel spreader hinges & `surfaceY` / `topRungY` |
+| `buildFlashlight(opts)` | `handheld`, `horror`, `lighting` | `{ length=0.28, bodyHex='#2a303a', beamLength=4.2, beamRadius=1.15, withBeam=true }` | Knurled handheld flashlight w/ glowing lens, volumetric light cone, live `SpotLight` & `userData.setOn(bool)` for `attachToActorHand()` |
+| `buildPaperStack(opts)` | `interior`, `prop`, `solid` | `{ w=0.42, d=0.54, thickness=0.16, sheets=9, tintHex='#e6d6b0', weathered=true }` | Staggered stack of aged/yellowed papers or dossiers w/ `surfaceY` |
+| `buildCeilingHatch(opts)` | `interior`, `architecture`, `horror` | `{ w=1.28, d=1.24, frameHex=0x523723, stainIntensity=0.9, openAngle=0 }` | Recessed attic access panel w/ dark upper void, spreading brown water stain & animated `userData.setOpenAngle(rad)` |
+| `buildJalousieWindow(opts)` | `architecture`, `window`, `ph` | `{ w=1.56, h=1.44, frameHex=0x523622, slats=10, nightMode=false }` | Authentic PH frosted-glass-blade jalousie window w/ louver tracks, crank & overcast/night sky backing |
+| `buildSketchSheet(opts)` | `interior`, `portrait`, `hero`, `horror` | `{ w=0.78, h=1.02, subjects=[], mode='sleeping_kids', detailLevel=1.0, paperHex='#e7d7b2' }` | Graphite/charcoal sketch on aged paper compositing real locked `H1_p1p4_bold` cutouts (`usesLockedCutout: true`, `F-001` compliant) |
 
 ## Copy-Paste Example
 ```js
