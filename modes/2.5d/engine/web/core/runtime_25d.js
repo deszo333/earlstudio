@@ -308,9 +308,9 @@ export function createEpisodeRuntime25D(config = {}) {
         a.userData.setLightTint(0xffffff);
       }
 
-      const blinkCycle = (t * 0.9 + aId.length * 0.75) % 3.5;
-      const blink = (blinkCycle > 3.35 && cfg.expr !== 'shocked') ? 0.92 : 0;
       const expr = (cfg.exprTo && rawU > 0.50) ? cfg.exprTo : (cfg.expr || 'worried');
+      const blinkCycle = (t * 0.9 + aId.length * 0.75) % 3.5;
+      const blink = (blinkCycle > 3.35 && expr !== 'shocked' && expr !== 'scared') ? 0.92 : 0;
       const talk = cfg.talk ? (0.28 + 0.48 * Math.abs(Math.sin(t * 13.5))) : 0;
       const lookX = cfg.lookX ?? Math.sin(t * 1.15 + aId.length) * 0.28;
       const lookY = cfg.lookY ?? 0;

@@ -1,5 +1,5 @@
 {
-  "job_id": "ep03-ang-mantsa-sa-kisame-pt2-25d-v1",
+  "job_id": "ep03-ang-mantsa-sa-kisame-pt2-finale-25d-v1",
   "branch": "production",
   "mode": "episode",
   "target": "modes/2.5d/stories/ep03-ang-mantsa-sa-kisame/pt2",
@@ -12,8 +12,8 @@
   },
   "voice_provider": "elevenlabs_john_henry_male",
   "subtitle_style": "earl_bold_gold_pop",
-  "output_drive_dir": "EarlStudio/outputs/ep03-ang-mantsa-sa-kisame-pt2-25d",
+  "output_drive_dir": "EarlStudio/outputs/ep03-ang-mantsa-sa-kisame-pt2-finale-25d",
   "push_back_to_github": true,
-  "release_tag": "run-ep03-ang-mantsa-sa-kisame-pt2-25d-v1",
-  "notes": "2.5D Engine v5.1 EP03 Part 2 'Mga Daga sa Kisame' (77.087s, 29 shots, 5 sets, straight stop with NO Abangan card). Promoted 7 new props (41 total), indexed all 492 Kaino CC0 music tracks & de-duplicated cue_map.json to 19/19 unique tracks + 14 new Kaino SFX (80 total). Verified: qa_env_audit PASS 29/29 (0 err, 0 warn), validate_library PASS (0 err, 0 warn), F-024 logged & fixed, full visual contact-sheet + 12-beat Captions-OFF Story-Sync inspected clean."
+  "release_tag": "run-ep03-ang-mantsa-sa-kisame-pt2-finale-25d-v1",
+  "notes": "2.5D Engine v5.1 EP03 Part 2 COMPLETE FINALE 'Mga Daga sa Kisame' (126.511s, 47 shots, 6 sets; Part 3 scrapped). Includes Option 2 soot-ink self-imprint twist, clean 2-bed A24 horror mix (somber_loss -> horror_drone, 2 ambiences, 18 realistic foley cues), all 7 polish notes, clean WAKAS end card (NO Abangan), and 4 promoted props (45 total). Verified: qa_env_audit PASS 47/47 (0 err, 0 warn), validate_library PASS (0 err, 0 warn), F-025 fixed & visually inspected clean."
 }

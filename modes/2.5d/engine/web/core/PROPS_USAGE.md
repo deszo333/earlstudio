@@ -76,6 +76,10 @@ import {
 | `buildInsulationRoll(opts)` | `handheld`, `construction`, `prop` | `{ length=0.88, radius=0.21, foamHex='#d89a9e' }` | Thick rolled pink foam insulation bundle for two-hand carry beats |
 | `buildMetalSlideBolt(opts)` | `hardware`, `horror`, `hero` | `{ scale=1.0, plateHex=0x3b4048, open=true }` | Heavy iron sliding barrel bolt w/ screw plates & animated `userData.setLocked(0..1)` |
 | `buildPowerDrill(opts)` | `handheld`, `tool`, `prop` | `{ length=0.26, bodyHex=0xd99b26 }` | Cordless power drill w/ battery pack, chuck & steel bit for `attachToActorHand()` |
+| `buildCurledPaperSheet(opts)` | `handheld`, `paper`, `horror` | `{ w=0.44, h=0.56, curl=0.032, withBackBleed=true }` | Thin curved yellowed sketch/letter sheet w/ subtle charcoal bleed-through (replaces slab blocks) |
+| `buildSandwichPlate(opts)` | `kitchen`, `food`, `handheld` | `{ radius=0.19, plateHex='#ece6da' }` | Ceramic plate holding bread & roast chicken slice for feeding/domestic beats |
+| `buildDarkDripDrop(opts)` | `horror`, `fx`, `prop` | `{ radius=0.048, hex=0x100c0a }` | Glossy viscous dark liquid droplet for ceiling leaks & horror drips |
+| `buildSpreadingCeilingStain(opts)` | `horror`, `architecture`, `animated` | `{ w=2.6, d=2.6 }` | Animated blooming wet dark ceiling stain w/ gathering center drop (`userData.setSpread(u)`) |
 
 ## Copy-Paste Example
 ```js

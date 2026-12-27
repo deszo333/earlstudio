@@ -1,77 +1,37 @@
-# EP03 Part 2 — "Mga Daga sa Kisame" · Director Rationale & Zero-Defect Contract
+# EP03 Part 2 (COMPLETE FINALE) — "Mga Daga sa Kisame" · Director Rationale & Zero-Defect Contract
+
+> **Series Finale:** **Part 3 is scrapped.** Part 2 (`126.511s`, `47` shots, `6` sets) is now the complete series finale ending on a clean **`WAKAS`** card (**NO `"Abangan"`**, zero internal build codes).
 
 ## Failure-Ledger Acknowledgment
-- **Current Total Recorded Failures (`FAILURE_LEDGER.md`):** **`23`** (`F-001`–`F-023`: `21` 2.5D + `2` Shared).
-- **3 Most Relevant Past Failures & Concrete Preventions in This Part:**
-  1. **`F-013`/`F-014` (Unreachable Hatch / Unpunched Portal Ceiling):** `upstairs_hallway_bolt` and `child_bedroom_night` both build punched 4-panel ceilings via `buildSuburbanInterior({ portalCutout })` + `buildCeilingHatch()`, and `tatay` stands at `y=1.18..1.20` on `buildStepLadder({ height: 1.66 })` physically reaching the `3.38m` hatch trim.
-  2. **`F-008` / `F-016` (Detached Held Props / Loose Sockets):** `insulationRoll`, `powerDrill`, and `secretBackSheet` are strictly parented every frame via `spatialGuard.attachToActorTwoHands()` / `attachToActorHand()` within the tightened `<= 0.14m` offset and `<= 0.09m` live palm-to-prop Box3 XY gap.
-  3. **`F-018`/`F-020` (Cross-Cut Continuity & Premature Drawing Reveal):** `present_hallway_table` preserves the exact empty wall nail mark from Part 1, `sceneLedger` keeps `hatchBolt` mounted from `S16` onward (`revealAt: 42.10`), and Ate Bea's bottom secret drawing (`secretBackSheet`) strictly faces **blank yellowed back to camera** until Part 3 (`S24`–`S29`).
-- **Explicit Confirmation:** Zero props, faces, foods, backgrounds, or motions are skipped as "minor." Straight stop at `77.087s` — **NO `"Abangan"` end card** per user directive.
+- **Current Total Recorded Failures (`FAILURE_LEDGER.md`):** **`25`** (`F-001`–`F-025`: `23` 2.5D + `2` Shared).
+- **3 Most Relevant Past Failures & Concrete Preventions in This Finale:**
+  1. **`F-013`/`F-014` (Unreachable Hatch / Unpunched Portal Ceiling):** `upstairs_hallway_bolt` and `child_bedroom_night` both build punched 4-panel ceilings via `buildSuburbanInterior({ portalCutout })` + `buildCeilingHatch()`, and `tatay` stands 2 rungs down on actual ladder steps of `buildStepLadder({ height: 1.98, rungs: 6 })` physically reaching the `3.38m` hatch trim.
+  2. **`F-024` (Child Face Occlusion / Bed Clone / Dark Macro Bolt):** Lowered `kitchen_hero_counter` (`h=0.78`) keeps `kid_narrator`'s chin & mouth 100% clear (`S12–S13`); `sleepingLayer` hides whenever awake `kid_narrator` is present (`S05–S06`); `macroBolt` uses brushed-steel albedo + honey-oak board + front work-key (`S17`, `S21`).
+  3. **`F-025` (Soot-Imprint Quilt Occlusion / Clipped Date Label / Bulb-Blocked Stain / `shocked` Auto-Blink):** Pre-push visual inspection caught all 4 flaws — fixed via `sceneSurround: 'dining_table'` + `hideQuilt` + `hidePillows` + dynamic `measureText()` date box + shifted `hatchReachOverlay` (`hx=0.55*cw`) in `illustration_renderer_25d.js`, `shocked`/`scared` auto-blink suppression in `cutout_people_v2_ph.js` & `runtime_25d.js`, and moving `diningCeilingStain` to `z=-1.55` past the hanging dining bulb (`z=-0.20`).
+- **Explicit Confirmation:** Zero props, faces, foods, backgrounds, or motions are skipped as "minor." All 7 acting/visual/polish notes from the user's Finale brief are baked in.
 
 ## Asset Reuse & Promotion Plan
 - **Reused Core/Theme Modules:**
   - `stage_25d.html?scene=ep03_kisame_pt2_scene` + `core/runtime_25d.js` (`createEpisodeRuntime25D`)
   - `themes/ph_suburban_home/architecture.js` (`buildSuburbanInterior`)
-  - `ep03_kisame_cast.js` (`narrator`, `ate_bea`, `tatay`, `kid_narrator`, `kid_bea`, `teen_narrator_2004`, `teen_bea_2004`)
-  - Existing `props_25d_kit.js`: `buildBed`, `buildCeilingHatch`, `buildChair`, `buildEmptyWallNailMark`, `buildJalousieWindow`, `buildMovingBox`, `buildPaperStack`, `buildStairwellModule`, `buildSteamingMug`, `buildStepLadder`, `buildSwingDoor`, `buildTable`
-  - Existing `illustration_renderer_25d.js`: `buildOverheadSketchSheet`, `buildTopDownSleepingBedOverlay`
-  - **New Distinct Non-Redundant Kaino CC0 Music Tracks (`assets/audio/kaino/music/`):** `omen` (`dark-ambient-03`), `horror_eerie` (`suspense-01`), `tense_memory` (`solo-piano-09`), `melancholy` (`solo-piano-01`), `dark_reveal` (`game-stealth-07`), `tragic_cliff` (`game-dungeon-03`)
-- **Newly Built & Already Promoted into `props_25d_kit.js` (`34 -> 41` cross-theme props):**
-  - `buildCeilingFan`, `buildTornBreadBag`, `buildBiscuitTin`, `buildRoastChickenPlatter`, `buildInsulationRoll`, `buildMetalSlideBolt`, `buildPowerDrill`
+  - `ep03_kisame_cast.js` (`narrator`, `ate_bea`, `tatay` w/ `tiredEyes: true`, `kid_narrator`, `kid_bea`, `teen_narrator_2004`, `teen_bea_2004`)
+  - `core/illustration_renderer_25d.js` (`buildOverheadSketchSheet` w/ `awake`, `hatchReachOverlay`, `blackDripSpot`, `sootBleedTint`, `sceneSurround: 'dining_table'`, `hideQuilt`, `hidePillows`) + `buildTopDownSleepingBedOverlay`
+  - Existing `props_25d_kit.js`: `buildBed`, `buildBiscuitTin`, `buildCeilingFan`, `buildCeilingHatch`, `buildChair`, `buildEmptyWallNailMark`, `buildFramedPortrait`, `buildInsulationRoll`, `buildJalousieWindow`, `buildMetalSlideBolt`, `buildMovingBox`, `buildPaperStack`, `buildPowerDrill`, `buildRoastChickenPlatter`, `buildStairwellModule`, `buildSteamingMug`, `buildStepLadder`, `buildSwingDoor`, `buildTable`, `buildTornBreadBag`
+- **Newly Promoted Core Features & Props (`41 -> 45` cross-theme props):**
+  - `props_25d_kit.js`: `buildCurledPaperSheet()`, `buildSandwichPlate()`, `buildDarkDripDrop()`, `buildSpreadingCeilingStain()`
+  - `cutout_people_v2_ph.js`: Opt-in `o.tiredEyes` (hollow under-eye shadows + suppressed cheek blush) + `shocked`/`scared` auto-blink suppression
+  - `illustration_renderer_25d.js`: `awake` override, `hatchReachOverlay`, `blackDripSpot`, `sootBleedTint`, `sceneSurround: 'dining_table'`, `hidePillows`, `hideQuilt`/`quiltTopNorm`, dynamic `measureText()` date box
 
-## Complete Prop Inventory (Zero Neglected Props)
-| Prop | Set(s) | Texture / Source | Motion / State |
-| :--- | :--- | :--- | :--- |
-| Spinning PH ceiling fan | `child_bedroom_night` | `buildCeilingFan` (`makeCanvasPBR` + metal) | Pure `t`-driven continuous rotation |
-| Recessed rattling hatch | `child_bedroom_night`, `upstairs_hallway_bolt` | `buildCeilingHatch` (fBm water stain) | Animated `setOpenAngle()` in `S15` |
-| Bed + sleeping kids | `child_bedroom_night` | `buildBed` + `buildTopDownSleepingBedOverlay` (real `H1_p1p4_bold` cutouts!) | Grounded Contact-AO |
-| Empty wall nail mark | `present_hallway_table` | `buildEmptyWallNailMark` | Cross-cut continuity from Part 1 |
-| Matte stairwell + top door | `present_hallway_table` | `buildStairwellModule({ withRunner: false })` | Warm sconce flicker |
-| Aged paper stack + revealed sketch | `present_hallway_table` | `buildPaperStack` + `buildOverheadSketchSheet` (`Abr. 2004` real cutouts) | Grounded via `placeOnTop()` |
-| Secret blank-back drawing | `present_hallway_table` | Textured aged wood/paper slab (`makeWoodMat`) | Attached two-handed (`S24–S29`), trembles `Math.sin(t*22)` |
-| Torn `tasty` bread bag | `morning_ph_kitchen` | `buildTornBreadBag` (`makeCanvasPBR`) | Grounded on counter |
-| Vintage `biskwit` tin (open) | `morning_ph_kitchen` | `buildBiscuitTin` (`makeCanvasPBR`) | Grounded on counter w/ crackers & crumbs |
-| Half-missing `litsong manok` platter | `morning_ph_kitchen` | `buildRoastChickenPlatter` (`makeCanvasPBR`, banana leaf + bone) | Grounded on counter |
-| Steaming coffee mug | `morning_ph_kitchen` | `buildSteamingMug` | Animated rising steam |
-| Rolled foam insulation bundle | `upstairs_hallway_bolt` | `buildInsulationRoll` (`makeCanvasPBR`) | Attached two-handed to Tatay (`S14–S15`) |
-| Cordless power drill | `upstairs_hallway_bolt` | `buildPowerDrill` (`makeCanvasPBR`) | Attached to Tatay's right hand (`S16`) |
-| Heavy iron sliding barrel bolt | `upstairs_hallway_bolt`, `hatch_bolt_macro` | `buildMetalSlideBolt` (metal PBR + screws) | Slides shut crisply (`setLocked`) in `S22` |
+## Creative Twist — "Option 2: Soot-Ink Self-Imprint"
+- The thick glossy black-brown drop hitting sketched Tatay (`S42a–b`) **is what made the drawings**: on impact it blooms into a wet soot-ink imprint (`S42c`, `finaleSootImprint`) of `narrator` & `ate_bea` staring straight **UP** in wide-eyed terror from behind the wooden dining table beneath the open hatch and 5 gaunt reaching fingers.
 
-## Every-Shot Rationalization (`29` Shots, `77.087s`, Max `4.42s`, Straight Stop)
-| Shot | Dur | Set | Actors / Poses | Active Motion | Camera Move | Hero Focus / Story Beat |
-| :--- | :---: | :--- | :--- | :--- | :--- | :--- |
-| S01 | 3.02s | `child_bedroom_night` | Insert | Fan spinning + dust motes | Upward tilt toward hatch | Cold open: 6 yrs of "rats" |
-| S02 | 2.84s | `child_bedroom_night` | Insert | Fan spinning + hatch shadows | Tight push onto hatch | "daga lang 'yung nasa kisame" |
-| S03 | 3.44s | `present_hallway_table` | `narrator`, `ate_bea` (`lean`) | Breathing + pendant sway | Push-in over table | Drawings start connecting |
-| S04 | 3.46s | `present_hallway_table` | `narrator` (`head_turn_look`), `ate_bea` (`tremble_fear`) | Upward dread glance | Close push-in | Everything clicks |
-| S05 | 1.76s | `child_bedroom_night` | `kid_narrator` (`head_turn_look`) | Wide-eyed upward turn | Gentle drift in | Flashback childhood |
-| S06 | 4.04s | `child_bedroom_night` | `kid_narrator` (`tremble_fear`) | Micro-tremor + fan | Low upward tilt | Not just scratching at night |
-| S07 | 3.50s | `morning_ph_kitchen` | Insert | Steam + sunbeam sway | Lateral pan across counter | Missing kitchen food |
-| S08 | 1.68s | `morning_ph_kitchen` | Insert | Sunbeam motes | Push onto bread bag | "Minsan tinapay," |
-| S09 | 1.74s | `morning_ph_kitchen` | Insert | Sunbeam motes | Push onto biscuit tin | "minsan biskwit..." |
-| S10 | 1.64s | `morning_ph_kitchen` | Insert | Motes | Reveal pan right | "at isang beses," |
-| S11 | 3.86s | `morning_ph_kitchen` | Insert | Motes | Tight push on half chicken | Half litsong manok vanished |
-| S12 | 1.82s | `morning_ph_kitchen` | `kid_narrator` (`point`), `tatay` (`idle`) | Pointing to platter + steam | Drift right | Asking Tatay |
-| S13 | 3.60s | `morning_ph_kitchen` | `kid_narrator` (`lean`), `tatay` (`shrug`) | Dismissive shrug | Push onto Tatay | "Daga lang daw 'yon" |
-| S14 | 2.68s | `upstairs_hallway_bolt` | `tatay` (`walk_carry`) | 3/4 walk w/ insulation (`0.58 u/s`) | Tracking pan | Thick insulation foam |
-| S15 | 3.04s | `upstairs_hallway_bolt` | `tatay` (`hold_two_hands`, ladder) | Lifting roll into opening | Upward tilt | Muffle the noise |
-| S16 | 1.74s | `upstairs_hallway_bolt` | `tatay` (`reach_up` + drill) | Drilling hatch trim | Push-in upward | "Pero isang araw," |
-| S17 | 4.42s | `hatch_bolt_macro` | Insert | Lamp flicker + dust | Macro push across iron bolt | Mounting heavy metal lock |
-| S18 | 1.94s | `upstairs_hallway_bolt` | `kid_narrator` (`point_up`), `tatay` (ladder) | Pointing at bolt + talk | Low-angle tilt up | Direct question to Tatay |
-| S19 | 3.38s | `upstairs_hallway_bolt` | `kid_narrator` (`shrug`), `tatay` (ladder) | Questioning shrug + talk | Tight upward push | Rats can't open ceilings |
-| S20 | 2.90s | `upstairs_hallway_bolt` | `kid_narrator` (`lean`), `tatay` (ladder) | Motionless back / dread hold | Slow creep up | Doesn't even turn around |
-| S21 | 1.76s | `upstairs_hallway_bolt` | `kid_narrator` (`tremble_fear`), `tatay` (`reach_up`) | Trembling + tense talk | Tighter push-in | "Ang sagot niya lang..." |
-| S22 | 1.60s | `hatch_bolt_macro` | Insert | Iron bolt SNAP shut + punch | Sharp close-in | `"Kaya nga."` |
-| S23 | 4.30s | `present_hallway_table` | `narrator` (`head_turn_look`), `ate_bea` (`gasp_recoil`) | Hard recoil + punch | Whip pan to Bea | Ate Bea gasps |
-| S24 | 1.42s | `present_hallway_table` | `narrator` (`tremble_fear`), `ate_bea` (`hold_two_hands`) | Pale wide eyes + trembling sheet | Tight MCU push on Bea | Pale face |
-| S25 | 2.40s | `present_hallway_table` | `narrator` (`lean`), `ate_bea` (`hold_two_hands`) | Trembling blank-back drawing | Slight pull back | Holding bottom drawing |
-| S26 | 2.28s | `present_hallway_table` | `narrator` (`tremble_fear`), `ate_bea` (`hold_two_hands`) | Trembling blank-back drawing | Drift left | From bottom of stack |
-| S27 | 1.96s | `present_hallway_table` | `narrator` (`hand_off`), `ate_bea` (`hold_two_hands`) | Passing drawing across | Push center | Handing it over |
-| S28 | 1.90s | `present_hallway_table` | `narrator` (`hold_two_hands`), `ate_bea` (`gasp_recoil`) | Shocked stare downward | Push onto Narrator | "at doon ko nakita" |
-| S29 | 2.97s | `present_hallway_table` | `narrator` (`hold_two_hands`), `ate_bea` (`tremble_fear`) | Impact punch + dread push | Tight close-in straight stop | Final line — NO Abangan card! |
+## Clean 2-Bed A24 Audio Architecture
+- **Root Cause Fixed:** Previous 77s Pt 2 audio switched across 8 music moods and 5 ambiences with fantasy/game SFX (`rpg-spell-shadow-01`, `game-stealth-07`, `game-dungeon-03`).
+- **New Mix (`126.511s`):** Strictly **2 cohesive music beds** (`somber_loss` → `horror_drone`), **2 ambiences** (`haunted_room`, `quiet_office`), **`18` sparse realistic foley cues**, `music_db_speech: -22.0`, `ambience_db: -26.5`.
+- **Voiceover & Timings:** Real ElevenLabs John Henry recording (`2,041,113 B`, `48000 Hz`, `126.511s`, `306` words, `2.42 wps`, `47/47` exact 20ms RMS acoustic clause boundaries including the real `0.20s` sharp gasp at `105.46–105.66s`).
 
-## Audio & Timing Verification Plan
-- `voice/voiceover.mp3`: real uploaded ElevenLabs John Henry recording (`1,250,334 B`, `48000 Hz`, `77.087s` decoded via Chromium Web Audio API).
-- `voice/timings.json`: verified keys `duration=77.087`, `word_count=166`, `wps=2.15`, `lines=29` (exact 20ms RMS acoustic silence boundaries matched 1-to-1 to all 29 Tagalog clauses).
-- `sfx_cues`: `15` sparse motivated cues over `77.087s` (`0.19 cues/sec <= 1.5`), all verified CC0 from `assets/audio/cue_map.json` (Kaino SFX + OGA + Freesound).
-- `music_mood`: 6 distinct non-redundant Kaino CC0 tracks (`omen`, `horror_eerie`, `tense_memory`, `melancholy`, `suspense_dark`, `dark_reveal`, `tragic_cliff`, `horror_drone`).
+## Final Verification
+- `qa_env_audit.py`: **PASS (`47/47 shots | errors=0 | warnings=0 | max_shot_dur=5.08s | avg=2.69s | 6 distinct sets | 12 unique actions`)**
+- `validate_library.py --audit-episode`: **PASS (`0 errors, 0 warnings`)**
+- `generate_catalog.py --check`: **PASS (fresh & in sync)**
+- Visual sheets inspected clean: `finale_sheet_1_polish.jpg` & `finale_sheet_2_climax.jpg` (all 7 polish notes + soot self-imprint + blooming ceiling stain + `WAKAS` card).

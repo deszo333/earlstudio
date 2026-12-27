@@ -4,7 +4,7 @@
 > **Context-Window Safe Tiered Index:** Scan this compact map first, then open only the `USAGE.md` you need — or query via `python engine/query_catalog.py --kind <prop|theme|character|recipe|pose|audio> --search <term>`.
 > **Style Locks:** People `H1_p1p4_bold` × Environment `E3_cinematic_mood_25d` × Subtitles `earl_bold_gold_pop`.
 
-**Inventory:** `2` Themes · `41` Cross-Theme Props · `14` Character Presets · `12` Hairstyles · `13` Outfits · `37` Poses · `7` Hand Shapes · `6` Lighting Presets · `6` Staging Recipes · `19/17/80` CC0 Music/Amb/SFX.
+**Inventory:** `2` Themes · `45` Cross-Theme Props · `14` Character Presets · `12` Hairstyles · `13` Outfits · `37` Poses · `7` Hand Shapes · `6` Lighting Presets · `6` Staging Recipes · `19/17/80` CC0 Music/Amb/SFX.
 
 ## 1. Reusable Theme Packs (`modes/2.5d/themes/`)
 Load via `import { loadThemePack } from '../../../themes/_schema/theme_loader.js';` | Scaffold new: `python engine/scaffold_asset.py theme --id <id> --label "<Label>"`
@@ -17,7 +17,7 @@ Load via `import { loadThemePack } from '../../../themes/_schema/theme_loader.js
 ## 2. Cross-Theme Props Kit (`modes/2.5d/engine/web/core/props_25d_kit.js`)
 Full parameters & copy-paste snippets: [`PROPS_USAGE.md`](./engine/web/core/PROPS_USAGE.md)
 
-`buildBed`, `buildBiscuitTin`, `buildCeilingCrackPovFrame`, `buildCeilingFan`, `buildCeilingHatch`, `buildCeilingWithPortal`, `buildChair`, `buildDetailedWindow`, `buildEmptyWallNailMark`, `buildFence`, `buildFlashlight`, `buildFloorEntryHatch`, `buildForSaleSign`, `buildFramedPortrait`, `buildGiftBag`, `buildHousePlaque`, `buildInsulationRoll`, `buildJalousieWindow`, `buildMailbox`, `buildMetalSlideBolt`, `buildMissingCurtainWindow`, `buildMovingBox`, `buildPaperStack`, `buildPitchedAtticTrusses`, `buildPowerDrill`, `buildReadableProp`, `buildRoastChickenPlatter`, `buildShrub`, `buildSketchSheet`, `buildStairs`, `buildStairwellModule`, `buildSteamingMug`, `buildStepLadder`, `buildSwingDoor`, `buildTable`, `buildTornBreadBag`, `buildWateringCan`, `buildWindowActorFrame`, `buildWrappedGift`, `buildWroughtIronGate`, `makeYardPhotoBackdrop`
+`buildBed`, `buildBiscuitTin`, `buildCeilingCrackPovFrame`, `buildCeilingFan`, `buildCeilingHatch`, `buildCeilingWithPortal`, `buildChair`, `buildCurledPaperSheet`, `buildDarkDripDrop`, `buildDetailedWindow`, `buildEmptyWallNailMark`, `buildFence`, `buildFlashlight`, `buildFloorEntryHatch`, `buildForSaleSign`, `buildFramedPortrait`, `buildGiftBag`, `buildHousePlaque`, `buildInsulationRoll`, `buildJalousieWindow`, `buildMailbox`, `buildMetalSlideBolt`, `buildMissingCurtainWindow`, `buildMovingBox`, `buildPaperStack`, `buildPitchedAtticTrusses`, `buildPowerDrill`, `buildReadableProp`, `buildRoastChickenPlatter`, `buildSandwichPlate`, `buildShrub`, `buildSketchSheet`, `buildSpreadingCeilingStain`, `buildStairs`, `buildStairwellModule`, `buildSteamingMug`, `buildStepLadder`, `buildSwingDoor`, `buildTable`, `buildTornBreadBag`, `buildWateringCan`, `buildWindowActorFrame`, `buildWrappedGift`, `buildWroughtIronGate`, `makeYardPhotoBackdrop`
 
 ## 3. Character Presets & Cutout Rig (`modes/2.5d/assets/characters/`)
 Load via `buildCharacterPreset(id, overrides)` | Full table & copy-paste: [`characters/USAGE.md`](./assets/characters/USAGE.md) | Scaffold new: `python engine/scaffold_asset.py character ...`

@@ -2672,3 +2672,166 @@ export function buildPowerDrill({
   grp.add(bit);
   return grp;
 }
+
+/**
+ * Reusable Thin Curled Yellowed Paper Sheet (replaces thick wooden slab props for held sketches/letters!).
+ * Features subtle curved edge geometry, aged foxing speckles & optional faint graphite bleed-through.
+ */
+export function buildCurledPaperSheet({
+  w = 0.44,
+  h = 0.56,
+  paperHex = '#e6d3a5',
+  curl = 0.032,
+  withBackBleed = true,
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'curled_paper_sheet_25d';
+  const mat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = paperHex;
+    ctx.fillRect(0, 0, cw, ch);
+    for (let i = 0; i < 480; i++) {
+      ctx.fillStyle = i % 3 === 0 ? 'rgba(116,82,42,0.12)' : 'rgba(255,248,228,0.14)';
+      ctx.fillRect((i * 53) % cw, (i * 97) % ch, 4 + (i % 6), 3);
+    }
+    const edge = ctx.createRadialGradient(cw * 0.5, ch * 0.5, cw * 0.26, cw * 0.5, ch * 0.5, cw * 0.72);
+    edge.addColorStop(0, 'rgba(0,0,0,0)');
+    edge.addColorStop(1, 'rgba(92,62,28,0.34)');
+    ctx.fillStyle = edge;
+    ctx.fillRect(0, 0, cw, ch);
+    if (withBackBleed) {
+      // Subtle ghostly reverse bleed-through suggesting a dark charcoal sketch on the other side!
+      ctx.fillStyle = 'rgba(38,30,24,0.12)';
+      ctx.beginPath(); ctx.ellipse(cw * 0.5, ch * 0.46, cw * 0.16, ch * 0.13, 0, 0, Math.PI * 2); ctx.fill();
+      ctx.fillRect(cw * 0.46, ch * 0.10, cw * 0.34, ch * 0.14);
+    }
+    ctx.strokeStyle = 'rgba(84,58,30,0.40)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(8, 8, cw - 16, ch - 16);
+  }, { w: 256, h: 320, roughness: 0.94, bumpScale: 0.010, side: THREE.DoubleSide });
+
+  const geo = new THREE.PlaneGeometry(w, h, 8, 8);
+  const pos = geo.attributes.position;
+  for (let i = 0; i < pos.count; i++) {
+    const px = pos.getX(i) / (w * 0.5);
+    const py = pos.getY(i) / (h * 0.5);
+    pos.setZ(i, curl * (px * px * 0.55 + Math.max(0, py) * py * 0.45) - curl * 0.25);
+  }
+  geo.computeVertexNormals();
+  const mesh = new THREE.Mesh(geo, mat);
+  mesh.castShadow = true;
+  mesh.receiveShadow = true;
+  grp.add(mesh);
+  return grp;
+}
+
+/**
+ * Reusable Ceramic Plate with Bread Slices & Roast Chicken Piece (feeding/kitchen drama prop).
+ */
+export function buildSandwichPlate({
+  radius = 0.19,
+  plateHex = '#ece6da',
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'sandwich_plate_25d';
+  const plateMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = plateHex; ctx.fillRect(0, 0, cw, ch);
+    ctx.strokeStyle = '#475569'; ctx.lineWidth = 8;
+    ctx.beginPath(); ctx.arc(cw * 0.5, ch * 0.5, cw * 0.43, 0, Math.PI * 2); ctx.stroke();
+  }, { w: 128, h: 128, roughness: 0.28, bumpScale: 0.004 });
+  const plate = new THREE.Mesh(new THREE.CylinderGeometry(radius, radius * 0.72, 0.026, 20), plateMat);
+  plate.position.y = 0.013; plate.castShadow = true; plate.receiveShadow = true; grp.add(plate);
+
+  const breadMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#c8965a'; ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = '#f2e4c8'; ctx.fillRect(10, 10, cw - 20, ch - 20);
+  }, { w: 128, h: 128, roughness: 0.90, bumpScale: 0.012 });
+  const sand = new THREE.Mesh(new RoundedBoxGeometry(0.14, 0.042, 0.13, 2, 0.008), breadMat);
+  sand.position.set(-0.025, 0.045, 0.01); sand.rotation.y = 0.22; sand.castShadow = true; grp.add(sand);
+
+  const chickMat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = '#8b4214'; ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(220,140,56,0.38)'; ctx.fillRect(12, 12, 60, 40);
+  }, { w: 128, h: 128, roughness: 0.50, bumpScale: 0.015 });
+  const piece = new THREE.Mesh(new THREE.SphereGeometry(0.052, 10, 8), chickMat);
+  piece.scale.set(1.2, 0.72, 0.9); piece.position.set(0.068, 0.046, -0.02); piece.castShadow = true; grp.add(piece);
+
+  grp.userData.surfaceY = 0.03;
+  return grp;
+}
+
+/**
+ * Reusable Glossy Viscous Black-Brown Liquid Droplet (ceiling leak / horror drip!).
+ */
+export function buildDarkDripDrop({ radius = 0.048, hex = 0x100c0a } = {}) {
+  const mat = makeCanvasPBR((ctx, cw, ch) => {
+    ctx.fillStyle = `#${hex.toString(16).padStart(6, '0')}`;
+    ctx.fillRect(0, 0, cw, ch);
+    ctx.fillStyle = 'rgba(220,218,215,0.40)';
+    ctx.beginPath(); ctx.ellipse(cw * 0.35, ch * 0.30, cw * 0.14, ch * 0.10, -0.5, 0, Math.PI * 2); ctx.fill();
+  }, { w: 64, h: 64, roughness: 0.12, metalness: 0.18 });
+  const drop = new THREE.Mesh(new THREE.SphereGeometry(radius, 12, 10), mat);
+  drop.scale.set(0.88, 1.45, 0.88);
+  drop.name = 'dark_drip_drop_25d';
+  drop.userData.allowEmissiveSolid = true;
+  return drop;
+}
+
+/**
+ * Reusable Animated Blooming Wet Dark Ceiling Stain Decal (`setSpread(0..1)`).
+ */
+export function buildSpreadingCeilingStain({ w = 2.6, d = 2.6 } = {}) {
+  const grp = new THREE.Group();
+  grp.name = 'spreading_ceiling_stain_25d';
+  const mat = makeCanvasPBR((ctx, cw, ch) => {
+    const img = ctx.createImageData(cw, ch);
+    const dd = img.data;
+    const hash = (x, y) => {
+      const s = Math.sin(x * 127.1 + y * 311.7) * 43758.5453;
+      return s - Math.floor(s);
+    };
+    const vnoise = (x, y) => {
+      const ix = Math.floor(x); const iy = Math.floor(y);
+      const fx = x - ix; const fy = y - iy;
+      const ux = fx * fx * (3 - 2 * fx); const uy = fy * fy * (3 - 2 * fy);
+      return hash(ix, iy) * (1 - ux) * (1 - uy) + hash(ix + 1, iy) * ux * (1 - uy) + hash(ix, iy + 1) * (1 - ux) * uy + hash(ix + 1, iy + 1) * ux * uy;
+    };
+    for (let y = 0; y < ch; y++) {
+      for (let x = 0; x < cw; x++) {
+        const ux = (x / cw) * 2 - 1;
+        const uy = (y / ch) * 2 - 1;
+        const n = 0.55 * vnoise(ux * 3.5 + 3.1, uy * 3.5 + 1.9) + 0.30 * vnoise(ux * 8 + 7, uy * 8 + 2) + 0.15 * vnoise(ux * 16, uy * 16);
+        const dist = Math.hypot(ux * 1.05, uy * 1.0) - (n - 0.48) * 0.48;
+        if (dist < 0.72) {
+          const edge = Math.max(0, Math.min(1, (0.72 - dist) * 5.2));
+          const core = Math.exp(-dist * dist * 5.8);
+          const alpha = Math.min(0.96, edge * 0.68 + core * 0.42);
+          const i = (y * cw + x) * 4;
+          dd[i] = Math.round(16 + (1 - core) * 28);
+          dd[i + 1] = Math.round(10 + (1 - core) * 18);
+          dd[i + 2] = Math.round(7 + (1 - core) * 10);
+          dd[i + 3] = Math.round(alpha * 255);
+        }
+      }
+    }
+    ctx.putImageData(img, 0, 0);
+  }, { w: 256, h: 256, roughness: 0.32, transparent: true, opacity: 0.96, bumpScale: 0.025 });
+  mat.depthWrite = false;
+  const plane = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat);
+  plane.rotation.x = Math.PI / 2;
+  grp.add(plane);
+
+  const centerDrop = buildDarkDripDrop({ radius: 0.055 });
+  centerDrop.position.set(0, -0.06, 0);
+  grp.add(centerDrop);
+
+  grp.userData.setSpread = (u) => {
+    const c = Math.max(0.15, Math.min(1.45, u));
+    plane.scale.set(c, c, 1);
+    const dropScale = Math.max(0.1, Math.min(1.4, (u - 0.35) * 1.8));
+    centerDrop.visible = u > 0.38;
+    centerDrop.scale.set(0.88 * dropScale, 1.45 * dropScale, 0.88 * dropScale);
+    centerDrop.position.y = -0.04 - Math.max(0, u - 0.55) * 0.09;
+  };
+  grp.userData.setSpread(0.35);
+  return grp;
+}

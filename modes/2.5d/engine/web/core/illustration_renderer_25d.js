@@ -42,10 +42,11 @@ function compositeOverheadGraphiteSubject(targetCtx, cw, ch, subj, {
   scratch.height = 1536;
   const sctx = scratch.getContext('2d');
 
-  // Always force true downward-curved sleeping eyelids (expr: 'sleep', sleeping: true)
+  // Default to sleeping eyelids unless caller explicitly requests an awake/terrified subject!
+  const isAwakeOverride = Boolean(subj.awake || subj.state?.sleeping === false || (subj.state?.expr && subj.state.expr !== 'sleep'));
   paintPHCutout(sctx, LOCKED_PEOPLE_STYLE_ID, subj.opts || {}, {
-    expr: 'sleep',
-    sleeping: true,
+    expr: isAwakeOverride ? subj.state.expr : 'sleep',
+    sleeping: !isAwakeOverride,
     pose: 'idle',
     talk: 0,
     blink: 0,
@@ -160,6 +161,13 @@ export function buildOverheadSketchSheet({
   ageBracket = 'child_1998',
   bedBounds = null, // { x, y, w, h } normalized [0..1]
   showRoomSurround = true,
+  sceneSurround = 'bedroom', // 'bedroom' | 'dining_table'
+  hidePillows = false,
+  hideQuilt = false,
+  quiltTopNorm = null,
+  hatchReachOverlay = false,
+  blackDripSpot = false,
+  sootBleedTint = false,
   seed = 1998,
 } = {}) {
   const grp = new THREE.Group();
@@ -174,9 +182,9 @@ export function buildOverheadSketchSheet({
   };
   const bed = bedBounds || defaultBeds[lodStage] || defaultBeds[2];
 
-  // Safe-zone diegetic date coordinates (guaranteed x <= 0.72, y in [0.16, 0.24] — NEVER in TikTok right dead zone!)
+  // Safe-zone diegetic date coordinates (guaranteed x <= 0.48, y in [0.15, 0.22] — clears right hatch & TikTok dead zone!)
   const dateBoxNorm = dateNote
-    ? { text: dateNote, minX: 0.11, maxX: 0.44, minY: 0.155, maxY: 0.215 }
+    ? { text: dateNote, minX: 0.08, maxX: 0.46, minY: 0.15, maxY: 0.21 }
     : null;
 
   grp.userData.portraitProp = {
@@ -220,7 +228,8 @@ export function buildOverheadSketchSheet({
     ctx.fillStyle = vig;
     ctx.fillRect(0, 0, cw, ch);
 
-    // LAYER 5: Overhead Bird's-Eye Bedroom Context (floor planks, converging walls from ceiling, nightstand)
+    // LAYER 5: Overhead Bird's-Eye Context (floor planks, converging walls from ceiling, nightstand)
+    const isTwoKids = subjects.length >= 2;
     const bx = bed.x * cw;
     const by = bed.y * ch;
     const bw = bed.w * cw;
@@ -271,50 +280,78 @@ export function buildOverheadSketchSheet({
       }
     }
 
-    // LAYER 10: Overhead Bed Frame, Wooden Headboard & Soft Concave Pillows (STRICTLY UNDER CHARACTERS!)
-    // Opaque mattress paper base clears floorboards inside bed rect
-    ctx.fillStyle = paperHex;
-    ctx.fillRect(bx, by, bw, bh);
-
-    // Top-down wooden headboard bar + bedposts (4 corners seen from straight above!)
-    ctx.fillStyle = 'rgba(38,28,20,0.22)';
-    ctx.fillRect(bx - 8, by - 14, bw + 16, 22);
-    ctx.strokeStyle = 'rgba(24,20,18,0.82)';
-    ctx.lineWidth = lodStage === 1 ? 5.0 : 4.2;
-    ctx.strokeRect(bx - 8, by - 14, bw + 16, 22);
-    ctx.strokeRect(bx, by, bw, bh);
-    for (const [px, py] of [[bx - 10, by - 16], [bx + bw - 6, by - 16], [bx - 8, by + bh - 10], [bx + bw - 8, by + bh - 10]]) {
-      ctx.fillStyle = 'rgba(30,22,16,0.68)';
-      ctx.fillRect(px, py, 16, 16);
-    }
-
-    // Soft rounded overhead pillows (drawn BEFORE subjects — and subjects use opaque mask so ZERO bleed!)
-    const isTwoKids = subjects.length >= 2;
-    ctx.strokeStyle = 'rgba(36,28,22,0.54)';
-    ctx.lineWidth = 3.0;
-    const drawPillow = (px, py, pw, ph) => {
-      ctx.beginPath();
-      ctx.roundRect(px, py, pw, ph, 22);
-      ctx.fillStyle = 'rgba(255,250,238,0.34)';
-      ctx.fill();
-      ctx.stroke();
-      // Subtle diagonal pillow corner creases
-      ctx.strokeStyle = 'rgba(42,32,22,0.26)';
-      ctx.lineWidth = 2;
-      ctx.beginPath();
-      ctx.moveTo(px + 10, py + 10); ctx.lineTo(px + 26, py + 24);
-      ctx.moveTo(px + pw - 10, py + 10); ctx.lineTo(px + pw - 26, py + 24);
-      ctx.moveTo(px + 10, py + ph - 10); ctx.lineTo(px + 26, py + ph - 22);
-      ctx.moveTo(px + pw - 10, py + ph - 10); ctx.lineTo(px + pw - 26, py + ph - 22);
-      ctx.stroke();
-      ctx.strokeStyle = 'rgba(36,28,22,0.54)';
-      ctx.lineWidth = 3.0;
-    };
-    if (isTwoKids) {
-      drawPillow(bx + bw * 0.06, by + bh * 0.05, bw * 0.41, bh * 0.28);
-      drawPillow(bx + bw * 0.53, by + bh * 0.05, bw * 0.41, bh * 0.28);
+    if (sceneSurround === 'dining_table') {
+      // Overhead dark wooden dining table surround (tile floor hint + table plank seams + small paper stack edge!)
+      ctx.fillStyle = 'rgba(42,32,22,0.16)';
+      ctx.fillRect(24, 24, cw - 48, ch - 48);
+      // Overhead dining table surface running cleanly across lower third/middle
+      const tx = Math.round(cw * 0.04);
+      const ty = Math.round(ch * 0.62);
+      const tw = Math.round(cw * 0.92);
+      const th = Math.round(ch * 0.24);
+      ctx.fillStyle = 'rgba(66,44,28,0.22)';
+      ctx.fillRect(tx, ty, tw, th);
+      ctx.strokeStyle = 'rgba(26,20,16,0.78)';
+      ctx.lineWidth = 4.5;
+      ctx.strokeRect(tx, ty, tw, th);
+      ctx.strokeStyle = 'rgba(30,22,16,0.34)';
+      ctx.lineWidth = 2.0;
+      for (let py = ty + 32; py < ty + th - 12; py += 34) {
+        ctx.beginPath(); ctx.moveTo(tx + 4, py); ctx.lineTo(tx + tw - 4, py); ctx.stroke();
+      }
+      // Small overhead sketchbook page resting dead-center on table
+      ctx.fillStyle = 'rgba(232,216,176,0.45)';
+      ctx.fillRect(Math.round(cw * 0.40), ty + 22, Math.round(cw * 0.20), Math.round(th * 0.56));
+      ctx.strokeStyle = 'rgba(26,20,16,0.68)';
+      ctx.lineWidth = 2.6;
+      ctx.strokeRect(Math.round(cw * 0.40), ty + 22, Math.round(cw * 0.20), Math.round(th * 0.56));
     } else {
-      drawPillow(bx + bw * 0.08, by + bh * 0.06, bw * 0.84, bh * 0.44);
+      // LAYER 10: Overhead Bed Frame, Wooden Headboard & Soft Concave Pillows (STRICTLY UNDER CHARACTERS!)
+      // Opaque mattress paper base clears floorboards inside bed rect
+      ctx.fillStyle = paperHex;
+      ctx.fillRect(bx, by, bw, bh);
+
+      // Top-down wooden headboard bar + bedposts (4 corners seen from straight above!)
+      ctx.fillStyle = 'rgba(38,28,20,0.22)';
+      ctx.fillRect(bx - 8, by - 14, bw + 16, 22);
+      ctx.strokeStyle = 'rgba(24,20,18,0.82)';
+      ctx.lineWidth = lodStage === 1 ? 5.0 : 4.2;
+      ctx.strokeRect(bx - 8, by - 14, bw + 16, 22);
+      ctx.strokeRect(bx, by, bw, bh);
+      for (const [px, py] of [[bx - 10, by - 16], [bx + bw - 6, by - 16], [bx - 8, by + bh - 10], [bx + bw - 8, by + bh - 10]]) {
+        ctx.fillStyle = 'rgba(30,22,16,0.68)';
+        ctx.fillRect(px, py, 16, 16);
+      }
+
+      // Soft rounded overhead pillows (drawn BEFORE subjects — and subjects use opaque mask so ZERO bleed!)
+      if (!hidePillows) {
+        ctx.strokeStyle = 'rgba(36,28,22,0.54)';
+        ctx.lineWidth = 3.0;
+        const drawPillow = (px, py, pw, ph) => {
+          ctx.beginPath();
+          ctx.roundRect(px, py, pw, ph, 22);
+          ctx.fillStyle = 'rgba(255,250,238,0.34)';
+          ctx.fill();
+          ctx.stroke();
+          // Subtle diagonal pillow corner creases
+          ctx.strokeStyle = 'rgba(42,32,22,0.26)';
+          ctx.lineWidth = 2;
+          ctx.beginPath();
+          ctx.moveTo(px + 10, py + 10); ctx.lineTo(px + 26, py + 24);
+          ctx.moveTo(px + pw - 10, py + 10); ctx.lineTo(px + pw - 26, py + 24);
+          ctx.moveTo(px + 10, py + ph - 10); ctx.lineTo(px + 26, py + ph - 22);
+          ctx.moveTo(px + pw - 10, py + ph - 10); ctx.lineTo(px + pw - 26, py + ph - 22);
+          ctx.stroke();
+          ctx.strokeStyle = 'rgba(36,28,22,0.54)';
+          ctx.lineWidth = 3.0;
+        };
+        if (isTwoKids) {
+          drawPillow(bx + bw * 0.06, by + bh * 0.05, bw * 0.41, bh * 0.28);
+          drawPillow(bx + bw * 0.53, by + bh * 0.05, bw * 0.41, bh * 0.28);
+        } else {
+          drawPillow(bx + bw * 0.08, by + bh * 0.06, bw * 0.84, bh * 0.44);
+        }
+      }
     }
     ctx.restore();
 
@@ -323,10 +360,11 @@ export function buildOverheadSketchSheet({
       compositeOverheadGraphiteSubject(ctx, cw, ch, subj, { paperHex, lodStage, detailLevel });
     }
 
-    // LAYER 40: Opaque Draped Blanket / Quilt (STRICTLY ON TOP OF LOWER SHOULDERS/CHEST!)
-    const quiltY = by + bh * (isTwoKids ? 0.44 : (lodStage >= 4 ? 0.64 : 0.54));
+    // LAYER 40: Opaque Draped Blanket / Quilt (STRICTLY ON TOP OF LOWER SHOULDERS/CHEST — skippable for dining_table imprints!)
+    const quiltNorm = quiltTopNorm ?? (isTwoKids ? 0.44 : (lodStage >= 4 ? 0.64 : 0.54));
+    const quiltY = by + bh * quiltNorm;
     const quiltBot = by + bh - 4;
-    if (quiltBot > quiltY + 18) {
+    if (!hideQuilt && quiltBot > quiltY + 18) {
       ctx.save();
       ctx.beginPath();
       ctx.moveTo(bx + 3, quiltY + 6);
@@ -368,6 +406,89 @@ export function buildOverheadSketchSheet({
     }
 
     // LAYER 50: Multi-Stage Progressive Charcoal Cross-Hatching & Sketch Construction Strokes
+    // Optional Finale Horror Overlay: Open Black Ceiling Hatch + Long Thin Reaching Fingers!
+    if (hatchReachOverlay) {
+      ctx.save();
+      // Pitch-black open ceiling hatch square cleanly in upper-right corner (zero overlap with top-left date stamp!)
+      const hx = Math.round(cw * 0.55);
+      const hy = Math.round(ch * 0.045);
+      const hw = Math.round(cw * 0.39);
+      const hh = Math.round(ch * 0.22);
+      ctx.fillStyle = '#090808';
+      ctx.fillRect(hx, hy, hw, hh);
+      ctx.strokeStyle = 'rgba(28,22,18,0.95)';
+      ctx.lineWidth = 8;
+      ctx.strokeRect(hx, hy, hw, hh);
+      // Small drawn unlatched iron slide bolt beside hatch rim
+      ctx.fillStyle = '#2d2926';
+      ctx.fillRect(hx - 40, hy + hh - 28, 44, 16);
+      ctx.fillStyle = '#141210';
+      ctx.fillRect(hx - 54, hy + hh - 23, 30, 8);
+
+      // 5 Long, gaunt, skeletal shadowed fingers creeping downward toward Tatay / siblings!
+      const palmX = hx + hw * 0.38;
+      const palmY = hy + hh * 0.56;
+      const fingerSpecs = [
+        [-58, 138, -16, 198, 15],
+        [-28, 178, -6, 245, 14],
+        [4, 198, 6, 272, 14],
+        [34, 174, 16, 238, 13],
+        [66, 126, 22, 178, 12],
+      ];
+      ctx.fillStyle = 'rgba(14,12,12,0.94)';
+      ctx.beginPath();
+      ctx.ellipse(palmX, palmY, 72, 56, 0.14, 0, Math.PI * 2);
+      ctx.fill();
+      for (const [fx, fy, cxOff, tipY, fWidth] of fingerSpecs) {
+        ctx.save();
+        ctx.lineCap = 'round';
+        ctx.strokeStyle = '#0d0b0b';
+        ctx.lineWidth = fWidth;
+        ctx.beginPath();
+        ctx.moveTo(palmX + fx * 0.58, palmY + 12);
+        ctx.quadraticCurveTo(palmX + fx * 1.15 + cxOff, palmY + fy * 0.68, palmX + fx * 0.72, palmY + tipY);
+        ctx.stroke();
+        // Knuckle shadow highlight
+        ctx.strokeStyle = 'rgba(84,74,66,0.42)';
+        ctx.lineWidth = 3;
+        ctx.beginPath();
+        ctx.moveTo(palmX + fx * 0.58 - 2, palmY + 26);
+        ctx.lineTo(palmX + fx * 0.85, palmY + fy * 0.55);
+        ctx.stroke();
+        ctx.restore();
+      }
+      ctx.restore();
+    }
+
+    // Optional Thick Glossy Black-Brown Viscous Liquid Drip Bleeding Into Paper Fibers!
+    if (blackDripSpot) {
+      ctx.save();
+      const dx = cw * 0.50;
+      const dy = ch * 0.45;
+      const halo = ctx.createRadialGradient(dx, dy, 12, dx, dy, 118);
+      halo.addColorStop(0, 'rgba(12,8,6,0.96)');
+      halo.addColorStop(0.50, 'rgba(26,16,10,0.72)');
+      halo.addColorStop(0.80, 'rgba(54,32,16,0.34)');
+      halo.addColorStop(1, 'rgba(54,32,16,0)');
+      ctx.fillStyle = halo;
+      ctx.beginPath();
+      ctx.ellipse(dx, dy, 112, 128, 0.15, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.fillStyle = '#0b0807';
+      ctx.beginPath();
+      ctx.ellipse(dx, dy, 54, 62, -0.1, 0, Math.PI * 2);
+      ctx.fill();
+      for (const [bx2, by2, br] of [[-46, 52, 14], [52, -32, 11], [28, 68, 16], [-62, -26, 9]]) {
+        ctx.beginPath(); ctx.arc(dx + bx2, dy + by2, br, 0, Math.PI * 2); ctx.fill();
+      }
+      // Glossy wet specular crescent on viscous drop
+      ctx.fillStyle = 'rgba(215,212,208,0.44)';
+      ctx.beginPath();
+      ctx.ellipse(dx - 16, dy - 18, 14, 7, -0.65, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
     ctx.save();
     const borderStrokes = lodStage === 1 ? 55 : (lodStage === 2 ? 105 : (lodStage === 3 ? 165 : 225));
     for (let i = 0; i < borderStrokes; i++) {
@@ -393,19 +514,21 @@ export function buildOverheadSketchSheet({
       ctx.strokeRect(bx + 6, by + 4, bw - 12, bh - 8);
     }
 
-    // LAYER 60: Safe-Zone Handwritten Diegetic Date Stamp (TOP-LEFT inner safe box — NEVER in TikTok right dead zone!)
+    // LAYER 60: Safe-Zone Handwritten Diegetic Date Stamp (TOP-LEFT inner safe box — dynamic width so ZERO clipping or hatch overlap!)
     if (dateNote) {
-      const dx = Math.round(cw * 0.13);
-      const dy = Math.round(ch * 0.195);
-      // Soft aged paper backing behind date for crisp legibility
-      ctx.fillStyle = 'rgba(232,216,176,0.82)';
-      ctx.fillRect(dx - 12, dy - 34, 210, 44);
-      ctx.strokeStyle = 'rgba(42,32,22,0.38)';
-      ctx.lineWidth = 2;
-      ctx.strokeRect(dx - 12, dy - 34, 210, 44);
-      ctx.fillStyle = 'rgba(26,20,16,0.92)';
-      ctx.font = 'italic bold 32px Georgia, serif';
+      const dx = Math.round(cw * 0.095);
+      const dy = Math.round(ch * 0.19);
+      ctx.font = 'italic bold 28px Georgia, serif';
       ctx.textAlign = 'left';
+      const measuredW = Math.ceil(ctx.measureText(dateNote).width);
+      const boxW = Math.min(Math.round(cw * 0.39), measuredW + 28);
+      // Soft aged paper backing behind date for crisp legibility
+      ctx.fillStyle = 'rgba(232,216,176,0.88)';
+      ctx.fillRect(dx - 12, dy - 31, boxW, 42);
+      ctx.strokeStyle = 'rgba(42,32,22,0.42)';
+      ctx.lineWidth = 2;
+      ctx.strokeRect(dx - 12, dy - 31, boxW, 42);
+      ctx.fillStyle = 'rgba(26,20,16,0.94)';
       ctx.fillText(dateNote, dx, dy);
     }
 
@@ -413,6 +536,21 @@ export function buildOverheadSketchSheet({
     ctx.strokeStyle = 'rgba(46,34,22,0.48)';
     ctx.lineWidth = 4;
     ctx.strokeRect(14, 14, cw - 28, ch - 28);
+
+    // Optional Soot-Ink Self-Imprint Bloom (wet obsidian ink bleeding around the newly formed sketch!)
+    if (sootBleedTint) {
+      const sootG = ctx.createRadialGradient(cw * 0.5, ch * 0.44, cw * 0.08, cw * 0.5, ch * 0.46, cw * 0.56);
+      sootG.addColorStop(0, 'rgba(12,8,6,0.34)');
+      sootG.addColorStop(0.55, 'rgba(22,14,10,0.22)');
+      sootG.addColorStop(1, 'rgba(14,10,8,0.52)');
+      ctx.fillStyle = sootG;
+      ctx.fillRect(0, 0, cw, ch);
+      // Glossy wet ink drip rings pooling right at the paper center
+      ctx.fillStyle = 'rgba(8,6,6,0.72)';
+      for (const [rx, ry, rr] of [[0.50, 0.22, 18], [0.34, 0.62, 12], [0.68, 0.56, 15], [0.48, 0.72, 10]]) {
+        ctx.beginPath(); ctx.arc(cw * rx, ch * ry, rr, 0, Math.PI * 2); ctx.fill();
+      }
+    }
     ctx.restore();
   }, { w: 768, h: 1024, roughness: 0.93, bumpScale: 0.016, side: THREE.DoubleSide });
 

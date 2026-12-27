@@ -1,6 +1,6 @@
 {
   "id": "ep03-ang-mantsa-sa-kisame-pt2-25d",
-  "title": "EP03 Part 2 — Mga Daga sa Kisame (2.5D)",
+  "title": "EP03 Part 2 (Finale) — Mga Daga sa Kisame (2.5D)",
   "mode": "2.5d",
   "style_people": "H1_p1p4_bold",
   "style_environment": "E3_cinematic_mood_25d",
@@ -9,345 +9,2744 @@
   "subtitle_style": "earl_bold_gold_pop",
   "enforceCastContinuity": true,
   "audio": {
-    "music_db_speech": -18.5,
-    "music_db_gap": -13.0,
-    "ambience_db": -22.5
+    "music_db_speech": -22.0,
+    "music_db_gap": -16.0,
+    "ambience_db": -26.5
   },
   "lines": [
-    { "id": "L01", "text": "Anim na taon kaming pinaniwala ni Tatay", "display_text": "Anim na taon kaming pinaniwala ni Tatay" },
-    { "id": "L02", "text": "na daga lang 'yung nasa kisame.", "display_text": "na daga lang 'yung nasa kisame." },
-    { "id": "L03", "text": "Pero sa mga drawing na nakita namin sa itaas...", "display_text": "Pero sa mga drawing na nakita namin sa itaas..." },
-    { "id": "L04", "text": "doon lang nagsimulang magtugma lahat.", "display_text": "doon lang nagsimulang magtugma lahat." },
-    { "id": "L05", "text": "Noong bata pa kami,", "display_text": "Noong bata pa kami," },
-    { "id": "L06", "text": "hindi lang basta kaluskos ang naririnig namin tuwing gabi.", "display_text": "hindi lang basta kaluskos ang naririnig namin tuwing gabi." },
-    { "id": "L07", "text": "Lagi ring may nawawalang pagkain sa kusina.", "display_text": "Lagi ring may nawawalang pagkain sa kusina." },
-    { "id": "L08", "text": "Minsan tinapay,", "display_text": "Minsan tinapay," },
-    { "id": "L09", "text": "minsan biskwit...", "display_text": "minsan biskwit..." },
-    { "id": "L10", "text": "at isang beses,", "display_text": "at isang beses," },
-    { "id": "L11", "text": "kalahating litsong manok ang biglang naglaho.", "display_text": "kalahating litsong manok ang biglang naglaho." },
-    { "id": "L12", "text": "Tuwing magtatanong kami,", "display_text": "Tuwing magtatanong kami," },
-    { "id": "L13", "text": "lagi niyang sinasabi na daga lang daw 'yon.", "display_text": "lagi niyang sinasabi na daga lang daw 'yon." },
-    { "id": "L14", "text": "Bumili pa nga siya ng makapal na insulation", "display_text": "Bumili pa nga siya ng makapal na insulation" },
-    { "id": "L15", "text": "para daw hindi na namin marinig 'yung ingay.", "display_text": "para daw hindi na namin marinig 'yung ingay." },
-    { "id": "L16", "text": "Pero isang araw,", "display_text": "Pero isang araw," },
-    { "id": "L17", "text": "nagkabit siya ng bakal na kandado sa pinto ng kisame.", "display_text": "nagkabit siya ng bakal na kandado sa pinto ng kisame." },
-    { "id": "L18", "text": "Tinanong ko siya nang diretso—", "display_text": "Tinanong ko siya nang diretso—" },
-    { "id": "L19", "text": "hindi naman marunong magbukas ng kisame ang mga daga.", "display_text": "hindi naman marunong magbukas ng kisame ang mga daga." },
-    { "id": "L20", "text": "Hindi man lang siya lumingon sa akin.", "display_text": "Hindi man lang siya lumingon sa akin." },
-    { "id": "L21", "text": "Ang sagot niya lang...", "display_text": "Ang sagot niya lang..." },
-    { "id": "L22", "text": "\"Kaya nga.\"", "display_text": "\"Kaya nga.\"" },
-    { "id": "L23", "text": "Bigla akong natigilan nang mapasinghap si Ate Bea sa tabi ko.", "display_text": "Bigla akong natigilan nang mapasinghap si Ate Bea sa tabi ko." },
-    { "id": "L24", "text": "Namumutla siya", "display_text": "Namumutla siya" },
-    { "id": "L25", "text": "habang hawak ang isang drawing", "display_text": "habang hawak ang isang drawing" },
-    { "id": "L26", "text": "mula sa pinakailalim ng tumpok.", "display_text": "mula sa pinakailalim ng tumpok." },
-    { "id": "L27", "text": "Inabot niya 'yon sa akin...", "display_text": "Inabot niya 'yon sa akin..." },
-    { "id": "L28", "text": "at doon ko nakita", "display_text": "at doon ko nakita" },
-    { "id": "L29", "text": "kung ano talaga ang tinatago ni Tatay.", "display_text": "kung ano talaga ang tinatago ni Tatay." }
+    {
+      "id": "L01",
+      "text": "Anim na taon kaming pinaniwala ni Tatay",
+      "display_text": "Anim na taon kaming pinaniwala ni Tatay"
+    },
+    {
+      "id": "L02",
+      "text": "na daga lang ang nasa kisame.",
+      "display_text": "na daga lang ang nasa kisame."
+    },
+    {
+      "id": "L03",
+      "text": "Pero sa mga drawing na nakita namin sa itaas...",
+      "display_text": "Pero sa mga drawing na nakita namin sa itaas..."
+    },
+    {
+      "id": "L04",
+      "text": "doon lang nagsimulang magtugma lahat.",
+      "display_text": "doon lang nagsimulang magtugma lahat."
+    },
+    {
+      "id": "L05",
+      "text": "Noong bata pa kami,",
+      "display_text": "Noong bata pa kami,"
+    },
+    {
+      "id": "L06",
+      "text": "hindi lang basta kaluskos ang naririnig namin tuwing gabi.",
+      "display_text": "hindi lang basta kaluskos ang naririnig namin tuwing gabi."
+    },
+    {
+      "id": "L07",
+      "text": "Lagi ring may nawawalang pagkain sa kusina.",
+      "display_text": "Lagi ring may nawawalang pagkain sa kusina."
+    },
+    {
+      "id": "L08",
+      "text": "Minsan tinapay,",
+      "display_text": "Minsan tinapay,"
+    },
+    {
+      "id": "L09",
+      "text": "minsan biskwit...",
+      "display_text": "minsan biskwit..."
+    },
+    {
+      "id": "L10",
+      "text": "at isang beses,",
+      "display_text": "at isang beses,"
+    },
+    {
+      "id": "L11",
+      "text": "kalahating litsong manok ang biglang naglaho.",
+      "display_text": "kalahating litsong manok ang biglang naglaho."
+    },
+    {
+      "id": "L12",
+      "text": "Tuwing magtatanong kami,",
+      "display_text": "Tuwing magtatanong kami,"
+    },
+    {
+      "id": "L13",
+      "text": "lagi niyang sinasabi na daga lang daw 'yon.",
+      "display_text": "lagi niyang sinasabi na daga lang daw 'yon."
+    },
+    {
+      "id": "L14",
+      "text": "Bumili pa nga siya ng makapal na insulation para daw hindi na namin marinig 'yung ingay.",
+      "display_text": "Bumili pa nga siya ng makapal na insulation para daw hindi na namin marinig 'yung ingay."
+    },
+    {
+      "id": "L15",
+      "text": "Pero isang araw,",
+      "display_text": "Pero isang araw,"
+    },
+    {
+      "id": "L16",
+      "text": "nagkabit siya ng makapal na bakal na kandado sa pinto ng kisame.",
+      "display_text": "nagkabit siya ng makapal na bakal na kandado sa pinto ng kisame."
+    },
+    {
+      "id": "L17",
+      "text": "Tinanong ko siya nang diretso—",
+      "display_text": "Tinanong ko siya nang diretso—"
+    },
+    {
+      "id": "L18",
+      "text": "hindi naman marunong magbukas ng kisame ang mga daga.",
+      "display_text": "hindi naman marunong magbukas ng kisame ang mga daga."
+    },
+    {
+      "id": "L19",
+      "text": "Hindi man lang siya lumingon sa akin.",
+      "display_text": "Hindi man lang siya lumingon sa akin."
+    },
+    {
+      "id": "L20",
+      "text": "Ang sagot niya lang...",
+      "display_text": "Ang sagot niya lang..."
+    },
+    {
+      "id": "L21",
+      "text": "\"Kaya nga.\"",
+      "display_text": "\"Kaya nga.\""
+    },
+    {
+      "id": "L22",
+      "text": "Bigla akong natigilan nang mapasinghap si Ate Bea sa tabi ko.",
+      "display_text": "Bigla akong natigilan nang mapasinghap si Ate Bea sa tabi ko."
+    },
+    {
+      "id": "L23",
+      "text": "Namumutla siya habang hawak ang huling drawing mula sa pinakailalim ng tumpok.",
+      "display_text": "Namumutla siya habang hawak ang huling drawing mula sa pinakailalim ng tumpok."
+    },
+    {
+      "id": "L24",
+      "text": "Inabot niya 'yon sa akin...",
+      "display_text": "Inabot niya 'yon sa akin..."
+    },
+    {
+      "id": "L25",
+      "text": "at doon ko nakita kung ano talaga ang tinatago ni Tatay.",
+      "display_text": "at doon ko nakita kung ano talaga ang tinatago ni Tatay."
+    },
+    {
+      "id": "L26",
+      "text": "Hindi na ito tulad ng mga lumang drawing na payapang natutulog si Tatay.",
+      "display_text": "Hindi na ito tulad ng mga lumang drawing na payapang natutulog si Tatay."
+    },
+    {
+      "id": "L27",
+      "text": "Sa huling pahina,",
+      "display_text": "Sa huling pahina,"
+    },
+    {
+      "id": "L28",
+      "text": "mulat na mulat ang mga mata niya,",
+      "display_text": "mulat na mulat ang mga mata niya,"
+    },
+    {
+      "id": "L29",
+      "text": "nakatitig pataas sa takot.",
+      "display_text": "nakatitig pataas sa takot."
+    },
+    {
+      "id": "L30",
+      "text": "At sa gilid ng kisame sa itaas niya,",
+      "display_text": "At sa gilid ng kisame sa itaas niya,"
+    },
+    {
+      "id": "L31",
+      "text": "may mahahabang payat na daliring unti-unting dumudungaw pababa...",
+      "display_text": "may mahahabang payat na daliring unti-unting dumudungaw pababa..."
+    },
+    {
+      "id": "L32",
+      "text": "habang nakabukas na ang kandado.",
+      "display_text": "habang nakabukas na ang kandado."
+    },
+    {
+      "id": "L33",
+      "text": "Hindi pala daga ang kumakain ng nawawalang pagkain.",
+      "display_text": "Hindi pala daga ang kumakain ng nawawalang pagkain."
+    },
+    {
+      "id": "L34",
+      "text": "Pinapakain pala 'yon ni Tatay gabi-gabi,",
+      "display_text": "Pinapakain pala 'yon ni Tatay gabi-gabi,"
+    },
+    {
+      "id": "L35",
+      "text": "at ikinakandado sa itaas...",
+      "display_text": "at ikinakandado sa itaas..."
+    },
+    {
+      "id": "L36",
+      "text": "para lang hindi kami galawin.",
+      "display_text": "para lang hindi kami galawin."
+    },
+    {
+      "id": "L37",
+      "text": "At mula nang mamatay si Tatay,",
+      "display_text": "At mula nang mamatay si Tatay,"
+    },
+    {
+      "id": "L38",
+      "text": "wala nang nagpapakain dito.",
+      "display_text": "wala nang nagpapakain dito."
+    },
+    {
+      "id": "L39",
+      "text": "At kanina...",
+      "display_text": "At kanina..."
+    },
+    {
+      "id": "L40",
+      "text": "binuksan ko ang kisame.",
+      "display_text": "binuksan ko ang kisame."
+    },
+    {
+      "id": "L41",
+      "text": "",
+      "display_text": ""
+    },
+    {
+      "id": "L42",
+      "text": "Biglang may tumulong itim at malapot na likido sa papel na hawak ko.",
+      "display_text": "Biglang may tumulong itim at malapot na likido sa papel na hawak ko."
+    },
+    {
+      "id": "L43",
+      "text": "Sabay kaming napatingala ni Ate Bea sa kisame sa itaas ng hapagkainan.",
+      "display_text": "Sabay kaming napatingala ni Ate Bea sa kisame sa itaas ng hapagkainan."
+    },
+    {
+      "id": "L44",
+      "text": "May bagong mantsang dahan-dahang kumakalat sa kahoy...",
+      "display_text": "May bagong mantsang dahan-dahang kumakalat sa kahoy..."
+    },
+    {
+      "id": "L45",
+      "text": "eksaktong katulad ng nasa itaas.",
+      "display_text": "eksaktong katulad ng nasa itaas."
+    },
+    {
+      "id": "L46",
+      "text": "Hindi pala tulo ng bubong 'yung mantsa.",
+      "display_text": "Hindi pala tulo ng bubong 'yung mantsa."
+    },
+    {
+      "id": "L47",
+      "text": "At nasa itaas na namin siya ngayon.",
+      "display_text": "At nasa itaas na namin siya ngayon."
+    }
   ],
   "sfx_cues": [
-    { "type": "overhead_scratch_alt", "time": 0.45, "gain": 0.44 },
-    { "type": "horror_drone_alt", "time": 3.10, "gain": 0.34 },
-    { "type": "paper_rustle", "time": 6.20, "gain": 0.38 },
-    { "type": "wood_knock_thud", "time": 14.80, "gain": 0.42 },
-    { "type": "floorboard_creak", "time": 16.40, "gain": 0.36 },
-    { "type": "wall_clock_tick", "time": 19.20, "gain": 0.32 },
-    { "type": "eerie_whisper_swell", "time": 27.20, "gain": 0.38 },
-    { "type": "cup_saucer_clink", "time": 33.10, "gain": 0.38 },
-    { "type": "ladder_climb_alt", "time": 37.10, "gain": 0.40 },
-    { "type": "power_drill", "time": 44.10, "gain": 0.44 },
-    { "type": "metal_bolt_snap", "time": 58.65, "gain": 0.52 },
-    { "type": "horror_gasp", "time": 60.20, "gain": 0.46 },
-    { "type": "heartbeat_alt", "time": 65.80, "gain": 0.46 },
-    { "type": "page_flip", "time": 70.60, "gain": 0.40 },
-    { "type": "sub_boom", "time": 75.80, "gain": 0.48 }
+    {
+      "type": "overhead_scratch",
+      "time": 0.45,
+      "gain": 0.4
+    },
+    {
+      "type": "paper_rustle",
+      "time": 5.5,
+      "gain": 0.36
+    },
+    {
+      "type": "floorboard_creak",
+      "time": 13.4,
+      "gain": 0.34
+    },
+    {
+      "type": "cup_saucer_clink",
+      "time": 29.2,
+      "gain": 0.36
+    },
+    {
+      "type": "ladder_climb",
+      "time": 32.1,
+      "gain": 0.38
+    },
+    {
+      "type": "power_drill",
+      "time": 38.8,
+      "gain": 0.42
+    },
+    {
+      "type": "metal_bolt_snap",
+      "time": 53.05,
+      "gain": 0.5
+    },
+    {
+      "type": "horror_gasp",
+      "time": 54.4,
+      "gain": 0.44
+    },
+    {
+      "type": "page_flip",
+      "time": 62.4,
+      "gain": 0.38
+    },
+    {
+      "type": "paper_rustle",
+      "time": 72.1,
+      "gain": 0.36
+    },
+    {
+      "type": "floorboard_creak",
+      "time": 80.5,
+      "gain": 0.38
+    },
+    {
+      "type": "ceramic_plate_set",
+      "time": 87.2,
+      "gain": 0.38
+    },
+    {
+      "type": "metal_bolt_snap",
+      "time": 93.1,
+      "gain": 0.48
+    },
+    {
+      "type": "hatch_open",
+      "time": 102.95,
+      "gain": 0.42
+    },
+    {
+      "type": "water_drip_sink",
+      "time": 107.4,
+      "gain": 0.56
+    },
+    {
+      "type": "floorboard_creak",
+      "time": 115.6,
+      "gain": 0.4
+    },
+    {
+      "type": "water_drip_sink",
+      "time": 122.4,
+      "gain": 0.52
+    },
+    {
+      "type": "sub_boom",
+      "time": 124.75,
+      "gain": 0.46
+    }
   ],
   "shots": [
     {
-      "id": "S01", "start_line": "L01", "end_line": "L01", "start": 0.00, "end": 3.02,
-      "set": "child_bedroom_night", "music_mood": "omen", "ambience": "attic_draft",
-      "partPill": true, "insertOnly": true, "allowCastChange": true,
-      "cam_from": { "pos": [0.18, 2.05, 3.65], "look": [0.0, 2.92, -1.35], "fov": 52 },
-      "cam_to": { "pos": [-0.14, 2.22, 3.15], "look": [-0.04, 3.24, -1.65], "fov": 50 },
-      "actors": {}
+      "id": "S01",
+      "start_line": "L01",
+      "end_line": "L01",
+      "start": 0.0,
+      "end": 2.86,
+      "set": "child_bedroom_night",
+      "music_mood": "somber_loss",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.18,
+          2.05,
+          3.65
+        ],
+        "look": [
+          0,
+          2.92,
+          -1.35
+        ],
+        "fov": 52
+      },
+      "cam_to": {
+        "pos": [
+          -0.14,
+          2.22,
+          3.15
+        ],
+        "look": [
+          -0.04,
+          3.24,
+          -1.65
+        ],
+        "fov": 50
+      },
+      "actors": {},
+      "partPill": true,
+      "insertOnly": true,
+      "allowCastChange": true
     },
     {
-      "id": "S02", "start_line": "L02", "end_line": "L02", "start": 3.02, "end": 5.86,
-      "set": "child_bedroom_night", "music_mood": "omen", "ambience": "attic_draft",
-      "insertOnly": true, "allowCastChange": true,
-      "cam_from": { "pos": [-0.14, 2.22, 3.15], "look": [-0.04, 3.24, -1.65], "fov": 50 },
-      "cam_to": { "pos": [0.06, 2.38, 2.65], "look": [-0.05, 3.45, -1.80], "fov": 47 },
-      "actors": {}
+      "id": "S02",
+      "start_line": "L02",
+      "end_line": "L02",
+      "start": 2.86,
+      "end": 5.24,
+      "set": "child_bedroom_night",
+      "music_mood": "somber_loss",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.14,
+          2.22,
+          3.15
+        ],
+        "look": [
+          -0.04,
+          3.24,
+          -1.65
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          0.06,
+          2.38,
+          2.65
+        ],
+        "look": [
+          -0.05,
+          3.45,
+          -1.8
+        ],
+        "fov": 47
+      },
+      "actors": {},
+      "insertOnly": true,
+      "allowCastChange": true
     },
     {
-      "id": "S03", "start_line": "L03", "end_line": "L03", "start": 5.86, "end": 9.30,
-      "set": "present_hallway_table", "music_mood": "horror_eerie", "ambience": "haunted_room",
-      "allowCastChange": true, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [-0.32, 2.08, 4.45], "look": [0.0, 1.48, -0.52], "fov": 50 },
-      "cam_to": { "pos": [0.08, 1.98, 3.92], "look": [0.0, 1.52, -0.58], "fov": 48 },
+      "id": "S03",
+      "start_line": "L03",
+      "end_line": "L03",
+      "start": 5.24,
+      "end": 8.48,
+      "set": "present_hallway_table",
+      "music_mood": "somber_loss",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.3,
+          2.08,
+          4.48
+        ],
+        "look": [
+          0,
+          1.48,
+          -0.52
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          0.06,
+          1.98,
+          3.96
+        ],
+        "look": [
+          0,
+          1.52,
+          -0.58
+        ],
+        "fov": 48
+      },
       "actors": {
-        "narrator": { "pos": [-0.56, 0, -0.84], "pose": "lean", "action": "lean", "expr": "worried", "lookX": 0.25, "lookY": -0.58 },
-        "ate_bea": { "pos": [0.58, 0, -0.86], "pose": "lean", "action": "lean", "expr": "worried", "flipX": true, "lookX": -0.25, "lookY": -0.58 }
-      }
+        "narrator": {
+          "pos": [
+            -0.66,
+            0,
+            -0.84
+          ],
+          "pose": "lean",
+          "action": "lean",
+          "expr": "worried",
+          "lookX": 0.22,
+          "lookY": -0.58
+        },
+        "ate_bea": {
+          "pos": [
+            0.66,
+            0,
+            -0.86
+          ],
+          "pose": "lean",
+          "action": "lean",
+          "expr": "worried",
+          "flipX": true,
+          "lookX": -0.22,
+          "lookY": -0.58
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S04", "start_line": "L04", "end_line": "L04", "start": 9.30, "end": 12.76,
-      "set": "present_hallway_table", "music_mood": "horror_eerie", "ambience": "haunted_room",
-      "enforceFrame1Margin": true,
-      "cam_from": { "pos": [0.18, 2.00, 3.96], "look": [0.0, 1.62, -0.78], "fov": 48 },
-      "cam_to": { "pos": [-0.14, 1.94, 3.48], "look": [-0.04, 1.66, -0.82], "fov": 45 },
+      "id": "S04",
+      "start_line": "L04",
+      "end_line": "L04",
+      "start": 8.48,
+      "end": 11.32,
+      "set": "present_hallway_table",
+      "music_mood": "somber_loss",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.12,
+          2.0,
+          4.08
+        ],
+        "look": [
+          0,
+          1.62,
+          -0.78
+        ],
+        "fov": 49
+      },
+      "cam_to": {
+        "pos": [
+          -0.1,
+          1.94,
+          3.72
+        ],
+        "look": [
+          -0.02,
+          1.66,
+          -0.82
+        ],
+        "fov": 47
+      },
       "actors": {
-        "narrator": { "pos": [-0.56, 0, -0.84], "pose": "head_turn_look", "action": "head_turn_look", "expr": "worried", "exprTo": "shocked", "lookX": 0.30, "lookY": 0.55 },
-        "ate_bea": { "pos": [0.58, 0, -0.86], "pose": "tremble_fear", "action": "tremble_fear", "expr": "worried", "flipX": true, "lookX": -0.28, "lookY": 0.42 }
-      }
+        "narrator": {
+          "pos": [
+            -0.66,
+            0,
+            -0.84
+          ],
+          "pose": "head_turn_look",
+          "action": "head_turn_look",
+          "expr": "worried",
+          "exprTo": "shocked",
+          "lookX": 0.28,
+          "lookY": 0.52
+        },
+        "ate_bea": {
+          "pos": [
+            0.66,
+            0,
+            -0.86
+          ],
+          "pose": "tremble_fear",
+          "action": "tremble_fear",
+          "expr": "worried",
+          "flipX": true,
+          "lookX": -0.26,
+          "lookY": 0.42
+        }
+      },
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S05", "start_line": "L05", "end_line": "L05", "start": 12.76, "end": 14.52,
-      "set": "child_bedroom_night", "music_mood": "tense_memory", "ambience": "house_porch",
-      "allowCastChange": true, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [0.42, 1.98, 4.35], "look": [-0.12, 1.62, -1.65], "fov": 52 },
-      "cam_to": { "pos": [0.12, 1.92, 3.92], "look": [-0.12, 1.68, -1.65], "fov": 50 },
+      "id": "S05",
+      "start_line": "L05",
+      "end_line": "L05",
+      "start": 11.32,
+      "end": 13.02,
+      "set": "child_bedroom_night",
+      "music_mood": "somber_loss",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.42,
+          1.98,
+          4.35
+        ],
+        "look": [
+          -0.12,
+          1.62,
+          -1.65
+        ],
+        "fov": 52
+      },
+      "cam_to": {
+        "pos": [
+          0.12,
+          1.92,
+          3.92
+        ],
+        "look": [
+          -0.12,
+          1.68,
+          -1.65
+        ],
+        "fov": 50
+      },
       "actors": {
-        "kid_narrator": { "pos": [-0.22, 0, -0.62], "pose": "head_turn_look", "action": "head_turn_look", "expr": "worried", "lookY": 0.72 }
-      }
+        "kid_narrator": {
+          "pos": [
+            -0.22,
+            0,
+            -0.62
+          ],
+          "pose": "head_turn_look",
+          "action": "head_turn_look",
+          "expr": "worried",
+          "lookY": 0.72
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S06", "start_line": "L06", "end_line": "L06", "start": 14.52, "end": 18.56,
-      "set": "child_bedroom_night", "music_mood": "tense_memory", "ambience": "attic_draft",
-      "enforceFrame1Margin": true,
-      "cam_from": { "pos": [-0.36, 1.88, 3.85], "look": [-0.12, 1.88, -1.45], "fov": 52 },
-      "cam_to": { "pos": [0.08, 2.04, 3.45], "look": [-0.08, 2.38, -1.65], "fov": 54 },
+      "id": "S06",
+      "start_line": "L06",
+      "end_line": "L06",
+      "start": 13.02,
+      "end": 16.52,
+      "set": "child_bedroom_night",
+      "music_mood": "somber_loss",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.36,
+          1.88,
+          3.85
+        ],
+        "look": [
+          -0.12,
+          1.88,
+          -1.45
+        ],
+        "fov": 52
+      },
+      "cam_to": {
+        "pos": [
+          0.08,
+          2.04,
+          3.45
+        ],
+        "look": [
+          -0.08,
+          2.38,
+          -1.65
+        ],
+        "fov": 54
+      },
       "actors": {
-        "kid_narrator": { "pos": [-0.22, 0, -0.62], "pose": "tremble_fear", "action": "tremble_fear", "expr": "scared", "lookY": 0.88 }
-      }
+        "kid_narrator": {
+          "pos": [
+            -0.22,
+            0,
+            -0.62
+          ],
+          "pose": "tremble_fear",
+          "action": "tremble_fear",
+          "expr": "scared",
+          "lookY": 0.88
+        }
+      },
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S07", "start_line": "L07", "end_line": "L07", "start": 18.56, "end": 22.06,
-      "set": "morning_ph_kitchen", "music_mood": "melancholy", "ambience": "morning_birds",
-      "insertOnly": true, "allowCastChange": true,
-      "cam_from": { "pos": [-0.72, 1.88, 4.25], "look": [-0.12, 1.12, -0.22], "fov": 49 },
-      "cam_to": { "pos": [0.58, 1.82, 3.85], "look": [0.16, 1.10, -0.18], "fov": 47 },
-      "actors": {}
+      "id": "S07",
+      "start_line": "L07",
+      "end_line": "L07",
+      "start": 16.52,
+      "end": 19.56,
+      "set": "morning_ph_kitchen",
+      "music_mood": "somber_loss",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          -0.72,
+          1.88,
+          4.25
+        ],
+        "look": [
+          -0.12,
+          1.06,
+          -0.22
+        ],
+        "fov": 49
+      },
+      "cam_to": {
+        "pos": [
+          0.58,
+          1.82,
+          3.85
+        ],
+        "look": [
+          0.16,
+          1.04,
+          -0.18
+        ],
+        "fov": 47
+      },
+      "actors": {},
+      "insertOnly": true,
+      "allowCastChange": true
     },
     {
-      "id": "S08", "start_line": "L08", "end_line": "L08", "start": 22.06, "end": 23.74,
-      "set": "morning_ph_kitchen", "music_mood": "melancholy", "ambience": "quiet_office",
-      "insertOnly": true, "allowCastChange": true,
-      "cam_from": { "pos": [-0.34, 1.54, 1.98], "look": [-0.14, 0.96, -0.14], "fov": 44 },
-      "cam_to": { "pos": [-0.14, 1.48, 1.66], "look": [-0.14, 0.96, -0.14], "fov": 42 },
-      "actors": {}
+      "id": "S08",
+      "start_line": "L08",
+      "end_line": "L08",
+      "start": 19.56,
+      "end": 21.14,
+      "set": "morning_ph_kitchen",
+      "music_mood": "somber_loss",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          -0.32,
+          1.46,
+          1.96
+        ],
+        "look": [
+          -0.12,
+          0.88,
+          -0.14
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          -0.12,
+          1.4,
+          1.64
+        ],
+        "look": [
+          -0.12,
+          0.88,
+          -0.14
+        ],
+        "fov": 42
+      },
+      "actors": {},
+      "insertOnly": true,
+      "allowCastChange": true
     },
     {
-      "id": "S09", "start_line": "L09", "end_line": "L09", "start": 23.74, "end": 25.48,
-      "set": "morning_ph_kitchen", "music_mood": "melancholy", "ambience": "quiet_office",
-      "insertOnly": true, "allowCastChange": true,
-      "cam_from": { "pos": [0.10, 1.52, 1.92], "look": [0.28, 0.98, -0.18], "fov": 44 },
-      "cam_to": { "pos": [0.36, 1.46, 1.60], "look": [0.28, 0.98, -0.18], "fov": 42 },
-      "actors": {}
+      "id": "S09",
+      "start_line": "L09",
+      "end_line": "L09",
+      "start": 21.14,
+      "end": 22.64,
+      "set": "morning_ph_kitchen",
+      "music_mood": "somber_loss",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          0.1,
+          1.44,
+          1.9
+        ],
+        "look": [
+          0.3,
+          0.9,
+          -0.18
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          0.36,
+          1.38,
+          1.58
+        ],
+        "look": [
+          0.3,
+          0.9,
+          -0.18
+        ],
+        "fov": 42
+      },
+      "actors": {},
+      "insertOnly": true,
+      "allowCastChange": true
     },
     {
-      "id": "S10", "start_line": "L10", "end_line": "L10", "start": 25.48, "end": 27.12,
-      "set": "morning_ph_kitchen", "music_mood": "omen", "ambience": "quiet_office",
-      "insertOnly": true, "allowCastChange": true,
-      "cam_from": { "pos": [0.46, 1.66, 2.25], "look": [0.60, 1.00, -0.14], "fov": 45 },
-      "cam_to": { "pos": [0.72, 1.56, 1.88], "look": [0.78, 0.98, -0.14], "fov": 43 },
-      "actors": {}
+      "id": "S10",
+      "start_line": "L10",
+      "end_line": "L10",
+      "start": 22.64,
+      "end": 24.16,
+      "set": "morning_ph_kitchen",
+      "music_mood": "somber_loss",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          0.46,
+          1.58,
+          2.22
+        ],
+        "look": [
+          0.64,
+          0.92,
+          -0.14
+        ],
+        "fov": 45
+      },
+      "cam_to": {
+        "pos": [
+          0.74,
+          1.48,
+          1.86
+        ],
+        "look": [
+          0.8,
+          0.9,
+          -0.14
+        ],
+        "fov": 43
+      },
+      "actors": {},
+      "insertOnly": true,
+      "allowCastChange": true
     },
     {
-      "id": "S11", "start_line": "L11", "end_line": "L11", "start": 27.12, "end": 30.98,
-      "set": "morning_ph_kitchen", "music_mood": "omen", "ambience": "quiet_office",
-      "insertOnly": true, "allowCastChange": true,
-      "cam_from": { "pos": [0.72, 1.56, 1.88], "look": [0.78, 0.98, -0.14], "fov": 43 },
-      "cam_to": { "pos": [0.88, 1.38, 1.34], "look": [0.80, 0.96, -0.14], "fov": 39 },
-      "actors": {}
+      "id": "S11",
+      "start_line": "L11",
+      "end_line": "L11",
+      "start": 24.16,
+      "end": 27.44,
+      "set": "morning_ph_kitchen",
+      "music_mood": "somber_loss",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          0.74,
+          1.48,
+          1.86
+        ],
+        "look": [
+          0.8,
+          0.9,
+          -0.14
+        ],
+        "fov": 43
+      },
+      "cam_to": {
+        "pos": [
+          0.9,
+          1.3,
+          1.32
+        ],
+        "look": [
+          0.82,
+          0.88,
+          -0.14
+        ],
+        "fov": 39
+      },
+      "actors": {},
+      "insertOnly": true,
+      "allowCastChange": true
     },
     {
-      "id": "S12", "start_line": "L12", "end_line": "L12", "start": 30.98, "end": 32.80,
-      "set": "morning_ph_kitchen", "music_mood": "melancholy", "ambience": "quiet_office",
-      "allowCastChange": true, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [-0.36, 2.12, 4.55], "look": [-0.08, 1.48, -0.78], "fov": 51 },
-      "cam_to": { "pos": [-0.14, 2.04, 4.18], "look": [-0.02, 1.50, -0.78], "fov": 49 },
+      "id": "S12",
+      "start_line": "L12",
+      "end_line": "L12",
+      "start": 27.44,
+      "end": 29.06,
+      "set": "morning_ph_kitchen",
+      "music_mood": "somber_loss",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          -0.36,
+          2.14,
+          4.55
+        ],
+        "look": [
+          -0.08,
+          1.46,
+          -0.78
+        ],
+        "fov": 51
+      },
+      "cam_to": {
+        "pos": [
+          -0.14,
+          2.06,
+          4.18
+        ],
+        "look": [
+          -0.02,
+          1.48,
+          -0.78
+        ],
+        "fov": 49
+      },
       "actors": {
-        "kid_narrator": { "pos": [-0.72, 0, -0.98], "scale": 1.08, "pose": "point", "action": "point", "expr": "worried", "pointTarget": [0.80, 0.96, -0.14], "targetLabel": "missing_chicken_platter", "lookX": 0.45 },
-        "tatay": { "pos": [0.58, 0, -1.04], "pose": "idle", "action": "idle", "expr": "neutral", "flipX": true, "lookX": -0.25, "lookY": -0.35 }
-      }
+        "kid_narrator": {
+          "pos": [
+            -0.72,
+            0,
+            -0.98
+          ],
+          "scale": 1.12,
+          "pose": "point",
+          "action": "point",
+          "expr": "worried",
+          "pointTarget": [
+            0.82,
+            0.88,
+            -0.14
+          ],
+          "targetLabel": "missing_chicken_platter",
+          "lookX": 0.45
+        },
+        "tatay": {
+          "pos": [
+            0.58,
+            0,
+            -1.04
+          ],
+          "pose": "idle",
+          "action": "idle",
+          "expr": "worried",
+          "flipX": true,
+          "lookX": -0.25,
+          "lookY": -0.35
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S13", "start_line": "L13", "end_line": "L13", "start": 32.80, "end": 36.40,
-      "set": "morning_ph_kitchen", "music_mood": "melancholy", "ambience": "quiet_office",
-      "enforceFrame1Margin": true,
-      "cam_from": { "pos": [-0.14, 2.04, 4.28], "look": [-0.02, 1.50, -0.82], "fov": 49 },
-      "cam_to": { "pos": [-0.26, 1.96, 3.88], "look": [0.06, 1.54, -0.85], "fov": 47 },
+      "id": "S13",
+      "start_line": "L13",
+      "end_line": "L13",
+      "start": 29.06,
+      "end": 31.6,
+      "set": "morning_ph_kitchen",
+      "music_mood": "somber_loss",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          -0.14,
+          2.06,
+          4.28
+        ],
+        "look": [
+          -0.02,
+          1.48,
+          -0.82
+        ],
+        "fov": 49
+      },
+      "cam_to": {
+        "pos": [
+          -0.26,
+          1.98,
+          3.88
+        ],
+        "look": [
+          0.06,
+          1.52,
+          -0.85
+        ],
+        "fov": 47
+      },
       "actors": {
-        "kid_narrator": { "pos": [-0.72, 0, -0.98], "scale": 1.08, "pose": "lean", "action": "lean", "expr": "worried", "lookX": 0.42 },
-        "tatay": { "pos": [0.58, 0, -1.04], "pose": "shrug", "action": "shrug", "expr": "neutral", "flipX": true, "lookX": -0.38, "lookY": -0.25 }
-      }
+        "kid_narrator": {
+          "pos": [
+            -0.72,
+            0,
+            -0.98
+          ],
+          "scale": 1.12,
+          "pose": "lean",
+          "action": "lean",
+          "expr": "worried",
+          "lookX": 0.42
+        },
+        "tatay": {
+          "pos": [
+            0.58,
+            0,
+            -1.04
+          ],
+          "pose": "shrug",
+          "action": "shrug",
+          "expr": "worried",
+          "flipX": true,
+          "lookX": -0.38,
+          "lookY": -0.25
+        }
+      },
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S14", "start_line": "L14", "end_line": "L14", "start": 36.40, "end": 39.08,
-      "set": "upstairs_hallway_bolt", "music_mood": "suspense_dark", "ambience": "quiet_office",
-      "holdInsulation": true, "allowCastChange": true, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [0.36, 1.96, 5.25], "look": [0.0, 1.82, -1.35], "fov": 52 },
-      "cam_to": { "pos": [-0.22, 2.02, 4.78], "look": [0.06, 2.04, -1.45], "fov": 50 },
+      "id": "S14",
+      "start_line": "L14",
+      "end_line": "L14",
+      "start": 31.6,
+      "end": 36.68,
+      "set": "upstairs_hallway_bolt",
+      "music_mood": "somber_loss",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.36,
+          1.96,
+          5.25
+        ],
+        "look": [
+          0,
+          1.82,
+          -1.35
+        ],
+        "fov": 52
+      },
+      "cam_to": {
+        "pos": [
+          -0.22,
+          2.02,
+          4.78
+        ],
+        "look": [
+          0.06,
+          2.04,
+          -1.45
+        ],
+        "fov": 50
+      },
       "actors": {
-        "tatay": { "pos": [-0.88, 0, -1.08], "to": [0.68, 0, -1.08], "pose": "walk_carry", "action": "walk_carry", "expr": "neutral", "handL": "grip", "handR": "grip" }
-      }
+        "tatay": {
+          "pos": [
+            -0.92,
+            0,
+            -1.08
+          ],
+          "to": [
+            0.88,
+            0,
+            -1.08
+          ],
+          "pose": "walk_carry",
+          "action": "walk_carry",
+          "expr": "worried",
+          "handL": "grip",
+          "handR": "grip"
+        }
+      },
+      "holdInsulation": true,
+      "allowCastChange": true,
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S15", "start_line": "L15", "end_line": "L15", "start": 39.08, "end": 42.12,
-      "set": "upstairs_hallway_bolt", "music_mood": "suspense_dark", "ambience": "quiet_office",
-      "holdInsulation": true, "hatchAngle": [0.22, 0.95], "enforceFrame1Margin": true,
-      "cam_from": { "pos": [0.18, 2.12, 4.88], "look": [0.08, 2.32, -1.52], "fov": 54 },
-      "cam_to": { "pos": [-0.08, 2.26, 4.25], "look": [0.08, 2.74, -1.62], "fov": 52 },
+      "id": "S15",
+      "start_line": "L15",
+      "end_line": "L15",
+      "start": 36.68,
+      "end": 38.38,
+      "set": "upstairs_hallway_bolt",
+      "music_mood": "somber_loss",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.18,
+          2.1,
+          4.88
+        ],
+        "look": [
+          0.08,
+          2.24,
+          -1.52
+        ],
+        "fov": 54
+      },
+      "cam_to": {
+        "pos": [
+          -0.08,
+          2.2,
+          4.28
+        ],
+        "look": [
+          0.08,
+          2.52,
+          -1.6
+        ],
+        "fov": 52
+      },
       "actors": {
-        "tatay": { "pos": [0.08, 1.18, -1.44], "pose": "hold_two_hands", "action": "hold_two_hands", "expr": "neutral", "noSnap": true, "handL": "grip", "handR": "grip", "lookY": 0.72 }
-      }
+        "tatay": {
+          "pos": [
+            0.08,
+            1.24,
+            -1.44
+          ],
+          "pose": "hold_two_hands",
+          "action": "hold_two_hands",
+          "expr": "worried",
+          "noSnap": true,
+          "handL": "grip",
+          "handR": "grip",
+          "lookY": 0.92
+        }
+      },
+      "holdInsulation": true,
+      "hatchAngle": [
+        0.22,
+        0.92
+      ],
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S16", "start_line": "L16", "end_line": "L16", "start": 42.12, "end": 43.86,
-      "set": "upstairs_hallway_bolt", "music_mood": "dark_reveal", "ambience": "quiet_office",
-      "holdDrill": true, "boltLocked": 0.0, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [-0.26, 2.10, 4.72], "look": [0.06, 2.28, -1.48], "fov": 53 },
-      "cam_to": { "pos": [0.08, 2.24, 4.22], "look": [0.08, 2.52, -1.58], "fov": 51 },
+      "id": "S16",
+      "start_line": "L16",
+      "end_line": "L16",
+      "start": 38.38,
+      "end": 42.7,
+      "set": "hatch_bolt_macro",
+      "music_mood": "somber_loss",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.28,
+          2.08,
+          2.18
+        ],
+        "look": [
+          0,
+          2.14,
+          -1.16
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          0.18,
+          2.18,
+          1.56
+        ],
+        "look": [
+          0.02,
+          2.15,
+          -1.14
+        ],
+        "fov": 41
+      },
+      "actors": {},
+      "boltLocked": 0.12,
+      "insertOnly": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S17",
+      "start_line": "L17",
+      "end_line": "L17",
+      "start": 42.7,
+      "end": 44.64,
+      "set": "upstairs_hallway_bolt",
+      "music_mood": "somber_loss",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.44,
+          1.88,
+          5.25
+        ],
+        "look": [
+          -0.08,
+          1.94,
+          -1.35
+        ],
+        "fov": 54
+      },
+      "cam_to": {
+        "pos": [
+          0.18,
+          2.0,
+          4.82
+        ],
+        "look": [
+          -0.04,
+          2.12,
+          -1.45
+        ],
+        "fov": 53
+      },
       "actors": {
-        "tatay": { "pos": [0.08, 1.20, -1.44], "pose": "reach_up", "action": "reach_up", "expr": "serious", "noSnap": true, "handR": "grip", "lookY": 0.65 }
-      }
+        "kid_narrator": {
+          "pos": [
+            -0.86,
+            0,
+            -0.78
+          ],
+          "pose": "point_up",
+          "action": "point_up",
+          "expr": "worried",
+          "talk": true,
+          "handR": "point",
+          "pointTarget": [
+            -0.25,
+            3.34,
+            -1.03
+          ],
+          "targetLabel": "ceiling_metal_bolt",
+          "allowAccuseActor": true,
+          "lookY": 0.85
+        },
+        "tatay": {
+          "pos": [
+            0.22,
+            1.24,
+            -1.44
+          ],
+          "pose": "reach_up",
+          "action": "reach_up",
+          "expr": "worried",
+          "noSnap": true,
+          "handR": "grip",
+          "lookY": 0.94
+        }
+      },
+      "boltLocked": 0.0,
+      "holdDrill": true,
+      "allowCastChange": true,
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S17", "start_line": "L17", "end_line": "L17", "start": 43.86, "end": 48.28,
-      "set": "hatch_bolt_macro", "music_mood": "dark_reveal", "ambience": "attic_draft",
-      "boltLocked": 0.12, "insertOnly": true, "allowCastChange": true,
-      "cam_from": { "pos": [-0.28, 2.08, 2.18], "look": [0.0, 2.14, -1.16], "fov": 44 },
-      "cam_to": { "pos": [0.18, 2.18, 1.56], "look": [0.02, 2.15, -1.14], "fov": 41 },
-      "actors": {}
-    },
-    {
-      "id": "S18", "start_line": "L18", "end_line": "L18", "start": 48.28, "end": 50.22,
-      "set": "upstairs_hallway_bolt", "music_mood": "dark_reveal", "ambience": "quiet_office",
-      "boltLocked": 0.0, "allowCastChange": true, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [0.44, 1.88, 5.25], "look": [-0.08, 1.98, -1.35], "fov": 54 },
-      "cam_to": { "pos": [0.18, 2.02, 4.82], "look": [-0.04, 2.18, -1.45], "fov": 53 },
+      "id": "S18",
+      "start_line": "L18",
+      "end_line": "L18",
+      "start": 44.64,
+      "end": 48.56,
+      "set": "upstairs_hallway_bolt",
+      "music_mood": "somber_loss",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.18,
+          2.0,
+          4.82
+        ],
+        "look": [
+          -0.04,
+          2.12,
+          -1.45
+        ],
+        "fov": 53
+      },
+      "cam_to": {
+        "pos": [
+          -0.12,
+          2.04,
+          4.48
+        ],
+        "look": [
+          -0.02,
+          2.18,
+          -1.48
+        ],
+        "fov": 52
+      },
       "actors": {
-        "kid_narrator": { "pos": [-0.86, 0, -0.78], "pose": "point_up", "action": "point_up", "expr": "worried", "talk": true, "handR": "point", "pointTarget": [-0.25, 3.34, -1.03], "targetLabel": "ceiling_metal_bolt", "allowAccuseActor": true, "lookY": 0.85 },
-        "tatay": { "pos": [0.22, 1.20, -1.44], "pose": "idle", "action": "idle", "expr": "serious", "noSnap": true, "lookY": -0.25 }
-      }
+        "kid_narrator": {
+          "pos": [
+            -0.86,
+            0,
+            -0.78
+          ],
+          "pose": "shrug",
+          "action": "shrug",
+          "expr": "worried",
+          "talk": true,
+          "lookY": 0.82
+        },
+        "tatay": {
+          "pos": [
+            0.22,
+            1.24,
+            -1.44
+          ],
+          "pose": "reach_up",
+          "action": "reach_up",
+          "expr": "worried",
+          "noSnap": true,
+          "lookY": 0.95
+        }
+      },
+      "boltLocked": 0.0,
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S19", "start_line": "L19", "end_line": "L19", "start": 50.22, "end": 53.60,
-      "set": "upstairs_hallway_bolt", "music_mood": "dark_reveal", "ambience": "quiet_office",
-      "boltLocked": 0.0, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [0.18, 2.02, 4.82], "look": [-0.04, 2.18, -1.45], "fov": 53 },
-      "cam_to": { "pos": [-0.12, 2.06, 4.48], "look": [-0.02, 2.24, -1.48], "fov": 52 },
+      "id": "S19",
+      "start_line": "L19",
+      "end_line": "L19",
+      "start": 48.56,
+      "end": 51.08,
+      "set": "upstairs_hallway_bolt",
+      "music_mood": "somber_loss",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.12,
+          2.04,
+          4.48
+        ],
+        "look": [
+          -0.02,
+          2.18,
+          -1.48
+        ],
+        "fov": 52
+      },
+      "cam_to": {
+        "pos": [
+          0.06,
+          2.02,
+          4.18
+        ],
+        "look": [
+          -0.02,
+          2.08,
+          -1.46
+        ],
+        "fov": 51
+      },
       "actors": {
-        "kid_narrator": { "pos": [-0.86, 0, -0.78], "pose": "shrug", "action": "shrug", "expr": "worried", "talk": true, "lookY": 0.82 },
-        "tatay": { "pos": [0.22, 1.20, -1.44], "pose": "idle", "action": "idle", "expr": "serious", "noSnap": true, "lookY": -0.20 }
-      }
+        "kid_narrator": {
+          "pos": [
+            -0.86,
+            0,
+            -0.78
+          ],
+          "pose": "lean",
+          "action": "lean",
+          "expr": "worried",
+          "lookY": 0.85
+        },
+        "tatay": {
+          "pos": [
+            0.22,
+            1.24,
+            -1.44
+          ],
+          "pose": "idle",
+          "action": "idle",
+          "expr": "sad",
+          "noSnap": true,
+          "lookY": 0.95
+        }
+      },
+      "boltLocked": 0.0,
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S20", "start_line": "L20", "end_line": "L20", "start": 53.60, "end": 56.50,
-      "set": "upstairs_hallway_bolt", "music_mood": "tragic_cliff", "ambience": "quiet_office",
-      "boltLocked": 0.0, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [-0.12, 2.06, 4.48], "look": [-0.02, 2.24, -1.48], "fov": 52 },
-      "cam_to": { "pos": [0.06, 2.04, 4.18], "look": [-0.02, 2.12, -1.46], "fov": 51 },
+      "id": "S20",
+      "start_line": "L20",
+      "end_line": "L20",
+      "start": 51.08,
+      "end": 52.82,
+      "set": "upstairs_hallway_bolt",
+      "music_mood": "somber_loss",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.06,
+          2.02,
+          4.18
+        ],
+        "look": [
+          -0.02,
+          2.08,
+          -1.46
+        ],
+        "fov": 51
+      },
+      "cam_to": {
+        "pos": [
+          0.08,
+          2.06,
+          3.88
+        ],
+        "look": [
+          -0.04,
+          2.04,
+          -1.44
+        ],
+        "fov": 50
+      },
       "actors": {
-        "kid_narrator": { "pos": [-0.86, 0, -0.78], "pose": "lean", "action": "lean", "expr": "worried", "lookY": 0.85 },
-        "tatay": { "pos": [0.22, 1.20, -1.44], "pose": "idle", "action": "idle", "expr": "neutral", "noSnap": true, "lookX": 0.05, "lookY": 0.15 }
-      }
+        "kid_narrator": {
+          "pos": [
+            -0.86,
+            0,
+            -0.78
+          ],
+          "pose": "tremble_fear",
+          "action": "tremble_fear",
+          "expr": "scared",
+          "lookY": 0.88
+        },
+        "tatay": {
+          "pos": [
+            0.22,
+            1.24,
+            -1.44
+          ],
+          "pose": "reach_up",
+          "action": "reach_up",
+          "expr": "worried",
+          "talk": true,
+          "noSnap": true,
+          "lookY": 0.95
+        }
+      },
+      "boltLocked": 0.5,
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S21", "start_line": "L21", "end_line": "L21", "start": 56.50, "end": 58.26,
-      "set": "upstairs_hallway_bolt", "music_mood": "tragic_cliff", "ambience": "attic_draft",
-      "boltLocked": 0.5, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [0.06, 2.04, 4.18], "look": [-0.02, 2.12, -1.46], "fov": 51 },
-      "cam_to": { "pos": [0.08, 2.08, 3.88], "look": [-0.04, 2.08, -1.44], "fov": 50 },
+      "id": "S21",
+      "start_line": "L21",
+      "end_line": "L21",
+      "start": 52.82,
+      "end": 54.14,
+      "set": "hatch_bolt_macro",
+      "music_mood": "somber_loss",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.08,
+          2.15,
+          1.52
+        ],
+        "look": [
+          0.04,
+          2.15,
+          -1.14
+        ],
+        "fov": 40
+      },
+      "cam_to": {
+        "pos": [
+          0.14,
+          2.15,
+          1.12
+        ],
+        "look": [
+          0.08,
+          2.15,
+          -1.14
+        ],
+        "fov": 36
+      },
+      "actors": {},
+      "boltSnap": true,
+      "impactPunch": true,
+      "insertOnly": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S22",
+      "start_line": "L22",
+      "end_line": "L22",
+      "start": 54.14,
+      "end": 57.52,
+      "set": "present_hallway_table",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.24,
+          2.02,
+          4.22
+        ],
+        "look": [
+          0,
+          1.62,
+          -0.82
+        ],
+        "fov": 49
+      },
+      "cam_to": {
+        "pos": [
+          0.12,
+          1.98,
+          3.82
+        ],
+        "look": [
+          0.04,
+          1.66,
+          -0.84
+        ],
+        "fov": 47
+      },
       "actors": {
-        "kid_narrator": { "pos": [-0.86, 0, -0.78], "pose": "tremble_fear", "action": "tremble_fear", "expr": "scared", "lookY": 0.88 },
-        "tatay": { "pos": [0.22, 1.20, -1.44], "pose": "reach_up", "action": "reach_up", "expr": "serious", "talk": true, "noSnap": true, "lookY": 0.35 }
-      }
+        "narrator": {
+          "pos": [
+            -0.64,
+            0,
+            -0.84
+          ],
+          "pose": "head_turn_look",
+          "action": "head_turn_look",
+          "expr": "shocked",
+          "lookX": 0.62
+        },
+        "ate_bea": {
+          "pos": [
+            0.64,
+            0,
+            -0.86
+          ],
+          "pose": "gasp_recoil",
+          "action": "gasp_recoil",
+          "expr": "shocked",
+          "flipX": true,
+          "lookX": -0.35
+        }
+      },
+      "impactPunch": true,
+      "allowCastChange": true,
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S22", "start_line": "L22", "end_line": "L22", "start": 58.26, "end": 59.86,
-      "set": "hatch_bolt_macro", "music_mood": "horror_drone", "ambience": "attic_draft",
-      "boltSnap": true, "impactPunch": true, "insertOnly": true, "allowCastChange": true,
-      "cam_from": { "pos": [0.08, 2.15, 1.52], "look": [0.04, 2.15, -1.14], "fov": 40 },
-      "cam_to": { "pos": [0.14, 2.15, 1.12], "look": [0.08, 2.15, -1.14], "fov": 36 },
-      "actors": {}
-    },
-    {
-      "id": "S23", "start_line": "L23", "end_line": "L23", "start": 59.86, "end": 64.16,
-      "set": "present_hallway_table", "music_mood": "horror_eerie", "ambience": "haunted_room",
-      "impactPunch": true, "allowCastChange": true, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [-0.26, 2.02, 4.18], "look": [0.0, 1.62, -0.82], "fov": 49 },
-      "cam_to": { "pos": [0.14, 1.98, 3.68], "look": [0.08, 1.66, -0.84], "fov": 46 },
+      "id": "S23",
+      "start_line": "L23",
+      "end_line": "L23",
+      "start": 57.52,
+      "end": 62.16,
+      "set": "present_hallway_table",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.18,
+          1.98,
+          4.08
+        ],
+        "look": [
+          0.02,
+          1.64,
+          -0.84
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          -0.1,
+          1.94,
+          4.22
+        ],
+        "look": [
+          0,
+          1.62,
+          -0.84
+        ],
+        "fov": 49
+      },
       "actors": {
-        "narrator": { "pos": [-0.56, 0, -0.84], "pose": "head_turn_look", "action": "head_turn_look", "expr": "shocked", "lookX": 0.65 },
-        "ate_bea": { "pos": [0.58, 0, -0.86], "pose": "gasp_recoil", "action": "gasp_recoil", "expr": "shocked", "flipX": true, "lookX": -0.35 }
-      }
+        "narrator": {
+          "pos": [
+            -0.64,
+            0,
+            -0.84
+          ],
+          "pose": "tremble_fear",
+          "action": "tremble_fear",
+          "expr": "scared",
+          "lookX": 0.55
+        },
+        "ate_bea": {
+          "pos": [
+            0.64,
+            0,
+            -0.86
+          ],
+          "pose": "hold_two_hands",
+          "action": "hold_two_hands",
+          "expr": "shocked",
+          "flipX": true,
+          "handL": "grip",
+          "handR": "grip",
+          "lookX": -0.25
+        }
+      },
+      "holdSecretSheet": true,
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S24", "start_line": "L24", "end_line": "L24", "start": 64.16, "end": 65.58,
-      "set": "present_hallway_table", "music_mood": "horror_eerie", "ambience": "haunted_room",
-      "holdSecretSheet": true, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [0.14, 1.98, 4.12], "look": [0.02, 1.62, -0.84], "fov": 48 },
-      "cam_to": { "pos": [0.18, 1.96, 3.82], "look": [0.04, 1.64, -0.84], "fov": 46 },
+      "id": "S24",
+      "start_line": "L24",
+      "end_line": "L24",
+      "start": 62.16,
+      "end": 63.76,
+      "set": "present_hallway_table",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.1,
+          1.94,
+          4.22
+        ],
+        "look": [
+          0,
+          1.62,
+          -0.84
+        ],
+        "fov": 49
+      },
+      "cam_to": {
+        "pos": [
+          0.04,
+          1.94,
+          4.0
+        ],
+        "look": [
+          -0.02,
+          1.6,
+          -0.84
+        ],
+        "fov": 48
+      },
       "actors": {
-        "narrator": { "pos": [-0.56, 0, -0.84], "pose": "tremble_fear", "action": "tremble_fear", "expr": "scared", "lookX": 0.58 },
-        "ate_bea": { "pos": [0.58, 0, -0.86], "pose": "hold_two_hands", "action": "hold_two_hands", "expr": "shocked", "flipX": true, "handL": "grip", "handR": "grip", "lookX": -0.25 }
-      }
+        "narrator": {
+          "pos": [
+            -0.64,
+            0,
+            -0.84
+          ],
+          "pose": "hand_off",
+          "action": "hand_off",
+          "expr": "scared",
+          "lookX": 0.48
+        },
+        "ate_bea": {
+          "pos": [
+            0.64,
+            0,
+            -0.86
+          ],
+          "pose": "hold_two_hands",
+          "action": "hold_two_hands",
+          "expr": "scared",
+          "flipX": true,
+          "handL": "grip",
+          "handR": "grip",
+          "lookX": -0.45
+        }
+      },
+      "holdSecretSheet": true,
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S25", "start_line": "L25", "end_line": "L25", "start": 65.58, "end": 67.98,
-      "set": "present_hallway_table", "music_mood": "horror_drone", "ambience": "haunted_room",
-      "holdSecretSheet": true, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [0.22, 1.98, 3.84], "look": [0.06, 1.66, -0.84], "fov": 47 },
-      "cam_to": { "pos": [-0.12, 1.92, 4.18], "look": [-0.04, 1.58, -0.84], "fov": 49 },
+      "id": "S25",
+      "start_line": "L25",
+      "end_line": "L25",
+      "start": 63.76,
+      "end": 67.22,
+      "set": "present_hallway_table",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.04,
+          1.94,
+          4.0
+        ],
+        "look": [
+          -0.02,
+          1.6,
+          -0.84
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          -0.08,
+          1.9,
+          3.82
+        ],
+        "look": [
+          -0.02,
+          1.62,
+          -0.84
+        ],
+        "fov": 47
+      },
       "actors": {
-        "narrator": { "pos": [-0.56, 0, -0.84], "pose": "lean", "action": "lean", "expr": "scared", "lookX": 0.55 },
-        "ate_bea": { "pos": [0.58, 0, -0.86], "pose": "hold_two_hands", "action": "hold_two_hands", "expr": "scared", "flipX": true, "handL": "grip", "handR": "grip", "lookX": -0.35 }
-      }
+        "narrator": {
+          "pos": [
+            -0.64,
+            0,
+            -0.84
+          ],
+          "pose": "hold_two_hands",
+          "action": "hold_two_hands",
+          "expr": "shocked",
+          "handL": "grip",
+          "handR": "grip",
+          "lookX": 0.06,
+          "lookY": -0.38
+        },
+        "ate_bea": {
+          "pos": [
+            0.64,
+            0,
+            -0.86
+          ],
+          "pose": "gasp_recoil",
+          "action": "gasp_recoil",
+          "expr": "shocked",
+          "flipX": true,
+          "lookX": -0.42
+        }
+      },
+      "holdSecretSheet": true,
+      "handOffSecret": true,
+      "enforceFrame1Margin": true
     },
     {
-      "id": "S26", "start_line": "L26", "end_line": "L26", "start": 67.98, "end": 70.26,
-      "set": "present_hallway_table", "music_mood": "horror_drone", "ambience": "haunted_room",
-      "holdSecretSheet": true, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [0.06, 1.94, 4.02], "look": [0.02, 1.62, -0.84], "fov": 48 },
-      "cam_to": { "pos": [-0.14, 1.96, 4.22], "look": [0.0, 1.58, -0.84], "fov": 49 },
-      "actors": {
-        "narrator": { "pos": [-0.56, 0, -0.84], "pose": "tremble_fear", "action": "tremble_fear", "expr": "scared", "lookX": 0.52 },
-        "ate_bea": { "pos": [0.58, 0, -0.86], "pose": "hold_two_hands", "action": "hold_two_hands", "expr": "shocked", "flipX": true, "handL": "grip", "handR": "grip", "lookX": -0.45 }
-      }
+      "id": "S26",
+      "start_line": "L26",
+      "end_line": "L26",
+      "start": 67.22,
+      "end": 71.8,
+      "set": "finale_sketch_macro",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.12,
+          2.06,
+          2.14
+        ],
+        "look": [
+          0,
+          2.08,
+          -1.35
+        ],
+        "fov": 45
+      },
+      "cam_to": {
+        "pos": [
+          0.04,
+          2.12,
+          1.88
+        ],
+        "look": [
+          0,
+          2.12,
+          -1.35
+        ],
+        "fov": 43
+      },
+      "actors": {},
+      "requiredIllustrationPerspective": "TOP_DOWN_90",
+      "trembleAmp": 0.004,
+      "allowCastChange": true
     },
     {
-      "id": "S27", "start_line": "L27", "end_line": "L27", "start": 70.26, "end": 72.22,
-      "set": "present_hallway_table", "music_mood": "horror_drone", "ambience": "haunted_room",
-      "holdSecretSheet": true, "handOffSecret": false, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [-0.14, 1.96, 4.22], "look": [0.0, 1.58, -0.84], "fov": 49 },
-      "cam_to": { "pos": [0.02, 1.94, 4.04], "look": [-0.02, 1.60, -0.84], "fov": 48 },
-      "actors": {
-        "narrator": { "pos": [-0.56, 0, -0.84], "pose": "hand_off", "action": "hand_off", "expr": "scared", "lookX": 0.48 },
-        "ate_bea": { "pos": [0.58, 0, -0.86], "pose": "hold_two_hands", "action": "hold_two_hands", "expr": "scared", "flipX": true, "handL": "grip", "handR": "grip", "lookX": -0.48 }
-      }
+      "id": "S27",
+      "start_line": "L27",
+      "end_line": "L27",
+      "start": 71.8,
+      "end": 73.34,
+      "set": "finale_sketch_macro",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.04,
+          2.12,
+          1.88
+        ],
+        "look": [
+          0,
+          2.12,
+          -1.35
+        ],
+        "fov": 43
+      },
+      "cam_to": {
+        "pos": [
+          -0.06,
+          2.18,
+          1.66
+        ],
+        "look": [
+          -0.04,
+          2.18,
+          -1.35
+        ],
+        "fov": 41
+      },
+      "actors": {},
+      "requiredIllustrationPerspective": "TOP_DOWN_90",
+      "trembleAmp": 0.005
     },
     {
-      "id": "S28", "start_line": "L28", "end_line": "L28", "start": 72.22, "end": 74.12,
-      "set": "present_hallway_table", "music_mood": "horror_drone", "ambience": "haunted_room",
-      "holdSecretSheet": true, "handOffSecret": true, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [0.02, 1.94, 4.18], "look": [0.0, 1.60, -0.84], "fov": 49 },
-      "cam_to": { "pos": [-0.04, 1.92, 3.96], "look": [-0.02, 1.62, -0.84], "fov": 48 },
-      "actors": {
-        "narrator": { "pos": [-0.56, 0, -0.84], "pose": "hold_two_hands", "action": "hold_two_hands", "expr": "shocked", "handL": "grip", "handR": "grip", "lookX": 0.08, "lookY": -0.35 },
-        "ate_bea": { "pos": [0.58, 0, -0.86], "pose": "gasp_recoil", "action": "gasp_recoil", "expr": "scared", "flipX": true, "lookX": -0.42 }
-      }
+      "id": "S28",
+      "start_line": "L28",
+      "end_line": "L28",
+      "start": 73.34,
+      "end": 75.42,
+      "set": "finale_sketch_macro",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.08,
+          2.2,
+          1.82
+        ],
+        "look": [
+          -0.04,
+          2.2,
+          -1.35
+        ],
+        "fov": 43
+      },
+      "cam_to": {
+        "pos": [
+          0.06,
+          2.26,
+          1.44
+        ],
+        "look": [
+          0.02,
+          2.26,
+          -1.35
+        ],
+        "fov": 39
+      },
+      "actors": {},
+      "requiredIllustrationPerspective": "TOP_DOWN_90",
+      "trembleAmp": 0.006,
+      "impactPunch": true
     },
     {
-      "id": "S29", "start_line": "L29", "end_line": "L29", "start": 74.12, "end": 77.087,
-      "set": "present_hallway_table", "music_mood": "horror_drone", "ambience": "haunted_room",
-      "holdSecretSheet": true, "handOffSecret": true, "impactPunch": true, "enforceFrame1Margin": true,
-      "cam_from": { "pos": [-0.04, 1.92, 4.12], "look": [0.0, 1.62, -0.84], "fov": 49 },
-      "cam_to": { "pos": [-0.08, 1.88, 3.84], "look": [-0.02, 1.62, -0.84], "fov": 48 },
+      "id": "S29",
+      "start_line": "L29",
+      "end_line": "L29",
+      "start": 75.42,
+      "end": 77.6,
+      "set": "finale_sketch_macro",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.08,
+          2.26,
+          1.5
+        ],
+        "look": [
+          -0.05,
+          2.26,
+          -1.35
+        ],
+        "fov": 39
+      },
+      "cam_to": {
+        "pos": [
+          0.02,
+          2.34,
+          1.68
+        ],
+        "look": [
+          0.06,
+          2.38,
+          -1.35
+        ],
+        "fov": 41
+      },
+      "actors": {},
+      "requiredIllustrationPerspective": "TOP_DOWN_90",
+      "trembleAmp": 0.007
+    },
+    {
+      "id": "S30",
+      "start_line": "L30",
+      "end_line": "L30",
+      "start": 77.6,
+      "end": 80.16,
+      "set": "finale_sketch_macro",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.04,
+          2.46,
+          1.82
+        ],
+        "look": [
+          0.18,
+          2.56,
+          -1.35
+        ],
+        "fov": 43
+      },
+      "cam_to": {
+        "pos": [
+          0.14,
+          2.58,
+          1.58
+        ],
+        "look": [
+          0.24,
+          2.72,
+          -1.35
+        ],
+        "fov": 41
+      },
+      "actors": {},
+      "requiredIllustrationPerspective": "TOP_DOWN_90",
+      "trembleAmp": 0.006
+    },
+    {
+      "id": "S31",
+      "start_line": "L31",
+      "end_line": "L31",
+      "start": 80.16,
+      "end": 84.58,
+      "set": "finale_sketch_macro",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.14,
+          2.58,
+          1.58
+        ],
+        "look": [
+          0.24,
+          2.72,
+          -1.35
+        ],
+        "fov": 41
+      },
+      "cam_to": {
+        "pos": [
+          0.1,
+          2.42,
+          1.76
+        ],
+        "look": [
+          0.12,
+          2.52,
+          -1.35
+        ],
+        "fov": 42
+      },
+      "actors": {},
+      "requiredIllustrationPerspective": "TOP_DOWN_90",
+      "trembleAmp": 0.008
+    },
+    {
+      "id": "S32",
+      "start_line": "L32",
+      "end_line": "L32",
+      "start": 84.58,
+      "end": 86.88,
+      "set": "finale_sketch_macro",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.1,
+          2.42,
+          1.76
+        ],
+        "look": [
+          0.12,
+          2.52,
+          -1.35
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          -0.02,
+          2.56,
+          1.62
+        ],
+        "look": [
+          0.02,
+          2.68,
+          -1.35
+        ],
+        "fov": 41
+      },
+      "actors": {},
+      "requiredIllustrationPerspective": "TOP_DOWN_90",
+      "trembleAmp": 0.008
+    },
+    {
+      "id": "S33",
+      "start_line": "L33",
+      "end_line": "L33",
+      "start": 86.88,
+      "end": 90.24,
+      "set": "morning_ph_kitchen",
+      "music_mood": "horror_drone",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          -0.34,
+          1.94,
+          4.28
+        ],
+        "look": [
+          -0.08,
+          1.42,
+          -0.62
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          0.06,
+          1.88,
+          3.88
+        ],
+        "look": [
+          -0.06,
+          1.46,
+          -0.68
+        ],
+        "fov": 48
+      },
       "actors": {
-        "narrator": { "pos": [-0.56, 0, -0.84], "pose": "hold_two_hands", "action": "hold_two_hands", "expr": "shocked", "handL": "grip", "handR": "grip", "lookX": 0.05, "lookY": -0.42 },
-        "ate_bea": { "pos": [0.58, 0, -0.86], "pose": "tremble_fear", "action": "tremble_fear", "expr": "shocked", "flipX": true, "lookX": -0.45 }
-      }
+        "tatay": {
+          "pos": [
+            -0.18,
+            0,
+            -1.04
+          ],
+          "pose": "lean",
+          "action": "lean",
+          "expr": "sad",
+          "lookY": -0.45
+        }
+      },
+      "showFeedPlate": true,
+      "allowCastChange": true,
+      "enforceFrame1Margin": true
+    },
+    {
+      "id": "S34",
+      "start_line": "L34",
+      "end_line": "L34",
+      "start": 90.24,
+      "end": 92.8,
+      "set": "upstairs_hallway_bolt",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.36,
+          2.04,
+          4.88
+        ],
+        "look": [
+          0.08,
+          2.24,
+          -1.52
+        ],
+        "fov": 53
+      },
+      "cam_to": {
+        "pos": [
+          -0.08,
+          2.16,
+          4.28
+        ],
+        "look": [
+          0.08,
+          2.56,
+          -1.6
+        ],
+        "fov": 51
+      },
+      "actors": {
+        "tatay": {
+          "pos": [
+            0.08,
+            1.24,
+            -1.44
+          ],
+          "pose": "hold_two_hands",
+          "action": "hold_two_hands",
+          "expr": "sad",
+          "noSnap": true,
+          "handL": "grip",
+          "handR": "grip",
+          "lookY": 0.92
+        }
+      },
+      "holdFeedPlate": true,
+      "hatchAngle": [
+        0.25,
+        0.88
+      ],
+      "forceShowBolt": true,
+      "boltLocked": 0.0,
+      "allowCastChange": true,
+      "enforceFrame1Margin": true
+    },
+    {
+      "id": "S35",
+      "start_line": "L35",
+      "end_line": "L35",
+      "start": 92.8,
+      "end": 94.92,
+      "set": "hatch_bolt_macro",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.14,
+          2.15,
+          1.76
+        ],
+        "look": [
+          0,
+          2.15,
+          -1.14
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          0.12,
+          2.15,
+          1.26
+        ],
+        "look": [
+          0.06,
+          2.15,
+          -1.14
+        ],
+        "fov": 38
+      },
+      "actors": {},
+      "boltSnap": true,
+      "insertOnly": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S36",
+      "start_line": "L36",
+      "end_line": "L36",
+      "start": 94.92,
+      "end": 96.98,
+      "set": "upstairs_hallway_bolt",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.18,
+          2.08,
+          4.68
+        ],
+        "look": [
+          0.04,
+          2.2,
+          -1.48
+        ],
+        "fov": 52
+      },
+      "cam_to": {
+        "pos": [
+          0.14,
+          2.04,
+          4.28
+        ],
+        "look": [
+          0.08,
+          2.3,
+          -1.52
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "tatay": {
+          "pos": [
+            0.12,
+            1.24,
+            -1.44
+          ],
+          "pose": "reach_up",
+          "action": "reach_up",
+          "expr": "sad",
+          "noSnap": true,
+          "lookY": 0.92
+        }
+      },
+      "forceShowBolt": true,
+      "boltLocked": 1.0,
+      "allowCastChange": true,
+      "enforceFrame1Margin": true
+    },
+    {
+      "id": "S37",
+      "start_line": "L37",
+      "end_line": "L37",
+      "start": 96.98,
+      "end": 99.2,
+      "set": "present_hallway_table",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.82,
+          1.9,
+          3.88
+        ],
+        "look": [
+          -1.15,
+          1.32,
+          -1.65
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          -0.54,
+          1.92,
+          3.52
+        ],
+        "look": [
+          -0.92,
+          1.38,
+          -1.72
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.48,
+            0,
+            -0.84
+          ],
+          "pose": "tremble_fear",
+          "action": "tremble_fear",
+          "expr": "shocked",
+          "lookX": -0.55
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": true
+    },
+    {
+      "id": "S38",
+      "start_line": "L38",
+      "end_line": "L38",
+      "start": 99.2,
+      "end": 101.4,
+      "set": "present_hallway_table",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.24,
+          1.96,
+          4.08
+        ],
+        "look": [
+          0,
+          1.62,
+          -0.84
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          0.08,
+          1.92,
+          3.72
+        ],
+        "look": [
+          0,
+          1.62,
+          -0.84
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.64,
+            0,
+            -0.84
+          ],
+          "pose": "tremble_fear",
+          "action": "tremble_fear",
+          "expr": "shocked",
+          "lookX": 0.22
+        },
+        "ate_bea": {
+          "pos": [
+            0.64,
+            0,
+            -0.86
+          ],
+          "pose": "tremble_fear",
+          "action": "tremble_fear",
+          "expr": "scared",
+          "flipX": true,
+          "lookX": -0.32
+        }
+      },
+      "enforceFrame1Margin": true
+    },
+    {
+      "id": "S39",
+      "start_line": "L39",
+      "end_line": "L39",
+      "start": 101.4,
+      "end": 102.8,
+      "set": "upstairs_hallway_bolt",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.18,
+          2.04,
+          4.35
+        ],
+        "look": [
+          0.06,
+          2.85,
+          -1.55
+        ],
+        "fov": 54
+      },
+      "cam_to": {
+        "pos": [
+          -0.06,
+          2.18,
+          3.62
+        ],
+        "look": [
+          0.08,
+          3.2,
+          -1.65
+        ],
+        "fov": 50
+      },
+      "actors": {},
+      "hatchAngle": [
+        1.25,
+        1.35
+      ],
+      "forceShowBolt": true,
+      "boltLocked": 0.0,
+      "insertOnly": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S40",
+      "start_line": "L40",
+      "end_line": "L40",
+      "start": 102.8,
+      "end": 105.46,
+      "set": "upstairs_hallway_bolt",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.06,
+          2.18,
+          3.62
+        ],
+        "look": [
+          0.08,
+          3.2,
+          -1.65
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          0.06,
+          2.32,
+          2.95
+        ],
+        "look": [
+          0.08,
+          3.34,
+          -1.65
+        ],
+        "fov": 46
+      },
+      "actors": {},
+      "hatchAngle": [
+        1.35,
+        1.42
+      ],
+      "forceShowBolt": true,
+      "boltLocked": 0.0,
+      "impactPunch": true,
+      "insertOnly": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S41",
+      "start_line": "L41",
+      "end_line": "L41",
+      "start": 105.46,
+      "end": 106.36,
+      "set": "present_hallway_table",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.0,
+          1.96,
+          3.92
+        ],
+        "look": [
+          0,
+          1.62,
+          -0.84
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          1.92,
+          3.68
+        ],
+        "look": [
+          0,
+          1.6,
+          -0.84
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.64,
+            0,
+            -0.84
+          ],
+          "pose": "gasp_recoil",
+          "action": "gasp_recoil",
+          "expr": "shocked",
+          "lookY": -0.35
+        },
+        "ate_bea": {
+          "pos": [
+            0.64,
+            0,
+            -0.86
+          ],
+          "pose": "gasp_recoil",
+          "action": "gasp_recoil",
+          "expr": "shocked",
+          "flipX": true,
+          "lookX": -0.32
+        }
+      },
+      "holdSecretSheet": true,
+      "handOffSecret": true,
+      "impactPunch": true,
+      "allowCastChange": true,
+      "enforceFrame1Margin": true
+    },
+    {
+      "id": "S42",
+      "start_line": "L42",
+      "end_line": "L42",
+      "start": 106.36,
+      "end": 110.58,
+      "set": "finale_sketch_macro",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0,
+          2.12,
+          1.92
+        ],
+        "look": [
+          0,
+          2.14,
+          -1.35
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          0,
+          2.16,
+          1.68
+        ],
+        "look": [
+          0,
+          2.16,
+          -1.35
+        ],
+        "fov": 42
+      },
+      "actors": {},
+      "dripped": true,
+      "animateDrop": true,
+      "dropImpactU": 0.3,
+      "sootImprintU": 0.6,
+      "requiredIllustrationPerspective": "TOP_DOWN_90",
+      "impactPunch": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S43",
+      "start_line": "L43",
+      "end_line": "L43",
+      "start": 110.58,
+      "end": 115.22,
+      "set": "present_hallway_table",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.14,
+          1.78,
+          4.58
+        ],
+        "look": [
+          0.0,
+          2.04,
+          -0.92
+        ],
+        "fov": 54
+      },
+      "cam_to": {
+        "pos": [
+          0.08,
+          1.88,
+          4.18
+        ],
+        "look": [
+          0.0,
+          2.34,
+          -0.84
+        ],
+        "fov": 55
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.64,
+            0,
+            -0.84
+          ],
+          "pose": "tremble_fear",
+          "action": "tremble_fear",
+          "expr": "shocked",
+          "lookY": 0.95
+        },
+        "ate_bea": {
+          "pos": [
+            0.64,
+            0,
+            -0.86
+          ],
+          "pose": "gasp_recoil",
+          "action": "gasp_recoil",
+          "expr": "shocked",
+          "flipX": true,
+          "lookY": 0.95
+        }
+      },
+      "showCeilingStain": true,
+      "stainSpread": [
+        0.28,
+        0.68
+      ],
+      "allowCastChange": true,
+      "enforceFrame1Margin": true
+    },
+    {
+      "id": "S44",
+      "start_line": "L44",
+      "end_line": "L44",
+      "start": 115.22,
+      "end": 118.86,
+      "set": "present_hallway_table",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.0,
+          1.78,
+          0.26
+        ],
+        "look": [
+          0.0,
+          3.83,
+          -1.55
+        ],
+        "fov": 56
+      },
+      "cam_to": {
+        "pos": [
+          0.06,
+          1.92,
+          -0.18
+        ],
+        "look": [
+          0.0,
+          3.83,
+          -1.55
+        ],
+        "fov": 52
+      },
+      "actors": {},
+      "showCeilingStain": true,
+      "stainSpread": [
+        0.66,
+        1.08
+      ],
+      "insertOnly": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S45",
+      "start_line": "L45",
+      "end_line": "L45",
+      "start": 118.86,
+      "end": 121.76,
+      "set": "present_hallway_table",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.06,
+          1.92,
+          -0.18
+        ],
+        "look": [
+          0.0,
+          3.83,
+          -1.55
+        ],
+        "fov": 52
+      },
+      "cam_to": {
+        "pos": [
+          -0.04,
+          2.08,
+          -0.48
+        ],
+        "look": [
+          0.0,
+          3.83,
+          -1.55
+        ],
+        "fov": 48
+      },
+      "actors": {},
+      "showCeilingStain": true,
+      "stainSpread": [
+        1.05,
+        1.28
+      ],
+      "insertOnly": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S46",
+      "start_line": "L46",
+      "end_line": "L46",
+      "start": 121.76,
+      "end": 124.48,
+      "set": "present_hallway_table",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          -0.04,
+          2.08,
+          -0.48
+        ],
+        "look": [
+          0.0,
+          3.83,
+          -1.55
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          2.2,
+          -0.72
+        ],
+        "look": [
+          0.0,
+          3.83,
+          -1.55
+        ],
+        "fov": 45
+      },
+      "actors": {},
+      "showCeilingStain": true,
+      "stainSpread": [
+        1.22,
+        1.38
+      ],
+      "insertOnly": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S47",
+      "start_line": "L47",
+      "end_line": "L47",
+      "start": 124.48,
+      "end": 126.511,
+      "set": "present_hallway_table",
+      "music_mood": "horror_drone",
+      "ambience": "haunted_room",
+      "cam_from": {
+        "pos": [
+          0.0,
+          2.14,
+          -0.56
+        ],
+        "look": [
+          0.0,
+          3.83,
+          -1.55
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          2.28,
+          -0.86
+        ],
+        "look": [
+          0.0,
+          3.83,
+          -1.55
+        ],
+        "fov": 43
+      },
+      "actors": {},
+      "showCeilingStain": true,
+      "stainSpread": [
+        1.35,
+        1.45
+      ],
+      "finalCard": true,
+      "insertOnly": true,
+      "allowCastChange": true
     }
   ]
 }

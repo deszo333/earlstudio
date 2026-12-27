@@ -8,7 +8,7 @@
   },
   "counts": {
     "themes": 2,
-    "cross_theme_props": 41,
+    "cross_theme_props": 45,
     "character_presets": 14,
     "hairstyles": 12,
     "outfits": 13,
@@ -174,6 +174,18 @@
           "doc": ""
         },
         {
+          "name": "buildCurledPaperSheet",
+          "kind": "function",
+          "params": "{ w = 0.44, h = 0.56, paperHex = '#e6d3a5', curl = 0.032, wit...",
+          "doc": "Reusable Thin Curled Yellowed Paper Sheet (replaces thick wooden slab props for held sketches/letters!)."
+        },
+        {
+          "name": "buildDarkDripDrop",
+          "kind": "function",
+          "params": "{ radius = 0.048, hex = 0x100c0a } = {}",
+          "doc": "Reusable Glossy Viscous Black-Brown Liquid Droplet (ceiling leak / horror drip!)."
+        },
+        {
           "name": "buildDetailedWindow",
           "kind": "function",
           "params": "{ w = 1.6, h = 1.45, curtainBase = '#efeae0', curtainStripe =...",
@@ -294,6 +306,12 @@
           "doc": "Reusable Ceramic Platter with Golden-Brown PH Roast Chicken (`litsong manok`) —"
         },
         {
+          "name": "buildSandwichPlate",
+          "kind": "function",
+          "params": "{ radius = 0.19, plateHex = '#ece6da', } = {}",
+          "doc": "Reusable Ceramic Plate with Bread Slices & Roast Chicken Piece (feeding/kitchen drama prop)."
+        },
+        {
           "name": "buildShrub",
           "kind": "function",
           "params": "{ scale = 1.0, flowerHex = null, baseHex = '#264f22', lightHe...",
@@ -304,6 +322,12 @@
           "kind": "function",
           "params": "{ w = 0.78, h = 1.02, subjects = [], mode = 'sleeping_kids', ...",
           "doc": "Reusable graphite/charcoal sketch sheet on aged yellowed paper."
+        },
+        {
+          "name": "buildSpreadingCeilingStain",
+          "kind": "function",
+          "params": "{ w = 2.6, d = 2.6 } = {}",
+          "doc": "Reusable Animated Blooming Wet Dark Ceiling Stain Decal (`setSpread(0..1)`)."
         },
         {
           "name": "buildStairs",

@@ -12,8 +12,8 @@
 
 | Metric | Count | Notes |
 | :--- | :---: | :--- |
-| **Total Recorded Failures** | **`24`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) + `F-011`–`F-012` (EP02 Pt 3) + `F-013`–`F-023` (EP03 Pt 1 Forensic Audit) + `F-024` (EP03 Pt 2 Role 2 Visual QA) |
-| **2.5D Failures** | **`22`** | `F-001`, `F-002`, `F-003`, `F-006`–`F-024` |
+| **Total Recorded Failures** | **`25`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) + `F-011`–`F-012` (EP02 Pt 3) + `F-013`–`F-023` (EP03 Pt 1 Forensic Audit) + `F-024` (EP03 Pt 2 Role 2 Visual QA) + `F-025` (EP03 Pt 2 Finale Pre-Push Visual QA) |
+| **2.5D Failures** | **`23`** | `F-001`, `F-002`, `F-003`, `F-006`–`F-025` |
 | **Pipeline / Shared Failures** | **`2`** | `F-004`, `F-005` |
 | **3D Failures (Pre-Ledger Archive)** | *see `DECISIONS.md`* | Earlier 3D `C+` lessons distilled in `design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` |
 | **Target For Next Part (Submission #1)** | **`0`** | **Every defect or polish pass = `+1` failure logged here** |
@@ -256,6 +256,14 @@ Before writing **any** scene code, set file, prop texture, or `episode.json` for
 - **Why It Was Overlooked:** Automated spatial/frustum QA verifies actor-solid Box3 clearance and rim contrast, not foreground tabletop prop sightline occlusion for shorter child actors or duplicate `sleepingLayer` cutouts behind awake characters.
 - **Permanent Prevention:** Always visually inspect contact sheets AND Captions-OFF Story-Sync frames (especially child actors behind tables/counters); hide `sleepingLayer` whenever that character stands awake in the same bedroom; light metallic macro props with brushed-steel albedo + dedicated front work-key light.
 - **Rule Location:** Fixed in `ep03_kisame_pt2_sets.js`, `ep03_kisame_pt2_scene.js`, `ep03-ang-mantsa-sa-kisame/pt1/episode.json`, and `ep03-ang-mantsa-sa-kisame/pt2/episode.json`.
+
+### `F-025` — Soot-Imprint Quilt Occlusion, Clipped `"Huling Pahina"` Label, Bulb-Blocked Ceiling Stain & `shocked` Auto-Blink (EP03 Pt 2 Complete Finale Pre-Push Visual QA)
+- **Date:** `2026-12-27` | **Mode:** `2.5D` | **Episode:** `ep03-ang-mantsa-sa-kisame` | **Part:** `Pt 2 (Complete Finale)` | **Status:** `Fixed & Re-Verified`
+- **Exact Oversight:** Despite `qa_env_audit.py` passing `47/47 (0 err, 0 warn)`, pre-push visual sheet inspection caught 4 real flaws: (1) `finaleSootImprint` (`S42c`) drew the default bedroom quilt over both siblings' mouths/noses/chins instead of showing them staring up from the dining table; (2) `"Huling Pahina"` date backing box collided with the black ceiling hatch box at `hx = 0.44 * cw` (`S26`, `S31`, `S42a`, `S42b`); (3) the hanging dining bulb (`z=-0.20`) sat dead-center in the upward sightline of `S45–S46`, blocking the blooming wet dark ceiling stain (`z=-0.78`); (4) `cutout_people_v2_ph.js` auto-blinked at `shotElapsedSec ~ 2.35s` even during `shocked`/`scared` terror (`S23`, `S43`).
+- **Evidence:** `finale_sheet_1_polish.jpg` (`S23`), `finale_sheet_2_climax.jpg` (`S26`, `S31`, `S42a–c`, `S43`, `S45`, `S46`); `modes/2.5d/engine/web/core/{illustration_renderer_25d.js, cutout_people_v2_ph.js, runtime_25d.js}`; `ep03_kisame_pt2_sets.js`.
+- **Why It Was Overlooked:** `buildOverheadSketchSheet()` assumed a bedroom quilt layout without a `dining_table` surround option, hardcoded a fixed `210px` date box next to `hx = 0.44`, and `setPose()` triggered its deterministic `elapsed ~ 2.35s` natural blink without excluding `shocked`/`scared` expressions.
+- **Permanent Prevention:** Added `sceneSurround: 'dining_table'`, `hidePillows`, `hideQuilt`/`quiltTopNorm`, dynamic `measureText()` date box width, and shifted `hatchReachOverlay` (`hx = 0.55 * cw`) in `illustration_renderer_25d.js`; excluded `shocked`/`scared` from auto-blink in both `cutout_people_v2_ph.js` and `runtime_25d.js`; placed `diningCeilingStain` at `z=-1.55` past the hanging bulb (`z=-0.20`) with camera angles looking past the bulb.
+- **Rule Location:** `modes/2.5d/engine/web/core/{illustration_renderer_25d.js, cutout_people_v2_ph.js, runtime_25d.js}`; `ep03_kisame_pt2_sets.js`; `ep03_kisame_pt2_scene.js`; `ep03-ang-mantsa-sa-kisame/pt2/episode.json`.
 
 ---
 

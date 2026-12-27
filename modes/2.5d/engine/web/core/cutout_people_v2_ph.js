@@ -1701,15 +1701,17 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       ctx.fillRect(cx - headRX, headCY - headRY, 26, headRY * 2.1);
     }
   }
-  // Warm Filipino cheek glow (brighter on Bata, warmer on P4/H*)
-  for (const s of [-1, 1]) {
-    ctx.beginPath();
-    const blushR = (cfg.richTraits && o.ageGroup === 'child') ? 34 : 30;
-    ctx.ellipse(cx + s * (headRX * 0.54), headCY + headRY * 0.30, blushR, 16, 0, 0, Math.PI * 2);
-    ctx.fillStyle = (cfg.richTraits && o.ageGroup === 'child')
-      ? 'rgba(218, 92, 74, 0.38)'
-      : ((cfg.tag === 'P4' || cfg.tag.startsWith('H')) ? 'rgba(196, 86, 68, 0.30)' : 'rgba(214, 96, 82, 0.28)');
-    ctx.fill();
+  // Warm Filipino cheek glow (suppressed when tiredEyes=true so exhausted/dread characters read drawn!)
+  if (!o.tiredEyes) {
+    for (const s of [-1, 1]) {
+      ctx.beginPath();
+      const blushR = (cfg.richTraits && o.ageGroup === 'child') ? 34 : 30;
+      ctx.ellipse(cx + s * (headRX * 0.54), headCY + headRY * 0.30, blushR, 16, 0, 0, Math.PI * 2);
+      ctx.fillStyle = (cfg.richTraits && o.ageGroup === 'child')
+        ? 'rgba(218, 92, 74, 0.38)'
+        : ((cfg.tag === 'P4' || cfg.tag.startsWith('H')) ? 'rgba(196, 86, 68, 0.30)' : 'rgba(214, 96, 82, 0.28)');
+      ctx.fill();
+    }
   }
   ctx.restore();
   if (cfg.lw > 0) {
@@ -1744,6 +1746,20 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   for (const s of [-1, 1]) {
     const isFarEye = (profileTurn > 0.25 && s === 1) || (profileTurn < -0.25 && s === -1);
     const ex = cx + faceParallaxX + s * eyeSep;
+    // Subtle dark under-eye hollows for exhausted/sleepless characters (opt-in via tiredEyes: true)
+    if (o.tiredEyes && expr !== 'sleep' && !state.sleeping) {
+      ctx.save();
+      ctx.beginPath();
+      ctx.ellipse(ex, eyeY + 34, 34, 15, 0, 0, Math.PI * 2);
+      ctx.fillStyle = 'rgba(42, 26, 22, 0.36)';
+      ctx.fill();
+      ctx.beginPath();
+      ctx.arc(ex, eyeY + 26, 28, Math.PI * 0.16, Math.PI * 0.84);
+      ctx.lineWidth = 4.2;
+      ctx.strokeStyle = 'rgba(38, 22, 18, 0.52)';
+      ctx.stroke();
+      ctx.restore();
+    }
     if (expr === 'sleep' || state.sleeping) {
       // Resting downward-curved sleeping eyelids (never happy upward smile arcs!)
       ctx.beginPath();
@@ -2536,9 +2552,11 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
       const shiftPhase = Math.sin((elapsed - 1.85) * 1.9);
       if (nextState.lookX === undefined) nextState.lookX = shiftPhase * 0.28;
       else nextState.lookX = Number(nextState.lookX) + shiftPhase * 0.14;
-      // Subtle emotion-gated natural blink around t_elapsed ~ 2.3s (NEVER ^ ^ in dark moods!)
+      // Subtle emotion-gated natural blink around t_elapsed ~ 2.3s (NEVER ^ ^ in dark moods, and NEVER close eyes during shocked/scared terror!)
+      const activeExpr = String(nextState.expr || 'neutral').toLowerCase();
+      const allowAutoBlink = activeExpr !== 'shocked' && activeExpr !== 'scared';
       const blinkWindow = Math.abs((elapsed % 3.4) - 2.35);
-      if (blinkWindow < 0.085 && (nextState.blink === undefined || nextState.blink < 0.7)) {
+      if (allowAutoBlink && blinkWindow < 0.085 && (nextState.blink === undefined || nextState.blink < 0.7)) {
         nextState.blink = 0.92;
       }
     }
