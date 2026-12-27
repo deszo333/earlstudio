@@ -262,5 +262,181 @@
     "source": "https://opengameart.org/content/darkest-hour",
     "use": "Dark suspense: dread build-up, villain/threat, plot twist setup.",
     "files": 1
+  },
+  {
+    "kind": "sfx",
+    "folder": "paper_pages",
+    "slug": "various-paper-sound-effects",
+    "title": "Various Paper Sound Effects",
+    "author": "Luckius",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/various-paper-sound-effects",
+    "use": "Paper rustling, unfolding notes, reading secret letters & sketches.",
+    "files": 21
+  },
+  {
+    "kind": "sfx",
+    "folder": "book_page_flips",
+    "slug": "10-book-page-flips",
+    "title": "10 Book Page Flips",
+    "author": "StarNinjas",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/10-book-page-flips",
+    "use": "Crisp book and notebook page turns & rapid page flipping.",
+    "files": 10
+  },
+  {
+    "kind": "sfx",
+    "folder": "horror_hits",
+    "slug": "horror-hit-soundpack-1",
+    "title": "Horror Hit Soundpack 1",
+    "author": "psychhead_",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/horror-hit-soundpack-1",
+    "use": "Deep horror sub-booms, dread impacts, cliffhanger reveal hits.",
+    "files": 55
+  },
+  {
+    "kind": "sfx",
+    "folder": "horror_accents",
+    "slug": "horror-sfx",
+    "title": "Horror SFX",
+    "author": "TinyWorlds",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/horror-sfx",
+    "use": "Creepy horror stings, eerie textures, unsettling transitions.",
+    "files": 2
+  },
+  {
+    "kind": "sfx",
+    "folder": "horror_breathing",
+    "slug": "horror-breathing",
+    "title": "horror breathing",
+    "author": "primbal",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/horror-breathing",
+    "use": "Quiet tense breathing under stealth, shock, or dread beats.",
+    "files": 3
+  },
+  {
+    "kind": "sfx",
+    "folder": "scrapes_scratches",
+    "slug": "scrapes",
+    "title": "Scrapes",
+    "author": "AntumDeluge",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/scrapes",
+    "use": "Scratching, scraping on wood/walls (attic/ceiling scratching beats).",
+    "files": 16
+  },
+  {
+    "kind": "sfx",
+    "folder": "water_drops",
+    "slug": "water-drops",
+    "title": "Water Drops",
+    "author": "CeoxBlackj",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/water-drops",
+    "use": "Single water drops and sink plinks for quiet tension beats.",
+    "files": 1
+  },
+  {
+    "kind": "sfx",
+    "folder": "water_drip_loop",
+    "slug": "dripping-water-loop",
+    "title": "Dripping water loop",
+    "author": "Independent.nu",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/dripping-water-loop",
+    "use": "Slow dripping water loop for leaks, damp rooms, night sinks.",
+    "files": 1
+  },
+  {
+    "kind": "sfx",
+    "folder": "clicks_switches",
+    "slug": "equipment-click",
+    "title": "Equipment Click",
+    "author": "LFA",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/equipment-click",
+    "use": "Crisp mechanical click / flashlight toggle switch.",
+    "files": 1
+  },
+  {
+    "kind": "sfx",
+    "folder": "lighter_click",
+    "slug": "zippo-click-sound",
+    "title": "Zippo click sound",
+    "author": "dawith",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/zippo-click-sound",
+    "use": "Sharp metallic snap/click (flashlight, lighter, metal latch).",
+    "files": 1
+  },
+  {
+    "kind": "sfx",
+    "folder": "jumpscare",
+    "slug": "jumpscare-sound",
+    "title": "Jumpscare sound",
+    "author": "Orcblood Finegold",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/jumpscare-sound",
+    "use": "Sharp horror jumpscare stinger for peak reveal moments.",
+    "files": 1
+  },
+  {
+    "kind": "sfx",
+    "folder": "footsteps_surfaces",
+    "slug": "different-steps-on-wood-stone-leaves-gravel-and-mud",
+    "title": "Different steps on wood, stone, leaves, gravel and mud",
+    "author": "TinyWorlds",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/different-steps-on-wood-stone-leaves-gravel-and-mud",
+    "use": "Surface-specific footsteps on wood, stone, gravel, leaves, and mud.",
+    "files": 8
+  },
+  {
+    "kind": "ambience",
+    "folder": "wind_hollow",
+    "slug": "wind1",
+    "title": "wind1",
+    "author": "Luke.RUSTLTD",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/wind1",
+    "use": "Hollow eerie wind drafts (attic/kisame opening, spooky hallways).",
+    "files": 5
+  },
+  {
+    "kind": "ambience",
+    "folder": "rain_thunder",
+    "slug": "rain-long-thunder",
+    "title": "Rain + Long Thunder",
+    "author": "WuxiaScrub",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/rain-long-thunder",
+    "use": "Heavy PH rain & long rolling thunder bed.",
+    "files": 1
+  },
+  {
+    "kind": "ambience",
+    "folder": "rain_loop",
+    "slug": "rain-loopable",
+    "title": "Rain (loopable)",
+    "author": "Ylmir",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/rain-loopable",
+    "use": "Clean loopable steady rain ambience for indoor/window beats.",
+    "files": 8
+  },
+  {
+    "kind": "ambience",
+    "folder": "horror_beds",
+    "slug": "ambient-horror",
+    "title": "Ambient horror",
+    "author": "techiew",
+    "license": "CC0",
+    "source": "https://opengameart.org/content/ambient-horror",
+    "use": "Dark eerie ambient horror beds for mystery and dread scenes.",
+    "files": 2
   }
 ]

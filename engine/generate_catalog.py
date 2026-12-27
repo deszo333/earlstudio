@@ -314,6 +314,7 @@ def render_resource_catalog_md(cat: dict) -> str:
         f"- **`camera_25d.js`:** {cam_ex}",
         "",
         "## 6. Verified CC0 Audio Library (`assets/audio/cue_map.json`)",
+        "- **Beat-Indexed Library (`1,397` Kaino CC0 + OGA + Freesound):** [`SFX_BEATS_INDEX.md`](../../assets/audio/SFX_BEATS_INDEX.md) · [`SFX_RESEARCH_INDEX.md`](../../assets/audio/SFX_RESEARCH_INDEX.md) · CLI: `python engine/query_catalog.py --kind audio --search <beat>`",
         f"- **Music (`{c['audio_music']}`):** {', '.join(f'`{x}`' for x in cat['audio_cc0']['music'])}",
         f"- **Ambience (`{c['audio_ambience']}`):** {', '.join(f'`{x}`' for x in cat['audio_cc0']['ambience'])}",
         f"- **SFX (`{c['audio_sfx']}`):** {', '.join(f'`{x}`' for x in cat['audio_cc0']['sfx'])}",

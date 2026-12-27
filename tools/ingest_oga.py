@@ -32,13 +32,42 @@ PACKS = [
  ("music","cinematic_epic","adventure-intro-title-cinematic-epic","Cinematic epic: title card, big reveal, hero moment."),
  ("music","horror_ambient","ambient-horror-track-01","Ambient horror: creeping dread, horror genre bed."),
  ("music","suspense_darkest_hour","darkest-hour","Dark suspense: dread build-up, villain/threat, plot twist setup."),
+ # v4.2 Expansion — Verified CC0 packs for horror, mystery, domestic foley, weather & Kisame trilogy
+ ("sfx","paper_pages","various-paper-sound-effects","Paper rustling, unfolding notes, reading secret letters & sketches."),
+ ("sfx","book_page_flips","10-book-page-flips","Crisp book and notebook page turns & rapid page flipping."),
+ ("sfx","horror_hits","horror-hit-soundpack-1","Deep horror sub-booms, dread impacts, cliffhanger reveal hits."),
+ ("sfx","horror_accents","horror-sfx","Creepy horror stings, eerie textures, unsettling transitions."),
+ ("sfx","horror_breathing","horror-breathing","Quiet tense breathing under stealth, shock, or dread beats."),
+ ("sfx","scrapes_scratches","scrapes","Scratching, scraping on wood/walls (attic/ceiling scratching beats)."),
+ ("sfx","water_drops","water-drops","Single water drops and sink plinks for quiet tension beats."),
+ ("sfx","water_drip_loop","dripping-water-loop","Slow dripping water loop for leaks, damp rooms, night sinks."),
+ ("sfx","clicks_switches","equipment-click","Crisp mechanical click / flashlight toggle switch."),
+ ("sfx","lighter_click","zippo-click-sound","Sharp metallic snap/click (flashlight, lighter, metal latch)."),
+ ("sfx","jumpscare","jumpscare-sound","Sharp horror jumpscare stinger for peak reveal moments."),
+ ("sfx","footsteps_surfaces","different-steps-on-wood-stone-leaves-gravel-and-mud","Surface-specific footsteps on wood, stone, gravel, leaves, and mud."),
+ ("ambience","wind_hollow","wind1","Hollow eerie wind drafts (attic/kisame opening, spooky hallways)."),
+ ("ambience","rain_thunder","rain-long-thunder","Heavy PH rain & long rolling thunder bed."),
+ ("ambience","rain_loop","rain-loopable","Clean loopable steady rain ambience for indoor/window beats."),
+ ("ambience","horror_beds","ambient-horror","Dark eerie ambient horror beds for mystery and dread scenes."),
 ]
 def get(u, binary=False):
-    r = subprocess.run(["curl","-s","-L","-m","120","-A","Mozilla/5.0",u],capture_output=True)
+    r = subprocess.run(["curl.exe","-s","-L","-m","120","-A","Mozilla/5.0",u],capture_output=True)
     return r.stdout if binary else r.stdout.decode("utf8","ignore")
 def clean(n): return re.sub(r"[^a-z0-9]+","_",n.lower()).strip("_")
+existing_by_slug = {}
+if (ROOT / "_sources.json").exists():
+    try:
+        for row in json.loads((ROOT / "_sources.json").read_text(encoding="utf-8")):
+            existing_by_slug[row.get("slug")] = row
+    except Exception:
+        pass
 manifest=[]
 for kind,folder,slug,use in PACKS:
+    dest=ROOT/kind/folder
+    if dest.exists() and any(f.suffix.lower() in AUD for f in dest.iterdir() if f.is_file()) and slug in existing_by_slug:
+        manifest.append(existing_by_slug[slug])
+        print(f"CACHED {kind}/{folder}: {existing_by_slug[slug].get('files', '?')} files", flush=True)
+        continue
     h=get("https://opengameart.org/content/"+slug)
     text=re.sub(r"<[^>]+>"," ",h)
     m=re.search(r"License\(s\):(?:&nbsp;|\s)*([A-Za-z0-9\- .]+?)\s+(?:Collections|Favorites|Tags)",text)

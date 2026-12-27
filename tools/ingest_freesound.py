@@ -38,6 +38,18 @@ Q = [
  ("sfx","riser_whoosh","riser","Risers: build tension before reveal.",8,5),
  ("sfx","heartbeat","heartbeat","Heartbeat: fear/tension, emotional beats.",10,3),
  ("sfx","clock_tick","clock tick","Clock ticking: waiting, tension, time passing.",10,3),
+ ("sfx","packing_tape","packing tape","Packing tape ripping/sealing moving boxes.",4,4),
+ ("sfx","flashlight_click","flashlight click","Mechanical flashlight toggle click.",2,4),
+ ("sfx","floorboard_creak","floorboard creak","Creaking ancestral house wooden floorboards.",5,6),
+ ("sfx","attic_ladder","wooden attic ladder","Squeaky wooden attic/kisame ladder steps.",6,4),
+ ("sfx","wood_crack","wood crack","Dry wood or ceiling plywood cracking/prying.",4,5),
+ ("sfx","paper_flip","page turn paper flip","Turning/flipping yellowed sketch or diary pages.",4,6),
+ ("sfx","deadbolt_lock","deadbolt metal latch","Heavy metal sliding bolt/deadbolt locking.",4,5),
+ ("sfx","power_drill","power drill","Electric drill mounting locks or hardware.",5,4),
+ ("sfx","water_drip_sink","water drop faucet drip","Single water drop plink in stainless sink.",4,5),
+ ("sfx","ceramic_cup","ceramic cup saucer","Coffee cup/plate clink on saucer or wood table.",3,5),
+ ("sfx","sub_boom_horror","horror sub boom","Muted horror sub-boom & dread cliffhanger drop.",6,5),
+ ("sfx","phone_vibrate","phone vibrate","Smartphone vibrating on wooden table.",4,4),
 ]
 def api(path):
     r = subprocess.run(["curl","-s","-m","60",f"https://freesound.org/apiv2{path}&token={KEY}"],capture_output=True,text=True)

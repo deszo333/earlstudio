@@ -83,7 +83,30 @@ def query_catalog(kind: str = "all", search: str = "", tag: str = "") -> list[di
         for sec, cues in cat.get("audio_cc0", {}).items():
             for cid in cues:
                 if match(f"{sec} {cid}", [sec]):
-                    hits.append({"kind": f"audio.{sec}", "id": cid})
+                    hits.append({"kind": f"audio.{sec}", "id": cid, "status": "wired_cue_map"})
+        # Also search Kaino.dev beat-indexed CC0 catalog (1,397 sounds)
+        kaino_path = ROOT / "assets" / "audio" / "_kaino_sources.json"
+        if kaino_path.exists() and (s or tg or kind == "audio"):
+            try:
+                kd = json.loads(kaino_path.read_text(encoding="utf-8"))
+                k_added = 0
+                for it in kd.get("items", []):
+                    blob = f"{it['id']} {it['title']} {it['category']} {it['description']} {' '.join(it.get('beats', []))} {it.get('mood', '')}"
+                    if match(blob, it.get("beats", []) + [it.get("mood", ""), it.get("category_slug", "")]):
+                        hits.append({
+                            "kind": "audio.kaino",
+                            "id": it["id"],
+                            "title": it["title"],
+                            "dur": f"{it['duration_s']}s",
+                            "beats": ",".join(it.get("beats", [])),
+                            "status": "local" if it.get("downloaded") else "kaino_fetch",
+                            "file": it["file"],
+                        })
+                        k_added += 1
+                        if k_added >= 25 and not s and not tg:
+                            break
+            except Exception:
+                pass
 
     return hits
 

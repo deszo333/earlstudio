@@ -1,6 +1,11 @@
 # Audio Library (CC0 / Public Domain)
 
-**55 packs, 537 audio files** — all verified **CC0 (public domain)** from OpenGameArt (`tools/ingest_oga.py`) and Freesound (`tools/ingest_freesound.py`). No attribution required, but every source and author is logged per folder and in `_sources.json` / `_freesound_sources.json`.
+**71+ local packs + `1,397` indexed `kaino.dev` CC0 1.0 SFX** — all verified **CC0 (public domain)** from OpenGameArt (`tools/ingest_oga.py`), Freesound (`tools/ingest_freesound.py`), and Kaino.dev (`tools/ingest_kaino.py`). No attribution required; every source and license is logged in `_sources.json`, `_freesound_sources.json`, and `_kaino_sources.json`.
+
+- **Beat-Driven Quick Index:** [`SFX_BEATS_INDEX.md`](./SFX_BEATS_INDEX.md) — browse SFX by story beat (`horror_dread`, `paper_letter_diary`, `packing_moving`, `doors_locks_hatch`, `water_rain_storm`, etc.)
+- **Online CC0 Research & Expansion Shortlist:** [`SFX_RESEARCH_INDEX.md`](./SFX_RESEARCH_INDEX.md)
+- **Kaino.dev Category Overview:** [`kaino/README.md`](./kaino/README.md)
+- **Fast CLI Query:** `python engine/query_catalog.py --kind audio --search <beat_or_keyword>`
 
 Rule: **only add files with a recorded license**. Never use CC-BY-NC. Generated cues in `engine/sfx_and_mix.py` remain the fallback when no library cue is wired.
 

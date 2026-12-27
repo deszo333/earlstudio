@@ -58,7 +58,7 @@
     },
     "contemplation": {
       "file": "assets/audio/music/sad_contemplation/contemplation.mp3",
-      "gain": 0.90,
+      "gain": 0.9,
       "lp_hz": 4800
     },
     "chill": {
@@ -105,13 +105,73 @@
     },
     "dark_town": {
       "file": "assets/audio/ambience/dark_ambiences/ambience_1.ogg",
-      "gain": 0.40,
+      "gain": 0.4,
       "lp_hz": 3600
     },
     "fair_crowd": {
       "file": "assets/audio/ambience/crowd/crowd_shouting_0.ogg",
       "gain": 0.32,
       "lp_hz": 3400
+    },
+    "haunted_room": {
+      "file": "assets/audio/kaino/ambience_beds/amb-haunted-01.mp3",
+      "gain": 0.42,
+      "lp_hz": 3400
+    },
+    "attic_draft": {
+      "file": "assets/audio/kaino/ambience_beds/amb-cave-01.mp3",
+      "gain": 0.38,
+      "lp_hz": 3000
+    },
+    "rain_window": {
+      "file": "assets/audio/kaino/ambience_beds/amb-rain-window-01.mp3",
+      "gain": 0.4,
+      "lp_hz": 4400
+    },
+    "thunderstorm": {
+      "file": "assets/audio/kaino/ambience_beds/amb-thunderstorm-01.mp3",
+      "gain": 0.42,
+      "lp_hz": 3800
+    },
+    "village_morning": {
+      "file": "assets/audio/kaino/ambience_beds/amb-village-01.mp3",
+      "gain": 0.4,
+      "lp_hz": 5000
+    },
+    "city_street": {
+      "file": "assets/audio/kaino/ambience_beds/amb-city-01.mp3",
+      "gain": 0.36,
+      "lp_hz": 3800
+    },
+    "cafe_room": {
+      "file": "assets/audio/kaino/ambience_beds/amb-cafe-01.mp3",
+      "gain": 0.36,
+      "lp_hz": 4200
+    },
+    "quiet_office": {
+      "file": "assets/audio/kaino/ambience_beds/amb-office-01.mp3",
+      "gain": 0.34,
+      "lp_hz": 3600
+    },
+    "horror_bed": {
+      "file": "assets/audio/ambience/horror_beds/ambient_horror_0.ogg",
+      "gain": 0.42,
+      "lp_hz": 3200
+    },
+    "hollow_wind": {
+      "file": "assets/audio/ambience/wind_hollow/wind1.wav",
+      "gain": 0.38,
+      "lp_hz": 2600
+    },
+    "rain_loop": {
+      "file": "assets/audio/ambience/rain_loop/1.ogg",
+      "gain": 0.38,
+      "lp_hz": 4600
+    },
+    "rain_thunder": {
+      "file": "assets/audio/ambience/rain_thunder/rain_thunder.ogg",
+      "gain": 0.42,
+      "lp_hz": 3800
     }
   },
   "sfx": {
@@ -345,6 +405,367 @@
       "max_dur": 1.1,
       "gain": 0.58,
       "lp_hz": 3600,
+      "trim_silence": true
+    },
+    "floorboard_creak": {
+      "variants": [
+        "assets/audio/kaino/horror_and_suspense/hor-creak-01.mp3",
+        "assets/audio/kaino/horror_and_suspense/hor-creak-02.mp3",
+        "assets/audio/sfx/wood_metal_foley/wood_squeak_01.ogg"
+      ],
+      "max_dur": 1.8,
+      "gain": 0.74,
+      "lp_hz": 3400,
+      "trim_silence": true
+    },
+    "wood_crack": {
+      "variants": [
+        "assets/audio/sfx/wood_metal_foley/wood_cracking_01.ogg",
+        "assets/audio/sfx/wood_metal_foley/wood_cracking_02.ogg",
+        "assets/audio/sfx/wood_metal_foley/wood_cracking_03.ogg"
+      ],
+      "max_dur": 0.85,
+      "gain": 0.82,
+      "lp_hz": 3800,
+      "trim_silence": true
+    },
+    "hatch_open": {
+      "file": "assets/audio/sfx/general_100/wooded_box_open.ogg",
+      "max_dur": 0.95,
+      "gain": 0.78,
+      "lp_hz": 3600,
+      "trim_silence": true
+    },
+    "flashlight_click": {
+      "variants": [
+        "assets/audio/kaino/household_and_office/home-switch-01.mp3",
+        "assets/audio/kaino/household_and_office/home-switch-02.mp3",
+        "assets/audio/sfx/clicks_switches/equipmentclick.wav"
+      ],
+      "max_dur": 0.55,
+      "gain": 0.82,
+      "lp_hz": 5400,
+      "trim_silence": true
+    },
+    "lighter_click": {
+      "file": "assets/audio/sfx/lighter_click/zipclick.flac",
+      "max_dur": 0.45,
+      "gain": 0.72,
+      "lp_hz": 5600,
+      "trim_silence": true
+    },
+    "paper_rustle": {
+      "variants": [
+        "assets/audio/kaino/household_and_office/home-paper-01.mp3",
+        "assets/audio/kaino/household_and_office/home-paper-02.mp3",
+        "assets/audio/sfx/paper_pages/paper_sound_1.mp3"
+      ],
+      "max_dur": 1.1,
+      "gain": 0.74,
+      "lp_hz": 4800,
+      "trim_silence": true
+    },
+    "paper_rip": {
+      "file": "assets/audio/sfx/paper_pages/paper_ripped_1.mp3",
+      "max_dur": 0.85,
+      "gain": 0.76,
+      "lp_hz": 4800,
+      "trim_silence": true
+    },
+    "page_flip": {
+      "variants": [
+        "assets/audio/kaino/household_and_office/home-page-01.mp3",
+        "assets/audio/kaino/household_and_office/home-page-02.mp3",
+        "assets/audio/kaino/interface/ui-journal-page-01.mp3",
+        "assets/audio/sfx/book_page_flips/book_flip_1.ogg"
+      ],
+      "max_dur": 0.9,
+      "gain": 0.78,
+      "lp_hz": 5000,
+      "trim_silence": true
+    },
+    "page_flip_rapid": {
+      "variants": [
+        "assets/audio/sfx/book_page_flips/book_flip_5.ogg",
+        "assets/audio/sfx/book_page_flips/book_flip_6.ogg",
+        "assets/audio/sfx/book_page_flips/book_flip_7.ogg"
+      ],
+      "max_dur": 0.45,
+      "gain": 0.78,
+      "lp_hz": 5200,
+      "trim_silence": true
+    },
+    "paper_stack_thud": {
+      "file": "assets/audio/sfx/wood_metal_foley/wood_close_01.ogg",
+      "max_dur": 0.55,
+      "gain": 0.76,
+      "lp_hz": 2800,
+      "trim_silence": true
+    },
+    "packing_tape": {
+      "variants": [
+        "assets/audio/kaino/household_and_office/home-box-01.mp3",
+        "assets/audio/kaino/household_and_office/home-box-02.mp3"
+      ],
+      "max_dur": 1.8,
+      "gain": 0.78,
+      "lp_hz": 4800,
+      "trim_silence": true
+    },
+    "sub_boom": {
+      "variants": [
+        "assets/audio/sfx/horror_hits/very_bassy_1.wav",
+        "assets/audio/sfx/horror_hits/very_bassy_2.wav",
+        "assets/audio/sfx/horror_hits/bassy_1.wav"
+      ],
+      "max_dur": 1.8,
+      "gain": 0.82,
+      "lp_hz": 1600,
+      "trim_silence": true
+    },
+    "horror_hit": {
+      "variants": [
+        "assets/audio/sfx/horror_hits/mid_1.wav",
+        "assets/audio/sfx/horror_hits/high_1.wav",
+        "assets/audio/sfx/horror_hits/bassy_2.wav"
+      ],
+      "max_dur": 1.4,
+      "gain": 0.76,
+      "lp_hz": 3400,
+      "trim_silence": true
+    },
+    "horror_stab": {
+      "variants": [
+        "assets/audio/sfx/sting_dramatic_hit/578372_shock_stab_10.ogg",
+        "assets/audio/sfx/sting_dramatic_hit/578373_shock_stab_03.ogg",
+        "assets/audio/sfx/sting_dramatic_hit/578376_shock_stab_02.ogg"
+      ],
+      "max_dur": 1.25,
+      "gain": 0.68,
+      "lp_hz": 3600,
+      "trim_silence": true
+    },
+    "horror_accent": {
+      "variants": [
+        "assets/audio/sfx/horror_accents/horror_effect1.wav",
+        "assets/audio/sfx/horror_accents/horror_effect2.wav"
+      ],
+      "max_dur": 1.6,
+      "gain": 0.65,
+      "lp_hz": 3200,
+      "trim_silence": true
+    },
+    "horror_breathing": {
+      "file": "assets/audio/sfx/horror_breathing/horrorbreathing.ogg",
+      "max_dur": 1.6,
+      "gain": 0.56,
+      "lp_hz": 3600,
+      "trim_silence": true
+    },
+    "jumpscare": {
+      "file": "assets/audio/sfx/jumpscare/jumpscare.wav",
+      "max_dur": 1.2,
+      "gain": 0.72,
+      "lp_hz": 4200,
+      "trim_silence": true
+    },
+    "overhead_scratch": {
+      "variants": [
+        "assets/audio/kaino/horror_and_suspense/hor-scratch-01.mp3",
+        "assets/audio/kaino/horror_and_suspense/hor-scratch-02.mp3",
+        "assets/audio/sfx/scrapes_scratches/scrape_1.ogg"
+      ],
+      "max_dur": 1.8,
+      "gain": 0.7,
+      "lp_hz": 3800,
+      "trim_silence": true
+    },
+    "water_drop": {
+      "variants": [
+        "assets/audio/sfx/general_100/plop_01.ogg",
+        "assets/audio/sfx/general_100/plop_02.ogg"
+      ],
+      "max_dur": 0.45,
+      "gain": 0.68,
+      "lp_hz": 4600,
+      "trim_silence": true
+    },
+    "ceramic_plate_clink": {
+      "variants": [
+        "assets/audio/sfx/plate_dishes_break/128285_plate_on_plate_aif.ogg",
+        "assets/audio/sfx/general_100/dishes_01.ogg",
+        "assets/audio/sfx/general_100/dishes_02.ogg"
+      ],
+      "max_dur": 0.6,
+      "gain": 0.62,
+      "lp_hz": 5200,
+      "trim_silence": true
+    },
+    "metal_bolt_snap": {
+      "variants": [
+        "assets/audio/sfx/wood_metal_foley/metal_close_01.ogg",
+        "assets/audio/sfx/wood_metal_foley/metal_slam_01.ogg",
+        "assets/audio/sfx/wood_metal_foley/lock_open_01.ogg"
+      ],
+      "max_dur": 0.65,
+      "gain": 0.8,
+      "lp_hz": 4400,
+      "trim_silence": true
+    },
+    "footstep_gravel": {
+      "file": "assets/audio/sfx/footsteps_surfaces/gravel.ogg",
+      "max_dur": 0.35,
+      "gain": 0.64,
+      "lp_hz": 3200,
+      "trim_silence": true
+    },
+    "footstep_leaves": {
+      "variants": [
+        "assets/audio/sfx/footsteps_surfaces/leaves01.ogg",
+        "assets/audio/sfx/footsteps_surfaces/leaves02.ogg"
+      ],
+      "max_dur": 0.35,
+      "gain": 0.62,
+      "lp_hz": 3800,
+      "trim_silence": true
+    },
+    "footstep_wood_creak": {
+      "variants": [
+        "assets/audio/sfx/footsteps_surfaces/wood01.ogg",
+        "assets/audio/sfx/footsteps_surfaces/wood02.ogg",
+        "assets/audio/sfx/footsteps_surfaces/wood03.ogg"
+      ],
+      "max_dur": 0.38,
+      "gain": 0.68,
+      "lp_hz": 2800,
+      "trim_silence": true
+    },
+    "eerie_drone": {
+      "variants": [
+        "assets/audio/kaino/horror_and_suspense/hor-drone-01.mp3",
+        "assets/audio/kaino/horror_and_suspense/hor-drone-02.mp3"
+      ],
+      "max_dur": 4.2,
+      "gain": 0.62,
+      "lp_hz": 2600,
+      "trim_silence": true
+    },
+    "eerie_string": {
+      "variants": [
+        "assets/audio/kaino/horror_and_suspense/hor-stinger-01.mp3",
+        "assets/audio/kaino/horror_and_suspense/hor-stinger-02.mp3"
+      ],
+      "max_dur": 2.4,
+      "gain": 0.66,
+      "lp_hz": 3600,
+      "trim_silence": true
+    },
+    "ghost_wind": {
+      "variants": [
+        "assets/audio/kaino/horror_and_suspense/hor-wind-01.mp3",
+        "assets/audio/kaino/horror_and_suspense/hor-wind-02.mp3"
+      ],
+      "max_dur": 2.6,
+      "gain": 0.56,
+      "lp_hz": 2800,
+      "trim_silence": true
+    },
+    "heartbeat_deep": {
+      "variants": [
+        "assets/audio/kaino/horror_and_suspense/hor-heartbeat-01.mp3",
+        "assets/audio/kaino/horror_and_suspense/hor-heartbeat-02.mp3"
+      ],
+      "max_dur": 2.8,
+      "gain": 0.72,
+      "lp_hz": 600,
+      "trim_silence": true
+    },
+    "fluorescent_flicker": {
+      "file": "assets/audio/kaino/horror_and_suspense/hor-flicker-01.mp3",
+      "max_dur": 2.0,
+      "gain": 0.62,
+      "lp_hz": 4800,
+      "trim_silence": true
+    },
+    "horror_door_slam": {
+      "file": "assets/audio/kaino/horror_and_suspense/hor-door-slam-01.mp3",
+      "max_dur": 1.8,
+      "gain": 0.85,
+      "lp_hz": 3400,
+      "trim_silence": true
+    },
+    "cup_saucer_clink": {
+      "variants": [
+        "assets/audio/kaino/household_and_office/home-cup-01.mp3",
+        "assets/audio/kaino/household_and_office/home-cup-02.mp3"
+      ],
+      "max_dur": 0.7,
+      "gain": 0.68,
+      "lp_hz": 5400,
+      "trim_silence": true
+    },
+    "slippers_shuffle": {
+      "variants": [
+        "assets/audio/kaino/household_and_office/home-slippers-01.mp3",
+        "assets/audio/kaino/household_and_office/home-slippers-02.mp3"
+      ],
+      "max_dur": 1.4,
+      "gain": 0.66,
+      "lp_hz": 3600,
+      "trim_silence": true
+    },
+    "phone_vibrate": {
+      "variants": [
+        "assets/audio/kaino/household_and_office/home-phone-buzz-01.mp3",
+        "assets/audio/kaino/household_and_office/home-phone-buzz-02.mp3"
+      ],
+      "max_dur": 1.5,
+      "gain": 0.66,
+      "lp_hz": 2600,
+      "trim_silence": true
+    },
+    "phone_ring": {
+      "file": "assets/audio/kaino/household_and_office/home-phone-ring-01.mp3",
+      "max_dur": 1.8,
+      "gain": 0.62,
+      "lp_hz": 4400,
+      "trim_silence": true
+    },
+    "power_drill": {
+      "variants": [
+        "assets/audio/kaino/vehicles_and_machines/mach-drill-01.mp3",
+        "assets/audio/kaino/vehicles_and_machines/mach-drill-02.mp3"
+      ],
+      "max_dur": 1.6,
+      "gain": 0.72,
+      "lp_hz": 4800,
+      "trim_silence": true
+    },
+    "ladder_climb": {
+      "variants": [
+        "assets/audio/kaino/footsteps_and_movement/move-ladder-01.mp3",
+        "assets/audio/kaino/footsteps_and_movement/move-ladder-02.mp3"
+      ],
+      "max_dur": 1.6,
+      "gain": 0.72,
+      "lp_hz": 3400,
+      "trim_silence": true
+    },
+    "wood_stairs_steps": {
+      "variants": [
+        "assets/audio/kaino/footsteps_and_movement/foot-wood-stairs-01.mp3",
+        "assets/audio/kaino/footsteps_and_movement/foot-wood-stairs-02.mp3"
+      ],
+      "max_dur": 1.5,
+      "gain": 0.72,
+      "lp_hz": 3200,
+      "trim_silence": true
+    },
+    "tape_stop": {
+      "file": "assets/audio/kaino/whooshes_and_transitions/trans-tape-stop-01.mp3",
+      "max_dur": 1.2,
+      "gain": 0.74,
+      "lp_hz": 4200,
       "trim_silence": true
     }
   }

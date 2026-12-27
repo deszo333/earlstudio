@@ -4,7 +4,7 @@
 > **Context-Window Safe Tiered Index:** Scan this compact map first, then open only the `USAGE.md` you need — or query via `python engine/query_catalog.py --kind <prop|theme|character|recipe|pose|audio> --search <term>`.
 > **Style Locks:** People `H1_p1p4_bold` × Environment `E3_cinematic_mood_25d` × Subtitles `earl_bold_gold_pop`.
 
-**Inventory:** `2` Themes · `22` Cross-Theme Props · `14` Character Presets · `12` Hairstyles · `13` Outfits · `31` Poses · `7` Hand Shapes · `5` Lighting Presets · `6` Staging Recipes · `17/5/28` CC0 Music/Amb/SFX.
+**Inventory:** `2` Themes · `22` Cross-Theme Props · `14` Character Presets · `12` Hairstyles · `13` Outfits · `31` Poses · `7` Hand Shapes · `5` Lighting Presets · `6` Staging Recipes · `17/17/66` CC0 Music/Amb/SFX.
 
 ## 1. Reusable Theme Packs (`modes/2.5d/themes/`)
 Load via `import { loadThemePack } from '../../../themes/_schema/theme_loader.js';` | Scaffold new: `python engine/scaffold_asset.py theme --id <id> --label "<Label>"`
@@ -63,9 +63,10 @@ Full camera coords & actor lanes: [`library/USAGE.md`](./library/USAGE.md)
 - **`camera_25d.js`:** `applyCameraMotion`, `checkHeadClearance`, `frameActorsSafe`
 
 ## 6. Verified CC0 Audio Library (`assets/audio/cue_map.json`)
+- **Beat-Indexed Library (`1,397` Kaino CC0 + OGA + Freesound):** [`SFX_BEATS_INDEX.md`](../../assets/audio/SFX_BEATS_INDEX.md) · [`SFX_RESEARCH_INDEX.md`](../../assets/audio/SFX_RESEARCH_INDEX.md) · CLI: `python engine/query_catalog.py --kind audio --search <beat>`
 - **Music (`17`):** `chill`, `contemplation`, `courtroom_tense`, `default`, `grinding`, `horror_drone`, `melancholy`, `music_box`, `omen`, `payday_bright`, `rage`, `somber_loss`, `suspense_dark`, `tense_memory`, `time_skip`, `tragic_cliff`, `warm_hope`
-- **Ambience (`5`):** `dark_town`, `fair_crowd`, `house_porch`, `morning_birds`, `street_night`
-- **SFX (`28`):** `bag_crinkle`, `book_thud`, `clock_tick`, `cloth_rustle`, `coin_jingle`, `door_creak`, `door_latch`, `door_open`, `door_slam`, `duffel_thump`, `footstep_mall`, `footstep_pavement`, `footstep_tile`, `footstep_wood`, `heartbeat`, `horror_gasp`, `horror_riser`, `laptop_slide`, `phone_chime`, `school_bell`, `shock_stinger`, `shop_bell`, `sigh`, `slam`, `spoon_clink`, `stamp_thunk`, `transfer_whoosh`, `wind_gust`
+- **Ambience (`17`):** `attic_draft`, `cafe_room`, `city_street`, `dark_town`, `fair_crowd`, `haunted_room`, `hollow_wind`, `horror_bed`, `house_porch`, `morning_birds`, `quiet_office`, `rain_loop`, `rain_thunder`, `rain_window`, `street_night`, `thunderstorm`, `village_morning`
+- **SFX (`66`):** `bag_crinkle`, `book_thud`, `ceramic_plate_clink`, `clock_tick`, `cloth_rustle`, `coin_jingle`, `cup_saucer_clink`, `door_creak`, `door_latch`, `door_open`, `door_slam`, `duffel_thump`, `eerie_drone`, `eerie_string`, `flashlight_click`, `floorboard_creak`, `fluorescent_flicker`, `footstep_gravel`, `footstep_leaves`, `footstep_mall`, `footstep_pavement`, `footstep_tile`, `footstep_wood`, `footstep_wood_creak`, `ghost_wind`, `hatch_open`, `heartbeat`, `heartbeat_deep`, `horror_accent`, `horror_breathing`, `horror_door_slam`, `horror_gasp`, `horror_hit`, `horror_riser`, `horror_stab`, `jumpscare`, `ladder_climb`, `laptop_slide`, `lighter_click`, `metal_bolt_snap`, `overhead_scratch`, `packing_tape`, `page_flip`, `page_flip_rapid`, `paper_rip`, `paper_rustle`, `paper_stack_thud`, `phone_chime`, `phone_ring`, `phone_vibrate`, `power_drill`, `school_bell`, `shock_stinger`, `shop_bell`, `sigh`, `slam`, `slippers_shuffle`, `spoon_clink`, `stamp_thunk`, `sub_boom`, `tape_stop`, `transfer_whoosh`, `water_drop`, `wind_gust`, `wood_crack`, `wood_stairs_steps`
 
 ## 7. Asset Reuse, Promotion & Validation Commands
 ```bash
