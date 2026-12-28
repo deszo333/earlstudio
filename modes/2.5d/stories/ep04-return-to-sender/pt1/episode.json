@@ -9,9 +9,21 @@
   "subtitle_style": "earl_bold_gold_pop",
   "enforceCastContinuity": true,
   "audio": {
-    "music_db_speech": -22.0,
-    "music_db_gap": -16.0,
-    "ambience_db": -26.5
+    "music_gap_gain": 0.44,
+    "music_vo_gain": 0.24,
+    "ambience_gap_gain": 0.34,
+    "ambience_vo_gain": 0.18,
+    "sfx_bus_gain": 0.46,
+    "silenceDrops": [
+      {
+        "startSec": 39.85,
+        "endSec": 40.35
+      },
+      {
+        "startSec": 68.55,
+        "endSec": 69.2
+      }
+    ]
   },
   "lines": [
     {
@@ -91,35 +103,165 @@
     }
   ],
   "sfx_cues": [
-    { "type": "cloth_rustle", "time": 0.65, "gain": 0.28 },
-    { "type": "spoon_clink", "time": 2.15, "gain": 0.28 },
-    { "type": "metal_bolt_snap", "time": 5.55, "gain": 0.34, "pitch": 1.12 },
-    { "type": "paper_rustle", "time": 7.10, "gain": 0.42 },
-    { "type": "eerie_drone", "time": 12.20, "gain": 0.28 },
-    { "type": "sub_boom", "time": 19.72, "gain": 0.44 },
-    { "type": "footstep_pavement", "time": 22.10, "gain": 0.40, "pitch": 0.88 },
-    { "type": "footstep_pavement", "time": 23.25, "gain": 0.42, "pitch": 0.85 },
-    { "type": "footstep_pavement", "time": 24.40, "gain": 0.40, "pitch": 0.86 },
-    { "type": "sigh", "time": 25.45, "gain": 0.40, "pitch": 0.90 },
-    { "type": "packing_tape", "time": 27.65, "gain": 0.44, "pitch": 0.82 },
-    { "type": "metal_bolt_snap", "time": 31.65, "gain": 0.48, "pitch": 0.92 },
-    { "type": "overhead_scratch", "time": 32.55, "gain": 0.36, "pitch": 0.90 },
-    { "type": "horror_door_slam", "time": 34.45, "gain": 0.56, "pitch": 1.08 },
-    { "type": "cloth_rustle", "time": 36.25, "gain": 0.42, "pitch": 0.85 },
-    { "type": "duffel_thump", "time": 38.45, "gain": 0.62, "pitch": 0.86 },
-    { "type": "sfx_crack", "time": 40.08, "gain": 0.72 },
-    { "type": "sigh", "time": 44.82, "gain": 0.42 },
-    { "type": "sfx_screech", "time": 49.55, "gain": 0.76 },
-    { "type": "flashlight_click", "time": 53.95, "gain": 0.48 },
-    { "type": "door_latch_close", "time": 55.90, "gain": 0.48 },
-    { "type": "fly_buzz", "time": 57.30, "gain": 0.44 },
-    { "type": "eerie_drone", "time": 60.15, "gain": 0.42 },
-    { "type": "packing_tape", "time": 66.65, "gain": 0.50 },
-    { "type": "paper_rip", "time": 67.35, "gain": 0.52, "pitch": 1.12 },
-    { "type": "horror_riser", "time": 68.30, "gain": 0.42 },
-    { "type": "hatch_open", "time": 69.25, "gain": 0.44 },
-    { "type": "shock_stinger", "time": 71.40, "gain": 0.48 },
-    { "type": "tape_stop", "time": 74.25, "gain": 0.52 }
+    {
+      "type": "cloth_rustle",
+      "time": 0.65,
+      "gain": 0.28
+    },
+    {
+      "type": "spoon_clink",
+      "time": 2.15,
+      "gain": 0.28
+    },
+    {
+      "type": "metal_bolt_snap",
+      "time": 5.55,
+      "gain": 0.34,
+      "pitch": 1.12
+    },
+    {
+      "type": "paper_rustle",
+      "time": 7.1,
+      "gain": 0.42
+    },
+    {
+      "type": "eerie_drone",
+      "time": 12.2,
+      "gain": 0.28
+    },
+    {
+      "type": "sub_boom",
+      "time": 19.72,
+      "gain": 0.44
+    },
+    {
+      "type": "footstep_pavement",
+      "time": 22.1,
+      "gain": 0.4,
+      "pitch": 0.88
+    },
+    {
+      "type": "footstep_pavement",
+      "time": 23.25,
+      "gain": 0.42,
+      "pitch": 0.85
+    },
+    {
+      "type": "footstep_pavement",
+      "time": 24.4,
+      "gain": 0.4,
+      "pitch": 0.86
+    },
+    {
+      "type": "sigh",
+      "time": 25.45,
+      "gain": 0.4,
+      "pitch": 0.9
+    },
+    {
+      "type": "packing_tape",
+      "time": 27.65,
+      "gain": 0.44,
+      "pitch": 0.82
+    },
+    {
+      "type": "metal_bolt_snap",
+      "time": 31.65,
+      "gain": 0.48,
+      "pitch": 0.92
+    },
+    {
+      "type": "overhead_scratch",
+      "time": 32.55,
+      "gain": 0.36,
+      "pitch": 0.9
+    },
+    {
+      "type": "horror_door_slam",
+      "time": 34.45,
+      "gain": 0.56,
+      "pitch": 1.08
+    },
+    {
+      "type": "cloth_rustle",
+      "time": 36.25,
+      "gain": 0.42,
+      "pitch": 0.85
+    },
+    {
+      "type": "duffel_thump",
+      "time": 38.45,
+      "gain": 0.62,
+      "pitch": 0.86
+    },
+    {
+      "type": "sfx_crack",
+      "time": 40.2,
+      "gain": 0.78,
+      "tier": "motif"
+    },
+    {
+      "type": "sigh",
+      "time": 44.82,
+      "gain": 0.42
+    },
+    {
+      "type": "sfx_screech",
+      "time": 47.67,
+      "gain": 0.8,
+      "tier": "motif"
+    },
+    {
+      "type": "flashlight_click",
+      "time": 53.95,
+      "gain": 0.48
+    },
+    {
+      "type": "door_latch_close",
+      "time": 55.9,
+      "gain": 0.48
+    },
+    {
+      "type": "fly_buzz",
+      "time": 57.3,
+      "gain": 0.44
+    },
+    {
+      "type": "eerie_drone",
+      "time": 60.15,
+      "gain": 0.42
+    },
+    {
+      "type": "packing_tape",
+      "time": 66.65,
+      "gain": 0.5
+    },
+    {
+      "type": "paper_rip",
+      "time": 67.35,
+      "gain": 0.52,
+      "pitch": 1.12
+    },
+    {
+      "type": "horror_riser",
+      "time": 68.3,
+      "gain": 0.42
+    },
+    {
+      "type": "hatch_open",
+      "time": 69.25,
+      "gain": 0.44
+    },
+    {
+      "type": "shock_stinger",
+      "time": 71.4,
+      "gain": 0.48
+    },
+    {
+      "type": "tape_stop",
+      "time": 74.25,
+      "gain": 0.52
+    }
   ],
   "shots": [
     {
@@ -130,13 +272,41 @@
       "end": 2.15,
       "set": "street_porch",
       "lightingPreset": "golden_afternoon",
-      "music_mood": "warm_hope",
+      "music_mood": "dark_ambient_03",
       "ambience": "morning_birds",
-      "cam_from": { "pos": [-0.20, 1.82, 5.15], "look": [0.0, 1.48, 0.20], "fov": 50 },
-      "cam_to": { "pos": [0.18, 1.80, 4.95], "look": [0.0, 1.48, 0.20], "fov": 49 },
+      "cam_from": {
+        "pos": [
+          -0.2,
+          1.82,
+          5.15
+        ],
+        "look": [
+          0.0,
+          1.48,
+          0.2
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          0.18,
+          1.8,
+          4.95
+        ],
+        "look": [
+          0.0,
+          1.48,
+          0.2
+        ],
+        "fov": 49
+      },
       "actors": {
         "kuya_dan": {
-          "pos": [-0.58, 0, 0.25],
+          "pos": [
+            -0.58,
+            0,
+            0.25
+          ],
           "pose": "wave",
           "action": "wave_goodbye",
           "expr": "happy",
@@ -144,7 +314,11 @@
           "actingCut": "C01"
         },
         "narrator": {
-          "pos": [0.62, 0, 0.50],
+          "pos": [
+            0.62,
+            0,
+            0.5
+          ],
           "flipX": true,
           "pose": "idle",
           "action": "greet_neighbor",
@@ -165,13 +339,41 @@
       "end": 4.75,
       "set": "street_porch",
       "lightingPreset": "golden_afternoon",
-      "music_mood": "warm_hope",
+      "music_mood": "dark_ambient_03",
       "ambience": "morning_birds",
-      "cam_from": { "pos": [0.18, 1.80, 4.95], "look": [0.0, 1.48, 0.20], "fov": 49 },
-      "cam_to": { "pos": [0.38, 1.76, 4.25], "look": [0.0, 1.46, 0.30], "fov": 47 },
+      "cam_from": {
+        "pos": [
+          0.18,
+          1.8,
+          4.95
+        ],
+        "look": [
+          0.0,
+          1.48,
+          0.2
+        ],
+        "fov": 49
+      },
+      "cam_to": {
+        "pos": [
+          0.38,
+          1.76,
+          4.25
+        ],
+        "look": [
+          0.0,
+          1.46,
+          0.3
+        ],
+        "fov": 47
+      },
       "actors": {
         "kuya_dan": {
-          "pos": [-0.58, 0, 0.25],
+          "pos": [
+            -0.58,
+            0,
+            0.25
+          ],
           "pose": "hand_off",
           "action": "hand_off_key",
           "expr": "happy",
@@ -179,7 +381,11 @@
           "actingCut": "C01"
         },
         "narrator": {
-          "pos": [0.62, 0, 0.50],
+          "pos": [
+            0.62,
+            0,
+            0.5
+          ],
           "flipX": true,
           "pose": "hand_off",
           "action": "receive_key",
@@ -199,11 +405,38 @@
       "end": 6.29,
       "set": "street_porch",
       "lightingPreset": "golden_afternoon",
-      "music_mood": "warm_hope",
+      "music_mood": "dark_ambient_03",
       "ambience": "morning_birds",
-      "mailboxOpen": [0.0, 0.90],
-      "cam_from": { "pos": [-0.26, 1.15, 2.10], "look": [-0.08, 0.88, -0.22], "fov": 46 },
-      "cam_to": { "pos": [-0.08, 1.06, 1.45], "look": [-0.08, 0.92, -0.22], "fov": 44 },
+      "mailboxOpen": [
+        0.0,
+        0.9
+      ],
+      "cam_from": {
+        "pos": [
+          -0.26,
+          1.15,
+          2.1
+        ],
+        "look": [
+          -0.08,
+          0.88,
+          -0.22
+        ],
+        "fov": 46
+      },
+      "cam_to": {
+        "pos": [
+          -0.08,
+          1.06,
+          1.45
+        ],
+        "look": [
+          -0.08,
+          0.92,
+          -0.22
+        ],
+        "fov": 44
+      },
       "actors": {},
       "insertOnly": true,
       "allowCastChange": true
@@ -213,14 +446,38 @@
       "start_line": "L02",
       "end_line": "L02",
       "start": 6.29,
-      "end": 8.20,
+      "end": 8.2,
       "set": "street_porch",
       "lightingPreset": "golden_afternoon",
-      "music_mood": "warm_hope",
+      "music_mood": "dark_ambient_03",
       "ambience": "morning_birds",
-      "mailboxOpen": 0.90,
-      "cam_from": { "pos": [-0.08, 1.06, 1.45], "look": [-0.08, 0.94, -0.18], "fov": 44 },
-      "cam_to": { "pos": [0.06, 1.18, 1.22], "look": [-0.06, 1.08, 0.05], "fov": 42 },
+      "mailboxOpen": 0.9,
+      "cam_from": {
+        "pos": [
+          -0.08,
+          1.06,
+          1.45
+        ],
+        "look": [
+          -0.08,
+          0.94,
+          -0.18
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          0.06,
+          1.18,
+          1.22
+        ],
+        "look": [
+          -0.06,
+          1.08,
+          0.05
+        ],
+        "fov": 42
+      },
       "actors": {},
       "insertOnly": true
     },
@@ -228,15 +485,39 @@
       "id": "S02c",
       "start_line": "L02",
       "end_line": "L02",
-      "start": 8.20,
+      "start": 8.2,
       "end": 10.15,
       "set": "street_porch",
       "lightingPreset": "golden_afternoon",
-      "music_mood": "warm_hope",
+      "music_mood": "dark_ambient_03",
       "ambience": "morning_birds",
-      "mailboxOpen": 0.90,
-      "cam_from": { "pos": [0.06, 1.18, 1.22], "look": [-0.06, 1.08, 0.05], "fov": 42 },
-      "cam_to": { "pos": [-0.14, 1.20, 1.08], "look": [-0.04, 1.15, 0.16], "fov": 40 },
+      "mailboxOpen": 0.9,
+      "cam_from": {
+        "pos": [
+          0.06,
+          1.18,
+          1.22
+        ],
+        "look": [
+          -0.06,
+          1.08,
+          0.05
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          -0.14,
+          1.2,
+          1.08
+        ],
+        "look": [
+          -0.04,
+          1.15,
+          0.16
+        ],
+        "fov": 40
+      },
       "actors": {},
       "insertOnly": true
     },
@@ -248,11 +529,35 @@
       "end": 12.16,
       "set": "street_porch",
       "lightingPreset": "dusk_amber_indigo",
-      "moodShift": -0.20,
-      "music_mood": "chill",
+      "moodShift": -0.2,
+      "music_mood": "dark_ambient_03",
       "ambience": "village_morning",
-      "cam_from": { "pos": [-0.82, 1.52, 2.75], "look": [-0.26, 0.72, -3.12], "fov": 52 },
-      "cam_to": { "pos": [-0.62, 1.34, 1.15], "look": [-0.22, 0.65, -3.12], "fov": 50 },
+      "cam_from": {
+        "pos": [
+          -0.82,
+          1.52,
+          2.75
+        ],
+        "look": [
+          -0.26,
+          0.72,
+          -3.12
+        ],
+        "fov": 52
+      },
+      "cam_to": {
+        "pos": [
+          -0.62,
+          1.34,
+          1.15
+        ],
+        "look": [
+          -0.22,
+          0.65,
+          -3.12
+        ],
+        "fov": 50
+      },
       "actors": {},
       "insertOnly": true
     },
@@ -261,14 +566,38 @@
       "start_line": "L03",
       "end_line": "L03",
       "start": 12.16,
-      "end": 15.90,
+      "end": 15.9,
       "set": "street_porch",
       "lightingPreset": "dusk_amber_indigo",
       "moodShift": -0.15,
-      "music_mood": "omen",
+      "music_mood": "dark_ambient_03",
       "ambience": "village_morning",
-      "cam_from": { "pos": [-0.62, 1.34, 1.15], "look": [-0.22, 0.65, -3.12], "fov": 50 },
-      "cam_to": { "pos": [-0.34, 1.14, -0.95], "look": [-0.22, 0.60, -3.12], "fov": 46 },
+      "cam_from": {
+        "pos": [
+          -0.62,
+          1.34,
+          1.15
+        ],
+        "look": [
+          -0.22,
+          0.65,
+          -3.12
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          -0.34,
+          1.14,
+          -0.95
+        ],
+        "look": [
+          -0.22,
+          0.6,
+          -3.12
+        ],
+        "fov": 46
+      },
       "actors": {},
       "insertOnly": true
     },
@@ -276,15 +605,39 @@
       "id": "S04a",
       "start_line": "L04",
       "end_line": "L04",
-      "start": 15.90,
-      "end": 19.40,
+      "start": 15.9,
+      "end": 19.4,
       "set": "street_porch",
       "lightingPreset": "dusk_amber_indigo",
-      "moodShift": -0.10,
-      "music_mood": "omen",
+      "moodShift": -0.1,
+      "music_mood": "dark_ambient_03",
       "ambience": "village_morning",
-      "cam_from": { "pos": [-0.42, 1.88, -2.22], "look": [-0.22, 0.88, -3.20], "fov": 42 },
-      "cam_to": { "pos": [-0.26, 1.82, -2.35], "look": [-0.22, 0.88, -3.20], "fov": 41 },
+      "cam_from": {
+        "pos": [
+          -0.42,
+          1.88,
+          -2.22
+        ],
+        "look": [
+          -0.22,
+          0.88,
+          -3.2
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          -0.26,
+          1.82,
+          -2.35
+        ],
+        "look": [
+          -0.22,
+          0.88,
+          -3.2
+        ],
+        "fov": 41
+      },
       "actors": {},
       "insertOnly": true
     },
@@ -292,15 +645,39 @@
       "id": "S04b",
       "start_line": "L04",
       "end_line": "L04",
-      "start": 19.40,
+      "start": 19.4,
       "end": 21.35,
       "set": "street_porch",
       "lightingPreset": "dusk_amber_indigo",
-      "moodShift": -0.10,
-      "music_mood": "omen",
+      "moodShift": -0.1,
+      "music_mood": "dark_ambient_03",
       "ambience": "village_morning",
-      "cam_from": { "pos": [-0.20, 1.98, -2.42], "look": [-0.22, 0.88, -3.20], "fov": 40 },
-      "cam_to": { "pos": [-0.22, 1.82, -2.54], "look": [-0.22, 0.88, -3.20], "fov": 38 },
+      "cam_from": {
+        "pos": [
+          -0.2,
+          1.98,
+          -2.42
+        ],
+        "look": [
+          -0.22,
+          0.88,
+          -3.2
+        ],
+        "fov": 40
+      },
+      "cam_to": {
+        "pos": [
+          -0.22,
+          1.82,
+          -2.54
+        ],
+        "look": [
+          -0.22,
+          0.88,
+          -3.2
+        ],
+        "fov": 38
+      },
       "actors": {},
       "insertOnly": true
     },
@@ -313,14 +690,46 @@
       "set": "street_porch",
       "lightingPreset": "dusk_amber_indigo",
       "moodShift": -0.15,
-      "music_mood": "tense_memory",
+      "music_mood": "dark_ambient_03",
       "ambience": "city_street",
-      "cam_from": { "pos": [-0.75, 1.78, 6.65], "look": [-0.95, 1.40, 2.25], "fov": 50 },
-      "cam_to": { "pos": [0.15, 1.74, 6.25], "look": [0.25, 1.38, 2.25], "fov": 49 },
+      "cam_from": {
+        "pos": [
+          -0.75,
+          1.78,
+          6.65
+        ],
+        "look": [
+          -0.95,
+          1.4,
+          2.25
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          0.15,
+          1.74,
+          6.25
+        ],
+        "look": [
+          0.25,
+          1.38,
+          2.25
+        ],
+        "fov": 49
+      },
       "actors": {
         "narrator": {
-          "pos": [-1.55, 0, 2.25],
-          "to": [0.45, 0, 2.25],
+          "pos": [
+            -1.55,
+            0,
+            2.25
+          ],
+          "to": [
+            0.45,
+            0,
+            2.25
+          ],
           "pose": "walk_carry",
           "action": "walk",
           "expr": "worried",
@@ -335,18 +744,50 @@
       "start_line": "L05",
       "end_line": "L05",
       "start": 24.95,
-      "end": 26.80,
+      "end": 26.8,
       "set": "street_porch",
       "lightingPreset": "dusk_amber_indigo",
-      "moodShift": -0.10,
-      "music_mood": "tense_memory",
+      "moodShift": -0.1,
+      "music_mood": "dark_ambient_03",
       "ambience": "city_street",
-      "cam_from": { "pos": [0.15, 1.74, 6.25], "look": [0.25, 1.38, 2.25], "fov": 49 },
-      "cam_to": { "pos": [0.85, 1.72, 5.75], "look": [1.10, 1.38, 2.25], "fov": 48 },
+      "cam_from": {
+        "pos": [
+          0.15,
+          1.74,
+          6.25
+        ],
+        "look": [
+          0.25,
+          1.38,
+          2.25
+        ],
+        "fov": 49
+      },
+      "cam_to": {
+        "pos": [
+          0.85,
+          1.72,
+          5.75
+        ],
+        "look": [
+          1.1,
+          1.38,
+          2.25
+        ],
+        "fov": 48
+      },
       "actors": {
         "narrator": {
-          "pos": [0.45, 0, 2.25],
-          "to": [1.30, 0, 2.25],
+          "pos": [
+            0.45,
+            0,
+            2.25
+          ],
+          "to": [
+            1.3,
+            0,
+            2.25
+          ],
           "pose": "walk_carry",
           "action": "walk",
           "expr": "worried",
@@ -359,20 +800,48 @@
       "id": "S06",
       "start_line": "L06",
       "end_line": "L06",
-      "start": 26.80,
+      "start": 26.8,
       "end": 29.55,
       "set": "garage",
       "lightingPreset": "dusk_amber_indigo",
-      "music_mood": "tense_memory",
+      "music_mood": "dark_ambient_03",
       "ambience": "house_porch",
       "doorOpen": 0.06,
       "doorJamTilt": -0.08,
       "bulbOn": true,
-      "cam_from": { "pos": [-0.18, 1.94, 4.45], "look": [-0.04, 1.56, 1.55], "fov": 48 },
-      "cam_to": { "pos": [0.06, 1.88, 4.25], "look": [-0.04, 1.58, 1.55], "fov": 46 },
+      "cam_from": {
+        "pos": [
+          -0.18,
+          1.94,
+          4.45
+        ],
+        "look": [
+          -0.04,
+          1.56,
+          1.55
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          0.06,
+          1.88,
+          4.25
+        ],
+        "look": [
+          -0.04,
+          1.58,
+          1.55
+        ],
+        "fov": 46
+      },
       "actors": {
         "narrator": {
-          "pos": [-0.05, 0, 1.55],
+          "pos": [
+            -0.05,
+            0,
+            1.55
+          ],
           "pose": "walk_carry",
           "action": "carry_strain",
           "expr": "angry",
@@ -392,16 +861,44 @@
       "set": "garage",
       "lightingPreset": "dusk_amber_indigo",
       "moodShift": 0.12,
-      "music_mood": "suspense_dark",
+      "music_mood": "dark_ambient_03",
       "ambience": "house_porch",
       "doorOpen": 0.06,
       "doorJamTilt": -0.08,
       "bulbOn": true,
-      "cam_from": { "pos": [-0.85, 1.65, 4.85], "look": [0.0, 1.38, -0.35], "fov": 50 },
-      "cam_to": { "pos": [-0.55, 1.60, 4.15], "look": [0.0, 1.38, -0.35], "fov": 48 },
+      "cam_from": {
+        "pos": [
+          -0.85,
+          1.65,
+          4.85
+        ],
+        "look": [
+          0.0,
+          1.38,
+          -0.35
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          -0.55,
+          1.6,
+          4.15
+        ],
+        "look": [
+          0.0,
+          1.38,
+          -0.35
+        ],
+        "fov": 48
+      },
       "actors": {
         "narrator": {
-          "pos": [-0.45, 0, 0.85],
+          "pos": [
+            -0.45,
+            0,
+            0.85
+          ],
           "pose": "hold_two_hands",
           "action": "inspect_jammed_door",
           "expr": "worried",
@@ -416,20 +913,48 @@
       "start_line": "L08",
       "end_line": "L08",
       "start": 33.85,
-      "end": 37.90,
+      "end": 37.9,
       "set": "garage",
       "lightingPreset": "dusk_amber_indigo",
       "moodShift": 0.16,
-      "music_mood": "suspense_dark",
+      "music_mood": "dark_ambient_03",
       "ambience": "house_porch",
       "doorOpen": 0.06,
       "doorJamTilt": -0.08,
       "bulbOn": true,
-      "cam_from": { "pos": [0.55, 0.85, 3.85], "look": [-0.15, 0.95, 0.20], "fov": 52 },
-      "cam_to": { "pos": [0.38, 0.68, 3.45], "look": [-0.15, 0.88, 0.20], "fov": 50 },
+      "cam_from": {
+        "pos": [
+          0.55,
+          0.85,
+          3.85
+        ],
+        "look": [
+          -0.15,
+          0.95,
+          0.2
+        ],
+        "fov": 52
+      },
+      "cam_to": {
+        "pos": [
+          0.38,
+          0.68,
+          3.45
+        ],
+        "look": [
+          -0.15,
+          0.88,
+          0.2
+        ],
+        "fov": 50
+      },
       "actors": {
         "narrator": {
-          "pos": [-0.35, 0, 0.65],
+          "pos": [
+            -0.35,
+            0,
+            0.65
+          ],
           "pose": "kick",
           "action": "kick_door",
           "expr": "angry",
@@ -444,12 +969,12 @@
       "id": "S09a",
       "start_line": "L09",
       "end_line": "L09",
-      "start": 37.90,
-      "end": 40.30,
+      "start": 37.9,
+      "end": 40.3,
       "set": "garage",
       "lightingPreset": "dusk_amber_indigo",
       "moodShift": 0.22,
-      "music_mood": "horror_eerie",
+      "music_mood": "dark_ambient_03",
       "ambience": "dark_town",
       "doorOpen": 0.06,
       "doorJamTilt": -0.08,
@@ -457,11 +982,39 @@
       "boxDented": true,
       "showDustPuff": true,
       "impactPunch": true,
-      "cam_from": { "pos": [0.18, 0.58, 4.05], "look": [-0.18, 0.72, 0.95], "fov": 50 },
-      "cam_to": { "pos": [0.10, 0.54, 3.75], "look": [-0.18, 0.72, 0.95], "fov": 48 },
+      "cam_from": {
+        "pos": [
+          0.18,
+          0.58,
+          4.05
+        ],
+        "look": [
+          -0.18,
+          0.72,
+          0.95
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          0.1,
+          0.54,
+          3.75
+        ],
+        "look": [
+          -0.18,
+          0.72,
+          0.95
+        ],
+        "fov": 48
+      },
       "actors": {
         "narrator": {
-          "pos": [-0.54, 0, 0.55],
+          "pos": [
+            -0.54,
+            0,
+            0.55
+          ],
           "pose": "gasp_recoil",
           "action": "gasp_recoil",
           "expr": "shocked",
@@ -475,22 +1028,50 @@
       "id": "S09b",
       "start_line": "L09",
       "end_line": "L09",
-      "start": 40.30,
-      "end": 43.40,
+      "start": 40.3,
+      "end": 43.4,
       "set": "garage",
       "lightingPreset": "dusk_amber_indigo",
       "moodShift": 0.22,
-      "music_mood": "horror_eerie",
+      "music_mood": "dark_ambient_03",
       "ambience": "dark_town",
       "doorOpen": 0.06,
       "doorJamTilt": -0.08,
       "bulbOn": true,
       "boxDented": true,
-      "cam_from": { "pos": [0.10, 0.54, 3.75], "look": [-0.18, 0.72, 0.95], "fov": 48 },
-      "cam_to": { "pos": [-0.10, 1.02, 3.55], "look": [-0.24, 0.98, 0.75], "fov": 46 },
+      "cam_from": {
+        "pos": [
+          0.1,
+          0.54,
+          3.75
+        ],
+        "look": [
+          -0.18,
+          0.72,
+          0.95
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          -0.1,
+          1.02,
+          3.55
+        ],
+        "look": [
+          -0.24,
+          0.98,
+          0.75
+        ],
+        "fov": 46
+      },
       "actors": {
         "narrator": {
-          "pos": [-0.54, 0, 0.55],
+          "pos": [
+            -0.54,
+            0,
+            0.55
+          ],
           "pose": "gasp_recoil",
           "action": "freeze_listening",
           "expr": "shocked",
@@ -504,22 +1085,50 @@
       "id": "S10",
       "start_line": "L10",
       "end_line": "L10",
-      "start": 43.40,
+      "start": 43.4,
       "end": 47.65,
       "set": "garage",
       "lightingPreset": "dusk_amber_indigo",
       "moodShift": 0.08,
-      "music_mood": "contemplation",
+      "music_mood": "dark_ambient_03",
       "ambience": "street_night",
       "doorOpen": 0.06,
       "doorJamTilt": -0.08,
       "bulbOn": true,
       "boxDented": true,
-      "cam_from": { "pos": [-0.05, 1.56, 3.65], "look": [-0.15, 1.38, 0.85], "fov": 48 },
-      "cam_to": { "pos": [0.08, 1.54, 3.40], "look": [-0.15, 1.38, 0.85], "fov": 46 },
+      "cam_from": {
+        "pos": [
+          -0.05,
+          1.56,
+          3.65
+        ],
+        "look": [
+          -0.15,
+          1.38,
+          0.85
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          0.08,
+          1.54,
+          3.4
+        ],
+        "look": [
+          -0.15,
+          1.38,
+          0.85
+        ],
+        "fov": 46
+      },
       "actors": {
         "narrator": {
-          "pos": [-0.28, 0, 0.75],
+          "pos": [
+            -0.28,
+            0,
+            0.75
+          ],
           "pose": "scratch_head",
           "action": "scratch_head",
           "expr": "worried",
@@ -536,18 +1145,52 @@
       "set": "garage",
       "lightingPreset": "dusk_amber_indigo",
       "moodShift": 0.14,
-      "music_mood": "suspense_dark",
+      "music_mood": "dark_ambient_03",
       "ambience": "street_night",
-      "doorOpen": [0.06, 0.85],
-      "doorJamTilt": [-0.08, 0.0],
+      "doorOpen": [
+        0.06,
+        0.85
+      ],
+      "doorJamTilt": [
+        -0.08,
+        0.0
+      ],
       "bulbOn": true,
       "bulbSwingAmp": 0.06,
       "boxDented": true,
-      "cam_from": { "pos": [0.35, 1.38, 3.85], "look": [0.0, 1.48, -0.46], "fov": 50 },
-      "cam_to": { "pos": [0.22, 1.72, 3.45], "look": [0.0, 1.85, -0.46], "fov": 48 },
+      "cam_from": {
+        "pos": [
+          0.35,
+          1.38,
+          3.85
+        ],
+        "look": [
+          0.0,
+          1.48,
+          -0.46
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          0.22,
+          1.72,
+          3.45
+        ],
+        "look": [
+          0.0,
+          1.85,
+          -0.46
+        ],
+        "fov": 48
+      },
       "actors": {
         "narrator": {
-          "pos": [-0.08, 0, 0.12],
+          "pos": [
+            -0.08,
+            0,
+            0.12
+          ],
           "pose": "reach_up",
           "action": "pry_door",
           "expr": "angry",
@@ -562,24 +1205,59 @@
       "start_line": "L12",
       "end_line": "L12",
       "start": 52.15,
-      "end": 56.80,
+      "end": 56.8,
       "set": "garage",
       "lightingPreset": "dark_attic",
       "darkRoom": true,
-      "ambientCap": 0.10,
-      "music_mood": "omen",
+      "ambientCap": 0.1,
+      "music_mood": "dark_ambient_03",
       "ambience": "haunted_room",
-      "doorOpen": [0.85, 0.08],
+      "doorOpen": [
+        0.85,
+        0.08
+      ],
       "doorJamTilt": 0.0,
       "bulbOnAtU": 0.39,
       "bulbSwingAmp": 0.05,
       "boxDented": true,
-      "cam_from": { "pos": [0.05, 1.72, -1.10], "look": [0.50, 1.18, -3.95], "fov": 54 },
-      "cam_to": { "pos": [-0.15, 1.82, -0.52], "look": [0.50, 1.18, -3.95], "fov": 52 },
+      "cam_from": {
+        "pos": [
+          0.05,
+          1.72,
+          -1.1
+        ],
+        "look": [
+          0.5,
+          1.18,
+          -3.95
+        ],
+        "fov": 54
+      },
+      "cam_to": {
+        "pos": [
+          -0.15,
+          1.82,
+          -0.52
+        ],
+        "look": [
+          0.5,
+          1.18,
+          -3.95
+        ],
+        "fov": 52
+      },
       "actors": {
         "narrator": {
-          "pos": [0.38, 0.03, -4.15],
-          "to": [-0.15, 0.03, -3.45],
+          "pos": [
+            0.38,
+            0.03,
+            -4.15
+          ],
+          "to": [
+            -0.15,
+            0.03,
+            -3.45
+          ],
           "pose": "pickup",
           "action": "shove_box_and_exit",
           "expr": "neutral",
@@ -591,19 +1269,47 @@
       "id": "S13a",
       "start_line": "L13",
       "end_line": "L13",
-      "start": 56.80,
-      "end": 59.50,
+      "start": 56.8,
+      "end": 59.5,
       "set": "hallway",
       "lightingPreset": "warm_interior",
       "moodShift": 0.35,
-      "music_mood": "horror_drone",
+      "music_mood": "dark_ambient_03",
       "ambience": "horror_bed",
       "hallwayDoorAngle": 0.22,
-      "cam_from": { "pos": [-0.15, 1.68, 1.55], "look": [0.08, 1.48, -3.40], "fov": 50 },
-      "cam_to": { "pos": [-0.05, 1.66, 1.05], "look": [0.08, 1.48, -3.40], "fov": 48 },
+      "cam_from": {
+        "pos": [
+          -0.15,
+          1.68,
+          1.55
+        ],
+        "look": [
+          0.08,
+          1.48,
+          -3.4
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          -0.05,
+          1.66,
+          1.05
+        ],
+        "look": [
+          0.08,
+          1.48,
+          -3.4
+        ],
+        "fov": 48
+      },
       "actors": {
         "narrator": {
-          "pos": [-0.22, 0, -2.35],
+          "pos": [
+            -0.22,
+            0,
+            -2.35
+          ],
           "pose": "cover_nose",
           "action": "cover_nose",
           "expr": "disgust",
@@ -616,16 +1322,40 @@
       "id": "S13b",
       "start_line": "L13",
       "end_line": "L13",
-      "start": 59.50,
+      "start": 59.5,
       "end": 61.65,
       "set": "hallway",
       "lightingPreset": "warm_interior",
       "moodShift": 0.38,
-      "music_mood": "horror_drone",
+      "music_mood": "dark_ambient_03",
       "ambience": "horror_bed",
       "hallwayDoorAngle": 0.22,
-      "cam_from": { "pos": [0.42, 1.62, -1.00], "look": [1.18, 1.60, -3.65], "fov": 48 },
-      "cam_to": { "pos": [0.85, 1.64, -1.80], "look": [1.18, 1.60, -3.65], "fov": 44 },
+      "cam_from": {
+        "pos": [
+          0.42,
+          1.62,
+          -1.0
+        ],
+        "look": [
+          1.18,
+          1.6,
+          -3.65
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          0.85,
+          1.64,
+          -1.8
+        ],
+        "look": [
+          1.18,
+          1.6,
+          -3.65
+        ],
+        "fov": 44
+      },
       "actors": {},
       "insertOnly": true,
       "allowCastChange": true
@@ -635,19 +1365,51 @@
       "start_line": "L13",
       "end_line": "L13",
       "start": 61.65,
-      "end": 63.80,
+      "end": 63.8,
       "set": "hallway",
       "lightingPreset": "warm_interior",
-      "moodShift": 0.40,
-      "music_mood": "horror_drone",
+      "moodShift": 0.4,
+      "music_mood": "dark_ambient_03",
       "ambience": "horror_bed",
       "hallwayDoorAngle": 0.22,
-      "cam_from": { "pos": [-0.12, 1.64, 1.15], "look": [0.02, 1.48, -2.85], "fov": 48 },
-      "cam_to": { "pos": [0.04, 1.62, 0.75], "look": [0.02, 1.48, -2.85], "fov": 46 },
+      "cam_from": {
+        "pos": [
+          -0.12,
+          1.64,
+          1.15
+        ],
+        "look": [
+          0.02,
+          1.48,
+          -2.85
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          0.04,
+          1.62,
+          0.75
+        ],
+        "look": [
+          0.02,
+          1.48,
+          -2.85
+        ],
+        "fov": 46
+      },
       "actors": {
         "narrator": {
-          "pos": [-0.20, 0, -2.15],
-          "to": [-0.12, 0, -2.30],
+          "pos": [
+            -0.2,
+            0,
+            -2.15
+          ],
+          "to": [
+            -0.12,
+            0,
+            -2.3
+          ],
           "pose": "cover_nose",
           "action": "creep_toward_door",
           "expr": "disgust",
@@ -661,13 +1423,13 @@
       "id": "S14",
       "start_line": "L14",
       "end_line": "L14",
-      "start": 63.80,
+      "start": 63.8,
       "end": 68.85,
       "set": "garage",
       "lightingPreset": "dark_attic",
       "darkRoom": true,
-      "ambientCap": 0.10,
-      "music_mood": "horror_drone",
+      "ambientCap": 0.1,
+      "music_mood": "horror_drone_01",
       "ambience": "haunted_room",
       "doorOpen": 0.08,
       "doorJamTilt": 0.0,
@@ -675,12 +1437,43 @@
       "bulbSwingAmp": 0.14,
       "boxDented": true,
       "boxStained": true,
-      "boxTapeCut": [0.0, 1.0],
-      "cam_from": { "pos": [0.16, 2.35, -0.75], "look": [0.06, 0.88, -3.55], "fov": 48 },
-      "cam_to": { "pos": [0.10, 2.12, -1.02], "look": [0.06, 0.82, -3.55], "fov": 46 },
+      "boxTapeCut": [
+        0.0,
+        1.0
+      ],
+      "cam_from": {
+        "pos": [
+          0.16,
+          2.35,
+          -0.75
+        ],
+        "look": [
+          0.06,
+          0.88,
+          -3.55
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          0.1,
+          2.12,
+          -1.02
+        ],
+        "look": [
+          0.06,
+          0.82,
+          -3.55
+        ],
+        "fov": 46
+      },
       "actors": {
         "narrator": {
-          "pos": [-0.20, 0.03, -3.62],
+          "pos": [
+            -0.2,
+            0.03,
+            -3.62
+          ],
           "pose": "pickup",
           "action": "slice_tape",
           "expr": "worried",
@@ -698,7 +1491,7 @@
       "lightingPreset": "dark_attic",
       "darkRoom": true,
       "ambientCap": 0.09,
-      "music_mood": "dark_reveal",
+      "music_mood": "horror_drone_01",
       "ambience": "horror_bed",
       "doorOpen": 0.08,
       "doorJamTilt": 0.0,
@@ -708,12 +1501,43 @@
       "boxStained": true,
       "boxTapeCut": 1.0,
       "boxInteriorMode": true,
-      "boxFlapOpen": [0.15, 0.80],
-      "cam_from": { "pos": [0.0, 0.62, -4.82], "look": [0.0, 1.50, -2.15], "fov": 64 },
-      "cam_to": { "pos": [0.0, 0.66, -4.74], "look": [0.0, 1.66, -2.10], "fov": 62 },
+      "boxFlapOpen": [
+        0.15,
+        0.8
+      ],
+      "cam_from": {
+        "pos": [
+          0.0,
+          0.62,
+          -4.82
+        ],
+        "look": [
+          0.0,
+          1.5,
+          -2.15
+        ],
+        "fov": 64
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          0.66,
+          -4.74
+        ],
+        "look": [
+          0.0,
+          1.66,
+          -2.1
+        ],
+        "fov": 62
+      },
       "actors": {
         "narrator": {
-          "pos": [0.0, 0.03, -2.15],
+          "pos": [
+            0.0,
+            0.03,
+            -2.15
+          ],
           "pose": "lean",
           "action": "open_box_flaps",
           "expr": "worried",
@@ -732,7 +1556,7 @@
       "lightingPreset": "dark_attic",
       "darkRoom": true,
       "ambientCap": 0.09,
-      "music_mood": "horror_drone",
+      "music_mood": "horror_drone_01",
       "ambience": "horror_bed",
       "doorOpen": 0.08,
       "doorJamTilt": 0.0,
@@ -742,13 +1566,45 @@
       "boxStained": true,
       "boxTapeCut": 1.0,
       "boxInteriorMode": true,
-      "boxFlapOpen": 0.80,
-      "cam_from": { "pos": [0.0, 0.66, -4.74], "look": [0.0, 1.66, -2.10], "fov": 62 },
-      "cam_to": { "pos": [0.0, 0.62, -4.84], "look": [0.0, 1.62, -1.55], "fov": 65 },
+      "boxFlapOpen": 0.8,
+      "cam_from": {
+        "pos": [
+          0.0,
+          0.66,
+          -4.74
+        ],
+        "look": [
+          0.0,
+          1.66,
+          -2.1
+        ],
+        "fov": 62
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          0.62,
+          -4.84
+        ],
+        "look": [
+          0.0,
+          1.62,
+          -1.55
+        ],
+        "fov": 65
+      },
       "actors": {
         "narrator": {
-          "pos": [0.0, 0.03, -2.15],
-          "to": [-0.18, 0.03, -1.55],
+          "pos": [
+            0.0,
+            0.03,
+            -2.15
+          ],
+          "to": [
+            -0.18,
+            0.03,
+            -1.55
+          ],
           "pose": "gasp_recoil",
           "action": "stumble_back",
           "expr": "shocked",
@@ -758,5 +1614,6 @@
       "cutToBlackAtU": 0.86,
       "finalCard": false
     }
-  ]
+  ],
+  "genre": "psychological_horror"
 }

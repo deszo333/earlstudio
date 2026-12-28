@@ -138,7 +138,7 @@ def generate_auditions(
     amb_bed = _load_audio_clip(
         amb_path, sr=sr, target_dur=dur_s, loop=True,
         trim_silence=False, fade_in_s=0.25, fade_out_s=0.45,
-        lp_hz=3600, target_rms=0.022,
+        lp_hz=3600, target_rms=0.048,
     )
     if amb_bed.shape[0] != n:
         amb_bed = amb_bed[:n] if amb_bed.shape[0] > n else np.pad(amb_bed, ((0, n - amb_bed.shape[0]), (0, 0)))
@@ -158,19 +158,19 @@ def generate_auditions(
             mus = _load_audio_clip(
                 tr_path, sr=sr, target_dur=dur_s, loop=True,
                 trim_silence=False, fade_in_s=0.45, fade_out_s=0.65,
-                lp_hz=4800, target_rms=0.095 * trim_lin,
+                lp_hz=4800, target_rms=0.14 * trim_lin,
                 start_offset_s=float(tr.get("startOffsetSec", 0.0)),
             )
             if mus.shape[0] != n:
                 mus = mus[:n] if mus.shape[0] > n else np.pad(mus, ((0, n - mus.shape[0]), (0, 0)))
-            # Duck music -20 dB under speech, -12 dB in gaps
-            mus_duck = 0.28 * (1.0 - vo_act) + 0.12 * vo_act
-            mus_out = _soft_limit(mus * mus_duck[:, None], ceiling=0.45, knee=0.30)
-            amb_duck = 0.18 * (1.0 - vo_act) + 0.10 * vo_act
+            # Clearly audible on phone speakers (~-14 dB under speech, ~-9 dB in gaps) without fighting VO
+            mus_duck = 0.44 * (1.0 - vo_act) + 0.24 * vo_act
+            mus_out = _soft_limit(mus * mus_duck[:, None], ceiling=0.52, knee=0.36)
+            amb_duck = 0.28 * (1.0 - vo_act) + 0.16 * vo_act
             amb_out = amb_bed * amb_duck[:, None]
         else:
             mus_out = np.zeros_like(vo)
-            amb_duck = 0.34 * (1.0 - vo_act) + 0.18 * vo_act
+            amb_duck = 0.56 * (1.0 - vo_act) + 0.30 * vo_act
             amb_out = amb_bed * amb_duck[:, None]
 
         mix = _soft_limit(vo + mus_out + amb_out, ceiling=0.92, knee=0.70)

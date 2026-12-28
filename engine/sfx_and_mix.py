@@ -1899,12 +1899,12 @@ def _master_loudnorm(
                 gain_db = _clamp(target_i - in_i, -18.0, 18.0)
             except Exception:
                 gain_db = 0.0
-            lim_lin = 10.0 ** (target_tp / 20.0)
+            lim_lin = 10.0 ** ((target_tp - 0.35) / 20.0)
             subprocess.run(
                 [
                     ff, "-y", "-v", "error",
                     "-i", str(raw_wav),
-                    "-af", f"volume={gain_db:.2f}dB,alimiter=limit={lim_lin:.4f}:attack=5:release=60",
+                    "-af", f"volume={gain_db:.2f}dB,alimiter=limit={lim_lin:.4f}:level=false:attack=5:release=60",
                     "-ar", str(sr), "-ac", "2", "-c:a", "pcm_s16le",
                     str(final_wav),
                 ],

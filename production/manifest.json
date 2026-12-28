@@ -1,5 +1,5 @@
 {
-  "job_id": "ep04-return-to-sender-pt1-25d-v1",
+  "job_id": "ep04-return-to-sender-pt1-25d-v2-m1",
   "branch": "production",
   "mode": "episode",
   "target": "modes/2.5d/stories/ep04-return-to-sender/pt1",
@@ -14,6 +14,6 @@
   "subtitle_style": "earl_bold_gold_pop",
   "output_drive_dir": "EarlStudio/outputs/ep04-return-to-sender-pt1-25d",
   "push_back_to_github": true,
-  "release_tag": "run-ep04-return-to-sender-pt1-25d-v1",
-  "notes": "2.5D Engine v5.1 EP04 Part 1 'Ang Mabigat na Kahon' (74.998s, 25 shots / 15 locked cuts, 3 reusable sets). Sample-accurate Chromium Web Audio API sync to ElevenLabs VO MP3; standalone reusable stems SFX_CRACK (Cut 09 @ 40.08s) and SFX_SCREECH (Cut 11 @ 49.55s); 10 promoted hero/secondary props in props_25d_kit.js; H1_p1p4_bold cast (narrator + kuya_dan casual_polo without lanyard); Cut 15 reverse inside-box POV + hard cut to black (cutToBlackAtU: 0.86, finalCard: false)."
+  "release_tag": "run-ep04-return-to-sender-pt1-25d-v2-m1",
+  "notes": "2.5D Engine v6 M1 proof run: EP04 Part 1 'Ang Mabigat na Kahon' (fresh-page-per-shot <=3 GPU workers, pre-render canary gate, atomic shot resume, approved_palette Option A dark_ambient_03 + horror_drone_01 climax, linear loudnorm, 0 acoustic guitar)."
 }
