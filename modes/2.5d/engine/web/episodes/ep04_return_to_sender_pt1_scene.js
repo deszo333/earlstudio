@@ -158,7 +158,8 @@ createEpisodeRuntime25D({
         boxGarage.rotation.set(0, 0.14, lerp(-0.32, -Math.PI * 0.5, rollU));
         spatialGuard.snapToFloor(boxGarage, 0.02);
         dustMotes.visible = rawU >= 0.03 && rawU <= 0.72;
-        dustMotes.position.set(0.08, 0.08, 1.35);
+        // Keep impact dust behind narrator plane (z=0.55) so FX never washes across actor
+        dustMotes.position.set(0.32, 0.04, 0.35);
       } else if (sh.id === 'S09b') {
         boxGarage.userData.setDented(true);
         boxGarage.position.set(0.08, 0.02, 1.38);
@@ -292,6 +293,13 @@ createEpisodeRuntime25D({
         [0, -0.12, 0.12],
         [0.16 * slip.slipU, 0, -slip.boxSlipTiltRad],
       );
+    } else if (sh.id === 'S12' && actors.narrator?.visible) {
+      // Hold narrator planted during pickup (rawU < 0.34), then walk smoothly to exit point
+      const walkU = rawU < 0.34 ? 0 : Math.min(1, (rawU - 0.34) / 0.66);
+      const nx = 0.38 + (-0.15 - 0.38) * walkU;
+      const nz = -4.15 + (-3.45 - -4.15) * walkU;
+      actors.narrator.position.set(nx, 0.03, nz);
+      spatialGuard.snapActorToSupport(actors.narrator, sh.set, { defaultY: 0.03 });
     } else if (sh.id === 'S14' && actors.narrator?.visible) {
       utilityCutter.scale.setScalar(1.45);
       const slice = EP04_ACTING.evalCutterSlice(rawU);

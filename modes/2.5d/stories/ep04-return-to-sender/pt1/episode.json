@@ -2,6 +2,7 @@
   "id": "ep04-return-to-sender-pt1-25d",
   "title": "EP04 Part 1 — Ang Mabigat na Kahon (2.5D)",
   "mode": "2.5d",
+  "genre": "psychological_horror",
   "style_people": "H1_p1p4_bold",
   "style_environment": "E3_cinematic_mood_25d",
   "stage_html": "modes/2.5d/engine/web/stage_25d.html?scene=ep04_return_to_sender_pt1_scene",
@@ -305,7 +306,7 @@
           "pos": [
             -0.58,
             0,
-            0.25
+            0.44
           ],
           "pose": "wave",
           "action": "wave_goodbye",
@@ -372,7 +373,7 @@
           "pos": [
             -0.58,
             0,
-            0.25
+            0.44
           ],
           "pose": "hand_off",
           "action": "hand_off_key",

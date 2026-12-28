@@ -349,7 +349,8 @@ export const EP04_ACTING = {
    */
   evalStumbleBack(rawU = 0, startPos = [0, 0, -1.65], endPos = [-0.18, 0, -2.55]) {
     const u = clamp01(rawU);
-    const recoilU = smoothstep(0.12, 0.78, u);
+    // Finish recoil displacement before u=0.64 so planted 'tremble_fear' has zero foot sliding
+    const recoilU = smoothstep(0.08, 0.60, u);
     const stepWave = Math.sin(recoilU * Math.PI * 3.0);
     const x = startPos[0] + (endPos[0] - startPos[0]) * recoilU + stepWave * 0.04;
     const z = startPos[2] + (endPos[2] - startPos[2]) * recoilU;
