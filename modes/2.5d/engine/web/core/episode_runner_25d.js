@@ -10,7 +10,7 @@
  */
 import * as THREE from '../../../../../engine/web/vendor/three.module.js';
 import { createEpisodeRuntime25D } from './runtime_25d.js';
-import { enforceFxDepthPlacement } from './env_25d_helpers.js';
+import { verifyFxDepthPlacement } from './env_25d_helpers.js';
 
 /**
  * Resolve declarative slot-based actor configs into runtime_25d world coordinates.
@@ -109,34 +109,55 @@ export function createDeclarativeEpisode25D({
       return built;
     },
     onFrameBeforeActors: (ctx) => {
-      const { sh, rawU, t } = ctx;
+      const { sh, rawU, t, camera } = ctx;
       if (beatsHost && !beatsHost.parent) ctx.scene.add(beatsHost);
 
-      // Hide all sandboxed beats unless explicitly active on this shot
+      // Strictly detach inactive beatRoots AND zero any lights inside them so beat lights NEVER leak!
       for (const [bId, b] of Object.entries(mountedBeats)) {
-        const active = (sh.type === 'custom_3d' || sh.type === 'insert_2d') && sh.beat === bId;
-        b.beatRoot.visible = active;
-        if (active) b.evaluate(rawU, t);
+        const active = (sh.type === 'custom_3d' || sh.type === 'insert_2d') && (sh.beat === bId || sh.beatModule === bId);
+        if (active) {
+          if (!b.beatRoot.parent && beatsHost) beatsHost.add(b.beatRoot);
+          b.beatRoot.visible = true;
+          b.beatRoot.traverse((o) => {
+            if (o.isLight && o.userData._savedIntensity !== undefined) {
+              o.intensity = o.userData._savedIntensity;
+            }
+          });
+          b.evaluate(rawU, t);
+        } else {
+          b.beatRoot.traverse((o) => {
+            if (o.isLight) {
+              if (o.userData._savedIntensity === undefined) o.userData._savedIntensity = o.intensity;
+              o.intensity = 0;
+            }
+          });
+          b.beatRoot.visible = false;
+          if (b.beatRoot.parent) b.beatRoot.parent.remove(b.beatRoot);
+        }
       }
 
-      // Resolve slot positions cleanly on standard shots
+      // Resolve slot positions cleanly on standard shots (slots work with OR without a template!)
       if (sh.actors && Object.keys(slotsByName).length > 0) {
         const resolved = resolveShotSlots(sh, slotsByName);
         sh.actors = resolved.actors;
       }
 
-      // Enforce behind-actor Z-depth for all declarative background FX layers
+      // Verify FX depth along camera forward vector (FAIL instead of silently moving!)
+      window.__lastFxDepthViolations = [];
       if (Array.isArray(sh.fx) && sh.actors) {
-        const zs = Object.values(sh.actors)
-          .map((a) => (Array.isArray(a?.pos) ? Number(a.pos[2]) : null))
-          .filter((z) => Number.isFinite(z));
-        const minActorZ = zs.length ? Math.min(...zs) : 0;
+        const actorPositions = Object.values(sh.actors)
+          .map((a) => (Array.isArray(a?.pos) ? a.pos : null))
+          .filter(Boolean);
         for (const fxCfg of sh.fx) {
           const obj = fxRegistry[fxCfg.id];
           if (!obj) continue;
           obj.visible = true;
-          if (fxCfg.band === 'behind_actors' || fxCfg.band === 'behind') {
-            enforceFxDepthPlacement(obj, minActorZ, { clearance: Number(fxCfg.clearance ?? 0.60) });
+          const res = verifyFxDepthPlacement(obj, camera, actorPositions, {
+            band: fxCfg.band || 'behind_actors',
+            clearance: Number(fxCfg.clearance ?? 0.60),
+          });
+          if (!res.pass) {
+            window.__lastFxDepthViolations.push(res);
           }
         }
       }

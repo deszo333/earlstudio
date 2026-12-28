@@ -44,7 +44,6 @@ sys.path.insert(0, str(ROOT_DIR / "engine"))
 from approval_lock import verify_approval_lock  # noqa: E402
 from canary_gate import evaluate_canary_frame, evaluate_canary_suite  # noqa: E402
 from sfx_and_mix import mix_audio  # noqa: E402
-from tts_edge_draft import build_voiceover  # noqa: E402
 
 
 class _QuietHandler(http.server.SimpleHTTPRequestHandler):
@@ -1096,6 +1095,7 @@ def main() -> None:
             mix_p = mix_audio(ep_dir, episode, timings)
             audio_s = round(time.time() - t_audio, 2)
     else:
+        from tts_edge_draft import build_voiceover  # lazy import: not needed when user VO exists
         timings = build_voiceover(ep_dir, episode)
         mix_p = mix_audio(ep_dir, episode, timings)
         audio_s = round(time.time() - t_audio, 2)

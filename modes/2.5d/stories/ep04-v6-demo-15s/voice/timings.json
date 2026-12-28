@@ -1,0 +1,534 @@
+{
+  "episode_id": "ep04-return-to-sender-pt1-25d",
+  "voice_provider": "elevenlabs_user_uploaded",
+  "sample_rate": 48000,
+  "alignment_method": "web_audio_api_rms_clause_boundaries_10ms",
+  "voice_lead_s": 0,
+  "voice_tail_s": 0,
+  "duration": 16.28,
+  "word_count": 41,
+  "wps": 2.52,
+  "lines": [
+    {
+      "id": "L01",
+      "text": "Pinabantayan lang sa akin ni Kuya Dan ang mga padala niya habang nasa byahe siya.",
+      "start": 0.08,
+      "end": 4.4,
+      "gap_after": 0.71,
+      "words": [
+        {
+          "word": "Pinabantayan",
+          "start": 0.08,
+          "end": 0.842,
+          "line_id": "L01"
+        },
+        {
+          "word": "lang",
+          "start": 0.842,
+          "end": 1.035,
+          "line_id": "L01"
+        },
+        {
+          "word": "sa",
+          "start": 1.035,
+          "end": 1.177,
+          "line_id": "L01"
+        },
+        {
+          "word": "akin",
+          "start": 1.177,
+          "end": 1.461,
+          "line_id": "L01"
+        },
+        {
+          "word": "ni",
+          "start": 1.461,
+          "end": 1.604,
+          "line_id": "L01"
+        },
+        {
+          "word": "Kuya",
+          "start": 1.604,
+          "end": 1.888,
+          "line_id": "L01"
+        },
+        {
+          "word": "Dan",
+          "start": 1.888,
+          "end": 2.056,
+          "line_id": "L01"
+        },
+        {
+          "word": "ang",
+          "start": 2.056,
+          "end": 2.223,
+          "line_id": "L01"
+        },
+        {
+          "word": "mga",
+          "start": 2.223,
+          "end": 2.391,
+          "line_id": "L01"
+        },
+        {
+          "word": "padala",
+          "start": 2.391,
+          "end": 2.817,
+          "line_id": "L01"
+        },
+        {
+          "word": "niya",
+          "start": 2.817,
+          "end": 3.102,
+          "line_id": "L01"
+        },
+        {
+          "word": "habang",
+          "start": 3.102,
+          "end": 3.437,
+          "line_id": "L01"
+        },
+        {
+          "word": "nasa",
+          "start": 3.437,
+          "end": 3.721,
+          "line_id": "L01"
+        },
+        {
+          "word": "byahe",
+          "start": 3.721,
+          "end": 4.031,
+          "line_id": "L01"
+        },
+        {
+          "word": "siya.",
+          "start": 4.031,
+          "end": 4.4,
+          "line_id": "L01"
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "text": "Noong una, puro ordinaryong bill lang ng kuryente at tubig ang dumarating.",
+      "start": 5.11,
+      "end": 9.81,
+      "gap_after": 0.71,
+      "words": [
+        {
+          "word": "Noong",
+          "start": 5.11,
+          "end": 5.394,
+          "line_id": "L02"
+        },
+        {
+          "word": "una,",
+          "start": 5.394,
+          "end": 5.84,
+          "line_id": "L02"
+        },
+        {
+          "word": "puro",
+          "start": 6.29,
+          "end": 6.597,
+          "line_id": "L02"
+        },
+        {
+          "word": "ordinaryong",
+          "start": 6.597,
+          "end": 7.294,
+          "line_id": "L02"
+        },
+        {
+          "word": "bill",
+          "start": 7.294,
+          "end": 7.502,
+          "line_id": "L02"
+        },
+        {
+          "word": "lang",
+          "start": 7.502,
+          "end": 7.711,
+          "line_id": "L02"
+        },
+        {
+          "word": "ng",
+          "start": 7.711,
+          "end": 7.864,
+          "line_id": "L02"
+        },
+        {
+          "word": "kuryente",
+          "start": 7.864,
+          "end": 8.38,
+          "line_id": "L02"
+        },
+        {
+          "word": "at",
+          "start": 8.38,
+          "end": 8.534,
+          "line_id": "L02"
+        },
+        {
+          "word": "tubig",
+          "start": 8.534,
+          "end": 8.868,
+          "line_id": "L02"
+        },
+        {
+          "word": "ang",
+          "start": 8.868,
+          "end": 9.049,
+          "line_id": "L02"
+        },
+        {
+          "word": "dumarating.",
+          "start": 9.049,
+          "end": 9.81,
+          "line_id": "L02"
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "text": "Hanggang isang hapon, may sobrang laking kahon na naiwan sa tapat ng pinto niya.",
+      "start": 10.52,
+      "end": 15.51,
+      "gap_after": 0.77,
+      "words": [
+        {
+          "word": "Hanggang",
+          "start": 10.52,
+          "end": 10.924,
+          "line_id": "L03"
+        },
+        {
+          "word": "isang",
+          "start": 10.924,
+          "end": 11.248,
+          "line_id": "L03"
+        },
+        {
+          "word": "hapon,",
+          "start": 11.248,
+          "end": 11.66,
+          "line_id": "L03"
+        },
+        {
+          "word": "may",
+          "start": 12.16,
+          "end": 12.352,
+          "line_id": "L03"
+        },
+        {
+          "word": "sobrang",
+          "start": 12.352,
+          "end": 12.765,
+          "line_id": "L03"
+        },
+        {
+          "word": "laking",
+          "start": 12.765,
+          "end": 13.149,
+          "line_id": "L03"
+        },
+        {
+          "word": "kahon",
+          "start": 13.149,
+          "end": 13.504,
+          "line_id": "L03"
+        },
+        {
+          "word": "na",
+          "start": 13.504,
+          "end": 13.667,
+          "line_id": "L03"
+        },
+        {
+          "word": "naiwan",
+          "start": 13.667,
+          "end": 14.051,
+          "line_id": "L03"
+        },
+        {
+          "word": "sa",
+          "start": 14.051,
+          "end": 14.214,
+          "line_id": "L03"
+        },
+        {
+          "word": "tapat",
+          "start": 14.214,
+          "end": 14.569,
+          "line_id": "L03"
+        },
+        {
+          "word": "ng",
+          "start": 14.569,
+          "end": 14.732,
+          "line_id": "L03"
+        },
+        {
+          "word": "pinto",
+          "start": 14.732,
+          "end": 15.087,
+          "line_id": "L03"
+        },
+        {
+          "word": "niya.",
+          "start": 15.087,
+          "end": 15.51,
+          "line_id": "L03"
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": "Pinabantayan",
+      "start": 0.08,
+      "end": 0.842,
+      "line_id": "L01"
+    },
+    {
+      "word": "lang",
+      "start": 0.842,
+      "end": 1.035,
+      "line_id": "L01"
+    },
+    {
+      "word": "sa",
+      "start": 1.035,
+      "end": 1.177,
+      "line_id": "L01"
+    },
+    {
+      "word": "akin",
+      "start": 1.177,
+      "end": 1.461,
+      "line_id": "L01"
+    },
+    {
+      "word": "ni",
+      "start": 1.461,
+      "end": 1.604,
+      "line_id": "L01"
+    },
+    {
+      "word": "Kuya",
+      "start": 1.604,
+      "end": 1.888,
+      "line_id": "L01"
+    },
+    {
+      "word": "Dan",
+      "start": 1.888,
+      "end": 2.056,
+      "line_id": "L01"
+    },
+    {
+      "word": "ang",
+      "start": 2.056,
+      "end": 2.223,
+      "line_id": "L01"
+    },
+    {
+      "word": "mga",
+      "start": 2.223,
+      "end": 2.391,
+      "line_id": "L01"
+    },
+    {
+      "word": "padala",
+      "start": 2.391,
+      "end": 2.817,
+      "line_id": "L01"
+    },
+    {
+      "word": "niya",
+      "start": 2.817,
+      "end": 3.102,
+      "line_id": "L01"
+    },
+    {
+      "word": "habang",
+      "start": 3.102,
+      "end": 3.437,
+      "line_id": "L01"
+    },
+    {
+      "word": "nasa",
+      "start": 3.437,
+      "end": 3.721,
+      "line_id": "L01"
+    },
+    {
+      "word": "byahe",
+      "start": 3.721,
+      "end": 4.031,
+      "line_id": "L01"
+    },
+    {
+      "word": "siya.",
+      "start": 4.031,
+      "end": 4.4,
+      "line_id": "L01"
+    },
+    {
+      "word": "Noong",
+      "start": 5.11,
+      "end": 5.394,
+      "line_id": "L02"
+    },
+    {
+      "word": "una,",
+      "start": 5.394,
+      "end": 5.84,
+      "line_id": "L02"
+    },
+    {
+      "word": "puro",
+      "start": 6.29,
+      "end": 6.597,
+      "line_id": "L02"
+    },
+    {
+      "word": "ordinaryong",
+      "start": 6.597,
+      "end": 7.294,
+      "line_id": "L02"
+    },
+    {
+      "word": "bill",
+      "start": 7.294,
+      "end": 7.502,
+      "line_id": "L02"
+    },
+    {
+      "word": "lang",
+      "start": 7.502,
+      "end": 7.711,
+      "line_id": "L02"
+    },
+    {
+      "word": "ng",
+      "start": 7.711,
+      "end": 7.864,
+      "line_id": "L02"
+    },
+    {
+      "word": "kuryente",
+      "start": 7.864,
+      "end": 8.38,
+      "line_id": "L02"
+    },
+    {
+      "word": "at",
+      "start": 8.38,
+      "end": 8.534,
+      "line_id": "L02"
+    },
+    {
+      "word": "tubig",
+      "start": 8.534,
+      "end": 8.868,
+      "line_id": "L02"
+    },
+    {
+      "word": "ang",
+      "start": 8.868,
+      "end": 9.049,
+      "line_id": "L02"
+    },
+    {
+      "word": "dumarating.",
+      "start": 9.049,
+      "end": 9.81,
+      "line_id": "L02"
+    },
+    {
+      "word": "Hanggang",
+      "start": 10.52,
+      "end": 10.924,
+      "line_id": "L03"
+    },
+    {
+      "word": "isang",
+      "start": 10.924,
+      "end": 11.248,
+      "line_id": "L03"
+    },
+    {
+      "word": "hapon,",
+      "start": 11.248,
+      "end": 11.66,
+      "line_id": "L03"
+    },
+    {
+      "word": "may",
+      "start": 12.16,
+      "end": 12.352,
+      "line_id": "L03"
+    },
+    {
+      "word": "sobrang",
+      "start": 12.352,
+      "end": 12.765,
+      "line_id": "L03"
+    },
+    {
+      "word": "laking",
+      "start": 12.765,
+      "end": 13.149,
+      "line_id": "L03"
+    },
+    {
+      "word": "kahon",
+      "start": 13.149,
+      "end": 13.504,
+      "line_id": "L03"
+    },
+    {
+      "word": "na",
+      "start": 13.504,
+      "end": 13.667,
+      "line_id": "L03"
+    },
+    {
+      "word": "naiwan",
+      "start": 13.667,
+      "end": 14.051,
+      "line_id": "L03"
+    },
+    {
+      "word": "sa",
+      "start": 14.051,
+      "end": 14.214,
+      "line_id": "L03"
+    },
+    {
+      "word": "tapat",
+      "start": 14.214,
+      "end": 14.569,
+      "line_id": "L03"
+    },
+    {
+      "word": "ng",
+      "start": 14.569,
+      "end": 14.732,
+      "line_id": "L03"
+    },
+    {
+      "word": "pinto",
+      "start": 14.732,
+      "end": 15.087,
+      "line_id": "L03"
+    },
+    {
+      "word": "niya.",
+      "start": 15.087,
+      "end": 15.51,
+      "line_id": "L03"
+    }
+  ]
+}

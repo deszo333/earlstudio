@@ -1,0 +1,254 @@
+{
+  "id": "ep04-v6-demo-15s",
+  "title": "EP04 V6 Declarative Demo (15s)",
+  "mode": "2.5d",
+  "genre": "psychological_horror",
+  "style_people": "H1_p1p4_bold",
+  "style_environment": "E3_cinematic_mood_25d",
+  "stage_html": "modes/2.5d/engine/web/stage_25d.html?scene=ep04_v6_demo_15s_scene",
+  "voice_provider": "elevenlabs_john_henry_male",
+  "subtitle_style": "earl_bold_gold_pop",
+  "audio": {
+    "music_gap_gain": 0.44,
+    "music_vo_gain": 0.24,
+    "ambience_gap_gain": 0.34,
+    "ambience_vo_gain": 0.18,
+    "sfx_bus_gain": 0.46
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "text": "Pinabantayan lang sa akin ni Kuya Dan ang mga padala niya habang nasa byahe siya.",
+      "display_text": "Pinabantayan lang sa akin ni Kuya Dan ang mga padala niya habang nasa byahe siya."
+    },
+    {
+      "id": "L02",
+      "text": "Noong una, puro ordinaryong bill lang ng kuryente at tubig ang dumarating.",
+      "display_text": "Noong una, puro ordinaryong bill lang ng kuryente at tubig ang dumarating."
+    },
+    {
+      "id": "L03",
+      "text": "Hanggang isang hapon, may sobrang laking kahon na naiwan sa tapat ng pinto niya.",
+      "display_text": "Hanggang isang hapon, may sobrang laking kahon na naiwan sa tapat ng pinto niya."
+    }
+  ],
+  "sfx_cues": [
+    {
+      "type": "cloth_rustle",
+      "time": 0.65,
+      "gain": 0.3
+    },
+    {
+      "type": "spoon_clink",
+      "time": 2.15,
+      "gain": 0.3
+    },
+    {
+      "type": "metal_bolt_snap",
+      "time": 5.55,
+      "gain": 0.36
+    },
+    {
+      "type": "paper_rustle",
+      "time": 7.1,
+      "gain": 0.42
+    },
+    {
+      "type": "eerie_drone",
+      "time": 12.2,
+      "gain": 0.32
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "type": "standard",
+      "template": "suburban_two_shot_gate",
+      "start_line": "L01",
+      "end_line": "L01",
+      "start": 0.0,
+      "end": 4.4,
+      "set": "street_porch",
+      "lightingPreset": "golden_afternoon",
+      "music_mood": "dark_ambient_03",
+      "ambience": "village_morning",
+      "cam_from": {
+        "pos": [
+          -0.2,
+          1.82,
+          5.15
+        ],
+        "look": [
+          0.0,
+          1.48,
+          0.2
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          0.18,
+          1.8,
+          4.95
+        ],
+        "look": [
+          0.0,
+          1.48,
+          0.2
+        ],
+        "fov": 49
+      },
+      "actors": {
+        "kuya_dan": {
+          "slot": "gate_left",
+          "pose": "wave",
+          "expr": "happy"
+        },
+        "narrator": {
+          "slot": "gate_right",
+          "pose": "idle",
+          "expr": "happy"
+        }
+      },
+      "fx": [
+        {
+          "id": "subtle_dust",
+          "band": "behind_actors"
+        }
+      ],
+      "partPill": true
+    },
+    {
+      "id": "S02",
+      "type": "standard",
+      "start_line": "L02",
+      "end_line": "L02",
+      "start": 4.4,
+      "end": 9.81,
+      "set": "street_porch",
+      "lightingPreset": "dusk_amber_indigo",
+      "music_mood": "dark_ambient_03",
+      "ambience": "dark_town",
+      "cam_from": {
+        "pos": [
+          -0.65,
+          1.78,
+          6.25
+        ],
+        "look": [
+          0.0,
+          1.4,
+          2.25
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          0.35,
+          1.74,
+          5.85
+        ],
+        "look": [
+          0.3,
+          1.38,
+          2.25
+        ],
+        "fov": 49
+      },
+      "actors": {
+        "narrator": {
+          "slot": "street_crosswalk_start",
+          "toSlot": "street_crosswalk_end",
+          "pose": "walk",
+          "expr": "worried"
+        }
+      }
+    },
+    {
+      "id": "S03",
+      "type": "standard",
+      "template": "porch_reveal_push_in",
+      "start_line": "L03",
+      "end_line": "L03",
+      "start": 9.81,
+      "end": 13.78,
+      "set": "street_porch",
+      "lightingPreset": "dusk_amber_indigo",
+      "music_mood": "dark_ambient_03",
+      "ambience": "dark_town",
+      "cam_from": {
+        "pos": [
+          -0.82,
+          1.52,
+          2.75
+        ],
+        "look": [
+          -0.26,
+          1.05,
+          -3.05
+        ],
+        "fov": 52
+      },
+      "cam_to": {
+        "pos": [
+          -0.34,
+          1.38,
+          0.45
+        ],
+        "look": [
+          -0.22,
+          1.05,
+          -3.05
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "narrator": {
+          "slot": "porch_center",
+          "pose": "idle",
+          "expr": "worried"
+        }
+      }
+    },
+    {
+      "id": "S04",
+      "type": "custom_3d",
+      "start_line": "L03",
+      "end_line": "L03",
+      "start": 13.78,
+      "end": 16.28,
+      "set": "street_porch",
+      "lightingPreset": "dark_attic",
+      "music_mood": "dark_ambient_03",
+      "ambience": "haunted_room",
+      "beatModule": "beats/_example_beat.js",
+      "cam_from": {
+        "pos": [
+          0.0,
+          1.45,
+          0.65
+        ],
+        "look": [
+          0.0,
+          1.35,
+          -1.8
+        ],
+        "fov": 46
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          1.45,
+          0.25
+        ],
+        "look": [
+          0.0,
+          1.35,
+          -1.8
+        ],
+        "fov": 44
+      },
+      "actors": {}
+    }
+  ]
+}

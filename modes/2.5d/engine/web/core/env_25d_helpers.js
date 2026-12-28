@@ -712,21 +712,23 @@ export function computeCanvasLuminanceStats(renderer, { grid = 18 } = {}) {
 }
 
 /**
- * Engine v6 (M2): Background Dust / Smoke FX Depth-Z Discipline.
- * Because cutout actors are opaque (alphaTest: 0.45, transparent: false), renderOrder alone
- * cannot keep transparent dust behind them. This helper enforces ACTUAL Z-placement strictly
- * behind the nearest actor (z <= minActorZ - clearance) AND depthTest: true, depthWrite: false.
+ * Engine v6 (M2/M3): Camera-View-Direction FX Depth Verification (FAIL, never silently move!).
+ * Computes depth along the active camera's forward look vector (not raw world Z):
+ *   - `band` in ['foreground_fog', 'foreground_rain', 'foreground_edge']: allowed in front of actors.
+ *   - `band` in ['behind', 'behind_actors']: MUST lie strictly further along camera forward than
+ *     the farthest actor by >= `clearance` meters AND have depthTest: true, depthWrite: false.
+ *     Returns `{ pass: false, code: 'FX_NOT_BEHIND_ACTORS', ... }` instead of silently relocating FX!
  */
-export function enforceFxDepthPlacement(fxObj, minActorZ, { clearance = 0.60 } = {}) {
-  if (!fxObj) return;
+export function verifyFxDepthPlacement(fxObj, camera, actorWorldPositions = [], {
+  band = 'behind_actors',
+  clearance = 0.60,
+} = {}) {
+  if (!fxObj || !camera) return { pass: true, band, skipped: true };
   fxObj.userData = fxObj.userData || {};
   fxObj.userData.isFxLayer = true;
-  if (Number.isFinite(minActorZ)) {
-    const maxAllowedZ = minActorZ - Math.max(0.25, clearance);
-    if (fxObj.position.z > maxAllowedZ) {
-      fxObj.position.z = maxAllowedZ;
-    }
-  }
+  fxObj.userData.fxBand = band;
+
+  // Enforce depthTest: true, depthWrite: false on all FX meshes/sprites
   fxObj.traverse((child) => {
     child.userData = child.userData || {};
     child.userData.isFxLayer = true;
@@ -737,4 +739,56 @@ export function enforceFxDepthPlacement(fxObj, minActorZ, { clearance = 0.60 } =
       m.depthWrite = false;
     }
   });
+
+  if (band === 'foreground_fog' || band === 'foreground_rain' || band === 'foreground_edge') {
+    return { pass: true, band, declaredForeground: true };
+  }
+
+  camera.updateMatrixWorld(true);
+  fxObj.updateMatrixWorld(true);
+  const camPos = new THREE.Vector3();
+  const camFwd = new THREE.Vector3(0, 0, -1);
+  camera.getWorldPosition(camPos);
+  camFwd.applyQuaternion(camera.quaternion).normalize();
+
+  const fxPos = new THREE.Vector3();
+  fxObj.getWorldPosition(fxPos);
+  const fxDepth = fxPos.clone().sub(camPos).dot(camFwd);
+
+  let maxActorDepth = -Infinity;
+  for (const ap of actorWorldPositions) {
+    const v = Array.isArray(ap) ? new THREE.Vector3(ap[0], ap[1], ap[2]) : ap.clone();
+    const d = v.sub(camPos).dot(camFwd);
+    if (d > maxActorDepth) maxActorDepth = d;
+  }
+
+  if (Number.isFinite(maxActorDepth) && fxDepth < maxActorDepth + clearance) {
+    return {
+      pass: false,
+      code: 'FX_NOT_BEHIND_ACTORS',
+      band,
+      fxDepth: Number(fxDepth.toFixed(3)),
+      requiredMinDepth: Number((maxActorDepth + clearance).toFixed(3)),
+      detail: `FX '${fxObj.name || 'fx'}' depth=${fxDepth.toFixed(2)}m along camera forward is not behind actors (need >= ${(maxActorDepth + clearance).toFixed(2)}m)`,
+    };
+  }
+  return { pass: true, band, fxDepth: Number(fxDepth.toFixed(3)), maxActorDepth: Number(maxActorDepth.toFixed(3)) };
+}
+
+// Backwards-compatible alias that verifies without silently mutating FX position
+export function enforceFxDepthPlacement(fxObj, cameraOrMinZ, opts = {}) {
+  if (cameraOrMinZ && cameraOrMinZ.isCamera) {
+    return verifyFxDepthPlacement(fxObj, cameraOrMinZ, opts.actorPositions || [], opts);
+  }
+  // Legacy numeric signature: still verify without silently moving
+  const minActorZ = Number(cameraOrMinZ);
+  const clearance = Number(opts.clearance ?? 0.60);
+  if (fxObj && Number.isFinite(minActorZ) && fxObj.position.z > minActorZ - clearance) {
+    return {
+      pass: false,
+      code: 'FX_NOT_BEHIND_ACTORS',
+      detail: `FX z=${fxObj.position.z.toFixed(2)} > allowed ${(minActorZ - clearance).toFixed(2)} (refused to silently move)`,
+    };
+  }
+  return { pass: true };
 }

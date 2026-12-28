@@ -71,11 +71,44 @@ def collect_episode_lock_files(ep_dir: Path, repo_root: Path = ROOT_DIR) -> list
         "modes/2.5d/engine/web/stage_25d.html",
         "modes/2.5d/engine/web/stage_25d.css",
         "modes/2.5d/engine/web/core/runtime_25d.js",
+        "modes/2.5d/engine/web/core/episode_runner_25d.js",
         "modes/2.5d/engine/web/core/cutout_people_v2_ph.js",
+        "modes/2.5d/engine/web/core/env_25d_helpers.js",
+        "modes/2.5d/engine/web/core/props_25d_kit.js",
+        "modes/2.5d/engine/web/core/glb_prop_loader.js",
+        "modes/2.5d/templates/golden_templates.json",
     ):
         cp = repo_root / core_rel
         if cp.exists():
             files.append(cp)
+
+    # Cover ALL theme slots.json, sandboxed beats, hero images, .glb models, fonts, and QA gate scripts!
+    glob_specs = [
+        ("modes/2.5d/themes", "*/slots.json"),
+        ("modes/2.5d/engine/web/episodes/beats", "*.js"),
+        ("modes/2.5d/assets/hero_cards", "*"),
+        ("modes/2.5d/assets/models", "*"),
+        ("assets/fonts", "*"),
+        ("engine", "qa_*.py"),
+        ("engine", "canary_gate.py"),
+        ("engine", "validate_episode_dsl.py"),
+        ("engine", "approval_lock.py"),
+        ("engine", "verify_mp4_vs_animatic.py"),
+    ]
+    for rel_dir, pat in glob_specs:
+        d = repo_root / rel_dir
+        if d.is_dir():
+            for fp in sorted(d.rglob(pat) if "**" in pat else d.glob(pat)):
+                if fp.is_file():
+                    files.append(fp)
+
+    # Also hash any episode-local assets (images, models, fonts, beats)
+    for sub in ("assets", "images", "models", "fonts", "beats"):
+        sd = ep_dir / sub
+        if sd.is_dir():
+            for fp in sorted(sd.rglob("*")):
+                if fp.is_file():
+                    files.append(fp)
 
     # Deduplicate while preserving deterministic order
     seen: set[Path] = set()

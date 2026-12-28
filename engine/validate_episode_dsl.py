@@ -41,6 +41,9 @@ VALID_LIGHTING_PRESETS = {
 FORBIDDEN_BEAT_PATTERNS = [
     (re.compile(r"\bdocument\s*\."), "document."),
     (re.compile(r"\bwindow\s*\."), "window."),
+    (re.compile(r"\bglobalThis\b"), "globalThis"),
+    (re.compile(r"\bbeatRoot\s*\.\s*parent\b"), "beatRoot.parent"),
+    (re.compile(r"\.parent\s*\.\s*add\s*\("), ".parent.add()"),
     (re.compile(r"\.style\s*\."), ".style."),
     (re.compile(r"\bMath\s*\.\s*random\s*\("), "Math.random()"),
     (re.compile(r"\bDate\s*\.\s*now\s*\("), "Date.now()"),
