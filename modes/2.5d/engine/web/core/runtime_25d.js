@@ -531,6 +531,158 @@ export function createEpisodeRuntime25D(config = {}) {
     };
   };
 
+  // Engine v6 (M2): Unique-ID Color-Mask Occlusion & FX-Bleed Render Hook (antialias: false, NoToneMapping, linear!)
+  let _idRenderer = null;
+  function _getIdRenderer() {
+    if (_idRenderer) return _idRenderer;
+    const offC = document.createElement('canvas');
+    offC.width = Math.round(W * renderScale);
+    offC.height = Math.round(H * renderScale);
+    _idRenderer = new THREE.WebGLRenderer({ canvas: offC, antialias: false, preserveDrawingBuffer: true });
+    _idRenderer.setPixelRatio(1);
+    _idRenderer.setSize(offC.width, offC.height, false);
+    _idRenderer.toneMapping = THREE.NoToneMapping;
+    _idRenderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+    _idRenderer.shadowMap.enabled = false;
+    return _idRenderer;
+  }
+
+  function _encodeIdRgb(idx) {
+    // Deterministic high-separation unique RGB IDs (never pure black 0,0,0 and never magenta 255,0,255!)
+    const r = ((idx * 53 + 23) % 230) + 10;
+    const g = ((idx * 97 + 41) % 230) + 10;
+    const b = ((idx * 149 + 67) % 230) + 10;
+    return [r, g, b];
+  }
+
+  window.__qaRenderMaskPass = (t, actorId, mode = 'actor_solo') => {
+    window.setFrame(t, true);
+    scene.updateMatrixWorld(true);
+    camera.updateMatrixWorld(true);
+
+    const targetActor = actors[actorId];
+    if (!targetActor || !targetActor.visible) {
+      return { ok: false, reason: `actor '${actorId}' not visible at t=${t}` };
+    }
+
+    if (mode === 'no_fx' || mode === 'with_fx') {
+      const savedVis = [];
+      if (mode === 'no_fx') {
+        scene.traverse((obj) => {
+          const isFx = Boolean(obj.userData?.isFxLayer || obj.isPoints || obj.isSprite || /dust|mote|fog|smoke|haze|puff/i.test(obj.name || ''));
+          if (isFx && obj.visible) {
+            savedVis.push(obj);
+            obj.visible = false;
+          }
+        });
+      }
+      renderer.render(scene, camera);
+      const dataUrl = renderer.domElement.toDataURL('image/png');
+      for (const obj of savedVis) obj.visible = true;
+      return { ok: true, mode, actorId, dataUrl };
+    }
+
+    const idRen = _getIdRenderer();
+    const idW = Math.round(W * renderScale);
+    const idH = Math.round(H * renderScale);
+    if (idRen.domElement.width !== idW || idRen.domElement.height !== idH) {
+      idRen.setSize(idW, idH, false);
+    }
+
+    const savedBg = scene.background;
+    const savedMats = [];
+    const savedVis = [];
+    const idToName = {};
+    let nextIdx = 1;
+
+    scene.background = new THREE.Color(0x000000);
+    const actorCard = targetActor.userData?.card;
+
+    scene.traverse((obj) => {
+      if (obj === scene || obj === camera) return;
+      if (obj.isLight) return;
+      const isFx = Boolean(obj.userData?.isFxLayer || obj.isPoints || obj.isSprite || /dust|mote|fog|smoke|haze|puff|contact_ao|light_pool/i.test(obj.name || ''));
+      if (isFx && obj.visible) {
+        savedVis.push([obj, true]);
+        obj.visible = false;
+        return;
+      }
+      if (!obj.isMesh) return;
+      if (obj === actorCard) {
+        savedMats.push([obj, obj.material]);
+        obj.material = new THREE.MeshBasicMaterial({
+          color: 0xff00ff,
+          map: obj.material?.map || null,
+          alphaTest: 0.45,
+          transparent: false,
+          side: THREE.DoubleSide,
+        });
+        // Preserve pure magenta by using alphaMap instead of tinted map!
+        obj.material.map = null;
+        obj.material.alphaMap = savedMats[savedMats.length - 1][1]?.map || null;
+        return;
+      }
+      if (mode === 'actor_solo') {
+        if (obj.visible) {
+          savedVis.push([obj, true]);
+          obj.visible = false;
+        }
+        return;
+      }
+      // mode === 'scene_id': assign every visible solid/prop a unique flat RGB ID color
+      if (isVisibleInTree(obj)) {
+        const [r, g, b] = _encodeIdRgb(nextIdx++);
+        const key = `${r},${g},${b}`;
+        const label = obj.name || obj.parent?.name || `mesh_${nextIdx}`;
+        idToName[key] = label;
+        savedMats.push([obj, obj.material]);
+        const origMat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
+        const idMat = new THREE.MeshBasicMaterial({
+          color: new THREE.Color(r / 255, g / 255, b / 255),
+          depthWrite: true,
+          side: origMat?.side ?? THREE.FrontSide,
+        });
+        if (origMat?.alphaTest && origMat.alphaTest > 0 && origMat.map) {
+          idMat.alphaTest = origMat.alphaTest;
+          idMat.alphaMap = origMat.map;
+        }
+        obj.material = idMat;
+      }
+    });
+
+    idRen.render(scene, camera);
+    const dataUrl = idRen.domElement.toDataURL('image/png');
+
+    // Restore scene cleanly
+    for (const [obj, mat] of savedMats) {
+      if (obj.material && obj.material !== mat) obj.material.dispose?.();
+      obj.material = mat;
+    }
+    for (const [obj, v] of savedVis) obj.visible = v;
+    scene.background = savedBg;
+
+    return { ok: true, mode, actorId, idToName, dataUrl };
+  };
+
+  window.__qaSampleMotionFrames = (times = []) => {
+    const out = [];
+    for (const ts of times) {
+      window.setFrame(ts, true);
+      const win = shotWindows.find((w, idx) => ts >= w.start && (ts < w.end || idx === shotWindows.length - 1)) || shotWindows[0];
+      const frameActors = {};
+      for (const [aid, a] of Object.entries(actors)) {
+        if (!a.visible) continue;
+        frameActors[aid] = {
+          pos: [Number(a.position.x.toFixed(4)), Number(a.position.y.toFixed(4)), Number(a.position.z.toFixed(4))],
+          pose: a.userData.lastPose || 'idle',
+          supports: a.userData.lastAnchors?.supports || [],
+        };
+      }
+      out.push({ t: Number(ts.toFixed(4)), shotId: win?.sh?.id || '', actors: frameActors });
+    }
+    return out;
+  };
+
   return {
     renderer,
     scene,

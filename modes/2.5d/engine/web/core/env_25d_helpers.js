@@ -710,3 +710,31 @@ export function computeCanvasLuminanceStats(renderer, { grid = 18 } = {}) {
     return null;
   }
 }
+
+/**
+ * Engine v6 (M2): Background Dust / Smoke FX Depth-Z Discipline.
+ * Because cutout actors are opaque (alphaTest: 0.45, transparent: false), renderOrder alone
+ * cannot keep transparent dust behind them. This helper enforces ACTUAL Z-placement strictly
+ * behind the nearest actor (z <= minActorZ - clearance) AND depthTest: true, depthWrite: false.
+ */
+export function enforceFxDepthPlacement(fxObj, minActorZ, { clearance = 0.60 } = {}) {
+  if (!fxObj) return;
+  fxObj.userData = fxObj.userData || {};
+  fxObj.userData.isFxLayer = true;
+  if (Number.isFinite(minActorZ)) {
+    const maxAllowedZ = minActorZ - Math.max(0.25, clearance);
+    if (fxObj.position.z > maxAllowedZ) {
+      fxObj.position.z = maxAllowedZ;
+    }
+  }
+  fxObj.traverse((child) => {
+    child.userData = child.userData || {};
+    child.userData.isFxLayer = true;
+    const mats = Array.isArray(child.material) ? child.material : [child.material];
+    for (const m of mats) {
+      if (!m) continue;
+      m.depthTest = true;
+      m.depthWrite = false;
+    }
+  });
+}

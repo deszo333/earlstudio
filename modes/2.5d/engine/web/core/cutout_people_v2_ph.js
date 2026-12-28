@@ -1581,6 +1581,7 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     : (isSneak ? Math.sin(walkPhase) * 48 : (isWalkCarry ? Math.sin(walkPhase) * 58 : (isWalk ? Math.sin(walkPhase) * 74 : (effectivePose === 'climb' ? Math.sin(t * 6) * 44 : 0))));
   // Draw back leg first when walking in 3/4 so front stride cleanly overlaps!
   const legOrder = walkDir >= 0 ? [-1, 1] : [1, -1];
+  const supports = [];
   for (const s of legOrder) {
     const isBackLimb = (isWalk || isRun) && Math.abs(walkDir) > 0.25 && (s === (walkDir >= 0 ? -1 : 1));
     const isKickingLeg = isKick && s === 1;
@@ -1633,6 +1634,21 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     if (!isKneel) {
       const kickTilt = isKickingLeg ? (isBackView ? (-0.36 * kickU) : (-0.52 * kickU)) : 0;
       drawPHFootwear(ctx, footX, lyBot, s, o.footwear, cfg.ink, cfg.lw, kickTilt, isBackView, isBackView && isKickingLeg && kickU > 0.15);
+      // Export exact planted-foot sole contact pixel (skip raised kicking leg — Engine v6 M2!)
+      if (!isKickingLeg) {
+        const strokeHalf = cfg.lw > 0
+          ? (isBackView ? Math.max(4, cfg.lw * 0.82) * 0.5 : (o.footwear === 'tsinelas' ? Math.max(4, cfg.lw * 0.8) * 0.5 : cfg.lw * 0.5))
+          : 0;
+        const soleBotV = isBackView
+          ? (lyBot + 20 + strokeHalf)
+          : (o.footwear === 'tsinelas' ? (lyBot + 19 + strokeHalf) : (lyBot + 21 + strokeHalf));
+        supports.push({
+          u: Number(footX.toFixed(1)),
+          v: Number(Math.min(CH - 1, soleBotV).toFixed(1)),
+          contactType: 'floor',
+          part: s < 0 ? 'left_sole' : 'right_sole',
+        });
+      }
     } else {
       ctx.beginPath();
       ctx.ellipse(footX + s * 18, lyBot - 4, 34, 18, 0, 0, Math.PI * 2);
@@ -1643,7 +1659,22 @@ export function paintPHCutout(ctx, styleId, opts, state) {
         ctx.strokeStyle = cfg.ink;
         ctx.stroke();
       }
+      const kneeBotV = lyBot - 4 + 18 + (cfg.lw > 0 ? cfg.lw * 0.5 : 0);
+      supports.push({
+        u: Number((footX + s * 18).toFixed(1)),
+        v: Number(Math.min(CH - 1, kneeBotV).toFixed(1)),
+        contactType: 'knee',
+        part: s < 0 ? 'left_knee' : 'right_knee',
+      });
     }
+  }
+  if (isSit) {
+    supports.push({
+      u: Number((cx + tremorX).toFixed(1)),
+      v: Number(Math.min(CH - 1, legTopY + 14).toFixed(1)),
+      contactType: 'seat',
+      part: 'pelvis_seat',
+    });
   }
 
   // 3. Two-Segment Elbow-IK Articulated Arms + Expressive Hands (v3 full acting library!)
@@ -2993,6 +3024,10 @@ export function paintPHCutout(ctx, styleId, opts, state) {
 
   ctx.restore();
   const topReachY = Math.min(headCY - headRY, leftHandPx[1], rightHandPx[1]);
+  const floorSupports = supports.filter((sp) => sp.contactType === 'floor' || sp.contactType === 'knee');
+  const supportContactCanvasY = floorSupports.length
+    ? Math.max(...floorSupports.map((sp) => sp.v))
+    : (CH - 12);
   return {
     leftHandPx,
     rightHandPx,
@@ -3001,6 +3036,8 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     headTopPx: [cx, headCY - headRY],
     headCenterPx: [cx, headCY],
     topReachPx: [cx, topReachY],
+    supports,
+    supportContactCanvasY,
     blinkActive: blink > 0.7,
     blinkStyle,
     expr,
@@ -3142,6 +3179,8 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
       gogglesWarn = false;
     }
     lastAnchors = paintPHCutout(ctx, styleId, opts, nextState);
+    // Engine v6 (M2): Pin exact painted support sole/knee pixel flush to y=0 & hard-lock card.rotation.x = 0!
+    applySupportGrounding(0, { contactType: nextState.supportContactType || 'floor', lift: Number(nextState.poseLift || 0) });
     root.userData.lastAnchors = lastAnchors;
     root.userData.lastPose = nextState.pose || 'idle';
     root.userData.lastExpr = lastAnchors.expr;
@@ -3150,6 +3189,50 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
     root.userData.gogglesPoseViolation = gogglesWarn;
     tex.needsUpdate = true;
     return lastAnchors;
+  }
+
+  /**
+   * Engine v6 (M2): Analytical multi-support grounding (sole / knee / seat).
+   * Pins the exact lowest painted support pixel flush to local floorY and locks card.rotation.x = 0
+   * so flat 2D planes never tilt their toes below the floor!
+   */
+  function applySupportGrounding(localFloorY = 0, { contactType = 'floor', lift = 0 } = {}) {
+    const sups = lastAnchors?.supports || [];
+    let targetV = lastAnchors?.supportContactCanvasY ?? (CH - 12);
+    if (contactType === 'seat') {
+      const seatSup = sups.find((s) => s.contactType === 'seat');
+      if (seatSup) targetV = seatSup.v;
+    } else if (contactType === 'knee') {
+      const kneeSups = sups.filter((s) => s.contactType === 'knee');
+      if (kneeSups.length) targetV = Math.max(...kneeSups.map((s) => s.v));
+    }
+    const marginNorm = Math.max(0, Math.min(0.45, (CH - targetV) / CH));
+    card.position.y = localFloorY + height * (0.5 - marginNorm) + lift + 0.004;
+    card.rotation.x = 0;
+    return { targetV, marginNorm, cardY: card.position.y };
+  }
+
+  /**
+   * Pre-flight unit self-check (Engine v6 M2): scans the current 2D canvas alpha >= 0.45 row
+   * and asserts |scannedSoleV - exportedSupportV| <= 3px.
+   */
+  function verifySoleAnchorAccuracy(maxDeltaPx = 3) {
+    const imgData = ctx.getImageData(0, 0, CW, CH).data;
+    const thresh = Math.round(0.45 * 255);
+    let scannedV = CH - 1;
+    outer:
+    for (let y = CH - 1; y >= Math.floor(CH * 0.5); y--) {
+      const rowOff = y * CW * 4;
+      for (let x = 0; x < CW; x += 2) {
+        if (imgData[rowOff + x * 4 + 3] >= thresh) {
+          scannedV = y;
+          break outer;
+        }
+      }
+    }
+    const exportedV = lastAnchors?.supportContactCanvasY ?? (CH - 12);
+    const deltaPx = Number(Math.abs(scannedV - exportedV).toFixed(1));
+    return { scannedV, exportedV, deltaPx, pass: deltaPx <= maxDeltaPx };
   }
 
   function patchPoseState(patch = {}) {
@@ -3261,6 +3344,8 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
   root.userData.computeAimVectorToTarget = computeAimVectorToTarget;
   root.userData.setLightTint = setLightTint;
   root.userData.getFootWorldPos = getFootWorldPos;
+  root.userData.applySupportGrounding = applySupportGrounding;
+  root.userData.verifySoleAnchorAccuracy = verifySoleAnchorAccuracy;
   root.userData.getActorDimensions = getActorDimensions;
   root.userData.lastAnchors = lastAnchors;
   root.userData.card = card;

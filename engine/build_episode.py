@@ -41,6 +41,7 @@ from playwright.sync_api import sync_playwright
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "engine"))
 
+from approval_lock import verify_approval_lock  # noqa: E402
 from canary_gate import evaluate_canary_frame, evaluate_canary_suite  # noqa: E402
 from sfx_and_mix import mix_audio  # noqa: E402
 from tts_edge_draft import build_voiceover  # noqa: E402
@@ -1005,6 +1006,7 @@ def main() -> None:
     ap.add_argument("--skip-canary", action="store_true", help="Skip pre-render canary pass (not recommended)")
     ap.add_argument("--save-canary-ref", action="store_true", help="Save fresh-page canary frames as reference baselines")
     ap.add_argument("--allow-cpu-fallback", action="store_true", help="Allow SwiftShader fallback even when GPU is detected")
+    ap.add_argument("--require-approval-lock", action="store_true", help="Refuse to render unless approval_lock.json exists and matches")
     args = ap.parse_args()
 
     ep_arg = args.episode_opt or args.episode_dir
@@ -1014,6 +1016,14 @@ def main() -> None:
     ep_dir = Path(ep_arg).resolve()
     episode = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
     stage_html = episode.get("stage_html", "engine/web/ep01_pt1.html")
+
+    # Engine v6 (M2): Cryptographic Approval Hash Lock verification (refuse to render on mismatch!)
+    if not (args.stills_only or args.qa_strict) and (args.require_approval_lock or (ep_dir / "approval_lock.json").exists()):
+        lock_res = verify_approval_lock(ep_dir, repo_root=ROOT_DIR)
+        if not lock_res["pass"]:
+            print(f"[FATAL] Approval hash lock failed: {lock_res['violations']}", flush=True)
+            sys.exit(2)
+        print(f"[APPROVAL LOCK] Verified ({lock_res['file_count']} files, sha={str(lock_res['actual_sha256'])[:12]})", flush=True)
 
     # 1. Detect hardware & probe real WebGL2 GPU backend FIRST (fast, ~1-2s).
     res = _detect_resources()

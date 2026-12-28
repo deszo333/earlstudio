@@ -8,7 +8,7 @@
   },
   "counts": {
     "themes": 2,
-    "cross_theme_props": 56,
+    "cross_theme_props": 57,
     "character_presets": 14,
     "hairstyles": 12,
     "outfits": 14,
@@ -288,6 +288,12 @@
           "doc": "Reusable Brass Spare Key + Keyring + Plastic Tag (`attachToActorHand` compatible)."
         },
         {
+          "name": "buildLit2DHeroCard",
+          "kind": "function",
+          "params": "{ textureUrl, width = 0.65, height = 0.65, thickness = 0.012,...",
+          "doc": "Engine v6 (M2): Lit Thick 2D Illustrated Diorama Hero Card."
+        },
+        {
           "name": "buildMailbox",
           "kind": "function",
           "params": "{ postH = 1.15, boxHex = 0x3b4856 } = {}",
@@ -531,6 +537,12 @@
           "kind": "function",
           "params": "renderer, { grid = 18 } = {}",
           "doc": "Fast luminance contrast telemetry for qa_env_audit.py luminanceCheck:"
+        },
+        {
+          "name": "enforceFxDepthPlacement",
+          "kind": "function",
+          "params": "fxObj, minActorZ, { clearance = 0.60 } = {}",
+          "doc": "Engine v6 (M2): Background Dust / Smoke FX Depth-Z Discipline."
         },
         {
           "name": "makeCanvasPBR",

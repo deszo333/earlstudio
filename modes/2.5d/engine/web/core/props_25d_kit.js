@@ -4545,4 +4545,64 @@ export function buildInsertHand({
   return grp;
 }
 
+/**
+ * Engine v6 (M2): Lit Thick 2D Illustrated Diorama Hero Card.
+ * Mounts a human-approved normalized PNG onto a MeshStandardMaterial card (NEVER MeshBasicMaterial)
+ * with physical backing thickness so E3 lights naturally unify 2D art with 3D architecture.
+ */
+export function buildLit2DHeroCard({
+  textureUrl,
+  width = 0.65,
+  height = 0.65,
+  thickness = 0.012,
+  roughness = 0.88,
+  alphaTest = 0.45,
+  backingHex = 0x241715,
+  name = 'lit_2d_hero_card',
+} = {}) {
+  const grp = new THREE.Group();
+  grp.name = name;
+  const loader = new THREE.TextureLoader();
+  const tex = loader.load(textureUrl);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  tex.anisotropy = 4;
+
+  const frontMat = new THREE.MeshStandardMaterial({
+    map: tex,
+    bumpMap: tex,
+    bumpScale: 0.004,
+    alphaTest,
+    transparent: false,
+    roughness: Math.max(0.75, roughness),
+    metalness: 0.0,
+    side: THREE.DoubleSide,
+  });
+  const front = new THREE.Mesh(new THREE.PlaneGeometry(width, height), frontMat);
+  front.position.set(0, height * 0.5, thickness * 0.5);
+  front.castShadow = true;
+  front.receiveShadow = true;
+  front.customDepthMaterial = new THREE.MeshDepthMaterial({
+    depthPacking: THREE.RGBADepthPacking,
+    map: tex,
+    alphaTest,
+  });
+  grp.add(front);
+
+  const backMat = new THREE.MeshStandardMaterial({
+    map: tex,
+    color: new THREE.Color(backingHex),
+    alphaTest,
+    transparent: false,
+    roughness: 0.95,
+    metalness: 0.0,
+    side: THREE.DoubleSide,
+  });
+  const back = new THREE.Mesh(new THREE.PlaneGeometry(width, height), backMat);
+  back.position.set(0, height * 0.5, -thickness * 0.5);
+  grp.add(back);
+
+  grp.userData.isLit2DHeroCard = true;
+  return grp;
+}
+
 
