@@ -450,12 +450,12 @@ def _ffmpeg_encode_args(encoder: str, fps: int, chunk_mp4: str, capture_is_nativ
         return [
             *head,
             "-c:v", "h264_nvenc", "-preset", "p2", "-cq", "22", "-pix_fmt", "yuv420p",
-            chunk_mp4,
+            "-f", "mp4", chunk_mp4,
         ]
     return [
         *head,
         "-c:v", "libx264", "-preset", "veryfast", "-crf", "22", "-pix_fmt", "yuv420p",
-        chunk_mp4,
+        "-f", "mp4", chunk_mp4,
     ]
 
 
@@ -762,7 +762,7 @@ def _render_shot_batch_worker(
                     frames_done += n_f
                     continue
 
-                tmp_seg = chunk_dir / f"shot_{s_idx:03d}_{sid}.mp4.tmp"
+                tmp_seg = chunk_dir / f"shot_{s_idx:03d}_{sid}.tmp.mp4"
                 succeeded = False
                 last_exc: Exception | None = None
 
