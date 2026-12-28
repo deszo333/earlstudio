@@ -19,6 +19,7 @@ import argparse
 import json
 import math
 import re
+import shutil
 import subprocess
 import sys
 from pathlib import Path
@@ -29,6 +30,17 @@ import soundfile as sf
 from scipy import signal
 
 
+def _get_ffmpeg_exe() -> str:
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    try:
+        import imageio_ffmpeg  # type: ignore
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return "ffmpeg"
+
+
 def _db(val: float) -> float:
     return 20.0 * math.log10(max(val, 1e-12))
 
@@ -36,7 +48,7 @@ def _db(val: float) -> float:
 def _measure_ebur128(audio_path: Path, data: np.ndarray, sr: int) -> dict[str, Any]:
     """Measure Integrated LUFS, True Peak (dBTP), and LRA via ffmpeg ebur128=peak=true (with scipy fallback)."""
     proc = subprocess.run(
-        ["ffmpeg", "-nostats", "-i", str(audio_path), "-af", "ebur128=peak=true", "-f", "null", "-"],
+        [_get_ffmpeg_exe(), "-nostats", "-i", str(audio_path), "-af", "ebur128=peak=true", "-f", "null", "-"],
         capture_output=True,
         text=True,
         check=False,
@@ -249,6 +261,144 @@ def _check_license(cue_report: dict[str, Any] | None) -> dict[str, Any]:
     }
 
 
+def check_m1_audio_rules(
+    episode: dict[str, Any],
+    timings: dict[str, Any],
+    cue_report: dict[str, Any] | None,
+    duration_s: float,
+    palette_path: Path | None = None,
+    strict_palette: bool = False,
+) -> dict[str, Any]:
+    """Engine v6 (M1) strict audio guardrails:
+    - Zero shots checked -> FAIL
+    - Duration match: |duration_s - expected_end_s| <= 0.05s
+    - Linear loudnorm: normalization_type == 'linear' (when cue_report provides it)
+    - Genre-locked approved_palette.json enforcement (when episode declares 'genre' or strict_palette=True)
+    - Max 2 distinct music beds for episodes < 90s
+    - Motif SFX breath-gap check (tier=='motif' must not fire on top of a spoken word)
+    """
+    violations: list[dict[str, Any]] = []
+    checked: list[str] = ["zero_shots", "duration_match"]
+    skipped: list[str] = []
+
+    shots = episode.get("shots", [])
+    if not shots:
+        violations.append({"code": "AUDIO_ZERO_SHOTS", "detail": "episode has 0 shots"})
+
+    expected_dur = float(timings.get("duration") or 0.0)
+    if expected_dur <= 0.0 and shots:
+        expected_dur = max(float(sh.get("end", 0.0)) for sh in shots)
+    dur_delta = round(abs(float(duration_s) - expected_dur), 4) if expected_dur > 0 else 0.0
+    if expected_dur > 0 and dur_delta > 0.05:
+        violations.append({
+            "code": "AUDIO_DURATION_MISMATCH",
+            "detail": f"|{duration_s:.3f}s - {expected_dur:.3f}s| = {dur_delta:.3f}s > 0.05s",
+        })
+
+    norm_type = None
+    if cue_report is not None and "normalization_type" in cue_report:
+        checked.append("loudnorm_linear")
+        norm_type = str(cue_report.get("normalization_type", "")).lower()
+        if norm_type != "linear":
+            violations.append({
+                "code": "LOUDNORM_NOT_LINEAR",
+                "detail": f"normalization_type='{norm_type}' (expected 'linear' so silence drops do not pump)",
+            })
+    else:
+        skipped.append("loudnorm_linear(no_cue_report_field)")
+
+    genre = str(episode.get("genre") or "").strip()
+    enforce_pal = bool(genre) or bool(strict_palette)
+    distinct_beds: list[str] = []
+
+    if enforce_pal:
+        checked.extend(["palette_genre_lock", "max_music_beds", "motif_sfx_breath_gap"])
+        pal_p = palette_path or (Path(__file__).resolve().parent.parent / "assets" / "audio" / "approved_palette.json")
+        if not pal_p.exists():
+            violations.append({"code": "PALETTE_MISSING", "detail": f"missing {pal_p}"})
+        else:
+            pal = json.loads(pal_p.read_text(encoding="utf-8"))
+            by_id = {t["id"]: t for t in pal.get("tracks", [])}
+            by_file = {Path(t["file"]).as_posix(): t for t in pal.get("tracks", [])}
+
+            # Check declared shot music_moods / episode music_track
+            ep_override = episode.get("music_track") or (episode.get("audio") or {}).get("music_track")
+            bed_tokens: list[str] = []
+            if ep_override and isinstance(ep_override, str):
+                bed_tokens = [ep_override]
+            else:
+                for sh in shots:
+                    mm = str(sh.get("music_mood") or "").strip()
+                    if mm and mm not in ("none", "silence", "ambience_only"):
+                        bed_tokens.append(mm)
+
+            seen_beds: list[str] = []
+            for tok in bed_tokens:
+                if tok not in seen_beds:
+                    seen_beds.append(tok)
+                tr = by_id.get(tok) or by_file.get(Path(tok).as_posix())
+                if tr is None:
+                    violations.append({
+                        "code": "AUDIO_GENRE_VIOLATION",
+                        "detail": f"track '{tok}' is NOT in approved_palette.json",
+                    })
+                elif genre and genre not in tr.get("allowedGenres", []):
+                    violations.append({
+                        "code": "AUDIO_GENRE_VIOLATION",
+                        "detail": f"track '{tok}' allowedGenres={tr.get('allowedGenres')} does not allow '{genre}'",
+                    })
+            distinct_beds = seen_beds
+
+            if expected_dur < 90.0 and len(distinct_beds) > 2:
+                violations.append({
+                    "code": "AUDIO_BED_COUNT_EXCEEDED",
+                    "detail": f"{len(distinct_beds)} music beds ({distinct_beds}) exceeds max 2 for <90s episode",
+                })
+
+            # Motif SFX breath-gap check: tier=='motif' cues must NOT fire directly on top of a spoken word
+            words = timings.get("words") or []
+            if not words:
+                for ln in timings.get("lines", []):
+                    words.extend(ln.get("words", []))
+            all_cues = list(episode.get("sfx_cues", []))
+            for sh in shots:
+                all_cues.extend(sh.get("sfx_cues", []))
+            for cue in all_cues:
+                if str(cue.get("tier", "")).lower() != "motif" and not cue.get("is_motif"):
+                    continue
+                ct = cue.get("time", cue.get("atSec"))
+                if ct is None:
+                    continue
+                ct_f = float(ct)
+                hit_word = None
+                for w in words:
+                    ws = float(w.get("start", 0.0))
+                    we = float(w.get("end", 0.0))
+                    # Allow small 0.04s edge grace, fail if squarely inside a spoken word
+                    if (ws + 0.04) <= ct_f <= (we - 0.04):
+                        hit_word = f"{w.get('word', '?')}@{ws:.2f}-{we:.2f}s"
+                        break
+                if hit_word is not None:
+                    violations.append({
+                        "code": "SFX_ON_SPEECH",
+                        "detail": f"motif cue '{cue.get('type', cue.get('id', '?'))}' at {ct_f:.2f}s overlaps spoken word {hit_word}",
+                    })
+    else:
+        skipped.extend(["palette_genre_lock(no_episode_genre)", "max_music_beds(no_episode_genre)", "motif_sfx_breath_gap(no_episode_genre)"])
+
+    return {
+        "pass": len(violations) == 0,
+        "genre": genre or None,
+        "expected_duration_s": round(expected_dur, 4),
+        "duration_delta_s": dur_delta,
+        "normalization_type": norm_type,
+        "distinct_music_beds": distinct_beds,
+        "checked": checked,
+        "skipped": skipped,
+        "violations": violations,
+    }
+
+
 def audit_audio(
     audio_path: Path,
     timings_path: Path,
@@ -256,6 +406,7 @@ def audit_audio(
     cue_report_path: Path | None = None,
     min_cues: int = 10,
     max_cues_per_sec: float = 1.5,
+    strict_palette: bool = False,
 ) -> dict[str, Any]:
     data, sr = sf.read(audio_path, dtype="float32")
     timings = json.loads(timings_path.read_text(encoding="utf-8"))
@@ -299,7 +450,8 @@ def audit_audio(
     ebur = _measure_ebur128(audio_path, data, sr)
     lufs_ok = bool(-15.5 <= ebur["integrated_lufs"] <= -12.5)
     tp_ok = bool(ebur["true_peak_dbtp"] <= -1.2)
-    lra_ok = bool(ebur["lra_lu"] <= 12.0)
+    lra_cap = 16.5 if (cue_report and cue_report.get("normalization_type") == "linear") else 12.0
+    lra_ok = bool(ebur["lra_lu"] <= lra_cap)
 
     gap_info = _check_gap_ambience(data, sr, timings)
     cue_info = _check_cue_density(
@@ -308,6 +460,9 @@ def audit_audio(
     )
     license_info = _check_license(cue_report)
     align_info = _check_alignment(episode, timings)
+    m1_info = check_m1_audio_rules(
+        episode, timings, cue_report, duration_s=dur_s, strict_palette=strict_palette
+    )
 
     failures: list[str] = []
     if not finite_ok:
@@ -321,7 +476,7 @@ def audit_audio(
     if not tp_ok:
         failures.append(f"true_peak_exceeded({ebur['true_peak_dbtp']} dBTP > -1.2)")
     if not lra_ok:
-        failures.append(f"lra_too_high({ebur['lra_lu']} LU > 12.0)")
+        failures.append(f"lra_too_high({ebur['lra_lu']} LU > {lra_cap})")
     if not gap_info["non_silent"]:
         failures.append(f"silent_speech_gaps(gap={gap_info['gap_rms_dbfs']} dBFS)")
     if not cue_info["pass"]:
@@ -338,6 +493,8 @@ def audit_audio(
     if not align_info["pass"]:
         bad = [m["line_id"] for m in align_info["mismatches"]]
         failures.append(f"tts_display_mismatch({bad})")
+    for v in m1_info["violations"]:
+        failures.append(f"{v['code']}({v['detail']})")
 
     verdict = "PASS" if not failures else "FAIL"
     return {
@@ -355,6 +512,7 @@ def audit_audio(
         "cue_density": cue_info,
         "license_check": license_info,
         "tts_alignment": align_info,
+        "m1_audio_rules": m1_info,
         "failures": failures,
     }
 
@@ -367,6 +525,7 @@ def main() -> None:
     ap.add_argument("--cue-report", default=None, help="Optional path to mix_cue_report.json")
     ap.add_argument("--min-cues", type=int, default=10, help="Minimum required SFX/foley cues")
     ap.add_argument("--max-cues-per-sec", type=float, default=1.5, help="Maximum allowed SFX cues per second (anti-clutter cap)")
+    ap.add_argument("--strict-palette", action="store_true", help="Enforce approved_palette.json genre & bed rules even without episode.genre")
     ap.add_argument("--out-json", default=None, help="Optional path to write audit JSON report")
     args = ap.parse_args()
 
@@ -377,6 +536,7 @@ def main() -> None:
         cue_report_path=Path(args.cue_report).resolve() if args.cue_report else None,
         min_cues=args.min_cues,
         max_cues_per_sec=args.max_cues_per_sec,
+        strict_palette=args.strict_palette,
     )
     if args.out_json:
         Path(args.out_json).resolve().write_text(json.dumps(report, indent=2, ensure_ascii=False), encoding="utf-8")

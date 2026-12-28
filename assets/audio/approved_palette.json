@@ -1,0 +1,188 @@
+{
+  "_comment": "Earl Studio Engine v6 — Human-Approved Genre-Locked Audio Palette. Only tracks listed here may be used by episode authoring agents (all ~480 unvetted tracks are blocked).",
+  "version": "1.0",
+  "rules": {
+    "default_beds_per_part": 1,
+    "max_beds_under_90s": 2,
+    "second_bed_min_start_sec": 30.0,
+    "max_motif_hits_per_part": 2,
+    "motif_min_vo_gap_sec": 0.20,
+    "motif_gap_search_radius_sec": 0.40,
+    "loudnorm_require_linear": true,
+    "duration_tolerance_sec": 0.05
+  },
+  "tracks": [
+    {
+      "id": "dark_ambient_03",
+      "file": "assets/audio/kaino/music/dark-ambient-03.mp3",
+      "allowedGenres": ["psychological_horror", "supernatural_dread", "mystery"],
+      "energy": "low_simmer",
+      "hasPercussion": false,
+      "hasMelody": false,
+      "phoneAudible": true,
+      "startOffsetSec": 2.0,
+      "loopRangeSec": [2.0, 56.0],
+      "swellSec": 36.0,
+      "relativeTrimDb": -1.5,
+      "notes": "Restrained low-simmer dark ambient bed; zero upbeat rhythm."
+    },
+    {
+      "id": "suspense_01",
+      "file": "assets/audio/kaino/music/suspense-01.mp3",
+      "allowedGenres": ["psychological_horror", "supernatural_dread", "mystery"],
+      "energy": "low_simmer",
+      "hasPercussion": false,
+      "hasMelody": false,
+      "phoneAudible": true,
+      "startOffsetSec": 1.0,
+      "loopRangeSec": [1.0, 54.0],
+      "swellSec": 34.0,
+      "relativeTrimDb": -1.5,
+      "notes": "Eerie creeping suspense pad; clearly audible on phone speakers."
+    },
+    {
+      "id": "horror_drone_01",
+      "file": "assets/audio/music/horror_ambient/ambient_horror_track01.ogg",
+      "allowedGenres": ["psychological_horror", "supernatural_dread"],
+      "energy": "low_simmer",
+      "hasPercussion": false,
+      "hasMelody": false,
+      "phoneAudible": true,
+      "startOffsetSec": 2.0,
+      "loopRangeSec": [2.0, 58.0],
+      "swellSec": 40.0,
+      "relativeTrimDb": -2.0,
+      "notes": "Sparse unsettling horror ambient bed for claustrophobic dread."
+    },
+    {
+      "id": "darkest_hour",
+      "file": "assets/audio/music/suspense_darkest_hour/darkest_20hour_0.mp3",
+      "allowedGenres": ["psychological_horror", "mystery"],
+      "energy": "medium_tension",
+      "hasPercussion": false,
+      "hasMelody": false,
+      "phoneAudible": true,
+      "startOffsetSec": 2.0,
+      "loopRangeSec": [2.0, 56.0],
+      "swellSec": 38.0,
+      "relativeTrimDb": -1.0,
+      "notes": "Grounded thriller tension without cheesy horror clichés."
+    },
+    {
+      "id": "stealth_07",
+      "file": "assets/audio/kaino/music/game-stealth-07.mp3",
+      "allowedGenres": ["psychological_horror", "mystery"],
+      "energy": "creeping_pulse",
+      "hasPercussion": false,
+      "hasMelody": false,
+      "phoneAudible": true,
+      "startOffsetSec": 1.0,
+      "loopRangeSec": [1.0, 52.0],
+      "swellSec": 32.0,
+      "relativeTrimDb": -2.0,
+      "notes": "Subtle creeping reveal pulse for second-half escalation."
+    },
+    {
+      "id": "dungeon_03",
+      "file": "assets/audio/kaino/music/game-dungeon-03.mp3",
+      "allowedGenres": ["psychological_horror", "supernatural_dread"],
+      "energy": "dark_climax",
+      "hasPercussion": false,
+      "hasMelody": false,
+      "phoneAudible": true,
+      "startOffsetSec": 1.0,
+      "loopRangeSec": [1.0, 50.0],
+      "swellSec": 30.0,
+      "relativeTrimDb": -1.5,
+      "notes": "Heavy claustrophobic dark climax bed."
+    },
+    {
+      "id": "solo_piano_09",
+      "file": "assets/audio/kaino/music/solo-piano-09.mp3",
+      "allowedGenres": ["psychological_horror", "mystery", "grounded_drama"],
+      "energy": "tense_minimal",
+      "hasPercussion": false,
+      "hasMelody": true,
+      "phoneAudible": true,
+      "startOffsetSec": 0.5,
+      "loopRangeSec": [0.5, 58.0],
+      "swellSec": 34.0,
+      "relativeTrimDb": -2.0,
+      "notes": "Minimal reflective solo piano; works for grounded mystery intros."
+    },
+    {
+      "id": "solo_piano_01",
+      "file": "assets/audio/kaino/music/solo-piano-01.mp3",
+      "allowedGenres": ["grounded_drama", "mystery"],
+      "energy": "melancholy",
+      "hasPercussion": false,
+      "hasMelody": true,
+      "phoneAudible": true,
+      "startOffsetSec": 0.5,
+      "loopRangeSec": [0.5, 58.0],
+      "swellSec": 34.0,
+      "relativeTrimDb": -1.5,
+      "notes": "Restrained emotional solo piano for family drama."
+    },
+    {
+      "id": "sad_piano_loop",
+      "file": "assets/audio/music/sad_emotional_piano/piano_20loop.ogg",
+      "allowedGenres": ["grounded_drama"],
+      "energy": "somber",
+      "hasPercussion": false,
+      "hasMelody": true,
+      "phoneAudible": true,
+      "startOffsetSec": 0.0,
+      "loopRangeSec": [0.0, 48.0],
+      "swellSec": 28.0,
+      "relativeTrimDb": -1.5,
+      "notes": "Somber family-loss piano loop."
+    },
+    {
+      "id": "contemplation",
+      "file": "assets/audio/music/sad_contemplation/contemplation.mp3",
+      "allowedGenres": ["grounded_drama", "mystery"],
+      "energy": "quiet_reflection",
+      "hasPercussion": false,
+      "hasMelody": true,
+      "phoneAudible": true,
+      "startOffsetSec": 1.0,
+      "loopRangeSec": [1.0, 56.0],
+      "swellSec": 32.0,
+      "relativeTrimDb": -1.5,
+      "notes": "Quiet, grounded contemplative bed."
+    }
+  ],
+  "ambience": [
+    {
+      "id": "amb_dark_town",
+      "file": "assets/audio/ambience/dark_ambiences/ambience_1.ogg",
+      "allowedGenres": ["psychological_horror", "supernatural_dread", "mystery"],
+      "notes": "Quiet dusk neighborhood / driveway room tone."
+    },
+    {
+      "id": "amb_haunted",
+      "file": "assets/audio/kaino/ambience_beds/amb-haunted-01.mp3",
+      "allowedGenres": ["psychological_horror", "supernatural_dread"],
+      "notes": "Dark interior / garage / attic room tone."
+    },
+    {
+      "id": "amb_night_crickets",
+      "file": "assets/audio/ambience/crickets_night/crickets_1.mp3",
+      "allowedGenres": ["psychological_horror", "supernatural_dread", "mystery", "grounded_drama"],
+      "notes": "Philippine subdivision night / porch crickets."
+    },
+    {
+      "id": "amb_office_quiet",
+      "file": "assets/audio/kaino/ambience_beds/amb-office-01.mp3",
+      "allowedGenres": ["psychological_horror", "mystery", "grounded_drama"],
+      "notes": "Subtle indoor room tone (prevents dead digital silence)."
+    },
+    {
+      "id": "amb_village_day",
+      "file": "assets/audio/kaino/ambience_beds/amb-village-01.mp3",
+      "allowedGenres": ["psychological_horror", "mystery", "grounded_drama"],
+      "notes": "Grounded PH daytime neighborhood ambience before the twist."
+    }
+  ]
+}

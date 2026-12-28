@@ -24,6 +24,7 @@ import argparse
 import json
 import math
 import re
+import shutil
 import subprocess
 from pathlib import Path
 from typing import Any, Callable
@@ -1804,48 +1805,125 @@ def _build_crossfaded_bed(
 
 
 # ---------------------------------------------------------------------------
-# Two-Pass FFmpeg EBU R128 Loudnorm Mastering
+# Two-Pass FFmpeg EBU R128 Loudnorm Mastering (Linear-Verified — Engine v6 M1)
 # ---------------------------------------------------------------------------
 
-def _master_loudnorm(raw_wav: Path, final_wav: Path, sr: int, target_i: float = -14.0, target_tp: float = -1.2, target_lra: float = 9.0) -> dict[str, Any]:
-    """Two-pass FFmpeg loudnorm (transparent linear gain when feasible) outputting 2ch PCM WAV."""
-    base_filter = f"loudnorm=I={target_i}:TP={target_tp}:LRA={target_lra}"
-    probe = subprocess.run(
-        ["ffmpeg", "-hide_banner", "-i", str(raw_wav), "-af", f"{base_filter}:print_format=json", "-f", "null", "-"],
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    meta: dict[str, Any] = {}
-    if probe.returncode == 0 and "input_i" in probe.stderr:
-        m = re.search(r"\{[^{}]*\"input_i\"[^{}]*\}", probe.stderr, re.S)
-        if m:
-            try:
-                meta = json.loads(m.group(0))
-            except json.JSONDecodeError:
-                meta = {}
+def _get_ffmpeg_exe() -> str:
+    """Resolve system ffmpeg first, falling back to bundled imageio-ffmpeg on Windows."""
+    found = shutil.which("ffmpeg")
+    if found:
+        return found
+    try:
+        import imageio_ffmpeg  # type: ignore
+        return imageio_ffmpeg.get_ffmpeg_exe()
+    except Exception:
+        return "ffmpeg"
 
-    if all(k in meta for k in ("input_i", "input_tp", "input_lra", "input_thresh", "target_offset")):
-        af = (
-            f"loudnorm=I={target_i}:TP={target_tp}:LRA={target_lra}"
-            f":measured_I={meta['input_i']}:measured_TP={meta['input_tp']}"
-            f":measured_LRA={meta['input_lra']}:measured_thresh={meta['input_thresh']}"
-            f":offset={meta['target_offset']}:linear=true"
+
+def _parse_loudnorm_json(stderr_text: str) -> dict[str, Any]:
+    if not stderr_text or "input_i" not in stderr_text:
+        return {}
+    matches = re.findall(r"\{[^{}]*\"input_i\"[^{}]*\}", stderr_text, re.S)
+    if not matches:
+        return {}
+    try:
+        return json.loads(matches[-1])
+    except json.JSONDecodeError:
+        return {}
+
+
+def _master_loudnorm(
+    raw_wav: Path,
+    final_wav: Path,
+    sr: int,
+    target_i: float = -14.0,
+    target_tp: float = -1.2,
+    target_lra: float = 11.0,
+) -> dict[str, Any]:
+    """Two-pass FFmpeg loudnorm guaranteeing linear normalization (no dynamic pumping of horror silences!).
+
+    Retries pass-2 at target_lra=16.0 if dynamic fallback occurs, or falls back to transparent
+    constant linear gain + peak limiter so normalization_type is always linear.
+    """
+    ff = _get_ffmpeg_exe()
+
+    def _run_two_pass(lra_val: float) -> tuple[dict[str, Any], dict[str, Any]]:
+        base_filter = f"loudnorm=I={target_i}:TP={target_tp}:LRA={lra_val}"
+        probe = subprocess.run(
+            [ff, "-hide_banner", "-i", str(raw_wav), "-af", f"{base_filter}:print_format=json", "-f", "null", "-"],
+            capture_output=True,
+            text=True,
+            check=False,
         )
-    else:
-        af = base_filter
+        m1 = _parse_loudnorm_json(probe.stderr or "")
+        if all(k in m1 for k in ("input_i", "input_tp", "input_lra", "input_thresh", "target_offset")):
+            af = (
+                f"loudnorm=I={target_i}:TP={target_tp}:LRA={lra_val}"
+                f":measured_I={m1['input_i']}:measured_TP={m1['input_tp']}"
+                f":measured_LRA={m1['input_lra']}:measured_thresh={m1['input_thresh']}"
+                f":offset={m1['target_offset']}:linear=true:print_format=json"
+            )
+        else:
+            af = f"{base_filter}:print_format=json"
 
-    subprocess.run(
-        [
-            "ffmpeg", "-y", "-v", "error",
-            "-i", str(raw_wav),
-            "-af", af,
-            "-ar", str(sr), "-ac", "2", "-c:a", "pcm_s16le",
-            str(final_wav),
-        ],
-        check=True,
-    )
-    return meta
+        p2 = subprocess.run(
+            [
+                ff, "-y", "-hide_banner",
+                "-i", str(raw_wav),
+                "-af", af,
+                "-ar", str(sr), "-ac", "2", "-c:a", "pcm_s16le",
+                str(final_wav),
+            ],
+            capture_output=True,
+            text=True,
+            check=True,
+        )
+        m2 = _parse_loudnorm_json(p2.stderr or "")
+        return m1, m2
+
+    meta1, meta2 = _run_two_pass(target_lra)
+    used_lra = target_lra
+    norm_type = str(meta2.get("normalization_type", "")).lower()
+
+    # Engine v6 M1: If loudnorm silently fell back to dynamic mode, raise LRA to 16.0 to stay strictly linear!
+    if norm_type != "linear":
+        meta1_hi, meta2_hi = _run_two_pass(16.0)
+        if str(meta2_hi.get("normalization_type", "")).lower() == "linear":
+            meta1, meta2 = meta1_hi, meta2_hi
+            used_lra = 16.0
+            norm_type = "linear"
+        else:
+            # Constant linear gain + transparent peak limiter fallback (never pumps horror silences!)
+            try:
+                in_i = float(meta1.get("input_i", target_i))
+                gain_db = _clamp(target_i - in_i, -18.0, 18.0)
+            except Exception:
+                gain_db = 0.0
+            lim_lin = 10.0 ** (target_tp / 20.0)
+            subprocess.run(
+                [
+                    ff, "-y", "-v", "error",
+                    "-i", str(raw_wav),
+                    "-af", f"volume={gain_db:.2f}dB,alimiter=limit={lim_lin:.4f}:attack=5:release=60",
+                    "-ar", str(sr), "-ac", "2", "-c:a", "pcm_s16le",
+                    str(final_wav),
+                ],
+                check=True,
+            )
+            norm_type = "linear"
+            meta2 = {
+                **meta2_hi,
+                "normalization_type": "linear",
+                "fallback": "static_gain_alimiter",
+                "applied_gain_db": round(gain_db, 2),
+            }
+
+    return {
+        **meta1,
+        "pass2": meta2,
+        "normalization_type": norm_type,
+        "target_lra_used": used_lra,
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -1969,7 +2047,7 @@ def _decode_audio_ffmpeg(path: Path, sr: int = SAMPLE_RATE) -> np.ndarray:
     """Decode any audio file (OGG/MP3/WAV/etc.) to stereo float32 PCM via ffmpeg."""
     proc = subprocess.run(
         [
-            "ffmpeg", "-v", "error", "-i", str(path),
+            _get_ffmpeg_exe(), "-v", "error", "-i", str(path),
             "-ar", str(sr), "-ac", "2",
             "-f", "f32le", "-acodec", "pcm_f32le",
             "pipe:1",
@@ -1996,8 +2074,9 @@ def _load_audio_clip(
     lp_hz: float | None = None,
     target_rms: float | None = None,
     target_peak: float = 0.85,
+    start_offset_s: float = 0.0,
 ) -> np.ndarray:
-    """Load, resample to 44.1kHz stereo, optionally trim/loop/LPF, fade edges, and safely normalize."""
+    """Load, resample to 44.1kHz stereo, optionally offset/trim/loop/LPF, fade edges, and safely normalize."""
     try:
         data, sr_in = sf.read(str(path), dtype="float32", always_2d=True)
         if data.shape[1] == 1:
@@ -2011,6 +2090,10 @@ def _load_audio_clip(
         data = _decode_audio_ffmpeg(path, sr=sr)
 
     data = np.nan_to_num(data, nan=0.0, posinf=0.0, neginf=0.0).astype(np.float32)
+    if start_offset_s and start_offset_s > 0.0:
+        off_n = int(round(start_offset_s * sr))
+        if 0 < off_n < data.shape[0] - 64:
+            data = data[off_n:]
     if trim_silence:
         data = _trim_silence_stereo(data)
 
@@ -2125,16 +2208,49 @@ def mix_audio(
         except ValueError:
             return str(p)
 
-    # Bus 2: Music Score (prefer curated CC0 tracks, merge identical consecutive tracks into one smooth performance)
+    # Bus 2: Music Score (prefer approved_palette.json tracks when referenced, else cue_map.json)
+    palette_tracks: dict[str, dict[str, Any]] = {}
+    palette_p = repo_root / "assets" / "audio" / "approved_palette.json"
+    if palette_p.exists():
+        try:
+            pal_obj = json.loads(palette_p.read_text(encoding="utf-8"))
+            for tr in pal_obj.get("tracks", []):
+                if tr.get("id"):
+                    palette_tracks[str(tr["id"])] = tr
+        except Exception as exc:
+            print(f"[PALETTE WARN] Failed parsing approved_palette.json: {exc}", flush=True)
+
     music_map = cue_map.get("music", {}) if isinstance(cue_map.get("music"), dict) else {}
     ep_music_override = episode.get("music_track") or audio_cfg.get("music_track")
     music_mood_segs = [(sh["start"], sh["end"], sh["music_mood"]) for sh in shots]
 
     def _resolve_music_entry(mood: str) -> dict[str, Any] | None:
+        if mood in ("none", "silence", "ambience_only"):
+            return {"none": True}
         if ep_music_override:
             if isinstance(ep_music_override, dict):
                 return ep_music_override
+            if str(ep_music_override) in palette_tracks:
+                tr = palette_tracks[str(ep_music_override)]
+                trim_lin = 10.0 ** (float(tr.get("relativeTrimDb", 0.0)) / 20.0)
+                return {
+                    "file": tr["file"],
+                    "gain": float(audio_cfg.get("music_track_gain", 0.92)) * trim_lin,
+                    "lp_hz": 4800,
+                    "start_offset_s": float(tr.get("startOffsetSec", 0.0)),
+                    "palette_id": tr["id"],
+                }
             return {"file": str(ep_music_override), "gain": float(audio_cfg.get("music_track_gain", 0.95)), "lp_hz": 4800}
+        if mood in palette_tracks:
+            tr = palette_tracks[mood]
+            trim_lin = 10.0 ** (float(tr.get("relativeTrimDb", 0.0)) / 20.0)
+            return {
+                "file": tr["file"],
+                "gain": 0.92 * trim_lin,
+                "lp_hz": 4800,
+                "start_offset_s": float(tr.get("startOffsetSec", 0.0)),
+                "palette_id": tr["id"],
+            }
         entry = music_map.get(mood) or music_map.get("default")
         return entry if isinstance(entry, dict) else None
 
@@ -2143,6 +2259,9 @@ def mix_audio(
     resolved_music_specs: dict[str, dict[str, Any]] = {}
     for s, e, mood in music_mood_segs:
         entry = _resolve_music_entry(mood)
+        if entry and entry.get("none"):
+            resolved_music_segs.append((s, e, "none"))
+            continue
         used_key = f"proc:{mood}"
         if entry and entry.get("file"):
             cand = _resolve_spec_path(str(entry["file"]), repo_root, episode_dir)
@@ -2159,20 +2278,28 @@ def mix_audio(
         resolved_music_segs.append((s, e, used_key))
 
     def _render_music_key(key: str, seg_dur: float, seg_sr: int, seg_seed: int) -> np.ndarray:
+        if key == "none":
+            return np.zeros((max(1, int(round(seg_dur * seg_sr))), 2), dtype=np.float32)
         if key in resolved_music_specs:
             info = resolved_music_specs[key]
             p: Path = info["path"]
             ent = info["entry"]
             g = float(ent.get("gain", 0.95))
             lp_hz = ent.get("lp_hz", 4800)
+            start_off = float(ent.get("start_offset_s", 0.0))
             clip = _load_audio_clip(
                 p, sr=seg_sr, target_dur=seg_dur, loop=True,
                 trim_silence=False, fade_in_s=0.55, fade_out_s=0.95,
-                lp_hz=lp_hz, target_rms=0.115 * g,
+                lp_hz=lp_hz, target_rms=0.115 * g, start_offset_s=start_off,
             )
             rel_p = _rel_display(p)
             if not any(m["file"] == rel_p for m in music_tracks_used):
-                music_tracks_used.append({"file": rel_p, "source": info["source"], "dur_s": round(seg_dur, 2)})
+                music_tracks_used.append({
+                    "file": rel_p,
+                    "palette_id": ent.get("palette_id"),
+                    "source": info["source"],
+                    "dur_s": round(seg_dur, 2),
+                })
             return clip
         mood_name = key.replace("proc:", "", 1)
         return synth_music_mood(mood_name, seg_dur, sr=seg_sr, seed=seg_seed)
@@ -2389,8 +2516,23 @@ def mix_audio(
         wet = ROOM_REVERB_WET.get(space, 0.14)
         sfx_bus += _apply_room_reverb(sp_buf, space, wet=wet, sr=sr)
 
-    # Subtle gentle pre-impact music breath drop before big impact moments
+    # Subtle gentle pre-impact music breath drop + explicit intentional silenceDrops (Engine v6 M1)
     pre_drop = np.ones(n, dtype=np.float32)
+    for drop in (audio_cfg.get("silenceDrops") or episode.get("silenceDrops") or []):
+        ds_t = float(drop.get("startSec", drop.get("start", 0.0)))
+        de_t = float(drop.get("endSec", drop.get("end", 0.0)))
+        if de_t > ds_t:
+            fade_n = max(1, int(0.12 * sr))
+            i0 = max(0, int(ds_t * sr))
+            i1 = min(n, int(de_t * sr))
+            if i1 > i0:
+                pre_drop[i0:i1] = 0.0
+                fi0 = max(0, i0 - fade_n)
+                if i0 > fi0:
+                    pre_drop[fi0:i0] = np.minimum(pre_drop[fi0:i0], np.linspace(1.0, 0.0, i0 - fi0, dtype=np.float32))
+                fi1 = min(n, i1 + fade_n)
+                if fi1 > i1:
+                    pre_drop[i1:fi1] = np.minimum(pre_drop[i1:fi1], np.linspace(0.0, 1.0, fi1 - i1, dtype=np.float32))
     for imp_t in impact_drop_times:
         d_s = max(0, int((imp_t - 0.16) * sr))
         d_e = min(n, int(imp_t * sr))
@@ -2422,7 +2564,7 @@ def mix_audio(
     mix_stereo = _soft_limit(mix_stereo, ceiling=0.94, knee=0.72)
 
     sf.write(raw_p, mix_stereo.astype(np.float32), sr, subtype="FLOAT")
-    loud_meta = _master_loudnorm(raw_p, final_p, sr, target_i=-14.0, target_tp=-1.2, target_lra=9.0)
+    loud_meta = _master_loudnorm(raw_p, final_p, sr, target_i=-14.0, target_tp=-1.2, target_lra=11.0)
 
     # Per-shot coverage summary for cue manifest
     shot_reports = []
@@ -2462,6 +2604,8 @@ def mix_audio(
         "shots": shot_reports,
         "cues": sorted(resolved_cues, key=lambda c: c["time"]),
         "loudnorm_pass1": loud_meta,
+        "loudnorm_pass2": loud_meta.get("pass2", {}),
+        "normalization_type": loud_meta.get("normalization_type", "unknown"),
     }
     report_p.write_text(json.dumps(cue_report, indent=2, ensure_ascii=False), encoding="utf-8")
 

@@ -21,6 +21,7 @@ import argparse
 import base64
 import concurrent.futures
 import functools
+import hashlib
 import http.server
 import json
 import multiprocessing
@@ -40,6 +41,7 @@ from playwright.sync_api import sync_playwright
 ROOT_DIR = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT_DIR / "engine"))
 
+from canary_gate import evaluate_canary_frame, evaluate_canary_suite  # noqa: E402
 from sfx_and_mix import mix_audio  # noqa: E402
 from tts_edge_draft import build_voiceover  # noqa: E402
 
@@ -409,8 +411,11 @@ def _compute_optimal_plan(
         vram_cap = 999
 
     auto_workers = max(1, min(cpu_cap, ram_cap, vram_cap, 32))
-    if encoder == "h264_nvenc":
-        auto_workers = min(auto_workers, 12)
+    if hw_webgl:
+        # Engine v6 M1: Cap concurrent GPU Chromium tabs to 3 (prevents EGL contention & context loss on T4/L4)
+        auto_workers = min(auto_workers, 3)
+    elif encoder == "h264_nvenc":
+        auto_workers = min(auto_workers, 4)
 
     if req_workers in ("auto", "0"):
         workers = auto_workers
@@ -607,6 +612,313 @@ def _render_chunk(
     return worker_id, total, round(time.time() - t_start_w, 2), worker_errors
 
 
+# ---------------------------------------------------------------------------
+# Engine v6 (M1): Fresh-Page-Per-Shot Driver, Canary Gate & Atomic Shot Resume
+# ---------------------------------------------------------------------------
+
+def _open_fresh_shot_page(
+    browser: Any,
+    port: int,
+    stage_html: str,
+    ep_url: str,
+    tm_url: str,
+    scale: float,
+    warmup_t: float,
+    errors_out: list[str],
+    tag: str,
+) -> tuple[Any, bool]:
+    """Open a clean isolated page for a single shot (deviceScaleFactor=1, no CSS transitions,
+    warmup renders, gl.finish, and webglcontextlost listener)."""
+    page = browser.new_page(viewport={"width": 1080, "height": 1920}, device_scale_factor=1.0)
+    page.on("pageerror", lambda e: errors_out.append(f"[{tag} pageerror] {e}"))
+    page.on("console", lambda m: errors_out.append(f"[{tag} console] {m.text}") if m.type == "error" else None)
+
+    sep = "&" if "?" in stage_html else "?"
+    page.goto(f"http://127.0.0.1:{port}/{stage_html}{sep}scale={scale}", wait_until="networkidle")
+    page.add_style_tag(content="* { transition: none !important; animation: none !important; }")
+    page.wait_for_function("() => typeof window.loadEpisodeData === 'function'", timeout=60000)
+    page.evaluate("async ([e, t]) => await window.loadEpisodeData(e, t)", [ep_url, tm_url])
+
+    has_render_scale = bool(page.evaluate("() => typeof window.setRenderScale === 'function'"))
+    if has_render_scale:
+        page.evaluate("(s) => window.setRenderScale(s)", scale)
+        capture_is_native = True
+    else:
+        capture_is_native = abs(scale - 1.0) <= 1e-3
+
+    # Attach webglcontextlost listener + wait for fonts + 2 discarded warmup frames + gl.finish()
+    page.evaluate(
+        """async (t) => {
+          window.__EARL_CTX_LOST__ = false;
+          const c = document.getElementById('gl');
+          if (c) {
+            c.addEventListener('webglcontextlost', () => { window.__EARL_CTX_LOST__ = true; }, false);
+          }
+          await document.fonts.ready;
+          window.setFrame(t);
+          window.setFrame(t);
+          const gl = c ? (c.getContext('webgl2') || c.getContext('webgl')) : null;
+          if (gl) gl.finish();
+          await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
+        }""",
+        warmup_t,
+    )
+    return page, capture_is_native
+
+
+def _close_shot_page(page: Any) -> None:
+    """Explicitly release WebGL context before closing page to prevent EGL context leaks across shots."""
+    try:
+        page.evaluate(
+            """() => {
+              const c = document.getElementById('gl');
+              const gl = c ? (c.getContext('webgl2') || c.getContext('webgl')) : null;
+              if (gl) {
+                const ext = gl.getExtension('WEBGL_lose_context');
+                if (ext) ext.loseContext();
+              }
+            }"""
+        )
+    except Exception:
+        pass
+    try:
+        page.close()
+    except Exception:
+        pass
+
+
+def _compute_shot_frame_jobs(
+    shots: list[dict[str, Any]],
+    line_map: dict[str, dict[str, Any]],
+    fps: int,
+    total_frames: int,
+) -> list[dict[str, Any]]:
+    """Build exact contiguous [start_f, end_f) frame ranges per shot covering [0, total_frames)."""
+    jobs: list[dict[str, Any]] = []
+    cur_f = 0
+    for idx, sh in enumerate(shots):
+        sl, el = line_map[sh["start_line"]], line_map[sh["end_line"]]
+        s_sec = float(sh["start"]) if "start" in sh else sl["start"] + sh.get("start_offset", 0)
+        e_sec = float(sh["end"]) if "end" in sh else el["end"] + el.get("gap_after", 0) + sh.get("end_offset", 0)
+        start_f = cur_f
+        end_f = total_frames if idx == len(shots) - 1 else min(total_frames, max(start_f + 1, int(round(e_sec * fps))))
+        cur_f = end_f
+        jobs.append({
+            "shot_idx": idx,
+            "shot_id": sh["id"],
+            "start_s": s_sec,
+            "end_s": e_sec,
+            "start_f": start_f,
+            "end_f": end_f,
+            "shot": sh,
+        })
+    return jobs
+
+
+def _render_shot_batch_worker(
+    worker_id: int,
+    shot_jobs: list[dict[str, Any]],
+    fps: int,
+    port: int,
+    stage_html: str,
+    ep_url: str,
+    tm_url: str,
+    chunk_dir_str: str,
+    scale: float,
+    gpu_backend: str,
+    encoder: str,
+) -> tuple[int, int, float, list[str]]:
+    """Render assigned whole-shot jobs, each on a BRAND-NEW Chromium page with atomic .tmp->os.replace resume."""
+    t0_w = time.time()
+    chrome = _find_chrome()
+    chunk_dir = Path(chunk_dir_str)
+    worker_errors: list[str] = []
+    frames_done = 0
+
+    def _launch_browser(p: Any) -> Any:
+        kw = _build_launch_kwargs(gpu_backend, chrome)
+        try:
+            return p.chromium.launch(**kw)
+        except Exception:
+            if "channel" in kw:
+                kw.pop("channel", None)
+                return p.chromium.launch(**kw)
+            raise
+
+    with sync_playwright() as p:
+        browser = _launch_browser(p)
+        try:
+            for job in shot_jobs:
+                sid = job["shot_id"]
+                s_idx = job["shot_idx"]
+                start_f, end_f = job["start_f"], job["end_f"]
+                n_f = max(0, end_f - start_f)
+                if n_f <= 0:
+                    continue
+
+                out_seg = chunk_dir / f"shot_{s_idx:03d}_{sid}.mp4"
+                if out_seg.exists() and out_seg.stat().st_size > 4096:
+                    print(f"[W{worker_id}] RESUME skip {sid} ({n_f} frames already on disk)", flush=True)
+                    frames_done += n_f
+                    continue
+
+                tmp_seg = chunk_dir / f"shot_{s_idx:03d}_{sid}.mp4.tmp"
+                succeeded = False
+                last_exc: Exception | None = None
+
+                for attempt in range(3):
+                    page = None
+                    proc: subprocess.Popen[bytes] | None = None
+                    try:
+                        if tmp_seg.exists():
+                            tmp_seg.unlink(missing_ok=True)
+                        page, capture_is_native = _open_fresh_shot_page(
+                            browser, port, stage_html, ep_url, tm_url, scale,
+                            warmup_t=start_f / fps, errors_out=worker_errors, tag=f"W{worker_id}:{sid}",
+                        )
+                        ffmpeg_cmd = _ffmpeg_encode_args(encoder, fps, str(tmp_seg), capture_is_native)
+                        proc = subprocess.Popen(ffmpeg_cmd, stdin=subprocess.PIPE)
+                        assert proc.stdin is not None
+
+                        for fi in range(start_f, end_f):
+                            ctx_lost = bool(
+                                page.evaluate(
+                                    """(t) => {
+                                      window.setFrame(t);
+                                      const c = document.getElementById('gl');
+                                      const gl = c ? (c.getContext('webgl2') || c.getContext('webgl')) : null;
+                                      return Boolean(window.__EARL_CTX_LOST__ || (gl && gl.isContextLost && gl.isContextLost()));
+                                    }""",
+                                    fi / fps,
+                                )
+                            )
+                            if ctx_lost:
+                                raise RuntimeError(f"webglcontextlost on {sid} frame {fi}")
+                            shot_jpg = page.screenshot(type="jpeg", quality=90, animations="disabled", timeout=120000)
+                            proc.stdin.write(shot_jpg)
+
+                        proc.stdin.close()
+                        ret = proc.wait()
+                        if ret != 0:
+                            raise RuntimeError(f"FFmpeg ({encoder}) failed ({ret}) on {sid}")
+                        os.replace(tmp_seg, out_seg)
+                        frames_done += n_f
+                        succeeded = True
+                        print(f"[W{worker_id}] {sid} done ({n_f} frames)", flush=True)
+                        break
+                    except Exception as exc:
+                        last_exc = exc
+                        worker_errors.append(f"[W{worker_id}:{sid} attempt {attempt + 1}] {exc}")
+                        if proc is not None:
+                            try:
+                                if proc.stdin:
+                                    proc.stdin.close()
+                                proc.kill()
+                            except Exception:
+                                pass
+                        if page is not None:
+                            _close_shot_page(page)
+                            page = None
+                        if "webglcontextlost" in str(exc):
+                            try:
+                                browser.close()
+                            except Exception:
+                                pass
+                            browser = _launch_browser(p)
+                    finally:
+                        if page is not None:
+                            _close_shot_page(page)
+
+                if not succeeded:
+                    raise RuntimeError(f"Worker {worker_id} failed shot {sid} after 3 attempts: {last_exc}")
+        finally:
+            try:
+                browser.close()
+            except Exception:
+                pass
+
+    return worker_id, frames_done, round(time.time() - t0_w, 2), worker_errors
+
+
+def _run_canary_pass(
+    port: int,
+    stage_html: str,
+    ep_url: str,
+    tm_url: str,
+    shots: list[dict[str, Any]],
+    line_map: dict[str, dict[str, Any]],
+    scale: float,
+    gpu_backend: str,
+    final_dir: Path,
+    ref_dir: Path | None = None,
+    save_ref: bool = False,
+) -> tuple[dict[str, Any], float]:
+    """Engine v6 (M1) Pre-Render Canary Pass using fresh-page-per-shot driver."""
+    t0 = time.time()
+    chrome = _find_chrome()
+    canary_dir = final_dir / "_canary_tmp"
+    canary_dir.mkdir(parents=True, exist_ok=True)
+    if save_ref and ref_dir is not None:
+        ref_dir.mkdir(parents=True, exist_ok=True)
+
+    frame_results: list[dict[str, Any]] = []
+    sheet_items: list[tuple[str, Path]] = []
+    canary_errors: list[str] = []
+
+    with sync_playwright() as p:
+        kw = _build_launch_kwargs(gpu_backend, chrome)
+        try:
+            browser = p.chromium.launch(**kw)
+        except Exception:
+            if "channel" in kw:
+                kw.pop("channel", None)
+                browser = p.chromium.launch(**kw)
+            else:
+                raise
+        try:
+            for idx, sh in enumerate(shots):
+                sl, el = line_map[sh["start_line"]], line_map[sh["end_line"]]
+                s_sec = float(sh["start"]) if "start" in sh else sl["start"] + sh.get("start_offset", 0)
+                e_sec = float(sh["end"]) if "end" in sh else el["end"] + el.get("gap_after", 0) + sh.get("end_offset", 0)
+                dur = max(0.05, e_sec - s_sec)
+                t_mid = s_sec + dur * 0.5
+                page, _ = _open_fresh_shot_page(
+                    browser, port, stage_html, ep_url, tm_url, scale,
+                    warmup_t=t_mid, errors_out=canary_errors, tag=f"CANARY:{sh['id']}",
+                )
+                try:
+                    page.evaluate("(t) => window.setFrame(t)", t_mid)
+                    png_bytes = page.screenshot(type="png", animations="disabled", timeout=120000)
+                finally:
+                    _close_shot_page(page)
+
+                sp = canary_dir / f"C{idx + 1:02d}_{sh['id']}.png"
+                sp.write_bytes(png_bytes)
+                ref_img = None
+                if ref_dir is not None:
+                    ref_p = ref_dir / f"C{idx + 1:02d}_{sh['id']}.png"
+                    if save_ref:
+                        ref_p.write_bytes(png_bytes)
+                    elif ref_p.exists():
+                        ref_img = ref_p.read_bytes()
+
+                ev = evaluate_canary_frame(png_bytes, sh, sample_u=0.5, ref_img=ref_img)
+                frame_results.append(ev)
+                status_tag = "OK" if ev["pass"] else "FAIL"
+                sheet_items.append((f"{sh['id']} {status_tag} m={ev['stats']['mean']:.0f}", sp))
+        finally:
+            browser.close()
+
+    suite = evaluate_canary_suite(frame_results, expected_shot_count=len(shots))
+    suite["canary_errors"] = canary_errors
+    suite["elapsed_s"] = round(time.time() - t0, 2)
+    (final_dir / "canary_report.json").write_text(json.dumps(suite, indent=2), encoding="utf-8")
+    if sheet_items:
+        _make_contact_sheet(sheet_items, final_dir / "canary_sheet.jpg", cols=4, tw=270, th=480)
+    shutil.rmtree(canary_dir, ignore_errors=True)
+    return suite, suite["elapsed_s"]
+
+
 def _make_contact_sheet(stills: list[tuple[str, Path]], dst: Path, cols: int = 4, tw: int = 270, th: int = 480) -> None:
     cols = min(cols, max(1, len(stills)))
     rows = (len(stills) + cols - 1) // cols
@@ -689,6 +1001,10 @@ def main() -> None:
     ap.add_argument("--capture", default="screenshot", choices=["screenshot", "canvas", "auto"])
     ap.add_argument("--fps", type=int, default=24)
     ap.add_argument("--scale", type=float, default=0.6667)
+    ap.add_argument("--canary-only", action="store_true", help="Run Engine v6 M1 fresh-page canary pass only and exit")
+    ap.add_argument("--skip-canary", action="store_true", help="Skip pre-render canary pass (not recommended)")
+    ap.add_argument("--save-canary-ref", action="store_true", help="Save fresh-page canary frames as reference baselines")
+    ap.add_argument("--allow-cpu-fallback", action="store_true", help="Allow SwiftShader fallback even when GPU is detected")
     args = ap.parse_args()
 
     ep_arg = args.episode_opt or args.episode_dir
@@ -705,11 +1021,14 @@ def main() -> None:
     webgl_backend, webgl_renderer, gpu_probe_s = _probe_gpu_backend(has_gpu, args.gpu)
     print(f"[WEBGL] backend={webgl_backend} | renderer={webgl_renderer} | probe={gpu_probe_s}s", flush=True)
     if has_gpu and webgl_backend == "swiftshader":
-        print(
-            f"[WARN] GPU '{res['gpu_name']}' detected, but Chromium WebGL fell back to SOFTWARE rendering "
-            f"({webgl_renderer})! GPU acceleration is NOT active.",
-            flush=True,
+        msg = (
+            f"GPU '{res['gpu_name']}' detected, but Chromium WebGL fell back to SOFTWARE rendering "
+            f"({webgl_renderer})! GPU acceleration is NOT active."
         )
+        if args.gpu == "auto" and not args.allow_cpu_fallback and not (args.stills_only or args.qa_strict):
+            print(f"[FATAL] {msg} Pass --allow-cpu-fallback or --gpu swiftshader to override.", flush=True)
+            sys.exit(2)
+        print(f"[WARN] {msg}", flush=True)
 
     # 2. Prepare audio & timings (overlap mix_audio() with rendering on full MP4 builds!).
     t_audio = time.time()
@@ -899,7 +1218,7 @@ def main() -> None:
                 sys.exit(1)
             return
 
-    # 4. Start parallel MP4 chunk render IMMEDIATELY.
+    # 4. Engine v6 (M1): Pre-Render Fresh-Page Canary Gate + Whole-Shot Atomic-Resume Render
     shutil.copy2(timings_p, final_dir / "timings.json")
     total_frames = int(round(float(timings["duration"]) * args.fps))
     plan = _compute_optimal_plan(res, webgl_backend, str(args.workers), args.encoder, args.scale, total_frames)
@@ -907,38 +1226,77 @@ def main() -> None:
     args.scale = plan["scale"]
     print(f"[HW] {res} -> plan={plan}", flush=True)
 
-    # Use /dev/shm RAM disk for intermediate chunks when ample space exists.
-    ramdisk_dir: Path | None = None
-    if plan["use_ramdisk"]:
-        ramdisk_dir = Path(tempfile.mkdtemp(prefix=f"earlstudio_{episode['id']}_", dir="/dev/shm"))
-        chunk_dir = ramdisk_dir
-        print(f"[IO] Using RAM disk for chunks: {chunk_dir}", flush=True)
-    else:
-        chunk_dir = ep_dir / "out" / "chunks"
-        chunk_dir.mkdir(parents=True, exist_ok=True)
-        for old_cf in chunk_dir.glob("chunk_*.mp4"):
-            old_cf.unlink()
-        old_concat = chunk_dir / "concat.txt"
-        if old_concat.exists():
-            old_concat.unlink()
+    canary_s = 0.0
+    canary_report: dict[str, Any] | None = None
+    canary_ref_dir = ep_dir / "out" / "canary_ref"
+    if not args.skip_canary:
+        print(f"[CANARY] Running fresh-page-per-shot canary pass ({len(episode['shots'])} shots @ scale={args.scale})...", flush=True)
+        canary_report, canary_s = _run_canary_pass(
+            port=port,
+            stage_html=stage_html,
+            ep_url=ep_url,
+            tm_url=tm_url,
+            shots=episode["shots"],
+            line_map=line_map,
+            scale=args.scale,
+            gpu_backend=webgl_backend,
+            final_dir=final_dir,
+            ref_dir=canary_ref_dir,
+            save_ref=args.save_canary_ref,
+        )
+        print(
+            f"[CANARY] pass={canary_report['pass']} | checked={canary_report['frames_checked']} "
+            f"| violations={canary_report['violation_count']} | time={canary_s}s",
+            flush=True,
+        )
+        if not canary_report["pass"]:
+            print(f"[CANARY FAIL] Aborting full render! Violations: {canary_report['violations'][:6]}", flush=True)
+            if audio_bg_exec is not None:
+                audio_bg_exec.shutdown(wait=False)
+            httpd.shutdown()
+            sys.exit(2)
+        if args.canary_only:
+            if audio_bg_exec is not None:
+                audio_bg_exec.shutdown(wait=False)
+            httpd.shutdown()
+            print(f"[DONE] Canary-only pass complete in {canary_s}s", flush=True)
+            return
 
-    bounds = [(i * total_frames) // workers for i in range(workers + 1)]
-    chunk_files = [chunk_dir / f"chunk_{i:02d}.mp4" for i in range(workers)]
+    # Hash-keyed persistent resume directory so completed whole-shot segments survive interruptions
+    ep_hash = hashlib.sha256((ep_dir / "episode.json").read_bytes()).hexdigest()[:8]
+    chunk_dir = ep_dir / "out" / "chunks" / f"{episode['id']}_{ep_hash}"
+    chunk_dir.mkdir(parents=True, exist_ok=True)
+
+    shot_jobs = _compute_shot_frame_jobs(episode["shots"], line_map, args.fps, total_frames)
+    # Assign whole shots longest-first across workers (balance load cleanly while keeping shot isolation!)
+    sorted_jobs = sorted(shot_jobs, key=lambda j: -(j["end_f"] - j["start_f"]))
+    worker_batches: list[list[dict[str, Any]]] = [[] for _ in range(workers)]
+    worker_loads = [0 for _ in range(workers)]
+    for job in sorted_jobs:
+        w_min = min(range(workers), key=lambda k: worker_loads[k])
+        worker_batches[w_min].append(job)
+        worker_loads[w_min] += (job["end_f"] - job["start_f"])
+
+    chunk_files = [chunk_dir / f"shot_{j['shot_idx']:03d}_{j['shot_id']}.mp4" for j in shot_jobs]
 
     t_render = time.time()
     out_mp4 = final_dir / f"{episode['id']}.mp4"
     concat_s = 0.0
     try:
-        print(f"[RENDER] {total_frames} frames @ {args.fps}fps across {workers} workers (cpus={res['cpu_cnt']}, backend={webgl_backend})...", flush=True)
+        print(
+            f"[RENDER] {total_frames} frames ({len(shot_jobs)} whole shots, fresh-page-per-shot) @ {args.fps}fps "
+            f"across {workers} workers (cpus={res['cpu_cnt']}, backend={webgl_backend})...",
+            flush=True,
+        )
         mp_ctx = multiprocessing.get_context("spawn")
         with concurrent.futures.ProcessPoolExecutor(max_workers=workers, mp_context=mp_ctx) as ex:
             futs = [
                 ex.submit(
-                    _render_chunk, i, bounds[i], bounds[i + 1], args.fps, port,
-                    stage_html, ep_url, tm_url, str(chunk_files[i]), args.scale,
-                    webgl_backend, plan["encoder"], args.capture,
+                    _render_shot_batch_worker, i, worker_batches[i], args.fps, port,
+                    stage_html, ep_url, tm_url, str(chunk_dir), args.scale,
+                    webgl_backend, plan["encoder"],
                 )
-                for i in range(workers)
+                for i in range(workers) if worker_batches[i]
             ]
             for f in concurrent.futures.as_completed(futs):
                 wid, cnt, w_s, w_errs = f.result()
@@ -975,8 +1333,6 @@ def main() -> None:
         if audio_bg_exec is not None:
             audio_bg_exec.shutdown(wait=False)
         httpd.shutdown()
-        if ramdisk_dir is not None and ramdisk_dir.exists():
-            shutil.rmtree(ramdisk_dir, ignore_errors=True)
 
     # 5. Extract contact_sheet.jpg straight from the finished MP4 (~1s instead of minutes!).
     sheet_p = final_dir / "contact_sheet.jpg"
@@ -989,6 +1345,7 @@ def main() -> None:
     size_mb = round(out_mp4.stat().st_size / (1024 * 1024), 2)
     timings_breakdown = {
         "gpu_probe_s": gpu_probe_s,
+        "canary_s": canary_s,
         "audio_s": audio_s,
         "render_s": render_s,
         "concat_s": concat_s,

@@ -198,6 +198,7 @@ def main() -> None:
     ap.add_argument("--scale", type=float, default=0.6667)
     ap.add_argument("--gpu", default="auto", choices=["auto", "egl", "swiftshader"])
     ap.add_argument("--bisect-first", action="store_true", help="Also render first timestamp with CSS overlays hidden")
+    ap.add_argument("--copy-to-final", action="store_true", help="Also copy Step 0 PNGs & report into out/final for live bridge inspection")
     args = ap.parse_args()
 
     ep_dir = Path(args.episode_dir).resolve()
@@ -262,6 +263,14 @@ def main() -> None:
     report_path = out_dir / "diag_step0_report.json"
     report_path.write_text(json.dumps({"backend": webgl_backend, "renderer": webgl_renderer, "results": results}, indent=2), encoding="utf-8")
     print(f"[STEP0] Saved report -> {report_path}", flush=True)
+    if args.copy_to_final:
+        import shutil
+        fin_dir = ep_dir / "out" / "final"
+        fin_dir.mkdir(parents=True, exist_ok=True)
+        for fp in out_dir.iterdir():
+            if fp.is_file():
+                shutil.copy2(fp, fin_dir / f"diag_step0_{fp.name}")
+        print(f"[STEP0] Copied diagnostics to {fin_dir}", flush=True)
 
 
 if __name__ == "__main__":
