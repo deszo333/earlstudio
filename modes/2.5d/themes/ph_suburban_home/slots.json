@@ -1,0 +1,107 @@
+{
+  "_comment": "Engine v6 (M3) — Verified Named Staging Slots for ph_suburban_home. Each slot owns floorY, safe X/Z, scale, facing, clearRadius, and declared allowOcclusion limits.",
+  "theme": "ph_suburban_home",
+  "version": "1.0",
+  "slots": {
+    "porch_center": {
+      "surface": "porch_slab",
+      "floorY": 0.22,
+      "x": -0.20,
+      "z": -3.05,
+      "scale": 1.0,
+      "flipX": false,
+      "clearRadius": 0.55,
+      "allowOcclusion": {}
+    },
+    "porch_left": {
+      "surface": "porch_slab",
+      "floorY": 0.22,
+      "x": -1.15,
+      "z": -3.10,
+      "scale": 1.0,
+      "flipX": false,
+      "clearRadius": 0.50,
+      "allowOcclusion": { "porch_rail": 0.45 }
+    },
+    "porch_right": {
+      "surface": "porch_slab",
+      "floorY": 0.22,
+      "x": 0.95,
+      "z": -3.10,
+      "scale": 1.0,
+      "flipX": true,
+      "clearRadius": 0.50,
+      "allowOcclusion": { "porch_rail": 0.45 }
+    },
+    "gate_left": {
+      "surface": "street_apron",
+      "floorY": 0.0,
+      "x": -0.60,
+      "z": 0.28,
+      "scale": 1.0,
+      "flipX": false,
+      "clearRadius": 0.55,
+      "allowOcclusion": { "gate": 0.30, "fence": 0.30 }
+    },
+    "gate_right": {
+      "surface": "street_apron",
+      "floorY": 0.0,
+      "x": 0.62,
+      "z": 0.48,
+      "scale": 1.0,
+      "flipX": true,
+      "clearRadius": 0.55,
+      "allowOcclusion": { "gate": 0.30, "fence": 0.30 }
+    },
+    "street_crosswalk_start": {
+      "surface": "street_asphalt",
+      "floorY": 0.0,
+      "x": -1.55,
+      "z": 2.25,
+      "scale": 1.0,
+      "flipX": false,
+      "clearRadius": 0.60,
+      "allowOcclusion": {}
+    },
+    "street_crosswalk_end": {
+      "surface": "street_asphalt",
+      "floorY": 0.0,
+      "x": 1.30,
+      "z": 2.25,
+      "scale": 1.0,
+      "flipX": false,
+      "clearRadius": 0.60,
+      "allowOcclusion": {}
+    },
+    "interior_center": {
+      "surface": "interior_floor",
+      "floorY": 0.0,
+      "x": 0.0,
+      "z": -2.25,
+      "scale": 1.0,
+      "flipX": false,
+      "clearRadius": 0.60,
+      "allowOcclusion": {}
+    },
+    "interior_table_left": {
+      "surface": "interior_floor",
+      "floorY": 0.0,
+      "x": -0.85,
+      "z": -2.40,
+      "scale": 1.0,
+      "flipX": false,
+      "clearRadius": 0.50,
+      "allowOcclusion": { "table": 0.48, "chair": 0.35 }
+    },
+    "interior_table_right": {
+      "surface": "interior_floor",
+      "floorY": 0.0,
+      "x": 0.85,
+      "z": -2.40,
+      "scale": 1.0,
+      "flipX": true,
+      "clearRadius": 0.50,
+      "allowOcclusion": { "table": 0.48, "chair": 0.35 }
+    }
+  }
+}

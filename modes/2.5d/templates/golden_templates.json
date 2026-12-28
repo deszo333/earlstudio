@@ -1,0 +1,72 @@
+{
+  "_comment": "Engine v6 (M3) — Versioned Golden Shot Template Catalog. Progressive goal: >=70% template reuse as the library matures. Never repeat the same template twice in one Part.",
+  "schema": "earl_golden_templates_v1",
+  "progressive_reuse_goal_pct": 70.0,
+  "templates": [
+    {
+      "id": "suburban_two_shot_gate",
+      "version": 1,
+      "requiredTheme": "ph_suburban_home",
+      "lightingPreset": "golden_afternoon",
+      "expectedLuma": [45, 185],
+      "narrativeTags": ["hook", "dialogue", "handoff", "medium_wide"],
+      "slots": ["gate_left", "gate_right"],
+      "cam_from": { "pos": [-0.20, 1.82, 5.15], "look": [0.0, 1.48, 0.20], "fov": 50 },
+      "cam_to": { "pos": [0.18, 1.80, 4.95], "look": [0.0, 1.48, 0.20], "fov": 49 },
+      "params": ["actorLeft", "actorRight", "poseLeft", "poseRight"],
+      "promotedFrom": "ep04-pt1/S01a"
+    },
+    {
+      "id": "porch_reveal_push_in",
+      "version": 1,
+      "requiredTheme": "ph_suburban_home",
+      "lightingPreset": "dusk_amber_indigo",
+      "expectedLuma": [22, 125],
+      "narrativeTags": ["reveal", "mystery", "wide_push", "prop_focus"],
+      "slots": ["porch_center"],
+      "cam_from": { "pos": [-0.82, 1.52, 2.75], "look": [-0.26, 0.72, -3.12], "fov": 52 },
+      "cam_to": { "pos": [-0.34, 1.14, -0.95], "look": [-0.22, 0.60, -3.12], "fov": 46 },
+      "params": ["heroProp", "lightingPreset"],
+      "promotedFrom": "ep04-pt1/S03a-b"
+    },
+    {
+      "id": "street_carry_track",
+      "version": 1,
+      "requiredTheme": "ph_suburban_home",
+      "lightingPreset": "dusk_amber_indigo",
+      "expectedLuma": [22, 125],
+      "narrativeTags": ["travel", "strain", "lateral_track", "medium"],
+      "slots": ["street_crosswalk_start", "street_crosswalk_end"],
+      "cam_from": { "pos": [-0.75, 1.78, 6.65], "look": [-0.95, 1.40, 2.25], "fov": 50 },
+      "cam_to": { "pos": [0.15, 1.74, 6.25], "look": [0.25, 1.38, 2.25], "fov": 49 },
+      "params": ["actorId", "carriedProp"],
+      "promotedFrom": "ep04-pt1/S05a"
+    },
+    {
+      "id": "interior_table_reveal",
+      "version": 1,
+      "requiredTheme": "ph_suburban_home",
+      "lightingPreset": "warm_interior",
+      "expectedLuma": [25, 130],
+      "narrativeTags": ["discovery", "two_shot", "interior", "suspense"],
+      "slots": ["interior_table_left", "interior_table_right"],
+      "cam_from": { "pos": [0.0, 1.72, 1.85], "look": [0.0, 1.38, -2.40], "fov": 48 },
+      "cam_to": { "pos": [0.0, 1.66, 1.25], "look": [0.0, 1.35, -2.40], "fov": 45 },
+      "params": ["actorLeft", "actorRight", "tableProp"],
+      "promotedFrom": "ep03-pt1/S08"
+    },
+    {
+      "id": "dark_room_tense_push",
+      "version": 1,
+      "requiredTheme": "ph_suburban_home",
+      "lightingPreset": "dark_attic",
+      "expectedLuma": [8, 75],
+      "narrativeTags": ["threat", "climax", "dark_interior", "tight_push"],
+      "slots": ["interior_center"],
+      "cam_from": { "pos": [-0.12, 1.66, 1.45], "look": [0.0, 1.44, -2.25], "fov": 48 },
+      "cam_to": { "pos": [0.04, 1.62, 0.75], "look": [0.0, 1.44, -2.25], "fov": 44 },
+      "params": ["actorId", "pose", "expr"],
+      "promotedFrom": "ep04-pt1/S13a-c"
+    }
+  ]
+}

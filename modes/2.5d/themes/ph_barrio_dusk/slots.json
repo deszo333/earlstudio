@@ -1,0 +1,47 @@
+{
+  "_comment": "Engine v6 (M3) — Verified Named Staging Slots for ph_barrio_dusk. Each slot owns floorY, safe X/Z, scale, facing, clearRadius, and declared allowOcclusion limits.",
+  "theme": "ph_barrio_dusk",
+  "version": "1.0",
+  "slots": {
+    "barrio_road_left": {
+      "surface": "dirt_road",
+      "floorY": 0.0,
+      "x": -1.40,
+      "z": 1.80,
+      "scale": 1.0,
+      "flipX": false,
+      "clearRadius": 0.60,
+      "allowOcclusion": {}
+    },
+    "barrio_road_center": {
+      "surface": "dirt_road",
+      "floorY": 0.0,
+      "x": 0.0,
+      "z": 1.60,
+      "scale": 1.0,
+      "flipX": false,
+      "clearRadius": 0.60,
+      "allowOcclusion": {}
+    },
+    "barrio_road_right": {
+      "surface": "dirt_road",
+      "floorY": 0.0,
+      "x": 1.40,
+      "z": 1.80,
+      "scale": 1.0,
+      "flipX": true,
+      "clearRadius": 0.60,
+      "allowOcclusion": {}
+    },
+    "kubo_porch_center": {
+      "surface": "kubo_porch",
+      "floorY": 0.24,
+      "x": 0.0,
+      "z": -2.85,
+      "scale": 1.0,
+      "flipX": false,
+      "clearRadius": 0.55,
+      "allowOcclusion": { "bamboo_rail": 0.45 }
+    }
+  }
+}

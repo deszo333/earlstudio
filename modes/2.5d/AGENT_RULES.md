@@ -1,5 +1,8 @@
 # Earl Studio (2.5D Mode) — Agent Operating Rules (Read First)
 
+> **ENGINE v6 FAST-PATH (NEW EPISODES START HERE):** Follow the slim 1-page **[`EPISODE_CHECKLIST.md`](./EPISODE_CHECKLIST.md)**!
+> Rules are now enforced by **code gates** (`tests/test_m1_gates.py`, `test_m2_gates.py`, `test_m3_gates.py`, `validate_episode_dsl.py`, `qa_audio_audit.py --strict-palette`, `qa_mask_occlusion.py`, `approval_lock.py`, and Colab fresh-page Canary) — NOT 45 KB of prose checklists or 5-agent `/teamwork` splits.
+
 > **Mode Isolation Rule:** You are inside **`modes/2.5d/`** — Earl Studio's **Paper-Cutout 2D-in-3D-World** mode (inspired by `@jaonimations` *STORYAHE* and upgraded to Earl Studio's A-tier Masterpiece standard).
 > Do **NOT** mix 3D `r6_v4` character rigs or 3D-only docs into 2.5D episodes. Read **ONLY** this `modes/2.5d/` track + shared studio locks (`assets/audio/`, `assets/subtitles/styles.json`, `engine/build_episode.py`, `production/manifest.json`).
 
