@@ -98,6 +98,15 @@ def _launch_args(backend: str = "swiftshader") -> list[str]:
             "--enable-webgl",
             *base,
         ]
+    if backend == "d3d11":
+        return [
+            "--headless=new",
+            "--use-gl=angle",
+            "--use-angle=d3d11",
+            "--enable-webgl",
+            "--enable-gpu-rasterization",
+            *base,
+        ]
     if backend == "egl_native":
         return [
             "--use-gl=egl",

@@ -112,25 +112,14 @@ export function createDeclarativeEpisode25D({
       const { sh, rawU, t, camera } = ctx;
       if (beatsHost && !beatsHost.parent) ctx.scene.add(beatsHost);
 
-      // Strictly detach inactive beatRoots AND zero any lights inside them so beat lights NEVER leak!
+      // Strictly detach inactive beatRoots (detaching removes beat meshes & lights cleanly without mutating intensity!)
       for (const [bId, b] of Object.entries(mountedBeats)) {
         const active = (sh.type === 'custom_3d' || sh.type === 'insert_2d') && (sh.beat === bId || sh.beatModule === bId);
         if (active) {
           if (!b.beatRoot.parent && beatsHost) beatsHost.add(b.beatRoot);
           b.beatRoot.visible = true;
-          b.beatRoot.traverse((o) => {
-            if (o.isLight && o.userData._savedIntensity !== undefined) {
-              o.intensity = o.userData._savedIntensity;
-            }
-          });
           b.evaluate(rawU, t);
         } else {
-          b.beatRoot.traverse((o) => {
-            if (o.isLight) {
-              if (o.userData._savedIntensity === undefined) o.userData._savedIntensity = o.intensity;
-              o.intensity = 0;
-            }
-          });
           b.beatRoot.visible = false;
           if (b.beatRoot.parent) b.beatRoot.parent.remove(b.beatRoot);
         }

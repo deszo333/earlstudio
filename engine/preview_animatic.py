@@ -16,6 +16,7 @@ import argparse
 import json
 import subprocess
 import sys
+import time
 from io import BytesIO
 from pathlib import Path
 from typing import Any
@@ -98,7 +99,10 @@ def build_animatic_and_crops(
 
     res = _detect_resources()
     has_gpu = bool(res["gpu_name"]) and res["vram_total_gb"] >= 2.0
-    webgl_backend, webgl_renderer, _ = _probe_gpu_backend(has_gpu, gpu_req)
+    if gpu_req == "d3d11":
+        webgl_backend, webgl_renderer = "d3d11", "d3d11_requested"
+    else:
+        webgl_backend, webgl_renderer, _ = _probe_gpu_backend(has_gpu, gpu_req)
 
     total_frames = int(round(float(timings["duration"]) * fps))
     line_map = {lt["id"]: lt for lt in timings["lines"]}
@@ -135,6 +139,8 @@ def build_animatic_and_crops(
             proc = subprocess.Popen(cmd, stdin=subprocess.PIPE)
             assert proc.stdin is not None
 
+            t0_render = time.time()
+            frames_rendered = 0
             # Fresh page per shot (same driver discipline as M1!)
             for sh in episode["shots"]:
                 sl, el = line_map[sh["start_line"]], line_map[sh["end_line"]]
@@ -143,15 +149,20 @@ def build_animatic_and_crops(
                 sf_i = max(0, int(round(s * fps)))
                 ef_i = min(total_frames, max(sf_i + 1, int(round(e * fps))))
                 page, _ = _open_fresh_shot_page(browser, port, stage_html, ep_url, tm_url, scale, s, errors, f"ANIM:{sh['id']}")
+                if webgl_renderer == "d3d11_requested":
+                    webgl_renderer = str(page.evaluate("() => { const c=document.getElementById('gl'); const g=c&&(c.getContext('webgl2')||c.getContext('webgl')); const d=g&&g.getExtension('WEBGL_debug_renderer_info'); return d?String(g.getParameter(d.UNMASKED_RENDERER_WEBGL)):(g?String(g.getParameter(g.RENDERER)):'NO_GL'); }"))
                 try:
                     for fi in range(sf_i, ef_i):
                         page.evaluate("(t) => window.setFrame(t)", fi / fps)
                         jpg = page.screenshot(type="jpeg", quality=82, animations="disabled", timeout=120000)
                         proc.stdin.write(jpg)
+                        frames_rendered += 1
                         if fi in mid_frames:
                             crop_inputs.append((mid_frames[fi], jpg))
                 finally:
                     _close_shot_page(page)
+            elapsed_s = round(time.time() - t0_render, 2)
+            sec_per_frame = round(elapsed_s / max(1, frames_rendered), 4)
 
             proc.stdin.close()
             ret = proc.wait()
@@ -167,8 +178,10 @@ def build_animatic_and_crops(
     return {
         "animatic_mp4": str(anim_mp4),
         "crop_sheet_jpg": str(crop_jpg),
-        "frames": total_frames,
+        "frames": frames_rendered,
         "fps": fps,
+        "elapsed_s": elapsed_s,
+        "sec_per_frame": sec_per_frame,
         "webgl_backend": webgl_backend,
         "webgl_renderer": webgl_renderer,
         "errors": errors,
@@ -180,7 +193,7 @@ def main() -> None:
     ap.add_argument("episode_dir")
     ap.add_argument("--fps", type=int, default=12)
     ap.add_argument("--scale", type=float, default=0.5)
-    ap.add_argument("--gpu", default="auto", choices=["auto", "egl", "swiftshader"])
+    ap.add_argument("--gpu", default="auto", choices=["auto", "egl", "d3d11", "swiftshader"])
     args = ap.parse_args()
     res = build_animatic_and_crops(Path(args.episode_dir).resolve(), fps=args.fps, scale=args.scale, gpu_req=args.gpu)
     print(json.dumps(res, indent=2))
