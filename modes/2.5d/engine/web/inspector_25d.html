@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Earl Studio — Interactive 3D Director & Free-Walk Inspector</title>
+  <link rel="icon" href="data:," />
+  <link rel="stylesheet" href="./stage_25d.css" />
+  <style>
+    :root {
+      --bg-app: #0c0b0a;
+      --panel-bg: #151311;
+      --panel-elev: #1e1b18;
+      --border: #2c2722;
+      --gold: #e9c46a;
+      --text-main: #f4efe6;
+      --text-dim: #9b9286;
+      --act1: #6b8cae;
+      --act2: #5b6ee1;
+      --act3: #e8a449;
+      --act4: #4db38a;
+      --danger: #e25b49;
+    }
+    html, body {
+      width: 100%; height: 100%; margin: 0; padding: 0;
+      background: radial-gradient(circle at 42% 38%, #1c1815 0%, #0b0a09 75%);
+      color: var(--text-main);
+      font-family: system-ui, -apple-system, 'Segoe UI', sans-serif;
+      overflow: hidden;
+    }
+    .workstation {
+      width: 100vw; height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      gap: 20px; padding: 14px 18px; box-sizing: border-box;
+    }
+    .viewport-wrap {
+      position: relative;
+      height: min(93vh, 900px);
+      aspect-ratio: 9 / 16;
+      background: #000;
+      border-radius: 18px;
+      overflow: hidden;
+      flex-shrink: 0;
+      box-shadow: 0 28px 75px rgba(0,0,0,0.85), 0 0 0 1px rgba(233,196,106,0.32);
+    }
+    /* Scale Earl Studio's canonical 1080x1920 #stage cleanly inside the viewport */
+    #stage-scaler {
+      position: absolute; top: 0; left: 0;
+      width: 1080px; height: 1920px;
+      transform-origin: top left;
+    }
+    #stage { position: relative; width: 1080px; height: 1920px; overflow: hidden; }
+    .walk-hud {
+      position: absolute; top: 9%; left: 50%; transform: translateX(-50%);
+      width: 90%; background: rgba(14,13,12,0.88);
+      border: 1px solid rgba(233,196,106,0.5); border-radius: 10px;
+      padding: 6px 10px; font-size: 11px; text-align: center;
+      color: #f2e4c2; z-index: 40; pointer-events: none; display: none;
+    }
+    .walk-hud.active { display: block; }
+    .collider-toast {
+      position: absolute; top: 17%; left: 50%; transform: translateX(-50%);
+      background: rgba(226,91,73,0.94); color: #fff;
+      font-size: 11px; font-weight: 700; letter-spacing: 0.04em;
+      padding: 5px 12px; border-radius: 999px; z-index: 41;
+      pointer-events: none; opacity: 0; transition: opacity 0.16s ease; white-space: nowrap;
+    }
+    .collider-toast.show { opacity: 1; }
+    .director-deck {
+      width: 390px; height: min(93vh, 900px);
+      background: var(--panel-bg); border: 1px solid var(--border);
+      border-radius: 18px; padding: 14px 16px; box-sizing: border-box;
+      display: flex; flex-direction: column; gap: 11px;
+      box-shadow: 0 22px 55px rgba(0,0,0,0.6); overflow-y: auto;
+    }
+    .deck-head {
+      display: flex; align-items: center; justify-content: space-between;
+      border-bottom: 1px solid var(--border); padding-bottom: 8px;
+    }
+    .deck-brand { font-size: 12px; font-weight: 800; letter-spacing: 0.1em; color: var(--gold); text-transform: uppercase; }
+    .deck-badge { font-size: 10px; font-weight: 600; color: #d7cebe; background: #231f1b; border: 1px solid #332d27; padding: 3px 8px; border-radius: 999px; }
+    .section-title { font-size: 9.5px; font-weight: 700; letter-spacing: 0.09em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 5px; }
+    .transport-row { display: flex; gap: 7px; }
+    .btn-gold {
+      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      background: linear-gradient(135deg, #efd284, #ca9a3f); color: #16120c;
+      border: none; border-radius: 9px; padding: 8px 12px; font-weight: 700; font-size: 12px; cursor: pointer;
+    }
+    .btn-dark {
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      background: var(--panel-elev); color: var(--text-main); border: 1px solid var(--border);
+      border-radius: 9px; padding: 8px 10px; font-weight: 600; font-size: 11.5px; cursor: pointer;
+    }
+    .btn-dark:hover { border-color: rgba(233,196,106,0.6); }
+    .btn-dark.active { background: rgba(233,196,106,0.16); border-color: var(--gold); color: var(--gold); }
+    .btn-dark.muted { color: var(--danger); border-color: rgba(226,91,73,0.55); }
+    .scrub-wrap { display: flex; flex-direction: column; gap: 4px; }
+    .time-bar { display: flex; justify-content: space-between; font-size: 11px; font-variant-numeric: tabular-nums; color: var(--text-dim); }
+    .time-bar strong { color: var(--text-main); }
+    input[type="range"] { width: 100%; accent-color: var(--gold); cursor: pointer; }
+    .shot-grid { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; max-height: 170px; overflow-y: auto; padding-right: 2px; }
+    .shot-chip {
+      background: #1b1815; border: 1px solid var(--border); border-top-width: 3px;
+      border-radius: 6px; padding: 4px 2px; font-size: 9.5px; font-weight: 700;
+      color: #cfc7ba; cursor: pointer; text-align: center;
+    }
+    .shot-chip[data-act="1"] { border-top-color: var(--act1); }
+    .shot-chip[data-act="2"] { border-top-color: var(--act2); }
+    .shot-chip[data-act="3"] { border-top-color: var(--act3); }
+    .shot-chip[data-act="4"] { border-top-color: var(--act4); }
+    .shot-chip.active { background: rgba(233,196,106,0.2); border-color: var(--gold); color: var(--gold); }
+    .mode-row { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .teleport-row { display: none; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+    .teleport-row.visible { display: grid; }
+    .toggle-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .tog-pill {
+      display: flex; align-items: center; justify-content: space-between;
+      background: var(--panel-elev); border: 1px solid var(--border); color: #d6cec1;
+      border-radius: 8px; padding: 7px 9px; font-size: 10.5px; font-weight: 600; cursor: pointer;
+    }
+    .tog-pill .dot { width: 7px; height: 7px; border-radius: 50%; background: #4e473f; }
+    .tog-pill.on { border-color: var(--gold); color: var(--gold); background: rgba(233,196,106,0.12); }
+    .tog-pill.on .dot { background: var(--gold); box-shadow: 0 0 7px var(--gold); }
+    .telemetry {
+      background: #100e0d; border: 1px solid #25211d; border-radius: 10px;
+      padding: 9px 11px; display: grid; grid-template-columns: 1fr 1fr;
+      gap: 6px 10px; font-size: 10.5px; margin-top: auto;
+    }
+    .tel-item { display: flex; flex-direction: column; gap: 1px; }
+    .tel-k { font-size: 9px; text-transform: uppercase; letter-spacing: 0.07em; color: var(--text-dim); }
+    .tel-v { font-weight: 700; color: #efe7d8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .tel-v.locked { color: #54d69c; }
+    .tel-v.speaking { color: #ffd452; }
+  </style>
+</head>
+<body>
+  <div class="workstation">
+    <div id="viewport-wrap" class="viewport-wrap">
+      <div id="stage-scaler">
+        <div id="stage">
+          <canvas id="gl" width="1080" height="1920"></canvas>
+          <div id="halation"></div>
+          <div id="grade"></div>
+          <div id="vignette"></div>
+          <canvas id="film-grain" width="270" height="480"></canvas>
+          <div id="part-pill"></div>
+          <div id="final-card"></div>
+          <div id="caption-wrap"></div>
+        </div>
+      </div>
+      <div id="walk-hud" class="walk-hud">
+        <strong>FREE-WALK 3D</strong> &middot; WASD Move &middot; Drag Look &middot; <strong>[E]</strong> Open/Close Door
+      </div>
+      <div id="collider-toast" class="collider-toast">SOLID COLLIDER BLOCKED</div>
+    </div>
+
+    <aside class="director-deck">
+      <div class="deck-head">
+        <span class="deck-brand">Earl Studio Inspector</span>
+        <span id="deck-badge" class="deck-badge">Loading...</span>
+      </div>
+
+      <div class="transport-row">
+        <button id="btn-play" class="btn-gold"><span id="play-ico">&#9654;</span><span id="play-txt">Play</span></button>
+        <button id="btn-restart" class="btn-dark">Restart</button>
+        <button id="btn-mute" class="btn-dark">Audio: ON</button>
+      </div>
+
+      <div class="scrub-wrap">
+        <div class="time-bar"><strong id="time-now">0:00.0</strong><span id="time-dur">0:00.0</span></div>
+        <input id="scrubber" type="range" min="0" max="60" step="0.05" value="0" />
+      </div>
+
+      <div>
+        <div class="section-title">Episode Shots (Color-Coded by Act)</div>
+        <div id="shot-grid" class="shot-grid"></div>
+      </div>
+
+      <div>
+        <div class="section-title">Camera Mode</div>
+        <div class="mode-row">
+          <button id="mode-director" class="btn-dark active">Director's Cut</button>
+          <button id="mode-freewalk" class="btn-dark">Free-Walk (WASD)</button>
+        </div>
+        <div id="teleport-row" class="teleport-row"></div>
+      </div>
+
+      <div>
+        <div class="section-title">Visual &amp; Physics Passes</div>
+        <div class="toggle-grid">
+          <button id="tog-highlights" class="tog-pill on"><span>Rim &amp; Hair Highlights</span><span class="dot"></span></button>
+          <button id="tog-colliders" class="tog-pill"><span>Colliders / Axes</span><span class="dot"></span></button>
+          <button id="tog-door" class="tog-pill"><span>Door Open [E]</span><span class="dot"></span></button>
+          <button id="tog-captions" class="tog-pill on"><span>Subtitles</span><span class="dot"></span></button>
+        </div>
+      </div>
+
+      <div class="telemetry">
+        <div class="tel-item"><span class="tel-k">Active Shot</span><span id="tel-shot" class="tel-v">—</span></div>
+        <div class="tel-item"><span class="tel-k">Act Lighting</span><span id="tel-act" class="tel-v">—</span></div>
+        <div class="tel-item"><span class="tel-k">Lot / Set</span><span id="tel-lot" class="tel-v">—</span></div>
+        <div class="tel-item"><span class="tel-k">Camera Mode</span><span id="tel-cam" class="tel-v">Director's Cut</span></div>
+        <div class="tel-item"><span class="tel-k">Speaker Lock</span><span id="tel-spk" class="tel-v locked">NARRATOR_VO</span></div>
+        <div class="tel-item"><span class="tel-k">Position (m)</span><span id="tel-pos" class="tel-v">0.0, 1.6, 0.0</span></div>
+      </div>
+    </aside>
+  </div>
+
+  <script src="../../../../engine/web/core/fast_capture.js"></script>
+  <script type="module">
+    import { attachStudioInspector } from './core/inspector_25d.js';
+
+    const params = new URLSearchParams(window.location.search);
+    const rawScene = (params.get('scene') || 'ep05_sir_noel_scene').trim();
+    const modPath = rawScene.startsWith('./episodes/') ? rawScene : `./episodes/${rawScene}.js`;
+    const epSlug = (params.get('ep') || 'ep05-sir-noel').trim();
+    const audioUrl = params.get('audio') || `../../stories/${epSlug}/out/audio/mix_final.wav`;
+
+    // Scale 1080x1920 #stage to fit viewport-wrap cleanly
+    function fitStage() {
+      const wrap = document.getElementById('viewport-wrap');
+      const scaler = document.getElementById('stage-scaler');
+      const s = wrap.clientWidth / 1080;
+      scaler.style.transform = `scale(${s})`;
+    }
+    window.addEventListener('resize', fitStage);
+    fitStage();
+
+    await import(modPath);
+
+    // Wait for window.__sceneReady (episode.json + timings loaded)
+    const t0 = performance.now();
+    while (!window.__sceneReady && performance.now() - t0 < 20000) {
+      await new Promise((r) => setTimeout(r, 60));
+    }
+    attachStudioInspector({ audioUrl });
+  </script>
+</body>
+</html>

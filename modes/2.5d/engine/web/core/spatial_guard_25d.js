@@ -58,6 +58,9 @@ export function createSpatialGuard25D() {
   const groundedProps = [];
   const walkableSurfaces = [];
   const registeredDoors = [];
+  const registeredSockets = [];
+  const registeredAxes = [];
+  let debugOverlayGroup = null;
   const _boxA = new THREE.Box3();
   const _boxB = new THREE.Box3();
   const _tmpV = new THREE.Vector3();
@@ -126,9 +129,118 @@ export function createSpatialGuard25D() {
       obj: doorObj,
       name,
       set: opts.set ?? opts.setName ?? '*',
+      dynamicId: opts.dynamicId || 'DOOR',
+      blocksWalkWhenDegBelow: opts.blocksWalkWhenDegBelow ?? 45,
+      boxOverride: opts.box || null,
     };
     registeredDoors.push(entry);
     return entry;
+  }
+
+  function registerSocket(name, pos, opts = {}) {
+    const p = Array.isArray(pos) ? { x: pos[0], y: pos[1], z: pos[2] } : { x: pos.x || 0, y: pos.y || 0, z: pos.z || 0 };
+    const entry = { name, pos: p, set: opts.set ?? opts.setName ?? '*' };
+    registeredSockets.push(entry);
+    return entry;
+  }
+
+  function registerAxis(name, origin, dir, len = 0.85, opts = {}) {
+    const entry = {
+      name,
+      origin: Array.isArray(origin) ? origin : [origin.x || 0, origin.y || 0, origin.z || 0],
+      dir: Array.isArray(dir) ? dir : [dir.x || 0, dir.y || 1, dir.z || 0],
+      len,
+      set: opts.set ?? opts.setName ?? '*',
+    };
+    registeredAxes.push(entry);
+    return entry;
+  }
+
+  function getFreeWalkColliders(activeSet = null) {
+    const out = [];
+    const tmpBox = new THREE.Box3();
+    for (const s of solids) {
+      if (activeSet && s.set !== '*' && s.set !== activeSet) continue;
+      if (!s.obj || !isObjectVisibleInTree(s.obj)) continue;
+      s.obj.updateMatrixWorld(true);
+      tmpBox.setFromObject(s.obj);
+      if (tmpBox.isEmpty()) continue;
+      out.push({
+        name: s.name,
+        dynamicId: s.obj.userData?.dynamicId || null,
+        minX: tmpBox.min.x, maxX: tmpBox.max.x,
+        minY: tmpBox.min.y, maxY: tmpBox.max.y,
+        minZ: tmpBox.min.z, maxZ: tmpBox.max.z,
+      });
+    }
+    for (const d of registeredDoors) {
+      if (activeSet && d.set !== '*' && d.set !== activeSet) continue;
+      if (d.boxOverride) {
+        const b = d.boxOverride;
+        out.push({
+          name: d.name, dynamicId: d.dynamicId || 'DOOR',
+          blocksWalkWhenDegBelow: d.blocksWalkWhenDegBelow ?? 45,
+          minX: b.cx - b.sx / 2, maxX: b.cx + b.sx / 2,
+          minY: b.cy - b.sy / 2, maxY: b.cy + b.sy / 2,
+          minZ: b.cz - b.sz / 2, maxZ: b.cz + b.sz / 2,
+        });
+      } else if (d.obj && isObjectVisibleInTree(d.obj)) {
+        d.obj.updateMatrixWorld(true);
+        tmpBox.setFromObject(d.obj);
+        if (!tmpBox.isEmpty()) {
+          out.push({
+            name: d.name, dynamicId: d.dynamicId || 'DOOR',
+            blocksWalkWhenDegBelow: d.blocksWalkWhenDegBelow ?? 45,
+            minX: tmpBox.min.x, maxX: tmpBox.max.x,
+            minY: tmpBox.min.y, maxY: tmpBox.max.y,
+            minZ: tmpBox.min.z, maxZ: tmpBox.max.z,
+          });
+        }
+      }
+    }
+    return out;
+  }
+
+  function setDebugOverlayVisible(targetScene, visible) {
+    if (!targetScene) return false;
+    if (debugOverlayGroup && debugOverlayGroup.parent) {
+      debugOverlayGroup.traverse((o) => {
+        if (o.geometry) o.geometry.dispose?.();
+        if (o.material) o.material.dispose?.();
+      });
+      debugOverlayGroup.parent.remove(debugOverlayGroup);
+      debugOverlayGroup = null;
+    }
+    if (!visible) return false;
+    const grp = new THREE.Group();
+    grp.name = '__earl_debug_overlay';
+    grp.userData.isDebugOverlay = true;
+    const cols = getFreeWalkColliders(null);
+    for (const c of cols) {
+      const sx = Math.max(0.05, c.maxX - c.minX);
+      const sy = Math.max(0.05, c.maxY - c.minY);
+      const sz = Math.max(0.05, c.maxZ - c.minZ);
+      const edges = new THREE.EdgesGeometry(new THREE.BoxGeometry(sx, sy, sz));
+      const color = c.dynamicId === 'DOOR' ? 0xf59e0b : 0xff3b30;
+      const line = new THREE.LineSegments(edges, new THREE.LineBasicMaterial({ color }));
+      line.position.set((c.minX + c.maxX) * 0.5, (c.minY + c.maxY) * 0.5, (c.minZ + c.maxZ) * 0.5);
+      grp.add(line);
+    }
+    const sockMat = new THREE.MeshBasicMaterial({ color: 0x34d399 });
+    for (const sk of registeredSockets) {
+      const dot = new THREE.Mesh(new THREE.SphereGeometry(0.065, 10, 10), sockMat);
+      dot.position.set(sk.pos.x, sk.pos.y, sk.pos.z);
+      grp.add(dot);
+    }
+    for (const ax of registeredAxes) {
+      const dir = new THREE.Vector3(ax.dir[0], ax.dir[1], ax.dir[2]).normalize();
+      const orig = new THREE.Vector3(ax.origin[0], ax.origin[1], ax.origin[2]);
+      const arr = new THREE.ArrowHelper(dir, orig, ax.len, 0x38bdf8, 0.16, 0.09);
+      grp.add(arr);
+    }
+    targetScene.add(grp);
+    debugOverlayGroup = grp;
+    return true;
   }
 
   /**
@@ -1167,6 +1279,10 @@ export function createSpatialGuard25D() {
     registerSolid,
     registerWalkableSurface,
     registerDoor,
+    registerSocket,
+    registerAxis,
+    getFreeWalkColliders,
+    setDebugOverlayVisible,
     clearSolidsForSet,
     registerGroundedProp,
     getWalkableElevationAt,

@@ -1,616 +1,586 @@
 /**
- * Earl Studio (3D Vertical Slice) — Connected 3-Lot 3D Storybook Block Engine (`city3d_stage.js`)
+ * Earl Studio (2.5D/3D Connected Diorama) — Connected 3-Lot E3 Matte-PBR Manila Street Block (`city3d_stage.js`)
  *
- * Aesthetic: Warm, clean, simple-yet-detailed Kuwentong-style Storybook Matte 3D
- *   - Soft warm sage/cream walls, warm wood planks, beveled furniture, leafy potted plants
- *   - ZERO harsh photorealistic grime, ZERO snow dots, ZERO watermelon spheres, ZERO stickmen
- *   - Locked H1_p1p4_bold 3-angle characters fit seamlessly inside the real walkable 3D space!
+ * Aesthetic Lock: Upgraded "Ang Mantsa sa Kisame" Tactile Matte-PBR Diorama
+ *   - Warm muted matte plaster walls (`makeSmoothMattePlasterMat`), walnut wainscoting, chair rail & crown molding
+ *   - Authentic Filipino plywood & liston batten ceiling (`makePlywoodListonCeilingMat`)
+ *   - Floor contact AO (`makeContactAOShadow`), practical Edison bulbs (`buildPracticalBulb`),
+ *     warm light pools (`buildLightPoolDecal`), and volumetric window sunbeams (`buildWindowLightShaft`)
+ *   - Rich matte-PBR hero assemblies (`hero_cafe_street_kit.js`, `props_25d_kit.js`, `pbr_textures.js`)
+ *   - ZERO plastic Blender blocks, ZERO flat solid colors, ZERO snow dots, ZERO stickmen!
  *
  * Connected Real 3D Manila Street Block Geography (Meters):
  *   Lot 1 — CAFE_INT     (z = -5.5 to -0.5) : Kape sa Kanto interior + counter + hinged glass door at z = -0.5
- *   Lot 2 — STREET_EXT   (z = -0.5 to +9.5) : Sidewalks + raised curbs + Manila asphalt road + Meralco poles + ph_jeepney.glb
- *   Lot 3 — TAPSILOG_EXT (z = +9.5 to +14.5): Kuya's Tapsilogan stall + dining table + ph_tapsilog_plate.glb physically ACROSS the road!
- *   -> Turning the camera 180 deg from Lot 3 (z=+11.0 looking toward -Z) naturally films Lot 2 road + Lot 1 Kape sa Kanto storefront!
+ *   Lot 2 — STREET_EXT   (z = -0.5 to +9.5) : Sidewalks + curbs + Manila asphalt road + Meralco poles + Hero Jeepney
+ *   Lot 3 — TAPSILOG_EXT (z = +9.5 to +14.5): Kuya's Tapsilogan stall + dining table + Hero Tapsilog Plate across the road!
+ *   -> Turning camera 180 deg from Lot 3 naturally films Lot 2 road + Lot 1 Kape sa Kanto storefront!
  */
 import * as THREE from '../../../../../engine/web/vendor/three.module.js';
-import { GLTFLoader } from '../../../../../engine/web/vendor/GLTFLoader.js';
-import { DRACOLoader } from '../../../../../engine/web/vendor/DRACOLoader.js';
-import { makeCanvasPBR } from './env_25d_helpers.js';
+import { makeWoodMat } from '../../../../../engine/web/core/pbr_textures.js';
+import {
+  makeCanvasPBR,
+  makeConcreteMat,
+  makeSubtleAsphaltMat,
+  buildPracticalBulb,
+  buildWindowLightShaft,
+  buildLightPoolDecal,
+} from './env_25d_helpers.js';
+import {
+  makeContactAOShadow,
+  makePlywoodListonCeilingMat,
+  makeSmoothMattePlasterMat,
+} from './lighting_engine_25d.js';
+import { buildTable, buildChair, buildSteamingMug } from './props_25d_kit.js';
+import {
+  buildHeroEspressoMachine,
+  buildHeroJeepney,
+  buildHeroTapsilogPlateAndUtensils,
+  buildHeroTapsiloganStall,
+} from './hero_cafe_street_kit.js';
 
-const _gltfLoader = new GLTFLoader();
-const _dracoLoader = new DRACOLoader();
-_dracoLoader.setDecoderPath('../../../../engine/web/vendor/draco/');
-_gltfLoader.setDRACOLoader(_dracoLoader);
-
-export async function loadHeroGlbWithMeta(assetId, baseUrl = '../../assets/city3d/hero/') {
-  const [gltf, metaRes] = await Promise.all([
-    _gltfLoader.loadAsync(`${baseUrl}${assetId}.glb`),
-    fetch(`${baseUrl}${assetId}.meta.json`),
-  ]);
-  const meta = await metaRes.json();
-  const root = gltf.scene;
-  root.name = assetId;
-  root.userData.meta = meta;
-  root.traverse((obj) => {
-    if (obj.isMesh) {
-      obj.castShadow = true;
-      obj.receiveShadow = true;
-    }
-  });
-  return { root, meta };
-}
-
-/**
- * Clean warm storybook matte textures (subtle organic warmth, zero photoreal grime, zero flat solid fills!)
- */
-function makeStorybookWallMat(baseHex = '#dfd4bc', shadeHex = '#d1c3a5') {
+function makeVintageTileFloorMat() {
   return makeCanvasPBR((ctx, w, h) => {
-    const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, baseHex);
-    g.addColorStop(1, shadeHex);
-    ctx.fillStyle = g;
+    ctx.fillStyle = '#5c4d3e';
     ctx.fillRect(0, 0, w, h);
+    const s = 128;
+    for (let y = 0; y < h; y += s) {
+      for (let x = 0; x < w; x += s) {
+        const alt = ((x / s) + (y / s)) % 2 === 0;
+        ctx.fillStyle = alt ? '#b9a68b' : '#96826a';
+        ctx.fillRect(x + 4, y + 4, s - 8, s - 8);
+        ctx.fillStyle = 'rgba(40,28,18,0.08)';
+        ctx.fillRect(x + 6, y + 6, s - 12, 8);
+      }
+    }
     for (let i = 0; i < 900; i++) {
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(92,74,52,0.04)' : 'rgba(255,250,238,0.05)';
-      ctx.fillRect((i * 73) % w, (i * 97) % h, 6, 4);
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(32,22,14,0.07)' : 'rgba(255,248,235,0.05)';
+      ctx.fillRect((i * 73) % w, (i * 109) % h, 4, 4);
     }
-  }, { w: 512, h: 512, roughness: 0.88, bumpScale: 0.008 });
-}
-
-function makeStorybookWoodPlankMat(baseHex = '#9c6e46', lineHex = '#6e4a2c') {
-  return makeCanvasPBR((ctx, w, h) => {
-    ctx.fillStyle = baseHex;
-    ctx.fillRect(0, 0, w, h);
-    const plankH = 64;
-    for (let y = 0; y < h; y += plankH) {
-      ctx.fillStyle = (y / plankH) % 2 === 0 ? 'rgba(255,244,224,0.06)' : 'rgba(60,36,18,0.07)';
-      ctx.fillRect(0, y, w, plankH);
-      ctx.fillStyle = lineHex;
-      ctx.fillRect(0, y, w, 3);
-      const seamX = ((y / plankH) * 197 + 80) % w;
-      ctx.fillRect(seamX, y, 3, plankH);
-    }
-  }, { w: 512, h: 512, roughness: 0.72, bumpScale: 0.012 });
-}
-
-function makeStorybookAsphaltMat() {
-  return makeCanvasPBR((ctx, w, h) => {
-    ctx.fillStyle = '#535861';
-    ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 1400; i++) {
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(32,36,42,0.14)' : 'rgba(130,136,146,0.10)';
-      ctx.fillRect((i * 67) % w, (i * 113) % h, 4, 4);
-    }
-    // Crisp soft dashed Manila center road stripe
-    ctx.fillStyle = '#e5cf7c';
-    for (let x = 24; x < w; x += 128) {
-      ctx.fillRect(x, h * 0.48, 72, 16);
-    }
-  }, { w: 512, h: 512, roughness: 0.90, bumpScale: 0.015 });
-}
-
-function makeStorybookSidewalkMat() {
-  return makeCanvasPBR((ctx, w, h) => {
-    ctx.fillStyle = '#b9b4a8';
-    ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 800; i++) {
-      ctx.fillStyle = 'rgba(72,68,62,0.08)';
-      ctx.fillRect((i * 89) % w, (i * 53) % h, 5, 5);
-    }
-    ctx.strokeStyle = 'rgba(72,68,62,0.34)';
-    ctx.lineWidth = 4;
-    for (let x = 0; x < w; x += 128) {
-      ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke();
-    }
-  }, { w: 512, h: 512, roughness: 0.88, bumpScale: 0.012 });
+  }, { w: 512, h: 512, roughness: 0.86, bumpScale: 0.014, repeat: [4, 3] });
 }
 
 function makeChalkboardMat(title = 'KAPE SA KANTO') {
   return makeCanvasPBR((ctx, w, h) => {
-    ctx.fillStyle = '#252c28';
+    ctx.fillStyle = '#1f2521';
     ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = '#6a472a';
+    for (let i = 0; i < 500; i++) {
+      ctx.fillStyle = 'rgba(255,250,240,0.03)';
+      ctx.fillRect((i * 89) % w, (i * 61) % h, 6, 3);
+    }
+    ctx.strokeStyle = '#6e492b';
     ctx.lineWidth = 22;
     ctx.strokeRect(11, 11, w - 22, h - 22);
+    ctx.strokeStyle = 'rgba(233,196,106,0.55)';
+    ctx.lineWidth = 4;
+    ctx.strokeRect(30, 30, w - 60, h - 60);
     ctx.fillStyle = '#f5ecd9';
-    ctx.font = 'bold 46px Georgia, serif';
+    ctx.font = 'bold 44px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.fillText(title, w * 0.5, 96);
-    ctx.fillStyle = 'rgba(245,236,217,0.84)';
-    ctx.font = 'bold 28px sans-serif';
+    ctx.fillStyle = 'rgba(245,236,217,0.88)';
+    ctx.font = 'bold 26px sans-serif';
     ctx.textAlign = 'left';
-    ctx.fillText('ICED LATTE ............. P95', 56, 178);
-    ctx.fillText('AMERICANO .............. P80', 56, 232);
-    ctx.fillText('SPANISH LATTE ......... P110', 56, 286);
-    ctx.fillText('CARAMEL MACCHIATO ..... P115', 56, 340);
-  }, { w: 512, h: 420, roughness: 0.86, clamp: true });
+    const items = [
+      ['ICED LATTE', 'P95'],
+      ['AMERICANO', 'P80'],
+      ['SPANISH LATTE', 'P110'],
+      ['CARAMEL MACCHIATO', 'P115'],
+    ];
+    items.forEach(([name, price], i) => {
+      const y = 165 + i * 54;
+      ctx.fillStyle = '#efe5d0';
+      ctx.fillText(name, 54, y);
+      ctx.fillStyle = '#e9c46a';
+      ctx.textAlign = 'right';
+      ctx.fillText(price, w - 54, y);
+      ctx.textAlign = 'left';
+    });
+  }, { w: 512, h: 420, roughness: 0.92, clamp: true });
 }
 
-function makeStorefrontSignMat(text = 'KAPE SA KANTO') {
+function makeWallClockMat() {
   return makeCanvasPBR((ctx, w, h) => {
-    ctx.fillStyle = '#3b2517';
+    ctx.fillStyle = '#f6efe0';
     ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = '#dfba74';
+    const cx = w * 0.5;
+    const cy = h * 0.5;
+    const r = w * 0.44;
+    ctx.strokeStyle = '#3b2415';
+    ctx.lineWidth = 22;
+    ctx.beginPath(); ctx.arc(cx, cy, r, 0, Math.PI * 2); ctx.stroke();
+    ctx.fillStyle = '#241a14';
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2;
+      ctx.save();
+      ctx.translate(cx + Math.sin(a) * (r * 0.80), cy - Math.cos(a) * (r * 0.80));
+      ctx.rotate(a);
+      ctx.fillRect(-5, -14, 10, 28);
+      ctx.restore();
+    }
+    ctx.strokeStyle = '#1e1612';
+    ctx.lineCap = 'round';
+    ctx.lineWidth = 14;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx - r * 0.44, cy + r * 0.24); ctx.stroke();
     ctx.lineWidth = 10;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - r * 0.66); ctx.stroke();
+    ctx.fillStyle = '#b91c1c';
+    ctx.beginPath(); ctx.arc(cx, cy, 12, 0, Math.PI * 2); ctx.fill();
+  }, { w: 512, h: 512, roughness: 0.72, clamp: true });
+}
+
+function makeFasciaSignMat(text = 'KAPE SA KANTO') {
+  return makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#2a1c13';
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#e5be67';
+    ctx.lineWidth = 12;
     ctx.strokeRect(12, 12, w - 24, h - 24);
-    ctx.fillStyle = '#fff5e0';
-    ctx.font = 'bold 62px Georgia, serif';
+    ctx.fillStyle = '#faf0d7';
+    ctx.font = 'bold 74px Georgia, serif';
     ctx.textAlign = 'center';
     ctx.fillText(text, w * 0.5, h * 0.64);
-  }, { w: 768, h: 144, roughness: 0.70, clamp: true });
+  }, { w: 1024, h: 200, roughness: 0.80, clamp: true });
 }
 
-/**
- * Real leafy potted tropical plant (curved blade leaves in terracotta pot — NEVER spheres!)
- */
-function buildStorybookPottedPlant(scale = 1.0) {
+function makeOpenSignMat() {
+  return makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#2c2017';
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#e9c46a';
+    ctx.lineWidth = 8;
+    ctx.strokeRect(8, 8, w - 16, h - 16);
+    ctx.fillStyle = '#faf0d7';
+    ctx.font = 'bold 54px Georgia, serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('OPEN', w * 0.5, h * 0.66);
+  }, { w: 256, h: 128, roughness: 0.82, clamp: true });
+}
+
+function buildLeafyPottedPlant(x, z, scale = 1.0) {
   const grp = new THREE.Group();
-  grp.name = 'storybook_potted_plant';
-  const potMat = new THREE.MeshStandardMaterial({ color: 0xb6603c, roughness: 0.82 });
-  const soilMat = new THREE.MeshStandardMaterial({ color: 0x3a2618, roughness: 0.95 });
-  const leafMat = new THREE.MeshStandardMaterial({ color: 0x3b7844, roughness: 0.65, side: THREE.DoubleSide });
+  grp.name = 'potted_plant';
+  const potMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#a85d3d';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#824328';
+    ctx.fillRect(0, 0, w, 28);
+    for (let i = 0; i < 200; i++) {
+      ctx.fillStyle = 'rgba(40,18,8,0.10)';
+      ctx.fillRect((i * 53) % w, (i * 37) % h, 5, 4);
+    }
+  }, { w: 128, h: 128, roughness: 0.90 });
+  const soilMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#3d2a1c';
+    ctx.fillRect(0, 0, w, h);
+  }, { w: 64, h: 64, roughness: 0.96 });
+  const leafMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#3c6b43';
+    ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#294c2e';
+    ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(w * 0.5, 0); ctx.lineTo(w * 0.5, h); ctx.stroke();
+  }, { w: 128, h: 256, roughness: 0.86, side: THREE.DoubleSide });
 
-  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.18, 0.13, 0.30, 18), potMat);
-  pot.position.y = 0.15;
-  const rim = new THREE.Mesh(new THREE.TorusGeometry(0.18, 0.022, 8, 20), potMat);
-  rim.rotation.x = Math.PI / 2;
-  rim.position.y = 0.295;
-  const soil = new THREE.Mesh(new THREE.CircleGeometry(0.165, 16), soilMat);
-  soil.rotation.x = -Math.PI / 2;
-  soil.position.y = 0.285;
-  grp.add(pot, rim, soil);
-
-  // Curved tropical monstera/fern frond leaves
-  const shape = new THREE.Shape();
-  shape.moveTo(0, 0);
-  shape.quadraticCurveTo(0.12, 0.16, 0.08, 0.38);
-  shape.quadraticCurveTo(0.0, 0.48, 0.0, 0.50);
-  shape.quadraticCurveTo(0.0, 0.48, -0.08, 0.38);
-  shape.quadraticCurveTo(-0.12, 0.16, 0, 0);
-  const leafGeo = new THREE.ShapeGeometry(shape, 8);
+  const pot = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.17, 0.40, 14), potMat);
+  pot.position.y = 0.20; pot.castShadow = true; pot.receiveShadow = true;
+  grp.add(pot);
+  const soil = new THREE.Mesh(new THREE.CylinderGeometry(0.22, 0.22, 0.04, 12), soilMat);
+  soil.position.y = 0.39;
+  grp.add(soil);
 
   for (let i = 0; i < 9; i++) {
     const a = (i / 9) * Math.PI * 2;
-    const tilt = 0.32 + (i % 3) * 0.22;
-    const leaf = new THREE.Mesh(leafGeo, leafMat);
-    leaf.position.set(Math.cos(a) * 0.04, 0.28, Math.sin(a) * 0.04);
-    leaf.rotation.set(tilt, a, 0);
-    leaf.scale.setScalar(0.85 + (i % 2) * 0.22);
+    const leaf = new THREE.Mesh(new THREE.PlaneGeometry(0.22, 0.54), leafMat);
+    leaf.position.set(Math.cos(a) * 0.14, 0.62 + (i % 3) * 0.08, Math.sin(a) * 0.14);
+    leaf.rotation.y = -a + Math.PI * 0.5;
+    leaf.rotation.x = 0.38 + (i % 2) * 0.18;
+    leaf.castShadow = true;
     grp.add(leaf);
   }
+  grp.add(makeContactAOShadow(0.36, 0.36, 0.62));
   grp.scale.setScalar(scale);
+  grp.position.set(x, 0, z);
   return grp;
 }
 
-/**
- * Cozy storybook woven rug (Kuwentong Barbero floor warmth!)
- */
-function buildStorybookRug(w = 2.8, d = 1.6) {
-  const mat = makeCanvasPBR((ctx, cw, ch) => {
-    ctx.fillStyle = '#9e3c2e';
-    ctx.fillRect(0, 0, cw, ch);
-    ctx.strokeStyle = '#ead9b8';
-    ctx.lineWidth = 18;
-    ctx.strokeRect(24, 24, cw - 48, ch - 48);
-    ctx.strokeStyle = '#d49a4a';
-    ctx.lineWidth = 8;
-    ctx.strokeRect(48, 48, cw - 96, ch - 96);
-  }, { w: 512, h: 256, roughness: 0.94, clamp: true });
-  const m = new THREE.Mesh(new THREE.PlaneGeometry(w, d), mat);
-  m.rotation.x = -Math.PI / 2;
-  m.position.y = 0.008;
-  m.name = 'cafe_rug';
-  return m;
-}
-
-/**
- * Cozy round analog wall clock + warm hanging pendant lamp
- */
-function buildStorybookWallClock() {
-  const mat = makeCanvasPBR((ctx, w, h) => {
-    ctx.fillStyle = '#f5efe0';
-    ctx.beginPath(); ctx.arc(w / 2, h / 2, w * 0.46, 0, Math.PI * 2); ctx.fill();
-    ctx.strokeStyle = '#3a281d';
-    ctx.lineWidth = 18;
-    ctx.stroke();
-    for (let i = 0; i < 12; i++) {
-      const a = (i / 12) * Math.PI * 2;
-      ctx.beginPath();
-      ctx.moveTo(w / 2 + Math.cos(a) * w * 0.34, h / 2 + Math.sin(a) * h * 0.34);
-      ctx.lineTo(w / 2 + Math.cos(a) * w * 0.40, h / 2 + Math.sin(a) * h * 0.40);
-      ctx.lineWidth = 8;
-      ctx.stroke();
-    }
-    // 7:00 hands
-    ctx.strokeStyle = '#241715';
-    ctx.lineWidth = 12;
-    ctx.beginPath(); ctx.moveTo(w / 2, h / 2); ctx.lineTo(w / 2, h * 0.22); ctx.stroke();
-    ctx.beginPath(); ctx.moveTo(w / 2, h / 2); ctx.lineTo(w * 0.36, h * 0.68); ctx.stroke();
-  }, { w: 256, h: 256, roughness: 0.62, clamp: true });
-  const mesh = new THREE.Mesh(new THREE.CylinderGeometry(0.24, 0.24, 0.04, 28), mat);
-  mesh.rotation.x = Math.PI / 2;
-  mesh.name = 'wall_clock';
-  return mesh;
-}
-
-function buildStorybookPendantLamp(x, y, z) {
+function buildMatteCafeCounter() {
   const grp = new THREE.Group();
-  grp.position.set(x, y, z);
-  const darkMat = new THREE.MeshStandardMaterial({ color: 0x2c2926, roughness: 0.55, metalness: 0.4 });
-  const glowMat = new THREE.MeshBasicMaterial({ color: 0xffe4a0 });
-  const cord = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.65, 8), darkMat);
-  cord.position.y = 0.32;
-  const shade = new THREE.Mesh(new THREE.ConeGeometry(0.22, 0.18, 20, 1, true), darkMat);
-  const bulb = new THREE.Mesh(new THREE.SphereGeometry(0.065, 14, 10), glowMat);
-  bulb.position.y = -0.06;
-  grp.add(cord, shade, bulb);
-  return grp;
-}
+  grp.name = 'cafe_counter';
 
-/**
- * Sky dome with 4 clean storybook Act moods (Overcast, Starry Midnight + Moon, Golden Hour, Bright Morning)
- */
-function buildStorybookSkyDome() {
-  const presets = {};
-  const makeTex = (drawFn) => {
-    const c = document.createElement('canvas');
-    c.width = 1024; c.height = 512;
-    drawFn(c.getContext('2d'), 1024, 512);
-    const tex = new THREE.CanvasTexture(c);
-    tex.colorSpace = THREE.SRGBColorSpace;
-    return tex;
-  };
-  presets.ACT1_OVERCAST_EMPTY = makeTex((ctx, w, h) => {
-    const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#8ba0b5'); g.addColorStop(0.55, '#becbd6'); g.addColorStop(1, '#dce2e6');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  });
-  presets.ACT2_MIDNIGHT_AMBER_INDIGO = makeTex((ctx, w, h) => {
-    const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#0c1530'); g.addColorStop(0.6, '#182852'); g.addColorStop(1, '#263254');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-    // Crisp Kuwentong-style twinkling stars + warm full moon!
-    ctx.fillStyle = 'rgba(255,250,224,0.85)';
-    for (let i = 0; i < 160; i++) {
-      ctx.beginPath();
-      ctx.arc((i * 137) % w, (i * 53) % (h * 0.65), 1.4 + (i % 3) * 0.7, 0, Math.PI * 2);
-      ctx.fill();
-    }
-    ctx.fillStyle = '#f8f0cf';
-    ctx.beginPath(); ctx.arc(w * 0.72, h * 0.24, 28, 0, Math.PI * 2); ctx.fill();
-  });
-  presets.ACT3_GOLDEN_SUNBEAM = makeTex((ctx, w, h) => {
-    const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#e39a58'); g.addColorStop(0.52, '#f7cb88'); g.addColorStop(1, '#ffebc2');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  });
-  presets.ACT4_BRIGHT_MORNING = makeTex((ctx, w, h) => {
-    const g = ctx.createLinearGradient(0, 0, 0, h);
-    g.addColorStop(0, '#6baae0'); g.addColorStop(0.55, '#a8d4f2'); g.addColorStop(1, '#e8f4fc');
-    ctx.fillStyle = g; ctx.fillRect(0, 0, w, h);
-  });
+  const darkWalnut = makeWoodMat(0x4b3120, { roughness: 0.80 });
+  const warmOak = makeWoodMat(0x825736, { roughness: 0.74 });
+  const brassMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#c8a24e';
+    ctx.fillRect(0, 0, w, h);
+  }, { w: 64, h: 64, roughness: 0.38, metalness: 0.68 });
 
-  const mat = new THREE.MeshBasicMaterial({ map: presets.ACT1_OVERCAST_EMPTY, side: THREE.BackSide, depthWrite: false });
-  const dome = new THREE.Mesh(new THREE.SphereGeometry(42, 24, 16), mat);
-  dome.name = 'storybook_sky_dome';
-  dome.userData.setActMood = (actKey) => {
-    mat.map = presets[actKey] || presets.ACT1_OVERCAST_EMPTY;
-    mat.needsUpdate = true;
-  };
-  return dome;
-}
+  // Solid walnut base with vertical architectural slats
+  const base = new THREE.Mesh(new THREE.BoxGeometry(3.24, 0.88, 0.76), darkWalnut);
+  base.position.set(0, 0.44, 0); base.castShadow = true; base.receiveShadow = true;
+  grp.add(base);
 
-/**
- * Build a visual 1.70m human reference + red solid collider wireframe + green sockets + blue axis
- * for Gate-1 Scale & Collider Verification Cards!
- */
-export function buildScaleColliderCardGroup(heroObj, meta) {
-  const grp = new THREE.Group();
-  grp.name = `card_${meta.asset_id}`;
-  grp.add(heroObj);
-
-  // 1. Red wireframe solid collider_aabb_m
-  const aabb = meta.collider_aabb_m;
-  const sx = aabb.size_m[0], sy = aabb.size_m[1], sz = aabb.size_m[2];
-  const cx = 0.5 * (aabb.min[0] + aabb.max[0]);
-  const cy = 0.5 * (aabb.min[1] + aabb.max[1]);
-  const cz = 0.5 * (aabb.min[2] + aabb.max[2]);
-  const boxGeo = new THREE.BoxGeometry(sx, sy, sz);
-  const redWire = new THREE.LineSegments(
-    new THREE.EdgesGeometry(boxGeo),
-    new THREE.LineBasicMaterial({ color: 0xff2a2a })
-  );
-  redWire.position.set(cx, cy, cz);
-  grp.add(redWire);
-
-  // 2. Green socket spheres
-  const sockMat = new THREE.MeshBasicMaterial({ color: 0x22ee55 });
-  for (const [sk, pt] of Object.entries(meta.sockets || {})) {
-    const sp = new THREE.Mesh(new THREE.SphereGeometry(0.045, 12, 10), sockMat);
-    sp.position.set(pt[0], pt[1], pt[2]);
-    sp.name = `socket_${sk}`;
-    grp.add(sp);
+  for (let x = -1.46; x <= 1.48; x += 0.16) {
+    const slat = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.82, 0.03), makeWoodMat(0x3a2416, { roughness: 0.84 }));
+    slat.position.set(x, 0.44, 0.39);
+    grp.add(slat);
   }
 
-  // 3. Blue hinge_axis / spin_axis arrow
-  for (const mech of Object.values(meta.mechanisms || {})) {
-    const axis = mech.hinge_axis || mech.spin_axis;
-    const pivot = mech.hinge_pivot || [cx, cy, cz];
-    if (axis) {
-      const arrow = new THREE.ArrowHelper(
-        new THREE.Vector3(axis[0], axis[1], axis[2]).normalize(),
-        new THREE.Vector3(pivot[0], pivot[1], pivot[2]),
-        0.75,
-        0x2288ff,
-        0.16,
-        0.10
-      );
-      grp.add(arrow);
-    }
-  }
+  // Beveled oak butcher-block top (y = 0.925 top surface)
+  const top = new THREE.Mesh(new THREE.BoxGeometry(3.36, 0.085, 0.88), warmOak);
+  top.position.set(0, 0.885, 0); top.castShadow = true; top.receiveShadow = true;
+  grp.add(top);
 
-  // 4. Neutral 1.70m human reference dummy placed cleanly to the left of the asset
-  const humanRef = new THREE.Group();
-  humanRef.name = 'human_ref_170cm';
-  const refMat = new THREE.MeshStandardMaterial({ color: 0x7d8a9a, roughness: 0.75 });
-  const legs = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.10, 0.82, 14), refMat);
-  legs.position.y = 0.41;
-  const torso = new THREE.Mesh(new THREE.CylinderGeometry(0.17, 0.14, 0.56, 14), refMat);
-  torso.position.y = 1.10;
-  const head = new THREE.Mesh(new THREE.SphereGeometry(0.14, 16, 12), refMat);
-  head.position.y = 1.56;
-  humanRef.add(legs, torso, head);
-  humanRef.position.set(aabb.min[0] - 0.65, 0, 0);
-  grp.add(humanRef);
+  // Brass footrail
+  const rail = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.022, 3.10, 10), brassMat);
+  rail.rotation.z = Math.PI / 2; rail.position.set(0, 0.18, 0.46);
+  grp.add(rail);
 
+  // Hero Espresso Machine on right counter wing (from hero_cafe_street_kit.js)
+  const espresso = buildHeroEspressoMachine();
+  espresso.position.set(0.95, 0.925, -0.02);
+  espresso.scale.setScalar(0.92);
+  grp.add(espresso);
+
+  // Warm ceramic steaming mug beside espresso machine
+  const mug = buildSteamingMug({ hex: 0xf4ece0 });
+  mug.position.set(0.42, 0.925, 0.12);
+  grp.add(mug);
+
+  // Soft floor contact AO
+  grp.add(makeContactAOShadow(2.15, 0.72, 0.68));
+  grp.userData.surfaceY = 0.925;
   return grp;
 }
 
+function buildHingedGlassDoorE3() {
+  const pivot = new THREE.Group();
+  pivot.name = 'hinged_glass_door_pivot';
+
+  const frameWood = makeWoodMat(0x3c2517, { roughness: 0.80 });
+  const brassMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#d4ad52'; ctx.fillRect(0, 0, w, h);
+  }, { w: 64, h: 64, roughness: 0.34, metalness: 0.72 });
+  const glassMat = new THREE.MeshStandardMaterial({
+    color: 0xd6e6f2, transparent: true, opacity: 0.22, roughness: 0.14, metalness: 0.08, side: THREE.DoubleSide,
+  });
+
+  const doorGrp = new THREE.Group();
+  doorGrp.name = 'hinged_glass_door';
+  // Left stile, right stile, top rail, bottom kickplate, mid rail
+  const stL = new THREE.Mesh(new THREE.BoxGeometry(0.09, 2.32, 0.08), frameWood); stL.position.set(0.045, 1.16, 0);
+  const stR = new THREE.Mesh(new THREE.BoxGeometry(0.09, 2.32, 0.08), frameWood); stR.position.set(0.995, 1.16, 0);
+  const topR = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.11, 0.08), frameWood); topR.position.set(0.52, 2.265, 0);
+  const botR = new THREE.Mesh(new THREE.BoxGeometry(1.04, 0.36, 0.08), frameWood); botR.position.set(0.52, 0.18, 0);
+  const midR = new THREE.Mesh(new THREE.BoxGeometry(0.88, 0.07, 0.07), frameWood); midR.position.set(0.52, 1.02, 0);
+  midR.name = 'rail_mid';
+  const pane = new THREE.Mesh(new THREE.PlaneGeometry(0.86, 1.84), glassMat); pane.position.set(0.52, 1.28, 0);
+  const handle = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.018, 0.34, 10), brassMat);
+  handle.position.set(0.88, 1.12, 0.07);
+  const openSign = new THREE.Mesh(new THREE.PlaneGeometry(0.36, 0.18), makeOpenSignMat());
+  openSign.position.set(0.52, 1.56, 0.05);
+  openSign.material.side = THREE.DoubleSide;
+
+  doorGrp.add(stL, stR, topR, botR, midR, pane, handle, openSign);
+  pivot.add(doorGrp);
+  return { pivot, doorGrp };
+}
+
 /**
- * Build the COMPLETE Physically Connected 3-Lot 3D Manila Street Block!
+ * Build the Connected 3-Lot E3 Matte-PBR Manila Street Block (Zero Blender Plastic Look!).
  */
-export async function buildConnectedManilaBlock3D(scene, guard) {
+export async function buildConnectedManilaBlock3D(scene, guard = null) {
   const block = new THREE.Group();
   block.name = 'manila_3lot_block';
-  scene.add(block);
 
-  const sky = buildStorybookSkyDome();
-  block.add(sky);
-
-  // Load all 5 Blender-authored Draco GLBs + .meta.json contracts in parallel!
-  const [jeepney, tapsiPlate, tapsiStall, cafeCounter, glassDoor] = await Promise.all([
-    loadHeroGlbWithMeta('ph_jeepney'),
-    loadHeroGlbWithMeta('ph_tapsilog_plate'),
-    loadHeroGlbWithMeta('ph_tapsilogan_stall'),
-    loadHeroGlbWithMeta('cafe_counter'),
-    loadHeroGlbWithMeta('hinged_glass_door'),
-  ]);
-
-  const wallMat = makeStorybookWallMat('#e4d7be', '#d3c2a2');
-  const woodFloorMat = makeStorybookWoodPlankMat('#996c45', '#6b472a');
-  const darkWoodMat = new THREE.MeshStandardMaterial({ color: 0x4b301c, roughness: 0.78 });
-  const asphaltMat = makeStorybookAsphaltMat();
-  const sidewalkMat = makeStorybookSidewalkMat();
-  const curbMat = new THREE.MeshStandardMaterial({ color: 0x9d988e, roughness: 0.90 });
+  // Shared E3 Ang Mantsa tactile materials
+  const plasterMat = makeSmoothMattePlasterMat({ baseHex: '#b8a890', shadeHex: '#96846c', emissiveLift: 0.08 });
+  const trimWood = makeWoodMat(0x3a2415, { roughness: 0.82 });
+  const wainscotWood = makeWoodMat(0x4d3321, { roughness: 0.80 });
+  const ceilingMat = makePlywoodListonCeilingMat('#c0aa8b', '#3b2516');
+  const floorTileMat = makeVintageTileFloorMat();
+  const sidewalkMat = makeConcreteMat(0xb6b0a4, { roughness: 0.88, repeat: [5, 2] });
+  const curbMat = makeConcreteMat(0x9a9488, { roughness: 0.90 });
+  const asphaltMat = makeSubtleAsphaltMat();
+  const facadeLeftMat = makeSmoothMattePlasterMat({ baseHex: '#9f8b73', shadeHex: '#7d6b56', emissiveLift: 0.06 });
+  const facadeRightMat = makeSmoothMattePlasterMat({ baseHex: '#8d9699', shadeHex: '#6e787b', emissiveLift: 0.06 });
 
   // =========================================================================
-  // LOT 1: CAFE_INT ("Kape sa Kanto" — z = -5.5 to -0.5, storefront faces +Z road!)
+  // LOT 1: CAFE_INT (z = -5.5 to -0.5, width 8m, height 3.55m)
   // =========================================================================
-  const cafeFloor = new THREE.Mesh(new THREE.PlaneGeometry(7.2, 5.2), woodFloorMat);
+  const cafeFloor = new THREE.Mesh(new THREE.PlaneGeometry(8.2, 5.2), floorTileMat);
   cafeFloor.rotation.x = -Math.PI / 2;
-  cafeFloor.position.set(0, 0, -3.1);
+  cafeFloor.position.set(0, 0.002, -3.0);
   cafeFloor.receiveShadow = true;
+  cafeFloor.name = 'cafe_floor';
   block.add(cafeFloor);
-  const cafeRug = buildStorybookRug(2.6, 1.5);
-  cafeRug.position.set(-0.2, 0.008, -1.55);
-  block.add(cafeRug);
 
-  // Back wall (-Z), Left wall (-X), Right wall (+X), Warm ceiling + beams
-  const backWall = new THREE.Mesh(new THREE.BoxGeometry(7.2, 3.4, 0.18), wallMat);
-  backWall.position.set(0, 1.7, -5.65);
-  const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.4, 5.2), wallMat);
-  leftWall.position.set(-3.55, 1.7, -3.1);
-  const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.18, 3.4, 5.2), wallMat);
-  rightWall.position.set(3.55, 1.7, -3.1);
-  const ceiling = new THREE.Mesh(new THREE.BoxGeometry(7.4, 0.16, 5.4), makeStorybookWallMat('#d2c4aa', '#c2b296'));
-  ceiling.position.set(0, 3.45, -3.1);
-  block.add(backWall, leftWall, rightWall, ceiling);
+  const cafeCeiling = new THREE.Mesh(new THREE.PlaneGeometry(8.2, 5.2), ceilingMat);
+  cafeCeiling.rotation.x = Math.PI / 2;
+  cafeCeiling.position.set(0, 3.55, -3.0);
+  block.add(cafeCeiling);
 
-  // Storefront wall at z = -0.5 with REAL open doorway (x = 1.1..2.2) & big picture window (x = -2.8..+0.9)!
-  const frontTopHeader = new THREE.Mesh(new THREE.BoxGeometry(7.2, 0.98, 0.18), wallMat);
-  frontTopHeader.position.set(0, 2.90, -0.50);
-  const frontLowKnee = new THREE.Mesh(new THREE.BoxGeometry(3.8, 0.85, 0.18), wallMat);
-  frontLowKnee.position.set(-0.95, 0.425, -0.50);
-  const frontLeftPier = new THREE.Mesh(new THREE.BoxGeometry(0.85, 2.42, 0.18), wallMat);
-  frontLeftPier.position.set(-3.18, 1.21, -0.50);
-  const frontRightPier = new THREE.Mesh(new THREE.BoxGeometry(1.30, 2.42, 0.18), wallMat);
-  frontRightPier.position.set(2.90, 1.21, -0.50);
-  const frontMidMullion = new THREE.Mesh(new THREE.BoxGeometry(0.16, 2.42, 0.20), darkWoodMat);
-  frontMidMullion.position.set(1.02, 1.21, -0.50);
-  block.add(frontTopHeader, frontLowKnee, frontLeftPier, frontRightPier, frontMidMullion);
+  // Back Wall + Wainscoting + Chair Rail + Crown Molding (Ang Mantsa Signature!)
+  const backWall = new THREE.Mesh(new THREE.BoxGeometry(8.2, 3.55, 0.2), plasterMat);
+  backWall.position.set(0, 1.775, -5.6); backWall.receiveShadow = true; backWall.name = 'cafe_back_wall';
+  const backWainscot = new THREE.Mesh(new THREE.BoxGeometry(8.05, 1.06, 0.06), wainscotWood);
+  backWainscot.position.set(0, 0.53, -5.48); backWainscot.receiveShadow = true;
+  const backChairRail = new THREE.Mesh(new THREE.BoxGeometry(8.08, 0.08, 0.09), trimWood);
+  backChairRail.position.set(0, 1.08, -5.47);
+  const backCrown = new THREE.Mesh(new THREE.BoxGeometry(8.08, 0.14, 0.12), trimWood);
+  backCrown.position.set(0, 3.48, -5.46);
+  block.add(backWall, backWainscot, backChairRail, backCrown);
 
-  // Real exterior "KAPE SA KANTO" wooden awning signboard above the storefront (visible in 180-deg reverse shot!)
-  const cafeExtSign = new THREE.Mesh(new THREE.BoxGeometry(3.6, 0.68, 0.12), makeStorefrontSignMat('KAPE SA KANTO'));
-  cafeExtSign.position.set(-0.1, 3.05, -0.34);
-  const cafeAwning = new THREE.Mesh(new THREE.BoxGeometry(6.8, 0.10, 1.15), new THREE.MeshStandardMaterial({ color: 0x6b3e24, roughness: 0.82 }));
-  cafeAwning.position.set(0, 2.66, 0.08);
-  cafeAwning.rotation.x = 0.22;
-  block.add(cafeExtSign, cafeAwning);
+  // Left & Right Walls + Wainscoting + Trim
+  const leftWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.55, 5.2), plasterMat);
+  leftWall.position.set(-4.05, 1.775, -3.0); leftWall.receiveShadow = true; leftWall.name = 'cafe_left_wall';
+  const leftWainscot = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.06, 5.1), wainscotWood);
+  leftWainscot.position.set(-3.93, 0.53, -3.0);
+  const rightWall = new THREE.Mesh(new THREE.BoxGeometry(0.2, 3.55, 5.2), plasterMat);
+  rightWall.position.set(4.05, 1.775, -3.0); rightWall.receiveShadow = true; rightWall.name = 'cafe_right_wall';
+  const rightWainscot = new THREE.Mesh(new THREE.BoxGeometry(0.06, 1.06, 5.1), wainscotWood);
+  rightWainscot.position.set(3.93, 0.53, -3.0);
+  block.add(leftWall, leftWainscot, rightWall, rightWainscot);
 
-  // Real Blender Hinged Glass Door at doorway opening (x = 1.10, z = -0.50)
-  const doorPivot = new THREE.Group();
-  doorPivot.name = 'hinged_glass_door_pivot';
-  doorPivot.position.set(1.10, 0.0, -0.50);
-  doorPivot.add(glassDoor.root);
+  // Chalkboard Menu & Vintage Wall Clock
+  const chalk = new THREE.Mesh(new THREE.PlaneGeometry(1.78, 1.38), makeChalkboardMat('KAPE SA KANTO'));
+  chalk.position.set(-0.95, 2.15, -5.45); chalk.name = 'chalkboard_menu';
+  const clock = new THREE.Mesh(new THREE.CircleGeometry(0.36, 28), makeWallClockMat());
+  clock.position.set(-2.55, 2.42, -5.45); clock.name = 'wall_clock';
+  block.add(chalk, clock);
+
+  // Practical Edison Pendant Bulbs + Warm Floor/Counter Light Pools
+  const pend1 = buildPracticalBulb({ cordLen: 0.72, bulbHex: 0xffdf9e, lightIntensity: 0.0 });
+  pend1.position.set(-0.75, 3.55, -3.05);
+  const pend2 = buildPracticalBulb({ cordLen: 0.72, bulbHex: 0xffdf9e, lightIntensity: 0.0 });
+  pend2.position.set(0.85, 3.55, -3.05);
+  const counterPool = buildLightPoolDecal(2.6, '#ffcf86', 0.22);
+  counterPool.position.set(0, 0.014, -2.05);
+  block.add(pend1, pend2, counterPool);
+
+  // Volumetric Golden Window Sunbeam Shafts (Toggled in Act 3!)
+  const sunShaft1 = buildWindowLightShaft(2.2, 4.4, '#ffd98a', 0.22);
+  sunShaft1.position.set(-1.35, 1.75, -1.65); sunShaft1.rotation.y = 0.22; sunShaft1.visible = false;
+  const sunShaft2 = buildWindowLightShaft(1.8, 4.0, '#ffd98a', 0.18);
+  sunShaft2.position.set(0.45, 1.75, -1.65); sunShaft2.rotation.y = 0.22; sunShaft2.visible = false;
+  block.add(sunShaft1, sunShaft2);
+
+  // Hero E3 Matte Cafe Counter + Espresso Machine
+  const cafeCounter = buildMatteCafeCounter();
+  cafeCounter.position.set(0.0, 0.0, -3.15);
+  block.add(cafeCounter);
+
+  // Foreground Wooden Cafe Table + Chairs + Leafy Potted Plants (Ang Mantsa lived-in craft!)
+  const fgTable = buildTable({ w: 0.92, h: 0.76, d: 0.84, woodHex: 0x5c3c24, runner: true, apron: true });
+  fgTable.position.set(-2.55, 0, -1.65); fgTable.name = 'cafe_fg_table';
+  fgTable.add(makeContactAOShadow(0.65, 0.62, 0.58));
+  const fgChairL = buildChair({ woodHex: 0x4c301c });
+  fgChairL.position.set(-3.18, 0, -1.65); fgChairL.rotation.y = Math.PI * 0.5;
+  const fgChairR = buildChair({ woodHex: 0x4c301c });
+  fgChairR.position.set(-1.92, 0, -1.65); fgChairR.rotation.y = -Math.PI * 0.5;
+  block.add(fgTable, fgChairL, fgChairR);
+  block.add(buildLeafyPottedPlant(-3.42, -4.85, 1.12));
+  block.add(buildLeafyPottedPlant(3.32, -4.85, 1.05));
+
+  // Storefront Wall (z = -0.5) + Glass Window + Real Hinged Glass Door (x = 1.15..2.19)
+  const kneeWall = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.78, 0.18), wainscotWood);
+  kneeWall.position.set(-1.45, 0.39, -0.5); kneeWall.name = 'storefront_knee_wall';
+  const headerWall = new THREE.Mesh(new THREE.BoxGeometry(8.2, 1.23, 0.22), trimWood);
+  headerWall.position.set(0, 2.935, -0.5);
+  const rightPier = new THREE.Mesh(new THREE.BoxGeometry(1.9, 2.32, 0.20), wainscotWood);
+  rightPier.position.set(3.14, 1.16, -0.5); rightPier.name = 'storefront_right_pier';
+  const mullionL = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.56, 0.18), trimWood); mullionL.position.set(-3.95, 1.55, -0.5);
+  const mullionM = new THREE.Mesh(new THREE.BoxGeometry(0.12, 1.56, 0.18), trimWood); mullionM.position.set(-1.40, 1.55, -0.5);
+  const mullionR = new THREE.Mesh(new THREE.BoxGeometry(0.14, 1.56, 0.18), trimWood); mullionR.position.set(1.12, 1.55, -0.5);
+  const winGlass = new THREE.Mesh(
+    new THREE.PlaneGeometry(5.0, 1.54),
+    new THREE.MeshStandardMaterial({ color: 0xd6e6f2, transparent: true, opacity: 0.18, roughness: 0.14, side: THREE.DoubleSide })
+  );
+  winGlass.position.set(-1.42, 1.55, -0.5);
+  block.add(kneeWall, headerWall, rightPier, mullionL, mullionM, mullionR, winGlass);
+
+  // Exterior KAPE SA KANTO Fascia Signboard (visible in 180-deg reverse shots!)
+  const extFascia = new THREE.Mesh(new THREE.BoxGeometry(5.2, 0.86, 0.12), makeFasciaSignMat('KAPE SA KANTO'));
+  extFascia.position.set(-0.55, 3.05, -0.34); extFascia.name = 'kape_fascia_sign';
+  block.add(extFascia);
+
+  // Real Hinged Glass Door on Left Jamb Pivot (x = 1.15, z = -0.5)
+  const { pivot: doorPivot, doorGrp } = buildHingedGlassDoorE3();
+  doorPivot.position.set(1.15, 0, -0.5);
   block.add(doorPivot);
 
-  // Real Blender Cafe Counter + Dual-Group Espresso Machine inside Lot 1 (z = -3.15)
-  cafeCounter.root.position.set(-0.15, 0.0, -3.15);
-  block.add(cafeCounter.root);
-
-  // Interior Details (Zero Neglect!): Chalkboard Menu, Round Wall Clock, Potted Leafy Plants, Hanging Lamps
-  const chalk = new THREE.Mesh(new THREE.BoxGeometry(1.45, 1.18, 0.05), makeChalkboardMat('KAPE SA KANTO'));
-  chalk.position.set(-1.35, 2.02, -5.52);
-  const clock = buildStorybookWallClock();
-  clock.position.set(-2.55, 2.42, -5.52);
-  const p1 = buildStorybookPottedPlant(1.15); p1.position.set(-2.85, 0, -4.65);
-  const p2 = buildStorybookPottedPlant(0.95); p2.position.set(2.85, 0, -4.65);
-  const p3 = buildStorybookPottedPlant(1.05); p3.position.set(-2.60, 0, 0.45);
-  block.add(chalk, clock, p1, p2, p3);
-  block.add(buildStorybookPendantLamp(-0.9, 2.75, -3.15));
-  block.add(buildStorybookPendantLamp(0.8, 2.75, -3.15));
-
   // =========================================================================
-  // LOT 2: STREET_EXT (Manila Sidewalks + Asphalt Road + Meralco Poles + Jeepney!)
+  // LOT 2: STREET_EXT (z = -0.5 to +9.5) — Manila Asphalt, Curbs, Meralco Poles, Hero Jeepney
   // =========================================================================
-  const cafeSidewalk = new THREE.Mesh(new THREE.BoxGeometry(22, 0.14, 2.3), sidewalkMat);
-  cafeSidewalk.position.set(0, -0.075, 0.65);
-  const curbNorth = new THREE.Mesh(new THREE.BoxGeometry(22, 0.18, 0.22), curbMat);
-  curbNorth.position.set(0, -0.06, 1.85);
-  const asphaltRoad = new THREE.Mesh(new THREE.PlaneGeometry(22, 6.2), asphaltMat);
-  asphaltRoad.rotation.x = -Math.PI / 2;
-  asphaltRoad.position.set(0, -0.14, 5.00);
-  const curbSouth = new THREE.Mesh(new THREE.BoxGeometry(22, 0.18, 0.22), curbMat);
-  curbSouth.position.set(0, -0.06, 8.15);
-  const tapsiSidewalk = new THREE.Mesh(new THREE.BoxGeometry(22, 0.14, 4.2), sidewalkMat);
-  tapsiSidewalk.position.set(0, -0.07, 10.35);
-  block.add(cafeSidewalk, curbNorth, asphaltRoad, curbSouth, tapsiSidewalk);
+  const cafeSidewalk = new THREE.Mesh(new THREE.BoxGeometry(24, 0.15, 2.6), sidewalkMat);
+  cafeSidewalk.position.set(0, -0.075, 0.80); cafeSidewalk.receiveShadow = true; cafeSidewalk.name = 'cafe_sidewalk';
+  const cafeCurb = new THREE.Mesh(new THREE.BoxGeometry(24, 0.16, 0.16), curbMat);
+  cafeCurb.position.set(0, -0.072, 2.12);
+  const roadMesh = new THREE.Mesh(new THREE.PlaneGeometry(24, 5.4), asphaltMat);
+  roadMesh.rotation.x = -Math.PI / 2; roadMesh.position.set(0, -0.14, 4.80); roadMesh.receiveShadow = true; roadMesh.name = 'manila_road';
+  const tapsiSidewalk = new THREE.Mesh(new THREE.BoxGeometry(24, 0.15, 7.2), sidewalkMat);
+  tapsiSidewalk.position.set(0, -0.075, 11.10); tapsiSidewalk.receiveShadow = true; tapsiSidewalk.name = 'tapsi_sidewalk';
+  const tapsiCurb = new THREE.Mesh(new THREE.BoxGeometry(24, 0.16, 0.16), curbMat);
+  tapsiCurb.position.set(0, -0.072, 7.52);
+  block.add(cafeSidewalk, cafeCurb, roadMesh, tapsiSidewalk, tapsiCurb);
 
-  // Meralco Concrete Utility Poles + Overhead Wires
-  const poleMat = new THREE.MeshStandardMaterial({ color: 0x8c8a84, roughness: 0.90 });
-  const wireMat = new THREE.MeshBasicMaterial({ color: 0x222226 });
-  for (const px of [-4.6, 4.6]) {
-    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.15, 6.4, 12), poleMat);
-    pole.position.set(px, 3.1, 1.65);
-    const arm = new THREE.Mesh(new THREE.BoxGeometry(1.4, 0.10, 0.10), darkWoodMat);
-    arm.position.set(px, 5.65, 1.65);
+  // Zebra pedestrian crossing stripes
+  const stripeMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#e5e0d4'; ctx.fillRect(0, 0, w, h);
+  }, { w: 64, h: 64, roughness: 0.90 });
+  for (let z = 2.65; z <= 6.95; z += 0.72) {
+    const st = new THREE.Mesh(new THREE.PlaneGeometry(1.55, 0.34), stripeMat);
+    st.rotation.x = -Math.PI / 2; st.position.set(1.65, -0.132, z);
+    block.add(st);
+  }
+
+  // Neighboring Manila Storefront Volumes (closes horizon left/right)
+  const nbLeft = new THREE.Mesh(new THREE.BoxGeometry(5.5, 5.4, 4.6), facadeLeftMat);
+  nbLeft.position.set(-6.8, 2.7, -2.8);
+  const nbRight = new THREE.Mesh(new THREE.BoxGeometry(5.5, 4.8, 4.6), facadeRightMat);
+  nbRight.position.set(6.8, 2.4, -2.8);
+  block.add(nbLeft, nbRight);
+
+  // Meralco Concrete Utility Poles + Catenary Wires
+  const poleMat = makeConcreteMat(0x7c7870, { roughness: 0.92 });
+  const wireMat = new THREE.MeshBasicMaterial({ color: 0x1b1a18 });
+  const poles = [];
+  for (const px of [-4.4, 4.9]) {
+    const pole = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.15, 5.6, 10), poleMat);
+    pole.position.set(px, 2.8, 1.85); pole.castShadow = true; pole.name = `meralco_pole_${px > 0 ? 'R' : 'L'}`;
+    const arm = new THREE.Mesh(new THREE.BoxGeometry(1.2, 0.11, 0.11), poleMat);
+    arm.position.set(px, 5.05, 1.85);
     block.add(pole, arm);
+    poles.push(pole);
   }
-  const wire = new THREE.Mesh(new THREE.CylinderGeometry(0.015, 0.015, 9.4, 6), wireMat);
-  wire.rotation.z = Math.PI / 2;
-  wire.position.set(0, 5.62, 1.65);
-  block.add(wire);
+  for (let w = 0; w < 3; w++) {
+    const yOff = 4.78 + w * 0.15;
+    const curve = new THREE.CatmullRomCurve3([
+      new THREE.Vector3(-4.4, yOff, 1.85),
+      new THREE.Vector3(0.25, yOff - 0.56 - w * 0.08, 1.85),
+      new THREE.Vector3(4.9, yOff, 1.85),
+    ]);
+    block.add(new THREE.Mesh(new THREE.TubeGeometry(curve, 18, 0.015, 5, false), wireMat));
+  }
 
-  // Real Blender Filipino Jeepney parked/driving along Lot 2 road (z = 3.25)
-  jeepney.root.position.set(0.35, -0.14, 3.25);
-  block.add(jeepney.root);
-
-  // Apply crisp Canvas2D Filipino decals onto Blender GLB signage meshes (guaranteed crisp even without PIL in Blender!)
-  const tapsiBannerMat = makeCanvasPBR((ctx, w, h) => {
-    ctx.fillStyle = '#cc2c24';
-    ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = '#f8d248';
-    ctx.lineWidth = 14;
-    ctx.strokeRect(18, 18, w - 36, h - 36);
-    ctx.fillStyle = '#ffe45c';
-    ctx.font = 'bold 92px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText("KUYA'S TAPSILOG", w * 0.5, 132);
-    ctx.fillStyle = '#fff8e8';
-    ctx.font = 'bold 34px sans-serif';
-    ctx.fillText('TAPSILOG P85  ·  LONGSILOG  ·  TOCILOG  ·  UNLI SABAW', w * 0.5, 224);
-  }, { w: 1024, h: 300, roughness: 0.68, clamp: true });
-  tapsiBannerMat.map.flipY = false;
-  tapsiBannerMat.map.wrapS = THREE.RepeatWrapping;
-  tapsiBannerMat.map.repeat.x = -1;
-  tapsiBannerMat.map.offset.x = 1;
-  tapsiBannerMat.map.needsUpdate = true;
-  tapsiStall.root.traverse((obj) => {
-    if (obj.isMesh && obj.name === 'tapsilog_banner') {
-      obj.material = tapsiBannerMat;
-      obj.material.side = THREE.DoubleSide;
-    }
-  });
-
-  // Crisp "CUBAO - ORTIGAS" route board decal on ph_jeepney.glb
-  const jeepRouteMat = makeCanvasPBR((ctx, w, h) => {
-    ctx.fillStyle = '#f8e8a8';
-    ctx.fillRect(0, 0, w, h);
-    ctx.strokeStyle = '#b42620';
-    ctx.lineWidth = 8;
-    ctx.strokeRect(8, 8, w - 16, h - 16);
-    ctx.fillStyle = '#201816';
-    ctx.font = 'bold 46px sans-serif';
-    ctx.textAlign = 'center';
-    ctx.fillText('CUBAO - ORTIGAS', w * 0.5, h * 0.65);
-  }, { w: 512, h: 128, roughness: 0.55, clamp: true });
-  jeepRouteMat.map.flipY = false;
-  jeepney.root.traverse((obj) => {
-    if (obj.isMesh && obj.name === 'route_board_front') {
-      obj.material = jeepRouteMat;
-      obj.material.side = THREE.DoubleSide;
-    }
-  });
+  // Hero E3 Matte-PBR Filipino Jeepney (from hero_cafe_street_kit.js)
+  const jeepney = buildHeroJeepney();
+  jeepney.name = 'ph_jeepney';
+  jeepney.position.set(0.35, -0.14, 3.65);
+  jeepney.scale.setScalar(0.95);
+  jeepney.visible = false;
+  block.add(jeepney);
 
   // =========================================================================
-  // LOT 3: TAPSILOG_EXT (Physically ACROSS the road at z = 11.85, open front faces -Z toward Kape sa Kanto!)
+  // LOT 3: TAPSILOG_EXT (z = +9.5 to +14.5, facing -Z back at Kape sa Kanto!)
   // =========================================================================
-  tapsiStall.root.position.set(0.0, 0.0, 11.85);
-  tapsiStall.root.rotation.y = 0; // Banner & open counter face -Z (directly toward the road & Kape sa Kanto!)
-  block.add(tapsiStall.root);
+  const tapsiStall = buildHeroTapsiloganStall();
+  tapsiStall.name = 'ph_tapsilogan_stall';
+  tapsiStall.position.set(0.0, 0.0, 11.85);
+  tapsiStall.rotation.y = Math.PI;
+  block.add(tapsiStall);
 
-  // Cozy wooden sidewalk dining table + stools + real Blender Tapsilog Plate & Spoon/Fork!
-  const diningTable = new THREE.Mesh(new THREE.BoxGeometry(1.35, 0.06, 0.82), makeStorybookWoodPlankMat('#7b4f2b', '#523218'));
-  diningTable.name = 'tapsi_dining_table';
-  diningTable.position.set(0.0, 0.76, 9.55);
-  for (const [lx, lz] of [[-0.58, -0.32], [0.58, -0.32], [-0.58, 0.32], [0.58, 0.32]]) {
-    const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.03, 0.03, 0.76, 10), darkWoodMat);
-    leg.position.set(lx, 0.38, 9.55 + lz);
-    block.add(leg);
+  // Tapsilogan Dining Table + Stools + Hero Tapsilog Plate & Utensils
+  const tapsiTable = buildTable({ w: 1.32, h: 0.76, d: 0.84, woodHex: 0x6e4a2e, runner: false, apron: true });
+  tapsiTable.position.set(0.0, 0.0, 9.55); tapsiTable.name = 'tapsi_dining_table';
+  tapsiTable.add(makeContactAOShadow(0.85, 0.60, 0.56));
+  block.add(tapsiTable);
+
+  const tapsiPlate = buildHeroTapsilogPlateAndUtensils();
+  tapsiPlate.name = 'ph_tapsilog_plate';
+  tapsiPlate.position.set(0.0, 0.765, 9.55);
+  tapsiPlate.scale.setScalar(1.08);
+  block.add(tapsiPlate);
+
+  if (scene) scene.add(block);
+
+  // Register Full Physical Contract onto spatialGuard (if provided)
+  function registerContract(g) {
+    if (!g) return;
+    if (g.registerSolid) {
+      g.registerSolid(backWall, 'Cafe Back Wall', { set: 'MANILA_BLOCK' });
+      g.registerSolid(leftWall, 'Cafe Left Wall', { set: 'MANILA_BLOCK' });
+      g.registerSolid(rightWall, 'Cafe Right Wall', { set: 'MANILA_BLOCK' });
+      g.registerSolid(kneeWall, 'Cafe Storefront Glass', { set: 'MANILA_BLOCK' });
+      g.registerSolid(rightPier, 'Cafe Right Pier', { set: 'MANILA_BLOCK' });
+      g.registerSolid(cafeCounter, 'cafe_counter', { set: 'MANILA_BLOCK' });
+      g.registerSolid(fgTable, 'Cafe Foreground Table', { set: 'MANILA_BLOCK' });
+      g.registerSolid(tapsiStall, 'ph_tapsilogan_stall', { set: 'MANILA_BLOCK' });
+      g.registerSolid(tapsiTable, 'tapsi_dining_table', { set: 'MANILA_BLOCK' });
+      g.registerSolid(jeepney, 'ph_jeepney', { set: 'MANILA_BLOCK' });
+      for (const p of poles) g.registerSolid(p, p.name, { set: 'MANILA_BLOCK' });
+    }
+    if (g.registerDoor) {
+      g.registerDoor(doorPivot, 'Glass Entrance Door', {
+        set: 'MANILA_BLOCK',
+        dynamicId: 'DOOR',
+        blocksWalkWhenDegBelow: 45,
+        box: { cx: 1.67, cy: 1.16, cz: -0.5, sx: 1.04, sy: 2.32, sz: 0.28 },
+      });
+    }
+    if (g.registerSocket) {
+      g.registerSocket('serve_zone', [-0.20, 0.93, -3.05], { set: 'MANILA_BLOCK' });
+      g.registerSocket('espresso_slot', [0.95, 0.93, -3.17], { set: 'MANILA_BLOCK' });
+      g.registerSocket('portal_threshold', [1.67, 0.05, -0.50], { set: 'MANILA_BLOCK' });
+      g.registerSocket('plate_slot', [0.0, 0.78, 9.55], { set: 'MANILA_BLOCK' });
+    }
+    if (g.registerAxis) {
+      g.registerAxis('door_hinge_y', [1.15, 1.16, -0.50], [0, 1, 0], 0.95, { set: 'MANILA_BLOCK' });
+      g.registerAxis('jeepney_wheel_z', [0.35, 0.32, 4.55], [0, 0, 1], 0.70, { set: 'MANILA_BLOCK' });
+    }
   }
-  block.add(diningTable);
+  registerContract(guard);
 
-  tapsiPlate.root.position.set(0.0, 0.795, 9.55);
-  tapsiPlate.root.scale.setScalar(1.35);
-  block.add(tapsiPlate.root);
+  let currentDoorDeg = 0;
+  function setDoorOpenDeg(deg) {
+    currentDoorDeg = Number(deg) || 0;
+    doorPivot.rotation.y = THREE.MathUtils.degToRad(currentDoorDeg);
+  }
 
-  // Register solid colliders into spatialGuard
-  if (guard?.registerSolid) {
-    guard.registerSolid(cafeCounter.root, 'cafe_counter', { setId: 'CAFE_INT' });
-    guard.registerSolid(jeepney.root, 'ph_jeepney', { setId: 'STREET_EXT' });
-    guard.registerSolid(tapsiStall.root, 'ph_tapsilogan_stall', { setId: 'TAPSILOG_EXT' });
+  // Deterministic 4-Act E3 Cinematic Mood Presets (Zero lerp drift!)
+  const ACT_MOODS = {
+    ACT1_OVERCAST_EMPTY:        { sky: 0x8fa4b8, fogNear: 18, fogFar: 48, hemiSky: 0xc8daec, hemiGnd: 0x5c4a3a, hemiI: 0.92, keyCol: 0xedf2fa, keyI: 1.25, lampI: 1.35, sunShafts: false },
+    ACT2_MIDNIGHT_AMBER_INDIGO: { sky: 0x10182b, fogNear: 14, fogFar: 42, hemiSky: 0x3b4d78, hemiGnd: 0x1e1812, hemiI: 0.48, keyCol: 0x6b84b8, keyI: 0.42, lampI: 2.85, sunShafts: false },
+    ACT3_GOLDEN_SUNBEAM:        { sky: 0xe6ad6e, fogNear: 18, fogFar: 52, hemiSky: 0xffe4b8, hemiGnd: 0x6e4d32, hemiI: 1.05, keyCol: 0xffd28a, keyI: 1.75, lampI: 1.45, sunShafts: true },
+    ACT4_BRIGHT_MORNING:        { sky: 0x92c4e6, fogNear: 20, fogFar: 56, hemiSky: 0xe8f3fc, hemiGnd: 0x6e5d48, hemiI: 1.15, keyCol: 0xfff3d8, keyI: 1.65, lampI: 0.85, sunShafts: false },
+  };
+
+  function setActMood(actKey, hemi, keyLight, interiorLamp) {
+    const m = ACT_MOODS[actKey] || ACT_MOODS.ACT1_OVERCAST_EMPTY;
+    if (block.parent && block.parent.isScene) {
+      block.parent.background = new THREE.Color(m.sky);
+      block.parent.fog = new THREE.Fog(m.sky, m.fogNear, m.fogFar);
+    }
+    if (hemi) {
+      hemi.color.setHex(m.hemiSky);
+      hemi.groundColor.setHex(m.hemiGnd);
+      hemi.intensity = m.hemiI;
+    }
+    if (keyLight) {
+      keyLight.color.setHex(m.keyCol);
+      keyLight.intensity = m.keyI;
+    }
+    if (interiorLamp) interiorLamp.intensity = m.lampI;
+    sunShaft1.visible = m.sunShafts;
+    sunShaft2.visible = m.sunShafts;
   }
 
   return {
     block,
-    sky,
-    doorPivot,
-    heroes: { jeepney, tapsiPlate, tapsiStall, cafeCounter, glassDoor },
-    setDoorOpenDeg(deg) {
-      doorPivot.rotation.y = THREE.MathUtils.degToRad(Math.max(0, Math.min(95, deg)));
+    heroes: {
+      cafeCounter: { root: cafeCounter },
+      jeepney: { root: jeepney },
+      tapsiStall: { root: tapsiStall },
+      tapsiPlate: { root: tapsiPlate },
+      door: { root: doorGrp },
     },
-    setActMood(actKey, hemi, keyLight, interiorLamp) {
-      sky.userData.setActMood(actKey);
-      if (actKey === 'ACT2_MIDNIGHT_AMBER_INDIGO') {
-        hemi.color.setHex(0x6c82b8);
-        hemi.groundColor.setHex(0x2a2018);
-        hemi.intensity = 0.65;
-        keyLight.color.setHex(0xffb86c);
-        keyLight.intensity = 1.15;
-        if (interiorLamp) interiorLamp.intensity = 2.6;
-      } else if (actKey === 'ACT3_GOLDEN_SUNBEAM') {
-        hemi.color.setHex(0xffe6b8);
-        hemi.groundColor.setHex(0x8c6848);
-        hemi.intensity = 1.05;
-        keyLight.color.setHex(0xffd088);
-        keyLight.intensity = 1.45;
-        if (interiorLamp) interiorLamp.intensity = 1.4;
-      } else if (actKey === 'ACT4_BRIGHT_MORNING') {
-        hemi.color.setHex(0xeef6ff);
-        hemi.groundColor.setHex(0x9a8c78);
-        hemi.intensity = 1.12;
-        keyLight.color.setHex(0xfff6e2);
-        keyLight.intensity = 1.40;
-        if (interiorLamp) interiorLamp.intensity = 0.9;
-      } else {
-        // ACT1_OVERCAST_EMPTY — clean warm readable Kuwentong daylight!
-        hemi.color.setHex(0xdce6f0);
-        hemi.groundColor.setHex(0x8c7c68);
-        hemi.intensity = 1.02;
-        keyLight.color.setHex(0xfff2dc);
-        keyLight.intensity = 1.22;
-        if (interiorLamp) interiorLamp.intensity = 1.15;
-      }
+    doorPivot,
+    registerContract,
+    setDoorOpenDeg,
+    getDoorOpenDeg: () => currentDoorDeg,
+    setActMood,
+    updateAmbient: (t) => {
+      if (tapsiStall.userData?.updateSmoke) tapsiStall.userData.updateSmoke(t);
+      if (jeepney.visible && jeepney.userData?.update) jeepney.userData.update(t);
     },
   };
 }

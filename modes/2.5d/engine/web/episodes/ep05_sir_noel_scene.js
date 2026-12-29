@@ -72,31 +72,46 @@ const rt = createEpisodeRuntime25D({
   endCard: null,
 
   buildSets: (guard) => {
-    // Register walkable floor & solid colliders onto the runtime's spatialGuard
-    if (guard?.registerWalkable) {
+    // Register walkable floor & full physical contract (walls, counter, door, sockets, axes)
+    if (guard?.registerWalkableSurface) {
       const wf = builtEnv.sets.MANILA_BLOCK.getObjectByName('manila_walk_floor');
-      if (wf) guard.registerWalkable(wf, 'manila_walk_floor', { setId: 'MANILA_BLOCK', topY: 0.0 });
+      if (wf) guard.registerWalkableSurface(wf, 'manila_walk_floor', { set: 'MANILA_BLOCK', topY: 0.0 });
       const ff = builtEnv.sets.FLASHBACK_CAFE.getObjectByName('flashback_floor');
-      if (ff) guard.registerWalkable(ff, 'flashback_floor', { setId: 'FLASHBACK_CAFE', topY: 0.0 });
+      if (ff) guard.registerWalkableSurface(ff, 'flashback_floor', { set: 'FLASHBACK_CAFE', topY: 0.0 });
     }
-    if (guard?.registerSolid) {
-      guard.registerSolid(builtEnv.world.heroes.cafeCounter.root, 'cafe_counter', { setId: 'MANILA_BLOCK' });
-      guard.registerSolid(builtEnv.world.heroes.jeepney.root, 'ph_jeepney', { setId: 'MANILA_BLOCK' });
-      guard.registerSolid(builtEnv.world.heroes.tapsiStall.root, 'ph_tapsilogan_stall', { setId: 'MANILA_BLOCK' });
+    if (builtEnv.world?.registerContract) {
+      builtEnv.world.registerContract(guard);
     }
     return builtEnv.sets;
+  },
+
+  inspectorTeleports: [
+    { id: 'cafe', label: 'Cafe', pos: [0.35, 1.62, -1.20], yaw: 0 },
+    { id: 'street', label: 'Street', pos: [1.55, 1.62, 4.95], yaw: 0 },
+    { id: 'tapsilog', label: 'Tapsilogan', pos: [0.0, 1.62, 7.80], yaw: Math.PI },
+  ],
+  onInspectorDoorToggle: (isOpen) => {
+    const deg = isOpen ? 82 : 0;
+    builtEnv?.world?.setDoorOpenDeg(deg);
+    return deg;
+  },
+  getInspectorDoorAngle: () => builtEnv?.world?.getDoorOpenDeg?.() ?? 0,
+  onInspectorHighlightsToggle: (on) => {
+    window.__earlHighlightsEnabled = Boolean(on);
   },
 
   getActiveEmitters: () => [],
 
   onFrameBeforeActors: (ctx) => {
     if (!extraLights) {
-      const amb = new THREE.AmbientLight(0xfff5e6, 0.72);
-      const camFill = new THREE.DirectionalLight(0xffeed8, 0.78);
-      const interiorLamp = new THREE.PointLight(0xffd28e, 1.8, 12.0, 1.0);
+      const amb = new THREE.AmbientLight(0xfff5e6, 0.56);
+      const camFill = new THREE.DirectionalLight(0xffeed8, 0.65);
+      const interiorLamp = new THREE.PointLight(0xffcf82, 1.8, 12.0, 1.2);
       interiorLamp.position.set(0, 2.55, -2.9);
-      ctx.scene.add(amb, camFill, interiorLamp);
-      extraLights = { amb, camFill, interiorLamp, hemi: null, keyLight: null };
+      const propBounceLight = new THREE.PointLight(0x6ce5ff, 0.0, 3.6, 1.8);
+      propBounceLight.position.set(-0.20, 1.38, -3.15);
+      ctx.scene.add(amb, camFill, interiorLamp, propBounceLight);
+      extraLights = { amb, camFill, interiorLamp, propBounceLight, hemi: null, keyLight: null };
       ctx.scene.traverse((o) => {
         if (o.isHemisphereLight && !extraLights.hemi) extraLights.hemi = o;
         if (o.isDirectionalLight && o !== camFill && !extraLights.keyLight) extraLights.keyLight = o;
@@ -114,11 +129,14 @@ const rt = createEpisodeRuntime25D({
 
     builtEnv.updateForShot(ctx, extraLights);
 
-    // Warm camera-side fill so characters are NEVER backlit into dark silhouettes (even at Midnight!)
+    // Warm camera-side fill + localized laptop/screen bounce light (deterministic per shot!)
     const isNight = ctx.sh.actMood === 'ACT2_MIDNIGHT_AMBER_INDIGO';
-    extraLights.amb.intensity = isNight ? 0.56 : 0.74;
+    extraLights.amb.intensity = isNight ? 0.44 : 0.62;
     extraLights.camFill.color.setHex(isNight ? 0xffcf88 : 0xffeed8);
-    extraLights.camFill.intensity = isNight ? 0.95 : 0.72;
+    extraLights.camFill.intensity = isNight ? 0.85 : 0.62;
+    if (extraLights.propBounceLight) {
+      extraLights.propBounceLight.intensity = ctx.sh.showLaptop ? 1.65 : 0.0;
+    }
 
     const { sh } = ctx;
     const { icedLatte } = builtEnv.props;

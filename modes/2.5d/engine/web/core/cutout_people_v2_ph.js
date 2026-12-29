@@ -3003,6 +3003,17 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       ctx.fillStyle = 'rgba(255, 252, 240, 0.14)';
       ctx.fill();
       ctx.stroke();
+      if (globalThis.__earlHighlightsEnabled !== false) {
+        ctx.save();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.62)';
+        ctx.lineWidth = 4.2;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(gx - 20, eyeY - 11);
+        ctx.lineTo(gx - 4, eyeY - 21);
+        ctx.stroke();
+        ctx.restore();
+      }
     }
     // Nose bridge + temple arms anchored cleanly to ears
     ctx.beginPath();
@@ -3019,6 +3030,17 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   // 10. Front Hair Crown, Curtain Bangs & Wispy Strands (skip if full shadow_child)
   if (o.outfit !== 'shadow_child') {
     drawPHFrontHair(ctx, cx, headCY, headRX, headRY, o.hairStyle, o.hairHex, cfg.ink, cfg.lw, cfg.tag, Boolean(o.grayTemples));
+    if (globalThis.__earlHighlightsEnabled !== false) {
+      ctx.save();
+      ctx.strokeStyle = state.highlightTint || '#ffe6bc';
+      ctx.globalAlpha = 0.26;
+      ctx.lineWidth = 10;
+      ctx.lineCap = 'round';
+      ctx.beginPath();
+      ctx.arc(cx + 6, headCY - headRY * 0.12, headRX * 0.78, Math.PI * 1.24, Math.PI * 1.68);
+      ctx.stroke();
+      ctx.restore();
+    }
   } else {
     // Eerie shadowy monster-child overlay with glowing wide white eyes!
     ctx.save();

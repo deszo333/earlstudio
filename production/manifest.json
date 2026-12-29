@@ -1,5 +1,5 @@
 {
-  "job_id": "ep05-sir-noel-25d-v5-city3d",
+  "job_id": "ep05-sir-noel-25d-v6-e3diorama",
   "branch": "production",
   "mode": "episode",
   "target": "modes/2.5d/stories/ep05-sir-noel",
@@ -12,8 +12,8 @@
   },
   "voice_provider": "elevenlabs_user_uploaded",
   "subtitle_style": "earl_bold_gold_pop",
-  "output_drive_dir": "EarlStudio/outputs/ep05-sir-noel-25d-v5",
+  "output_drive_dir": "EarlStudio/outputs/ep05-sir-noel-25d-v6",
   "push_back_to_github": true,
-  "release_tag": "run-ep05-sir-noel-25d-v5",
-  "notes": "EP05 v5 Connected 3-Lot 3D Manila Street Block + Blender 4.2.3 LTS Draco Hero GLBs (ph_jeepney, ph_tapsilog_plate, ph_tapsilogan_stall, cafe_counter, hinged_glass_door) + Kuwentong Barbero Storybook Matte 3D aesthetic + locked H1_p1p4_bold 3-angle cast + clean eye-level 46-shot framing + QA-VERIFIED=True (0 violations)."
+  "release_tag": "run-ep05-sir-noel-25d-v6",
+  "notes": "EP05 v6 Upgraded Ang Mantsa E3 Matte-PBR Diorama + Connected 3-Lot 3D World (no plastic Blender look) + Interactive Free-Walk Inspector & Director Deck + H1 rim/hair highlights + calm diorama framing."
 }

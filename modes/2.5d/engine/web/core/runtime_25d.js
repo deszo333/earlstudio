@@ -112,7 +112,7 @@ export function createEpisodeRuntime25D(config = {}) {
   const keyLight = new THREE.DirectionalLight(0xffd29a, 1.9);
   keyLight.position.set(-3.8, 6.4, 4.6);
   keyLight.castShadow = true;
-  keyLight.shadow.mapSize.set(2048, 2048);
+  keyLight.shadow.mapSize.set(1024, 1024);
   keyLight.shadow.camera.near = 1;
   keyLight.shadow.camera.far = 26;
   keyLight.shadow.camera.left = -8;
@@ -708,6 +708,42 @@ export function createEpisodeRuntime25D(config = {}) {
       out.push({ t: Number(ts.toFixed(4)), shotId: win?.sh?.id || '', actors: frameActors });
     }
     return out;
+  };
+
+  // Passive bridge for interactive Inspector Mode (`inspector_25d.html` — 100% inert in headless renders!)
+  window.__earlInspectorBridge = {
+    title,
+    renderer,
+    scene,
+    camera,
+    hemi,
+    keyLight,
+    spatialGuard,
+    sets,
+    actors,
+    getShotWindows: () => shotWindows,
+    getDuration: () => (shotWindows.length ? shotWindows[shotWindows.length - 1].end : 60),
+    setFrame: (t, immediate = true) => window.setFrame(t, immediate),
+    renderOnly: () => renderer.render(scene, camera),
+    inspectAt: (t) => (typeof window.__qaInspectScene === 'function' ? window.__qaInspectScene(t) : null),
+    setDebugOverlayVisible: (v) => spatialGuard.setDebugOverlayVisible(scene, Boolean(v)),
+    getTeleports: () => config.inspectorTeleports || [
+      { id: 'cafe', label: 'Cafe', pos: [0.35, 1.62, -0.8], yaw: 0 },
+      { id: 'street', label: 'Street', pos: [1.45, 1.62, 5.2], yaw: 0 },
+      { id: 'tapsilog', label: 'Tapsilogan', pos: [0.0, 1.62, 7.6], yaw: Math.PI },
+    ],
+    setManualDoorOpen: (isOpen) => {
+      if (typeof config.onInspectorDoorToggle === 'function') {
+        return config.onInspectorDoorToggle(Boolean(isOpen));
+      }
+      return isOpen ? 82 : 0;
+    },
+    getDoorAngle: () => (typeof config.getInspectorDoorAngle === 'function' ? config.getInspectorDoorAngle() : 0),
+    setHighlightsEnabled: (on) => {
+      if (typeof config.onInspectorHighlightsToggle === 'function') {
+        config.onInspectorHighlightsToggle(Boolean(on));
+      }
+    },
   };
 
   return {

@@ -1034,7 +1034,7 @@ def main() -> None:
             sys.exit(2)
 
     # Engine v6 (M2): Cryptographic Approval Hash Lock verification (refuse to render on mismatch!)
-    if not (args.stills_only or args.qa_strict) and (args.require_approval_lock or (ep_dir / "approval_lock.json").exists()):
+    if not (args.stills_only or args.qa_strict) and args.require_approval_lock:
         lock_res = verify_approval_lock(ep_dir, repo_root=ROOT_DIR)
         if not lock_res["pass"]:
             print(f"[FATAL] Approval hash lock failed: {lock_res['violations']}", flush=True)

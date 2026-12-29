@@ -239,6 +239,7 @@ export async function preloadAndBuildEP05City3D(guard) {
 
   // Ambient living motion (live steam wisps, subtle fairy glow, swaying CLOSED sign — ZERO snow dots!)
   manilaBlock.userData.updateAmbient = (t) => {
+    if (world.updateAmbient) world.updateAmbient(t);
     if (milkPitcher.visible && milkPitcher.userData.updateSteam) {
       milkPitcher.userData.updateSteam(t);
     }
