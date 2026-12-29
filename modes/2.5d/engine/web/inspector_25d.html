@@ -273,10 +273,18 @@
     await import(modPath);
 
     // Load episode.json + timings.json via runtime_25d.js's canonical loader
+    // Check both voice/timings.json (user-uploaded ElevenLabs VO) and out/audio/timings.json (legacy TTS)
     if (typeof window.loadEpisodeData === 'function') {
+      let timingsPath = `../../stories/${epSlug}/voice/timings.json`;
+      try {
+        const probe = await fetch(timingsPath, { method: 'HEAD' });
+        if (!probe.ok) timingsPath = `../../stories/${epSlug}/out/audio/timings.json`;
+      } catch (_) {
+        timingsPath = `../../stories/${epSlug}/out/audio/timings.json`;
+      }
       await window.loadEpisodeData(
         `../../stories/${epSlug}/episode.json`,
-        `../../stories/${epSlug}/out/audio/timings.json`
+        timingsPath
       );
     }
     fitStage();
