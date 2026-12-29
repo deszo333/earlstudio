@@ -198,7 +198,7 @@ def evaluate_motion_telemetry(
         return {"pass": False, "frames_checked": 0, "violations": [{"code": "MOTION_ZERO_FRAMES", "detail": "0 frames"}]}
 
     violations: list[dict[str, Any]] = []
-    loco_poses = {"walk", "run", "walk_carry", "walk_sneak", "climb", "gasp_recoil"}
+    loco_poses = {"walk", "walk_3q", "door_open_step", "run", "walk_carry", "walk_sneak", "climb", "gasp_recoil"}
 
     for i in range(1, len(sampled_frames)):
         prev_f = sampled_frames[i - 1]

@@ -1,0 +1,46 @@
+{
+  "schema": "earl_asset_meta_v1",
+  "asset_id": "ph_tapsilog_plate",
+  "glb_path": "modes/2.5d/assets/city3d/hero/ph_tapsilog_plate.glb",
+  "size_kb": 48.9,
+  "human_ref_height_m": 1.7,
+  "floor_pivot": [
+    0.5,
+    0.0,
+    0.5
+  ],
+  "collider_aabb_m": {
+    "min": [
+      -0.187,
+      -0.009,
+      -0.141
+    ],
+    "max": [
+      0.194,
+      0.061,
+      0.141
+    ],
+    "size_m": [
+      0.381,
+      0.069,
+      0.282
+    ]
+  },
+  "physics": {
+    "solid": true,
+    "passable": false,
+    "blocks_character_walk": true
+  },
+  "sockets": {
+    "hand_grip": [
+      -0.175,
+      0.015,
+      0.035
+    ],
+    "center_food": [
+      0.0,
+      0.04,
+      0.0
+    ]
+  }
+}

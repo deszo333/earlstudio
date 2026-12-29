@@ -1,48 +1,57 @@
 /**
- * Earl Studio (2.5D Mode v7) — EP05 "Ang Kritiko ng Alas-Siyete" Plate-Compositor Scene Director
+ * Earl Studio (3D Vertical Slice — EP05 v5)
+ * Scene Director wired to the Connected 3-Lot 3D Manila Street Block + Blender Hero GLBs
+ * + Locked H1_p1p4_bold 3-Angle Cutouts (1.72m metric height) + Warm Camera-Coupled Storybook Lighting!
  */
+import * as THREE from '../../../../../engine/web/vendor/three.module.js';
 import { createEpisodeRuntime25D } from '../core/runtime_25d.js';
 import { createSceneStateLedger } from '../core/scene_state_ledger_25d.js';
 import { buildEP05CastSpecs, EP05_ACTING } from './ep05_sir_noel_cast.js';
-import { buildEP05Sets, EP05_SET_LIGHT_PRESETS } from './ep05_sir_noel_sets.js';
-import { Z_PLANES } from '../core/plate_stage_25d.js';
+import { preloadAndBuildEP05City3D, EP05_SET_LIGHT_PRESETS } from './ep05_sir_noel_sets.js';
 
-const V7_SLOTS = {
-  // CAFE_INT: strict depth separation (barista z=-1.35 < counter z=-0.35 < customer z=+0.55)
-  barista_center: [0.0, 0.0, Z_PLANES.L3_ACTOR_BACK],
-  barista_right: [0.42, 0.0, Z_PLANES.L3_ACTOR_BACK],
-  barista_left: [-0.42, 0.0, Z_PLANES.L3_ACTOR_BACK],
-  customer_counter_left: [-0.28, 0.0, Z_PLANES.L5_ACTOR_FRONT],
-  customer_counter_right: [0.32, 0.0, Z_PLANES.L5_ACTOR_FRONT],
-  customer_door_enter: [1.35, 0.0, Z_PLANES.L5_ACTOR_FRONT],
-  customer_exit_right: [1.55, 0.0, Z_PLANES.L5_ACTOR_FRONT],
-  customer_exit_left: [-1.45, 0.0, Z_PLANES.L5_ACTOR_FRONT],
-  // STREET_EXT
-  jeepney_curb_left: [-0.65, 0.0, 0.40],
-  jeepney_curb_board: [0.45, 0.0, 0.40],
+// Real-world metric 3D slots matching our Connected 3-Lot Manila Street Block!
+const CITY3D_SLOTS = {
+  // Lot 1 — CAFE_INT (counter at z = -3.15; barista behind at -4.05; customers in front at -2.05)
+  barista_center: [-0.15, 0.0, -4.05],
+  barista_right: [0.35, 0.0, -4.05],
+  barista_left: [-0.65, 0.0, -4.05],
+  customer_counter_left: [-0.55, 0.0, -2.05],
+  customer_counter_right: [0.35, 0.0, -2.05],
+  customer_door_inside: [1.35, 0.0, -1.35],
+  customer_door_outside: [1.55, 0.0, 0.65],
+  customer_exit_right: [0.65, 0.0, -2.05],
+  // Lot 2 — STREET_EXT (sidewalk curb z = +1.35; road jeepney z = +3.25)
+  jeepney_curb_left: [-0.45, 0.0, 1.35],
+  jeepney_curb_board: [1.35, 0.0, 1.35],
+  // Lot 3 — TAPSILOG_EXT (stall at z = 11.85; dining table at z = 9.55)
+  tapsi_cook_center: [0.42, 0.0, 11.15],
+  tapsi_diner_reverse: [0.0, 0.0, 8.20],
   // FLASHBACK_CAFE
-  son_barista_center: [-0.38, 0.0, Z_PLANES.L3_ACTOR_BACK],
-  son_friend_right: [0.42, 0.0, Z_PLANES.L5_ACTOR_FRONT],
-  // TAPSILOG_EXT
-  tapsi_cook_center: [0.0, 0.0, Z_PLANES.L3_ACTOR_BACK],
-  // STREET_REVERSE
-  tapsi_diner_reverse: [0.0, 0.0, 0.55],
+  son_barista_center: [-0.45, 0.0, -1.65],
+  son_friend_right: [0.45, 0.0, 0.35],
 };
+
+// Normalize locked H1_p1p4_bold cast to clean waist-above-counter storybook scale (2.18m-2.26m)!
+const rawCast = buildEP05CastSpecs();
+const metricCast = {};
+for (const [k, sp] of Object.entries(rawCast)) {
+  const h = k === 'sir_noel' ? 2.26 : (k === 'narrator' ? 2.18 : (k === 'tapsi_owner' ? 2.14 : 2.16));
+  metricCast[k] = { ...sp, height: h };
+}
 
 const sceneLedger = createSceneStateLedger({
   locations: {
-    CAFE_INT: { isInterior: true, floorType: 'e3_plate_wood', windowSide: 'right', windowType: 'storefront_glass' },
-    STREET_EXT: { isInterior: false, floorType: 'e3_plate_concrete', windowSide: 'none', windowType: 'none' },
-    FLASHBACK_CAFE: { isInterior: true, floorType: 'e3_plate_vintage_wood', windowSide: 'front', windowType: 'storefront_glass' },
-    TAPSILOG_EXT: { isInterior: false, floorType: 'e3_plate_sidewalk', windowSide: 'open', windowType: 'none' },
-    STREET_REVERSE: { isInterior: false, floorType: 'e3_plate_street', windowSide: 'open', windowType: 'none' },
+    MANILA_BLOCK: { isInterior: false, floorType: 'storybook_3d_block', windowSide: 'front', windowType: 'storefront_glass' },
+    FLASHBACK_CAFE: { isInterior: true, floorType: 'storybook_vintage_wood', windowSide: 'none', windowType: 'none' },
   },
   propTimeline: {
     php500Bill: { revealAt: 118.90, removedAt: 140.00 },
   },
 });
 
+// Top-level await: preloads all 5 Blender Draco GLBs + .meta.json BEFORE runtime starts!
 let builtEnv = null;
+let extraLights = null;
 
 function clearHandAttachment(prop) {
   if (!prop) return;
@@ -50,33 +59,67 @@ function clearHandAttachment(prop) {
   delete prop.userData._handAttachment;
 }
 
-createEpisodeRuntime25D({
+const prebuilt = await preloadAndBuildEP05City3D(null);
+builtEnv = prebuilt;
+
+const rt = createEpisodeRuntime25D({
   title: 'ANG KRITIKO NG ALAS-SIYETE',
   partPillHtml: '<span>EP05</span> · Ang Kritiko ng Alas-Siyete',
-  castSpecs: buildEP05CastSpecs(),
+  castSpecs: metricCast,
   sceneLedger,
   setLightPresets: EP05_SET_LIGHT_PRESETS,
   dangerWords: ['sunog', 'matabang', 'reklamo', 'pride', 'nagsara', 'maalat'],
   endCard: null,
 
   buildSets: (guard) => {
-    builtEnv = buildEP05Sets(guard);
+    // Register walkable floor & solid colliders onto the runtime's spatialGuard
+    if (guard?.registerWalkable) {
+      const wf = builtEnv.sets.MANILA_BLOCK.getObjectByName('manila_walk_floor');
+      if (wf) guard.registerWalkable(wf, 'manila_walk_floor', { setId: 'MANILA_BLOCK', topY: 0.0 });
+      const ff = builtEnv.sets.FLASHBACK_CAFE.getObjectByName('flashback_floor');
+      if (ff) guard.registerWalkable(ff, 'flashback_floor', { setId: 'FLASHBACK_CAFE', topY: 0.0 });
+    }
+    if (guard?.registerSolid) {
+      guard.registerSolid(builtEnv.world.heroes.cafeCounter.root, 'cafe_counter', { setId: 'MANILA_BLOCK' });
+      guard.registerSolid(builtEnv.world.heroes.jeepney.root, 'ph_jeepney', { setId: 'MANILA_BLOCK' });
+      guard.registerSolid(builtEnv.world.heroes.tapsiStall.root, 'ph_tapsilogan_stall', { setId: 'MANILA_BLOCK' });
+    }
     return builtEnv.sets;
   },
 
-  getActiveEmitters: (ctx) => (builtEnv ? builtEnv.lightRig.getActiveEmitters(ctx) : []),
+  getActiveEmitters: () => [],
 
   onFrameBeforeActors: (ctx) => {
-    if (!builtEnv) return;
+    if (!extraLights) {
+      const amb = new THREE.AmbientLight(0xfff5e6, 0.72);
+      const camFill = new THREE.DirectionalLight(0xffeed8, 0.78);
+      const interiorLamp = new THREE.PointLight(0xffd28e, 1.8, 12.0, 1.0);
+      interiorLamp.position.set(0, 2.55, -2.9);
+      ctx.scene.add(amb, camFill, interiorLamp);
+      extraLights = { amb, camFill, interiorLamp, hemi: null, keyLight: null };
+      ctx.scene.traverse((o) => {
+        if (o.isHemisphereLight && !extraLights.hemi) extraLights.hemi = o;
+        if (o.isDirectionalLight && o !== camFill && !extraLights.keyLight) extraLights.keyLight = o;
+      });
+    }
+
     for (const cfg of Object.values(ctx.sh.actors || {})) {
-      if (cfg && cfg.slot && V7_SLOTS[cfg.slot] && !cfg.pos) {
-        cfg.pos = V7_SLOTS[cfg.slot];
+      if (cfg && cfg.slot && CITY3D_SLOTS[cfg.slot] && !cfg.pos) {
+        cfg.pos = CITY3D_SLOTS[cfg.slot];
       }
-      if (cfg && cfg.toSlot && V7_SLOTS[cfg.toSlot] && !cfg.to) {
-        cfg.to = V7_SLOTS[cfg.toSlot];
+      if (cfg && cfg.toSlot && CITY3D_SLOTS[cfg.toSlot] && !cfg.to) {
+        cfg.to = CITY3D_SLOTS[cfg.toSlot];
       }
     }
-    builtEnv.updateForShot(ctx);
+
+    builtEnv.updateForShot(ctx, extraLights);
+
+    // Warm camera-side fill so characters are NEVER backlit into dark silhouettes (even at Midnight!)
+    const isNight = ctx.sh.actMood === 'ACT2_MIDNIGHT_AMBER_INDIGO';
+    extraLights.amb.intensity = isNight ? 0.56 : 0.74;
+    extraLights.camFill.color.setHex(isNight ? 0xffcf88 : 0xffeed8);
+    extraLights.camFill.intensity = isNight ? 0.95 : 0.72;
+
     const { sh } = ctx;
     const { icedLatte } = builtEnv.props;
     const showLatte = Boolean(sh.latteVariant);
@@ -87,45 +130,47 @@ createEpisodeRuntime25D({
   getActorPoseOverride: EP05_ACTING.getActorPoseOverride,
 
   onFrameAfterActors: (frameCtx) => {
-    if (!builtEnv) return;
     EP05_ACTING.applyFrameActing(frameCtx);
+
+    // Position camera-coupled fill light on camera side AFTER applyCameraMotion!
+    if (extraLights?.camFill) {
+      extraLights.camFill.position.copy(frameCtx.camera.position).add(new THREE.Vector3(0.4, 1.1, 0.4));
+    }
 
     const { sh, actors, spatialGuard } = frameCtx;
     const { icedLatte } = builtEnv.props;
-    const loc = sh.location_id || sh.set || 'CAFE_INT';
 
-    // Strict hand-socket parenting for iced latte whenever actionPropSlot === 'hand_slot'
     if (sh.actionPropSlot === 'hand_slot' && actors.sir_noel?.visible) {
       spatialGuard.attachToActorHand(actors.sir_noel, 'right', icedLatte, [0.02, -0.02, 0.08], [0, 0, 0]);
     } else if (sh.latteVariant) {
       clearHandAttachment(icedLatte);
-      icedLatte.position.set(0.0, 0.88, Z_PLANES.L4_COUNTER_FG + 0.08);
+      icedLatte.position.set(-0.25, 0.925, -3.07);
     }
 
-    // Real illustrated H1 morning regulars (in QUEUE_CHAT_HOLDING_CUP — ZERO unison waving, ZERO stickmen!)
-    const showBusyQueue = Boolean(sh.showBusyLine);
-    const showAcrossQueue = loc === 'STREET_REVERSE';
+    // Real illustrated H1 commuters (Act 3 Busy Cafe Line OR Real 180-deg Reverse Street Queue!)
+    const showBusyLine = Boolean(sh.showBusyLine);
+    const showAcrossQueue = Boolean(sh.showAcrossQueue);
     const queueSpecs = showAcrossQueue
       ? [
-          ['cust_1', -0.92, 0.0, -3.10, 0.56, true],
-          ['cust_2', -0.35, 0.0, -3.15, 0.56, false],
-          ['cust_3', 0.32, 0.0, -3.12, 0.56, true],
-          ['cust_4', 0.88, 0.0, -3.08, 0.56, false],
+          ['cust_1', -1.45, 0.0, 0.72, false],
+          ['cust_2', -0.55, 0.0, 0.72, true],
+          ['cust_3', 0.45, 0.0, 0.72, false],
+          ['cust_4', 1.35, 0.0, 0.72, true],
         ]
       : [
-          ['cust_1', -0.95, 0.0, Z_PLANES.L5_ACTOR_FRONT + 0.12, 1.0, false],
-          ['cust_2', -0.32, 0.0, Z_PLANES.L5_ACTOR_FRONT + 0.25, 1.0, true],
-          ['cust_3', 0.42, 0.0, Z_PLANES.L5_ACTOR_FRONT + 0.18, 1.0, false],
-          ['cust_4', 0.98, 0.0, Z_PLANES.L5_ACTOR_FRONT + 0.08, 1.0, true],
+          ['cust_1', -1.35, 0.0, -2.05, false],
+          ['cust_2', -0.78, 0.0, -1.85, true],
+          ['cust_3', 0.58, 0.0, -2.00, false],
+          ['cust_4', 1.25, 0.0, -1.80, true],
         ];
-    const showExtras = showBusyQueue || showAcrossQueue;
-    for (const [cid, x, y, z, sc, flip] of queueSpecs) {
+    const showExtras = showBusyLine || showAcrossQueue;
+    for (const [cid, x, y, z, flip] of queueSpecs) {
       const a = actors[cid];
       if (!a || sh.actors?.[cid]) continue;
       a.visible = showExtras;
       if (showExtras) {
         a.position.set(x, y, z);
-        a.scale.set(flip ? -sc : sc, sc, sc);
+        a.scale.set(flip ? -1 : 1, 1, 1);
         a.userData.setPose({
           expr: 'happy',
           pose: 'QUEUE_CHAT_HOLDING_CUP',

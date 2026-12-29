@@ -1,0 +1,51 @@
+{
+  "schema": "earl_asset_meta_v1",
+  "asset_id": "ph_tapsilogan_stall",
+  "glb_path": "modes/2.5d/assets/city3d/hero/ph_tapsilogan_stall.glb",
+  "size_kb": 61.4,
+  "human_ref_height_m": 1.7,
+  "floor_pivot": [
+    0.5,
+    0.0,
+    0.5
+  ],
+  "collider_aabb_m": {
+    "min": [
+      -1.96,
+      0.0,
+      -1.03
+    ],
+    "max": [
+      1.96,
+      2.799,
+      1.03
+    ],
+    "size_m": [
+      3.92,
+      2.799,
+      2.06
+    ]
+  },
+  "physics": {
+    "solid": true,
+    "passable": false,
+    "blocks_character_walk": true
+  },
+  "sockets": {
+    "surface_top": [
+      0.0,
+      0.88,
+      -0.22
+    ],
+    "grill_smoke": [
+      -0.85,
+      0.98,
+      -0.2
+    ],
+    "cook_zone": [
+      0.0,
+      0.0,
+      0.4
+    ]
+  }
+}

@@ -1,0 +1,51 @@
+{
+  "schema": "earl_asset_meta_v1",
+  "asset_id": "cafe_counter",
+  "glb_path": "modes/2.5d/assets/city3d/hero/cafe_counter.glb",
+  "size_kb": 93.9,
+  "human_ref_height_m": 1.7,
+  "floor_pivot": [
+    0.5,
+    0.0,
+    0.5
+  ],
+  "collider_aabb_m": {
+    "min": [
+      -1.62,
+      0.0,
+      -0.482
+    ],
+    "max": [
+      1.62,
+      1.5,
+      0.38
+    ],
+    "size_m": [
+      3.24,
+      1.5,
+      0.862
+    ]
+  },
+  "physics": {
+    "solid": true,
+    "passable": false,
+    "blocks_character_walk": true
+  },
+  "sockets": {
+    "surface_top": [
+      0.0,
+      0.925,
+      0.0
+    ],
+    "serve_zone": [
+      -0.3,
+      0.925,
+      -0.15
+    ],
+    "espresso_steam": [
+      0.76,
+      1.48,
+      0.04
+    ]
+  }
+}

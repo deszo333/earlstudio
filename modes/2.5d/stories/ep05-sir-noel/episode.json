@@ -306,37 +306,37 @@
       "end_line": "L01",
       "start": 0.0,
       "end": 4.88,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT1_OVERCAST_EMPTY",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "overcast_morning",
       "act": 1,
       "noelPolo": "mon",
       "music_mood": "contemplation",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.04,
-          1.88,
-          2.75
+          -0.55,
+          1.62,
+          0.1
         ],
         "look": [
-          -0.24,
-          1.76,
-          0.35
+          -0.55,
+          1.54,
+          -2.05
         ],
-        "fov": 44
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          -0.06,
-          1.86,
-          2.35
+          -0.55,
+          1.62,
+          -0.2
         ],
         "look": [
-          -0.26,
-          1.78,
-          0.35
+          -0.55,
+          1.54,
+          -2.05
         ],
-        "fov": 40
+        "fov": 44
       },
       "actors": {
         "sir_noel": {
@@ -353,11 +353,28 @@
       "enforceFrame1Margin": true,
       "allowCastChange": true,
       "bgVariant": "overcast",
-      "location_id": "CAFE_INT",
+      "location_id": "MANILA_BLOCK",
       "speaker_id": "NARRATOR_VO",
       "actionTag": "SIP",
       "actionProp": "iced_latte",
-      "actionPropSlot": "hand_slot"
+      "actionPropSlot": "hand_slot",
+      "actMood": "ACT1_OVERCAST_EMPTY",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S01b",
@@ -365,37 +382,37 @@
       "end_line": "L01",
       "start": 4.88,
       "end": 9.25,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT1_OVERCAST_EMPTY",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "overcast_morning",
       "act": 1,
       "noelPolo": "mon",
       "music_mood": "contemplation",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.22,
-          1.84,
-          3.1
+          0.35,
+          1.58,
+          -1.85
         ],
         "look": [
-          0.46,
-          1.66,
-          -1.25
+          0.35,
+          1.48,
+          -4.05
         ],
         "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.34,
-          1.82,
-          2.35
+          0.35,
+          1.58,
+          -2.15
         ],
         "look": [
-          0.46,
-          1.68,
-          -1.25
+          0.35,
+          1.48,
+          -4.05
         ],
-        "fov": 42
+        "fov": 44
       },
       "actors": {
         "narrator": {
@@ -408,13 +425,26 @@
         }
       },
       "allowOcclusion": {
-        "barista_counter": 0.62,
-        "hero_espresso_machine": 0.25
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "bgVariant": "overcast",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT1_OVERCAST_EMPTY",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S02a",
@@ -422,36 +452,36 @@
       "end_line": "L02",
       "start": 9.25,
       "end": 13.62,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT1_OVERCAST_EMPTY",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "overcast_morning",
       "act": 1,
       "music_mood": "contemplation",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          -0.65,
-          1.82,
-          4.35
+          -0.55,
+          1.64,
+          0.35
         ],
         "look": [
-          0.05,
-          1.52,
-          -1.2
+          0.0,
+          1.48,
+          -3.8
         ],
-        "fov": 52
+        "fov": 56
       },
       "cam_to": {
         "pos": [
           0.25,
-          1.8,
-          4.05
+          1.64,
+          0.15
         ],
         "look": [
-          0.1,
-          1.52,
-          -1.2
+          0.0,
+          1.48,
+          -3.8
         ],
-        "fov": 50
+        "fov": 54
       },
       "actors": {
         "narrator": {
@@ -464,12 +494,26 @@
         }
       },
       "allowOcclusion": {
-        "barista_counter": 0.62
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "bgVariant": "overcast",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT1_OVERCAST_EMPTY",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S02b",
@@ -477,47 +521,61 @@
       "end_line": "L02",
       "start": 13.62,
       "end": 17.66,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT1_OVERCAST_EMPTY",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "overcast_morning",
       "act": 1,
       "music_mood": "contemplation",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          0.0,
-          1.56,
-          1.48
+          -1.35,
+          1.55,
+          -3.55
         ],
         "look": [
-          0.0,
+          -1.35,
           1.55,
-          -0.3
+          -5.45
         ],
-        "fov": 42
+        "fov": 46
       },
       "cam_to": {
         "pos": [
-          0.0,
+          -1.35,
           1.55,
-          1.18
+          -3.85
         ],
         "look": [
-          0.0,
+          -1.35,
           1.55,
-          -0.3
+          -5.45
         ],
-        "fov": 38
+        "fov": 42
       },
       "actors": {},
       "insertOnly": true,
-      "heroProps": [
-        "renta_notice"
-      ],
       "allowCastChange": true,
       "showRentaNotice": true,
       "hideCounter": true,
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT1_OVERCAST_EMPTY",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S03a",
@@ -525,34 +583,34 @@
       "end_line": "L03",
       "start": 17.66,
       "end": 22.65,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT1_OVERCAST_EMPTY",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "overcast_morning",
       "act": 1,
       "music_mood": "contemplation",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          -1.75,
-          2.3,
-          0.75
+          -2.55,
+          2.42,
+          -4.15
         ],
         "look": [
-          -1.75,
-          2.28,
-          -2.82
+          -2.55,
+          2.42,
+          -5.52
         ],
-        "fov": 44
+        "fov": 42
       },
       "cam_to": {
         "pos": [
-          -1.35,
-          2.4,
-          0.25
+          -2.55,
+          2.42,
+          -4.45
         ],
         "look": [
-          -1.25,
+          -2.55,
           2.42,
-          -2.8
+          -5.52
         ],
         "fov": 38
       },
@@ -560,8 +618,25 @@
       "insertOnly": true,
       "clockSnap7": true,
       "bgVariant": "overcast",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT1_OVERCAST_EMPTY",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S03b",
@@ -569,42 +644,42 @@
       "end_line": "L03",
       "start": 22.65,
       "end": 27.2,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT1_OVERCAST_EMPTY",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "overcast_morning",
       "act": 1,
       "noelPolo": "mon",
       "music_mood": "contemplation",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          0.15,
-          1.8,
-          3.85
+          0.45,
+          1.62,
+          0.25
         ],
         "look": [
-          0.25,
-          1.6,
-          -1.2
+          0.95,
+          1.48,
+          -1.65
         ],
-        "fov": 50
+        "fov": 54
       },
       "cam_to": {
         "pos": [
-          -0.08,
-          1.78,
-          3.15
+          0.25,
+          1.62,
+          0.05
         ],
         "look": [
-          -0.12,
-          1.6,
-          -0.1
+          0.85,
+          1.48,
+          -1.75
         ],
-        "fov": 47
+        "fov": 50
       },
       "actors": {
         "sir_noel": {
-          "slot": "customer_door_enter",
-          "toSlot": "customer_counter_left",
+          "slot": "customer_door_inside",
+          "toSlot": "customer_counter_right",
           "pose": "WALK_3Q",
           "expr": "neutral",
           "actingCut": "S03b",
@@ -617,12 +692,29 @@
         0.85
       ],
       "allowOcclusion": {
-        "barista_counter": 0.62
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "bgVariant": "overcast",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT1_OVERCAST_EMPTY",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": [
+        0,
+        75
+      ]
     },
     {
       "id": "S04a",
@@ -630,37 +722,37 @@
       "end_line": "L04",
       "start": 27.2,
       "end": 32.5,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT1_OVERCAST_EMPTY",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "overcast_morning",
       "act": 1,
       "noelPolo": "mon",
       "music_mood": "contemplation",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.24,
-          1.86,
-          2.75
+          -0.55,
+          1.62,
+          0.1
         ],
         "look": [
-          -0.26,
-          1.74,
-          0.35
+          -0.55,
+          1.54,
+          -2.05
         ],
-        "fov": 45
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.06,
-          1.84,
-          2.38
+          -0.55,
+          1.62,
+          -0.2
         ],
         "look": [
-          -0.28,
-          1.76,
-          0.35
+          -0.55,
+          1.54,
+          -2.05
         ],
-        "fov": 41
+        "fov": 44
       },
       "actors": {
         "sir_noel": {
@@ -675,11 +767,28 @@
       "dayStamp": "LUNES",
       "latteVariant": "burnt",
       "bgVariant": "overcast",
-      "location_id": "CAFE_INT",
+      "location_id": "MANILA_BLOCK",
       "speaker_id": "SIR_NOEL",
       "actionTag": "SIP",
       "actionProp": "iced_latte",
-      "actionPropSlot": "hand_slot"
+      "actionPropSlot": "hand_slot",
+      "actMood": "ACT1_OVERCAST_EMPTY",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S04b",
@@ -687,35 +796,35 @@
       "end_line": "L04",
       "start": 32.5,
       "end": 37.4,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT1_OVERCAST_EMPTY",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "overcast_morning",
       "act": 1,
       "noelPolo": "mon",
       "music_mood": "contemplation",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          -0.25,
-          1.8,
-          3.45
+          -0.15,
+          1.62,
+          0.45
         ],
         "look": [
-          0.25,
-          1.64,
-          0.42
+          -0.1,
+          1.46,
+          -3.5
         ],
-        "fov": 48
+        "fov": 54
       },
       "cam_to": {
         "pos": [
-          0.15,
-          1.8,
-          3.65
+          0.05,
+          1.62,
+          0.15
         ],
         "look": [
-          0.55,
-          1.64,
-          0.42
+          -0.1,
+          1.46,
+          -3.5
         ],
         "fov": 50
       },
@@ -733,8 +842,25 @@
       "dayStamp": "LUNES",
       "latteVariant": "burnt",
       "bgVariant": "overcast",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT1_OVERCAST_EMPTY",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S05a",
@@ -742,37 +868,37 @@
       "end_line": "L05",
       "start": 37.4,
       "end": 42.18,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT1_OVERCAST_EMPTY",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "overcast_morning",
       "act": 1,
       "noelPolo": "tue",
       "music_mood": "contemplation",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.16,
-          1.86,
-          2.55
+          -0.55,
+          1.62,
+          0.1
         ],
         "look": [
-          -0.26,
-          1.74,
-          0.42
+          -0.55,
+          1.54,
+          -2.05
         ],
-        "fov": 45
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.06,
-          1.84,
-          2.28
+          -0.55,
+          1.62,
+          -0.2
         ],
         "look": [
-          -0.26,
-          1.76,
-          0.42
+          -0.55,
+          1.54,
+          -2.05
         ],
-        "fov": 42
+        "fov": 44
       },
       "actors": {
         "sir_noel": {
@@ -787,11 +913,28 @@
       "dayStamp": "MARTES",
       "latteVariant": "watery",
       "bgVariant": "overcast",
-      "location_id": "CAFE_INT",
+      "location_id": "MANILA_BLOCK",
       "speaker_id": "SIR_NOEL",
       "actionTag": "SIP",
       "actionProp": "iced_latte",
-      "actionPropSlot": "hand_slot"
+      "actionPropSlot": "hand_slot",
+      "actMood": "ACT1_OVERCAST_EMPTY",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S05b",
@@ -799,37 +942,37 @@
       "end_line": "L05",
       "start": 42.18,
       "end": 44.35,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT1_OVERCAST_EMPTY",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "overcast_morning",
       "act": 1,
       "noelPolo": "wed",
       "music_mood": "contemplation",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.0,
-          1.24,
-          0.42
+          -0.2,
+          1.34,
+          -2.18
         ],
         "look": [
-          0.0,
-          1.04,
-          -0.45
+          -0.2,
+          1.02,
+          -3.11
         ],
-        "fov": 38
+        "fov": 42
       },
       "cam_to": {
         "pos": [
-          0.0,
-          1.18,
-          0.25
+          -0.2,
+          1.28,
+          -2.38
         ],
         "look": [
-          0.0,
-          1.04,
-          -0.45
+          -0.2,
+          1.02,
+          -3.11
         ],
-        "fov": 35
+        "fov": 38
       },
       "actors": {},
       "insertOnly": true,
@@ -838,8 +981,25 @@
       "showHeroLatteInsert": true,
       "allowCastChange": true,
       "bgVariant": "overcast",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT1_OVERCAST_EMPTY",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S05c",
@@ -847,37 +1007,37 @@
       "end_line": "L05",
       "start": 44.35,
       "end": 46.45,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT1_OVERCAST_EMPTY",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "overcast_morning",
       "act": 1,
       "noelPolo": "wed",
       "music_mood": "contemplation",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.18,
-          1.84,
-          2.52
+          -0.55,
+          1.62,
+          0.1
         ],
         "look": [
-          -0.26,
-          1.74,
-          0.42
+          -0.55,
+          1.54,
+          -2.05
         ],
-        "fov": 44
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.08,
-          1.82,
-          2.25
+          -0.55,
+          1.62,
+          -0.2
         ],
         "look": [
-          -0.26,
-          1.74,
-          0.42
+          -0.55,
+          1.54,
+          -2.05
         ],
-        "fov": 41
+        "fov": 44
       },
       "actors": {
         "sir_noel": {
@@ -893,8 +1053,25 @@
       "latteVariant": "separated",
       "allowCastChange": true,
       "bgVariant": "overcast",
-      "location_id": "CAFE_INT",
-      "speaker_id": "SIR_NOEL"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "SIR_NOEL",
+      "actMood": "ACT1_OVERCAST_EMPTY",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S06a",
@@ -902,37 +1079,37 @@
       "end_line": "L06",
       "start": 46.45,
       "end": 51.2,
-      "set": "STREET_EXT",
-      "lightingPreset": "ACT1_OVERCAST_EMPTY",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "overcast_morning",
       "act": 1,
       "noelPolo": "wed",
       "music_mood": "contemplation",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          0.0,
-          1.86,
-          4.15
+          -0.45,
+          1.66,
+          4.8
         ],
         "look": [
-          0.0,
-          1.76,
-          -0.4
+          -0.45,
+          1.52,
+          1.35
         ],
-        "fov": 50
+        "fov": 52
       },
       "cam_to": {
         "pos": [
-          0.0,
-          1.84,
-          3.65
+          -0.2,
+          1.66,
+          4.2
         ],
         "look": [
-          0.0,
-          1.78,
-          -0.4
+          -0.45,
+          1.52,
+          1.35
         ],
-        "fov": 46
+        "fov": 48
       },
       "actors": {
         "sir_noel": {
@@ -944,12 +1121,26 @@
           "talking": false
         }
       },
-      "signage": [
-        "rival_sign"
-      ],
       "allowCastChange": true,
-      "location_id": "STREET_EXT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT1_OVERCAST_EMPTY",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S06b",
@@ -957,36 +1148,36 @@
       "end_line": "L06",
       "start": 51.2,
       "end": 54.25,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT1_OVERCAST_EMPTY",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "overcast_morning",
       "act": 1,
       "music_mood": "contemplation",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          -0.3,
-          1.8,
-          2.55
+          -0.65,
+          1.58,
+          -1.85
         ],
         "look": [
-          -0.15,
-          1.68,
-          -1.8
+          -0.65,
+          1.48,
+          -4.05
         ],
         "fov": 48
       },
       "cam_to": {
         "pos": [
-          -0.22,
-          1.78,
-          2.22
+          -0.65,
+          1.58,
+          -2.15
         ],
         "look": [
-          -0.1,
-          1.68,
-          -1.8
+          -0.65,
+          1.48,
+          -4.05
         ],
-        "fov": 45
+        "fov": 44
       },
       "actors": {
         "narrator": {
@@ -1000,8 +1191,25 @@
       },
       "allowCastChange": true,
       "bgVariant": "overcast",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT1_OVERCAST_EMPTY",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S06c",
@@ -1009,37 +1217,37 @@
       "end_line": "L06",
       "start": 54.25,
       "end": 57.84,
-      "set": "STREET_EXT",
-      "lightingPreset": "ACT1_OVERCAST_EMPTY",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "overcast_morning",
       "act": 1,
       "noelPolo": "wed",
       "music_mood": "contemplation",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          0.0,
-          1.65,
-          4.35
+          -3.2,
+          1.72,
+          8.2
         ],
         "look": [
-          0.15,
-          1.42,
-          -1.8
+          0.4,
+          1.38,
+          2.0
         ],
-        "fov": 50
+        "fov": 54
       },
       "cam_to": {
         "pos": [
-          0.15,
-          1.62,
-          3.85
+          -2.4,
+          1.72,
+          7.6
         ],
         "look": [
-          0.25,
-          1.42,
-          -1.8
+          0.6,
+          1.38,
+          2.0
         ],
-        "fov": 47
+        "fov": 50
       },
       "actors": {
         "sir_noel": {
@@ -1054,13 +1262,24 @@
       },
       "showJeepney": true,
       "allowOcclusion": {
-        "hero_jeepney": 0.45,
-        "hero_glass_storefront_door": 0.45,
-        "barista_counter": 0.62
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
-      "location_id": "STREET_EXT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT1_OVERCAST_EMPTY",
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S07",
@@ -1068,36 +1287,36 @@
       "end_line": "L07",
       "start": 57.84,
       "end": 62.72,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "midnight_amber_indigo",
       "act": 2,
       "music_mood": "lofi_hip_hop_03",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.0,
-          1.8,
-          2.45
+          -0.15,
+          1.62,
+          -5.35
         ],
         "look": [
-          0.0,
-          1.66,
-          -1.25
+          -0.1,
+          1.52,
+          -0.5
         ],
-        "fov": 46
+        "fov": 54
       },
       "cam_to": {
         "pos": [
-          0.0,
-          1.78,
-          1.48
+          -0.05,
+          1.62,
+          -5.15
         ],
         "look": [
-          0.0,
-          1.72,
-          -1.25
+          -0.1,
+          1.52,
+          -0.5
         ],
-        "fov": 38
+        "fov": 50
       },
       "actors": {
         "narrator": {
@@ -1110,12 +1329,26 @@
         }
       },
       "allowOcclusion": {
-        "barista_counter": 0.62
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "bgVariant": "midnight",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S08a",
@@ -1123,36 +1356,36 @@
       "end_line": "L08",
       "start": 62.72,
       "end": 66.33,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "midnight_amber_indigo",
       "act": 2,
       "music_mood": "lofi_hip_hop_03",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          -0.85,
-          1.78,
-          1.75
+          -0.15,
+          1.58,
+          -1.85
         ],
         "look": [
-          0.0,
-          1.56,
-          -1.05
+          -0.15,
+          1.48,
+          -4.05
         ],
-        "fov": 46
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          -0.55,
-          1.76,
-          1.38
+          -0.15,
+          1.58,
+          -2.15
         ],
         "look": [
-          0.0,
-          1.58,
-          -1.05
+          -0.15,
+          1.48,
+          -4.05
         ],
-        "fov": 42
+        "fov": 44
       },
       "actors": {
         "narrator": {
@@ -1166,12 +1399,25 @@
       },
       "showLaptop": true,
       "allowOcclusion": {
-        "barista_counter": 0.62,
-        "hero_laptop": 0.45
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "bgVariant": "midnight",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S08b",
@@ -1179,34 +1425,34 @@
       "end_line": "L08",
       "start": 66.33,
       "end": 68.74,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "midnight_amber_indigo",
       "act": 2,
       "music_mood": "lofi_hip_hop_03",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.0,
-          1.62,
-          0.42
+          -0.2,
+          1.34,
+          -2.18
         ],
         "look": [
-          0.0,
-          0.98,
-          -0.52
+          -0.2,
+          1.02,
+          -3.11
         ],
         "fov": 42
       },
       "cam_to": {
         "pos": [
-          0.0,
-          1.46,
-          0.28
+          -0.2,
+          1.28,
+          -2.38
         ],
         "look": [
-          0.0,
-          0.98,
-          -0.52
+          -0.2,
+          1.02,
+          -3.11
         ],
         "fov": 38
       },
@@ -1216,8 +1462,25 @@
       "allowCastChange": true,
       "bgVariant": "grind_bench",
       "hideCounter": false,
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S08c",
@@ -1225,44 +1488,61 @@
       "end_line": "L08",
       "start": 68.74,
       "end": 70.8,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "midnight_amber_indigo",
       "act": 2,
       "music_mood": "lofi_hip_hop_03",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.0,
-          1.42,
-          0.32
+          -0.2,
+          1.34,
+          -2.18
         ],
         "look": [
-          0.0,
-          0.92,
-          -0.52
+          -0.2,
+          1.02,
+          -3.11
         ],
-        "fov": 40
+        "fov": 42
       },
       "cam_to": {
         "pos": [
-          0.0,
-          1.32,
-          0.18
+          -0.2,
+          1.28,
+          -2.38
         ],
         "look": [
-          0.0,
-          0.92,
-          -0.52
+          -0.2,
+          1.02,
+          -3.11
         ],
-        "fov": 36
+        "fov": 38
       },
       "actors": {},
       "insertOnly": true,
       "showBaristaScale": true,
       "bgVariant": "grind_bench",
       "hideCounter": false,
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S08d",
@@ -1270,44 +1550,61 @@
       "end_line": "L08",
       "start": 70.8,
       "end": 72.82,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "midnight_amber_indigo",
       "act": 2,
       "music_mood": "lofi_hip_hop_03",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.18,
-          1.38,
-          0.32
+          -0.2,
+          1.34,
+          -2.18
         ],
         "look": [
-          0.0,
-          0.98,
-          -0.52
+          -0.2,
+          1.02,
+          -3.11
         ],
-        "fov": 40
+        "fov": 42
       },
       "cam_to": {
         "pos": [
-          -0.08,
-          1.3,
-          0.22
+          -0.2,
+          1.28,
+          -2.38
         ],
         "look": [
-          0.0,
-          0.98,
-          -0.52
+          -0.2,
+          1.02,
+          -3.11
         ],
-        "fov": 36
+        "fov": 38
       },
       "actors": {},
       "insertOnly": true,
       "showMilkPitcher": true,
       "bgVariant": "grind_bench",
       "hideCounter": false,
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S08e",
@@ -1315,36 +1612,36 @@
       "end_line": "L08",
       "start": 72.82,
       "end": 76.54,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "midnight_amber_indigo",
       "act": 2,
       "music_mood": "lofi_hip_hop_03",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.0,
-          1.78,
-          2.75
+          -0.15,
+          1.62,
+          -5.35
         ],
         "look": [
-          0.0,
-          1.58,
-          -1.25
+          -0.1,
+          1.52,
+          -0.5
         ],
-        "fov": 48
+        "fov": 54
       },
       "cam_to": {
         "pos": [
-          0.1,
-          1.76,
-          2.35
+          -0.05,
+          1.62,
+          -5.15
         ],
         "look": [
-          0.0,
-          1.6,
-          -1.25
+          -0.1,
+          1.52,
+          -0.5
         ],
-        "fov": 44
+        "fov": 50
       },
       "actors": {
         "narrator": {
@@ -1358,14 +1655,26 @@
       },
       "showTestCups": true,
       "allowOcclusion": {
-        "barista_counter": 0.62,
-        "hero_iced_latte": 0.25,
-        "hero_espresso_machine": 0.25
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "bgVariant": "midnight",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S09a",
@@ -1373,37 +1682,37 @@
       "end_line": "L09",
       "start": 76.54,
       "end": 82.0,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "midnight_amber_indigo",
       "act": 2,
       "noelPolo": "thu",
       "music_mood": "lofi_hip_hop_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
-          0.04,
-          1.82,
-          3.65
+          -0.15,
+          1.62,
+          0.45
         ],
         "look": [
-          0.02,
-          1.68,
-          -0.35
+          -0.1,
+          1.46,
+          -3.5
         ],
-        "fov": 50
+        "fov": 54
       },
       "cam_to": {
         "pos": [
-          0.02,
-          1.8,
-          3.15
+          0.05,
+          1.62,
+          0.15
         ],
         "look": [
-          0.02,
-          1.68,
-          -0.35
+          -0.1,
+          1.46,
+          -3.5
         ],
-        "fov": 47
+        "fov": 50
       },
       "actors": {
         "sir_noel": {
@@ -1425,17 +1734,29 @@
       },
       "latteVariant": "good",
       "allowOcclusion": {
-        "barista_counter": 0.62,
-        "hero_espresso_machine": 0.25,
-        "hero_iced_latte": 0.25
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "bgVariant": "midnight",
-      "location_id": "CAFE_INT",
+      "location_id": "MANILA_BLOCK",
       "speaker_id": "NARRATOR_VO",
       "actionTag": "SIP",
       "actionProp": "iced_latte",
-      "actionPropSlot": "hand_slot"
+      "actionPropSlot": "hand_slot",
+      "actMood": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S09b",
@@ -1443,37 +1764,37 @@
       "end_line": "L09",
       "start": 82.0,
       "end": 87.3,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "midnight_amber_indigo",
       "act": 2,
       "noelPolo": "thu",
       "music_mood": "lofi_hip_hop_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
-          0.04,
-          1.86,
-          2.75
+          -0.55,
+          1.62,
+          0.1
         ],
         "look": [
-          -0.3,
-          1.76,
-          0.42
+          -0.55,
+          1.54,
+          -2.05
         ],
-        "fov": 44
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          -0.04,
-          1.84,
-          2.38
+          -0.55,
+          1.62,
+          -0.2
         ],
         "look": [
-          -0.3,
-          1.76,
-          0.42
+          -0.55,
+          1.54,
+          -2.05
         ],
-        "fov": 40
+        "fov": 44
       },
       "actors": {
         "sir_noel": {
@@ -1488,11 +1809,28 @@
       "latteVariant": "good",
       "allowCastChange": true,
       "bgVariant": "midnight",
-      "location_id": "CAFE_INT",
+      "location_id": "MANILA_BLOCK",
       "speaker_id": "SIR_NOEL",
       "actionTag": "SIP",
       "actionProp": "iced_latte",
-      "actionPropSlot": "hand_slot"
+      "actionPropSlot": "hand_slot",
+      "actMood": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S10a",
@@ -1500,37 +1838,37 @@
       "end_line": "L10",
       "start": 87.3,
       "end": 90.6,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "midnight_amber_indigo",
       "act": 2,
       "noelPolo": "thu",
       "music_mood": "lofi_hip_hop_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
-          0.0,
-          1.82,
-          3.55
+          -0.15,
+          1.62,
+          0.45
         ],
         "look": [
-          0.0,
-          1.66,
-          -0.45
+          -0.1,
+          1.46,
+          -3.5
         ],
-        "fov": 50
+        "fov": 54
       },
       "cam_to": {
         "pos": [
-          -0.08,
-          1.8,
-          3.2
+          0.05,
+          1.62,
+          0.15
         ],
         "look": [
-          0.0,
-          1.66,
-          -0.45
+          -0.1,
+          1.46,
+          -3.5
         ],
-        "fov": 47
+        "fov": 50
       },
       "actors": {
         "sir_noel": {
@@ -1552,12 +1890,26 @@
       },
       "latteVariant": "good",
       "allowOcclusion": {
-        "barista_counter": 0.62
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "bgVariant": "midnight",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S10b",
@@ -1565,36 +1917,36 @@
       "end_line": "L10",
       "start": 90.6,
       "end": 93.8,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "midnight_amber_indigo",
       "act": 2,
       "music_mood": "lofi_hip_hop_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
-          -0.15,
-          1.38,
-          0.35
+          -0.2,
+          1.34,
+          -2.18
         ],
         "look": [
-          0.0,
-          0.96,
-          -0.52
+          -0.2,
+          1.02,
+          -3.11
         ],
-        "fov": 40
+        "fov": 42
       },
       "cam_to": {
         "pos": [
-          0.15,
-          1.34,
-          0.22
+          -0.2,
+          1.28,
+          -2.38
         ],
         "look": [
-          0.0,
-          0.96,
-          -0.52
+          -0.2,
+          1.02,
+          -3.11
         ],
-        "fov": 36
+        "fov": 38
       },
       "actors": {},
       "insertOnly": true,
@@ -1602,8 +1954,25 @@
       "allowCastChange": true,
       "bgVariant": "grind_bench",
       "hideCounter": false,
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S10c",
@@ -1611,36 +1980,36 @@
       "end_line": "L10",
       "start": 93.8,
       "end": 97.28,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "midnight_amber_indigo",
       "act": 2,
       "music_mood": "lofi_hip_hop_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
-          0.22,
-          1.8,
-          2.35
+          0.35,
+          1.58,
+          -1.85
         ],
         "look": [
-          0.42,
-          1.66,
-          -1.25
+          0.35,
+          1.48,
+          -4.05
         ],
-        "fov": 45
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.32,
-          1.78,
-          1.85
+          0.35,
+          1.58,
+          -2.15
         ],
         "look": [
-          0.46,
-          1.68,
-          -1.25
+          0.35,
+          1.48,
+          -4.05
         ],
-        "fov": 41
+        "fov": 44
       },
       "actors": {
         "narrator": {
@@ -1654,12 +2023,26 @@
       },
       "latteVariant": "perfect",
       "allowOcclusion": {
-        "barista_counter": 0.62
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "bgVariant": "midnight",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT2_MIDNIGHT_AMBER_INDIGO",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S11a",
@@ -1667,36 +2050,36 @@
       "end_line": "L11",
       "start": 97.28,
       "end": 101.4,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT3_GOLDEN_SUNBEAM",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "golden_morning_boom",
       "act": 3,
       "music_mood": "creator_explainer_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
-          0.0,
-          1.78,
-          2.35
+          -0.15,
+          1.58,
+          -1.85
         ],
         "look": [
-          0.0,
-          1.68,
-          -1.25
+          -0.15,
+          1.48,
+          -4.05
         ],
-        "fov": 44
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.18,
-          1.78,
-          2.05
+          -0.15,
+          1.58,
+          -2.15
         ],
         "look": [
-          0.0,
-          1.68,
-          -1.25
+          -0.15,
+          1.48,
+          -4.05
         ],
-        "fov": 41
+        "fov": 44
       },
       "actors": {
         "narrator": {
@@ -1710,12 +2093,26 @@
       },
       "showFairyLights": true,
       "allowOcclusion": {
-        "barista_counter": 0.62
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "bgVariant": "golden",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S11b",
@@ -1723,34 +2120,34 @@
       "end_line": "L11",
       "start": 101.4,
       "end": 105.2,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT3_GOLDEN_SUNBEAM",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "golden_morning_boom",
       "act": 3,
       "music_mood": "creator_explainer_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
-          -0.35,
-          1.84,
-          4.45
+          -0.55,
+          1.64,
+          0.35
         ],
         "look": [
           0.0,
-          1.56,
-          -0.55
+          1.48,
+          -3.8
         ],
-        "fov": 54
+        "fov": 56
       },
       "cam_to": {
         "pos": [
-          0.35,
-          1.84,
-          4.45
+          0.25,
+          1.64,
+          0.15
         ],
         "look": [
           0.0,
-          1.56,
-          -0.55
+          1.48,
+          -3.8
         ],
         "fov": 54
       },
@@ -1767,11 +2164,25 @@
       "showBusyLine": true,
       "showFairyLights": true,
       "allowOcclusion": {
-        "barista_counter": 0.62
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "bgVariant": "golden",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S11c",
@@ -1779,36 +2190,36 @@
       "end_line": "L11",
       "start": 105.2,
       "end": 109.06,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT3_GOLDEN_SUNBEAM",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "golden_morning_boom",
       "act": 3,
       "music_mood": "creator_explainer_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
-          0.0,
-          1.24,
-          0.45
+          -0.2,
+          1.34,
+          -2.18
         ],
         "look": [
-          0.0,
-          1.04,
-          -0.45
+          -0.2,
+          1.02,
+          -3.11
         ],
-        "fov": 38
+        "fov": 42
       },
       "cam_to": {
         "pos": [
-          0.0,
-          1.18,
-          0.26
+          -0.2,
+          1.28,
+          -2.38
         ],
         "look": [
-          0.0,
-          1.04,
-          -0.45
+          -0.2,
+          1.02,
+          -3.11
         ],
-        "fov": 35
+        "fov": 38
       },
       "actors": {},
       "insertOnly": true,
@@ -1817,8 +2228,25 @@
       "showFairyLights": true,
       "allowCastChange": true,
       "bgVariant": "golden",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S12a",
@@ -1826,37 +2254,37 @@
       "end_line": "L12",
       "start": 109.06,
       "end": 114.2,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT3_GOLDEN_SUNBEAM",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "golden_morning_boom",
       "act": 3,
       "noelPolo": "fri",
       "music_mood": "solo_piano_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
-          0.18,
-          1.86,
-          2.85
+          -0.55,
+          1.62,
+          0.1
         ],
         "look": [
-          -0.3,
-          1.74,
-          0.42
+          -0.55,
+          1.54,
+          -2.05
         ],
-        "fov": 45
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.06,
-          1.84,
-          2.48
+          -0.55,
+          1.62,
+          -0.2
         ],
         "look": [
-          -0.3,
-          1.76,
-          0.42
+          -0.55,
+          1.54,
+          -2.05
         ],
-        "fov": 42
+        "fov": 44
       },
       "actors": {
         "sir_noel": {
@@ -1873,11 +2301,28 @@
       "showFairyLights": true,
       "allowCastChange": true,
       "bgVariant": "golden",
-      "location_id": "CAFE_INT",
+      "location_id": "MANILA_BLOCK",
       "speaker_id": "NARRATOR_VO",
       "actionTag": "SIP",
       "actionProp": "iced_latte",
-      "actionPropSlot": "hand_slot"
+      "actionPropSlot": "hand_slot",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S12b",
@@ -1885,37 +2330,37 @@
       "end_line": "L12",
       "start": 114.2,
       "end": 118.94,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT3_GOLDEN_SUNBEAM",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "golden_morning_boom",
       "act": 3,
       "noelPolo": "fri",
       "music_mood": "solo_piano_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
-          -0.65,
-          1.84,
-          2.25
+          -0.15,
+          1.62,
+          0.45
         ],
         "look": [
-          -0.3,
-          1.78,
-          0.42
+          -0.1,
+          1.46,
+          -3.5
         ],
-        "fov": 40
+        "fov": 54
       },
       "cam_to": {
         "pos": [
-          -0.45,
-          1.82,
-          1.98
+          0.05,
+          1.62,
+          0.15
         ],
         "look": [
-          -0.3,
-          1.78,
-          0.42
+          -0.1,
+          1.46,
+          -3.5
         ],
-        "fov": 38
+        "fov": 50
       },
       "actors": {
         "sir_noel": {
@@ -1930,11 +2375,28 @@
       "latteVariant": "perfect",
       "showFairyLights": true,
       "bgVariant": "golden",
-      "location_id": "CAFE_INT",
+      "location_id": "MANILA_BLOCK",
       "speaker_id": "NARRATOR_VO",
       "actionTag": "SIP",
       "actionProp": "iced_latte",
-      "actionPropSlot": "hand_slot"
+      "actionPropSlot": "hand_slot",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S12c",
@@ -1942,36 +2404,36 @@
       "end_line": "L12",
       "start": 118.94,
       "end": 124.34,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT3_GOLDEN_SUNBEAM",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "golden_morning_boom",
       "act": 3,
       "music_mood": "solo_piano_03",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.0,
-          1.62,
-          0.25
+          -0.2,
+          1.48,
+          -2.65
         ],
         "look": [
-          0.0,
-          0.85,
-          -0.5
+          -0.2,
+          0.93,
+          -3.07
         ],
-        "fov": 38
+        "fov": 40
       },
       "cam_to": {
         "pos": [
-          0.0,
-          1.38,
-          0.14
+          -0.2,
+          1.34,
+          -2.78
         ],
         "look": [
-          0.0,
-          0.85,
-          -0.5
+          -0.2,
+          0.93,
+          -3.07
         ],
-        "fov": 34
+        "fov": 36
       },
       "actors": {},
       "insertOnly": true,
@@ -1979,11 +2441,28 @@
       "showFairyLights": true,
       "allowCastChange": true,
       "bgVariant": "golden",
-      "location_id": "CAFE_INT",
+      "location_id": "MANILA_BLOCK",
       "speaker_id": "NARRATOR_VO",
       "actionTag": "PAY",
       "actionProp": "php_500_bill",
-      "actionPropSlot": "table_slot"
+      "actionPropSlot": "table_slot",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S13a",
@@ -1991,8 +2470,8 @@
       "end_line": "L13",
       "start": 124.34,
       "end": 129.65,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT3_GOLDEN_SUNBEAM",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "golden_morning_boom",
       "act": 3,
       "noelPolo": "fri",
       "music_mood": "solo_piano_03",
@@ -2000,28 +2479,28 @@
       "cam_from": {
         "pos": [
           -0.15,
-          1.8,
-          3.15
+          1.62,
+          0.45
         ],
         "look": [
-          0.15,
-          1.66,
-          -0.4
+          -0.1,
+          1.46,
+          -3.5
         ],
-        "fov": 48
+        "fov": 54
       },
       "cam_to": {
         "pos": [
-          0.02,
-          1.78,
-          2.85
+          0.05,
+          1.62,
+          0.15
         ],
         "look": [
-          0.22,
-          1.66,
-          -0.4
+          -0.1,
+          1.46,
+          -3.5
         ],
-        "fov": 45
+        "fov": 50
       },
       "actors": {
         "sir_noel": {
@@ -2045,12 +2524,26 @@
       "showPhp500": true,
       "showFairyLights": true,
       "allowOcclusion": {
-        "barista_counter": 0.62
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "bgVariant": "golden",
-      "location_id": "CAFE_INT",
-      "speaker_id": "SIR_NOEL"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "SIR_NOEL",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S13b",
@@ -2058,36 +2551,36 @@
       "end_line": "L13",
       "start": 129.65,
       "end": 134.65,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT3_GOLDEN_SUNBEAM",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "golden_morning_boom",
       "act": 3,
       "music_mood": "solo_piano_03",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          -0.3,
-          1.8,
-          2.15
+          -0.65,
+          1.58,
+          -1.85
         ],
         "look": [
-          -0.45,
-          1.68,
-          -1.25
+          -0.65,
+          1.48,
+          -4.05
         ],
-        "fov": 45
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          -0.38,
-          1.78,
-          1.72
+          -0.65,
+          1.58,
+          -2.15
         ],
         "look": [
-          -0.45,
-          1.7,
-          -1.25
+          -0.65,
+          1.48,
+          -4.05
         ],
-        "fov": 41
+        "fov": 44
       },
       "actors": {
         "narrator": {
@@ -2102,13 +2595,26 @@
       "showPhp500": true,
       "showFairyLights": true,
       "allowOcclusion": {
-        "barista_counter": 0.62,
-        "php_500_bill": 0.2
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "bgVariant": "golden",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S13c",
@@ -2116,37 +2622,37 @@
       "end_line": "L13",
       "start": 134.65,
       "end": 139.65,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT3_GOLDEN_SUNBEAM",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "golden_morning_boom",
       "act": 3,
       "noelPolo": "fri",
       "music_mood": "solo_piano_03",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          -0.1,
-          1.8,
-          3.25
+          -0.15,
+          1.62,
+          0.45
         ],
         "look": [
-          0.0,
-          1.66,
-          -0.45
+          -0.1,
+          1.46,
+          -3.5
         ],
-        "fov": 48
+        "fov": 54
       },
       "cam_to": {
         "pos": [
-          0.02,
-          1.78,
-          2.85
+          0.05,
+          1.62,
+          0.15
         ],
         "look": [
-          0.0,
-          1.66,
-          -0.45
+          -0.1,
+          1.46,
+          -3.5
         ],
-        "fov": 45
+        "fov": 50
       },
       "actors": {
         "narrator": {
@@ -2170,12 +2676,26 @@
       "showPhp500": true,
       "showFairyLights": true,
       "allowOcclusion": {
-        "barista_counter": 0.62
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "bgVariant": "golden",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S14a",
@@ -2183,37 +2703,37 @@
       "end_line": "L14",
       "start": 139.65,
       "end": 144.8,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT3_GOLDEN_SUNBEAM",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "golden_morning_boom",
       "act": 3,
       "noelPolo": "fri",
       "music_mood": "solo_piano_03",
       "ambience": "morning_birds",
       "cam_from": {
         "pos": [
-          0.2,
-          1.86,
-          2.85
+          0.35,
+          1.62,
+          0.1
         ],
         "look": [
-          0.2,
-          1.74,
-          0.22
+          0.35,
+          1.54,
+          -2.05
         ],
-        "fov": 46
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.2,
-          1.84,
-          2.55
+          0.35,
+          1.62,
+          -0.2
         ],
         "look": [
-          0.2,
-          1.74,
-          0.22
+          0.35,
+          1.54,
+          -2.05
         ],
-        "fov": 43
+        "fov": 44
       },
       "actors": {
         "sir_noel": {
@@ -2228,8 +2748,25 @@
       "showFairyLights": true,
       "allowCastChange": true,
       "bgVariant": "golden",
-      "location_id": "CAFE_INT",
-      "speaker_id": "SIR_NOEL"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "SIR_NOEL",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S14b",
@@ -2238,35 +2775,35 @@
       "start": 144.8,
       "end": 149.8,
       "set": "FLASHBACK_CAFE",
-      "lightingPreset": "FLASHBACK_SEPIA",
+      "lightingPreset": "warm_interior",
       "act": 3,
       "music_mood": "solo_piano_03",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
           0.0,
-          1.8,
-          3.25
+          1.6,
+          2.55
         ],
         "look": [
           0.0,
-          1.66,
-          -0.35
+          1.46,
+          -0.85
         ],
-        "fov": 48
+        "fov": 52
       },
       "cam_to": {
         "pos": [
-          0.12,
-          1.78,
-          2.85
+          0.2,
+          1.6,
+          2.25
         ],
         "look": [
-          0.05,
-          1.66,
-          -0.35
+          0.0,
+          1.46,
+          -0.85
         ],
-        "fov": 45
+        "fov": 48
       },
       "actors": {
         "son_barista": {
@@ -2288,12 +2825,26 @@
         }
       },
       "allowOcclusion": {
-        "son_counter": 0.62
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "bgVariant": "interior",
       "location_id": "FLASHBACK_CAFE",
-      "speaker_id": "NARRATOR_VO"
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S14c",
@@ -2302,35 +2853,35 @@
       "start": 149.8,
       "end": 154.0,
       "set": "FLASHBACK_CAFE",
-      "lightingPreset": "FLASHBACK_SEPIA",
+      "lightingPreset": "warm_interior",
       "act": 3,
       "music_mood": "solo_piano_03",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
           0.0,
-          1.82,
-          1.55
+          1.78,
+          2.35
         ],
         "look": [
           0.0,
-          1.8,
-          -1.2
+          1.78,
+          -0.2
         ],
-        "fov": 44
+        "fov": 48
       },
       "cam_to": {
         "pos": [
           0.0,
-          1.82,
-          1.1
+          1.78,
+          2.0
         ],
         "look": [
           0.0,
-          1.8,
-          -1.2
+          1.78,
+          -0.2
         ],
-        "fov": 40
+        "fov": 44
       },
       "actors": {},
       "insertOnly": true,
@@ -2338,7 +2889,23 @@
       "allowCastChange": true,
       "bgVariant": "closed_door",
       "location_id": "FLASHBACK_CAFE",
-      "speaker_id": "NARRATOR_VO"
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S14d",
@@ -2346,37 +2913,37 @@
       "end_line": "L14",
       "start": 154.0,
       "end": 158.26,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT3_GOLDEN_SUNBEAM",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "golden_morning_boom",
       "act": 3,
       "noelPolo": "fri",
       "music_mood": "solo_piano_03",
       "ambience": "morning_birds",
       "cam_from": {
         "pos": [
-          0.2,
-          1.84,
-          2.38
+          0.35,
+          1.62,
+          0.1
         ],
         "look": [
-          0.2,
-          1.76,
-          0.22
+          0.35,
+          1.54,
+          -2.05
         ],
-        "fov": 42
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.2,
-          1.84,
-          2.12
+          0.35,
+          1.62,
+          -0.2
         ],
         "look": [
-          0.2,
-          1.76,
-          0.22
+          0.35,
+          1.54,
+          -2.05
         ],
-        "fov": 40
+        "fov": 44
       },
       "actors": {
         "sir_noel": {
@@ -2391,8 +2958,25 @@
       "showFairyLights": true,
       "allowCastChange": true,
       "bgVariant": "golden",
-      "location_id": "CAFE_INT",
-      "speaker_id": "SIR_NOEL"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "SIR_NOEL",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S15a",
@@ -2400,37 +2984,37 @@
       "end_line": "L15",
       "start": 158.26,
       "end": 162.5,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT3_GOLDEN_SUNBEAM",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "golden_morning_boom",
       "act": 3,
       "noelPolo": "fri",
       "music_mood": "solo_piano_03",
       "ambience": "morning_birds",
       "cam_from": {
         "pos": [
-          0.18,
-          1.84,
-          2.85
+          -0.15,
+          1.62,
+          0.45
         ],
         "look": [
-          0.22,
-          1.72,
-          -0.1
+          -0.1,
+          1.46,
+          -3.5
         ],
-        "fov": 46
+        "fov": 54
       },
       "cam_to": {
         "pos": [
-          0.1,
-          1.84,
-          2.55
+          0.05,
+          1.62,
+          0.15
         ],
         "look": [
-          0.22,
-          1.74,
-          -0.1
+          -0.1,
+          1.46,
+          -3.5
         ],
-        "fov": 44
+        "fov": 50
       },
       "actors": {
         "sir_noel": {
@@ -2457,15 +3041,29 @@
       ],
       "showFairyLights": true,
       "allowOcclusion": {
-        "barista_counter": 0.62
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "bgVariant": "golden",
-      "location_id": "CAFE_INT",
+      "location_id": "MANILA_BLOCK",
       "speaker_id": "SIR_NOEL",
       "actionTag": "TOAST",
       "actionProp": "iced_latte",
-      "actionPropSlot": "hand_slot"
+      "actionPropSlot": "hand_slot",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S15b",
@@ -2473,8 +3071,8 @@
       "end_line": "L15",
       "start": 162.5,
       "end": 166.8,
-      "set": "CAFE_INT",
-      "lightingPreset": "ACT3_GOLDEN_SUNBEAM",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "golden_morning_boom",
       "act": 3,
       "noelPolo": "fri",
       "music_mood": "solo_piano_03",
@@ -2482,33 +3080,33 @@
       "cam_from": {
         "pos": [
           1.35,
-          1.82,
-          2.75
+          1.62,
+          -2.85
         ],
         "look": [
           1.45,
-          1.66,
-          -1.65
+          1.48,
+          -0.35
         ],
-        "fov": 49
+        "fov": 54
       },
       "cam_to": {
         "pos": [
-          1.45,
-          1.82,
-          3.05
+          1.35,
+          1.62,
+          -2.55
         ],
         "look": [
-          1.55,
-          1.66,
-          -2.05
+          1.45,
+          1.48,
+          -0.35
         ],
-        "fov": 51
+        "fov": 50
       },
       "actors": {
         "sir_noel": {
-          "slot": "customer_door_enter",
-          "toSlot": "customer_exit_right",
+          "slot": "customer_door_inside",
+          "toSlot": "customer_door_outside",
           "pose": "WALK_3Q",
           "expr": "happy",
           "actingCut": "S15b",
@@ -2524,14 +3122,29 @@
       "sunFlareWipe": true,
       "showFairyLights": true,
       "allowOcclusion": {
-        "barista_counter": 0.62,
-        "hero_espresso_machine": 0.5,
-        "hero_glass_storefront_door": 0.45
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "bgVariant": "golden",
-      "location_id": "CAFE_INT",
-      "speaker_id": "NARRATOR_VO"
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": [
+        65,
+        90
+      ]
     },
     {
       "id": "S16a",
@@ -2539,36 +3152,36 @@
       "end_line": "L16",
       "start": 166.8,
       "end": 171.8,
-      "set": "TAPSILOG_EXT",
-      "lightingPreset": "ACT4_BRIGHT_MORNING",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "bright_morning_daylight",
       "act": 4,
       "music_mood": "solo_piano_01",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          -0.65,
-          1.86,
-          5.15
+          0.0,
+          1.64,
+          6.2
         ],
         "look": [
           0.0,
-          1.68,
-          -1.0
+          1.48,
+          11.85
         ],
         "fov": 54
       },
       "cam_to": {
         "pos": [
-          0.0,
-          1.84,
-          4.85
+          0.25,
+          1.64,
+          6.8
         ],
         "look": [
           0.0,
-          1.68,
-          -1.0
+          1.48,
+          11.85
         ],
-        "fov": 52
+        "fov": 50
       },
       "actors": {
         "tapsi_owner": {
@@ -2580,19 +3193,28 @@
           "talking": false
         }
       },
-      "signage": [
-        "tapsilog_banner"
-      ],
       "allowOcclusion": {
-        "hero_tapsilogan_stall": 0.78,
-        "tapsilog_plate": 0.25,
-        "monoblock_table": 0.45
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "showTapsilogTable": false,
-      "location_id": "TAPSILOG_EXT",
+      "location_id": "MANILA_BLOCK",
       "speaker_id": "NARRATOR_VO",
-      "bgVariant": "overcast"
+      "bgVariant": "overcast",
+      "actMood": "ACT4_BRIGHT_MORNING",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S16b",
@@ -2600,36 +3222,36 @@
       "end_line": "L16",
       "start": 171.8,
       "end": 176.46,
-      "set": "TAPSILOG_EXT",
-      "lightingPreset": "ACT4_BRIGHT_MORNING",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "bright_morning_daylight",
       "act": 4,
       "music_mood": "solo_piano_01",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
           0.42,
-          1.8,
-          2.75
+          1.6,
+          8.6
         ],
         "look": [
-          0.0,
-          1.68,
-          -1.35
+          0.42,
+          1.52,
+          11.15
         ],
-        "fov": 45
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.18,
-          1.78,
-          2.25
+          0.3,
+          1.6,
+          8.95
         ],
         "look": [
-          0.0,
-          1.7,
-          -1.35
+          0.42,
+          1.52,
+          11.15
         ],
-        "fov": 42
+        "fov": 44
       },
       "actors": {
         "tapsi_owner": {
@@ -2642,13 +3264,26 @@
         }
       },
       "allowOcclusion": {
-        "hero_tapsilogan_stall": 0.78,
-        "tapsilog_plate": 0.25
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "showTapsilogTable": false,
-      "location_id": "TAPSILOG_EXT",
+      "location_id": "MANILA_BLOCK",
       "speaker_id": "NARRATOR_VO",
-      "bgVariant": "overcast"
+      "bgVariant": "overcast",
+      "actMood": "ACT4_BRIGHT_MORNING",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     },
     {
       "id": "S17a",
@@ -2656,51 +3291,65 @@
       "end_line": "L17",
       "start": 176.46,
       "end": 180.7,
-      "set": "TAPSILOG_EXT",
-      "lightingPreset": "ACT4_BRIGHT_MORNING",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "bright_morning_daylight",
       "act": 4,
       "music_mood": "solo_piano_01",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
           0.0,
-          1.68,
-          0.92
+          1.48,
+          8.88
         ],
         "look": [
           0.0,
-          0.82,
-          0.15
+          0.8,
+          9.55
         ],
         "fov": 42
       },
       "cam_to": {
         "pos": [
           0.0,
-          1.44,
-          0.78
+          1.32,
+          9.02
         ],
         "look": [
           0.0,
-          0.82,
-          0.15
+          0.8,
+          9.55
         ],
         "fov": 38
       },
       "actors": {},
       "insertOnly": true,
       "showTapsilogFork": true,
-      "heroProps": [
-        "tapsilog_plate"
-      ],
       "allowCastChange": true,
       "showTapsilogTable": true,
-      "location_id": "TAPSILOG_EXT",
+      "location_id": "MANILA_BLOCK",
       "speaker_id": "NARRATOR_VO",
       "actionTag": "EAT",
       "actionProp": "tapsilog_plate",
       "actionPropSlot": "table_slot",
-      "bgVariant": "overcast"
+      "bgVariant": "overcast",
+      "actMood": "ACT4_BRIGHT_MORNING",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
     },
     {
       "id": "S17b",
@@ -2708,36 +3357,36 @@
       "end_line": "L17",
       "start": 180.7,
       "end": 184.57,
-      "set": "STREET_REVERSE",
-      "lightingPreset": "ACT4_BRIGHT_MORNING",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "bright_morning_daylight",
       "act": 4,
       "music_mood": "solo_piano_01",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          0.22,
-          1.78,
-          2.75
+          0.0,
+          1.64,
+          10.15
         ],
         "look": [
           0.0,
-          1.56,
-          -0.15
+          1.52,
+          -0.5
         ],
-        "fov": 48
+        "fov": 54
       },
       "cam_to": {
         "pos": [
-          0.08,
-          1.76,
-          2.42
+          -0.15,
+          1.64,
+          9.85
         ],
         "look": [
           0.0,
-          1.58,
-          -0.15
+          1.52,
+          -0.5
         ],
-        "fov": 45
+        "fov": 50
       },
       "actors": {
         "narrator": {
@@ -2749,18 +3398,28 @@
           "talking": false
         }
       },
-      "heroProps": [
-        "tapsilog_plate"
-      ],
       "allowOcclusion": {
-        "monoblock_table": 0.62,
-        "tapsilog_plate": 0.25
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "reverseAngle": true,
-      "location_id": "STREET_REVERSE",
+      "location_id": "MANILA_BLOCK",
       "speaker_id": "NARRATOR_VO",
-      "bgVariant": "overcast"
+      "bgVariant": "overcast",
+      "actMood": "ACT4_BRIGHT_MORNING",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": true,
+      "doorOpenDeg": 0
     },
     {
       "id": "S18a",
@@ -2768,36 +3427,36 @@
       "end_line": "L18",
       "start": 184.57,
       "end": 189.4,
-      "set": "STREET_REVERSE",
-      "lightingPreset": "ACT4_BRIGHT_MORNING",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "bright_morning_daylight",
       "act": 4,
       "music_mood": "solo_piano_01",
       "ambience": "morning_birds",
       "cam_from": {
         "pos": [
-          -0.55,
-          1.78,
-          2.02
+          0.0,
+          1.62,
+          10.25
         ],
         "look": [
-          0.05,
-          1.66,
-          -0.15
+          0.0,
+          1.52,
+          8.2
         ],
-        "fov": 42
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          -0.28,
-          1.78,
-          1.72
+          0.0,
+          1.62,
+          9.95
         ],
         "look": [
-          0.05,
-          1.68,
-          -0.15
+          0.0,
+          1.52,
+          8.2
         ],
-        "fov": 38
+        "fov": 44
       },
       "actors": {
         "narrator": {
@@ -2810,12 +3469,25 @@
         }
       },
       "allowOcclusion": {
-        "monoblock_table": 0.62,
-        "tapsilog_plate": 0.25
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
-      "location_id": "STREET_REVERSE",
+      "location_id": "MANILA_BLOCK",
       "speaker_id": "NARRATOR",
-      "bgVariant": "overcast"
+      "bgVariant": "overcast",
+      "actMood": "ACT4_BRIGHT_MORNING",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": true,
+      "doorOpenDeg": 0
     },
     {
       "id": "S18b",
@@ -2823,36 +3495,36 @@
       "end_line": "L18",
       "start": 189.4,
       "end": 193.881,
-      "set": "TAPSILOG_EXT",
-      "lightingPreset": "ACT4_BRIGHT_MORNING",
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "bright_morning_daylight",
       "act": 4,
       "music_mood": "solo_piano_01",
       "ambience": "morning_birds",
       "cam_from": {
         "pos": [
-          0.0,
-          1.8,
-          1.55
+          0.42,
+          1.6,
+          8.6
         ],
         "look": [
-          0.0,
-          1.7,
-          -1.35
+          0.42,
+          1.52,
+          11.15
         ],
-        "fov": 44
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.0,
-          1.78,
-          1.15
+          0.3,
+          1.6,
+          8.95
         ],
         "look": [
-          0.0,
-          1.72,
-          -1.35
+          0.42,
+          1.52,
+          11.15
         ],
-        "fov": 40
+        "fov": 44
       },
       "actors": {
         "tapsi_owner": {
@@ -2866,16 +3538,29 @@
       },
       "cutToBlackAtU": 0.95,
       "allowOcclusion": {
-        "hero_tapsilogan_stall": 0.78,
-        "tapsilog_plate": 0.25
+        "cafe_counter": 0.72,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.45,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.45,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
       },
       "allowCastChange": true,
       "showTapsilogTable": false,
-      "location_id": "TAPSILOG_EXT",
+      "location_id": "MANILA_BLOCK",
       "speaker_id": "NARRATOR_VO",
-      "bgVariant": "overcast"
+      "bgVariant": "overcast",
+      "actMood": "ACT4_BRIGHT_MORNING",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0
     }
   ],
-  "render_architecture": "plate_25d_v7",
+  "render_architecture": "city3d_vertical_slice_v1",
   "sets_js": "modes/2.5d/engine/web/episodes/ep05_sir_noel_sets.js"
 }

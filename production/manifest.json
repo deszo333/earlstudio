@@ -1,5 +1,5 @@
 {
-  "job_id": "ep05-sir-noel-25d-v4-plates",
+  "job_id": "ep05-sir-noel-25d-v5-city3d",
   "branch": "production",
   "mode": "episode",
   "target": "modes/2.5d/stories/ep05-sir-noel",
@@ -12,8 +12,8 @@
   },
   "voice_provider": "elevenlabs_user_uploaded",
   "subtitle_style": "earl_bold_gold_pop",
-  "output_drive_dir": "EarlStudio/outputs/ep05-sir-noel-25d-v4",
+  "output_drive_dir": "EarlStudio/outputs/ep05-sir-noel-25d-v5",
   "push_back_to_github": true,
-  "release_tag": "run-ep05-sir-noel-25d-v4",
-  "notes": "EP05 v4 Plate-Compositor Pivot ('plate_25d_v7'): 5 registered E3 matte-PBR art-plate locations (CAFE_INT Overcast/Midnight/Golden, STREET_EXT, FLASHBACK_CAFE, TAPSILOG_EXT, STREET_REVERSE), 3-angle turnarounds + Pose Enum + speaker_id lip-sync lock, non-guitar 4-act score, 0 P0 linter violations."
+  "release_tag": "run-ep05-sir-noel-25d-v5",
+  "notes": "EP05 v5 Connected 3-Lot 3D Manila Street Block + Blender 4.2.3 LTS Draco Hero GLBs (ph_jeepney, ph_tapsilog_plate, ph_tapsilogan_stall, cafe_counter, hinged_glass_door) + Kuwentong Barbero Storybook Matte 3D aesthetic + locked H1_p1p4_bold 3-angle cast + clean eye-level 46-shot framing + QA-VERIFIED=True (0 violations)."
 }

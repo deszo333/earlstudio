@@ -1,0 +1,61 @@
+{
+  "schema": "earl_asset_meta_v1",
+  "asset_id": "ph_jeepney",
+  "glb_path": "modes/2.5d/assets/city3d/hero/ph_jeepney.glb",
+  "size_kb": 99.6,
+  "human_ref_height_m": 1.7,
+  "floor_pivot": [
+    0.5,
+    0.0,
+    0.5
+  ],
+  "collider_aabb_m": {
+    "min": [
+      -2.54,
+      -0.0,
+      -0.98
+    ],
+    "max": [
+      2.4,
+      2.09,
+      0.98
+    ],
+    "size_m": [
+      4.94,
+      2.09,
+      1.96
+    ]
+  },
+  "physics": {
+    "solid": true,
+    "passable": false,
+    "blocks_character_walk": true
+  },
+  "mechanisms": {
+    "wheels": {
+      "spin_axis": [
+        0,
+        0,
+        1
+      ],
+      "nodes": [
+        "wheel_0",
+        "wheel_1",
+        "wheel_2",
+        "wheel_3"
+      ]
+    }
+  },
+  "sockets": {
+    "rear_estribo": [
+      2.25,
+      0.38,
+      0.0
+    ],
+    "curb_side": [
+      0.4,
+      0.0,
+      1.15
+    ]
+  }
+}

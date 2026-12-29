@@ -1,0 +1,65 @@
+{
+  "schema": "earl_asset_meta_v1",
+  "asset_id": "hinged_glass_door",
+  "glb_path": "modes/2.5d/assets/city3d/hero/hinged_glass_door.glb",
+  "size_kb": 17.4,
+  "human_ref_height_m": 1.7,
+  "floor_pivot": [
+    0.5,
+    0.0,
+    0.5
+  ],
+  "collider_aabb_m": {
+    "min": [
+      0.0,
+      0.0,
+      -0.098
+    ],
+    "max": [
+      1.06,
+      2.32,
+      0.122
+    ],
+    "size_m": [
+      1.06,
+      2.32,
+      0.22
+    ]
+  },
+  "physics": {
+    "solid": true,
+    "passable": false,
+    "blocks_character_walk": true
+  },
+  "mechanisms": {
+    "door_leaf": {
+      "hinge_axis": [
+        0,
+        1,
+        0
+      ],
+      "hinge_pivot": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "open_deg_range": [
+        0,
+        95
+      ],
+      "blocks_walk_when_deg_below": 45
+    }
+  },
+  "sockets": {
+    "portal_threshold": [
+      0.53,
+      0.0,
+      0.0
+    ],
+    "handle_grip": [
+      0.94,
+      1.06,
+      -0.08
+    ]
+  }
+}

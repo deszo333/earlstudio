@@ -1164,9 +1164,10 @@ export function buildHeroIcedLatte() {
       w.sprite.position.set(Math.sin(t * 2 + w.phase * 6) * 0.014, 0.17 + u * 0.12, 0);
       const s = 0.032 + u * 0.048;
       w.sprite.scale.set(s, s * 1.2, 1);
-      w.sprite.material.opacity = Math.sin(u * Math.PI) * 0.42;
+      w.sprite.material.opacity = Math.sin(u * Math.PI) * 0.32;
     }
   };
+  grp.userData.update(0);
 
   return grp;
 }

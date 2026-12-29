@@ -13,7 +13,8 @@
   - `modes/2.5d/engine/web/core/env_25d_helpers.js`: `makeCanvasPBR`, `makeConcreteMat`, `makeSubtleAsphaltMat`, `buildSkyBackdrop`, `buildDriftingClouds`, `buildPracticalBulb`, `buildWindowLightShaft`, `buildLightPoolDecal`.
   - `modes/2.5d/engine/web/core/lighting_engine_25d.js`: `makeSmoothMattePlasterMat`, `makePlywoodListonCeilingMat`.
   - `modes/2.5d/assets/characters/character_presets.js`: `getCharacterPreset` (`kuya_teen`, `dad_office`, `ate_student`, `ate_home`, `concerned_neighbor`).
-- **Promoted Reusable Assets:** `modes/2.5d/themes/ph_coffee_shop/slots.json` (named staging slots for coffee shop & sidewalk tapsilogan).
+- **Promoted Reusable Assets:** `modes/2.5d/themes/ph_coffee_shop/slots.json` (named staging slots for coffee shop & sidewalk tapsilogan), `modes/2.5d/engine/web/core/city3d_stage.js` (Connected 3-Lot 3D Manila Street Block: `CAFE_INT` + `STREET_EXT` + `TAPSILOG_EXT` for true 180° reverse shots), and 5 Blender 4.2.3 LTS Draco-compressed hero `.glb`s (`modes/2.5d/assets/city3d/hero/{ph_jeepney,ph_tapsilog_plate,ph_tapsilogan_stall,cafe_counter,hinged_glass_door}.glb` + `.meta.json` physical contracts, verified by `engine/qa_city3d_linter.py`).
+- **Aesthetic & Camera Lock (v5):** Warm, clean `Kuwentong Barbero` Storybook Matte 3D world with eye-level framing across all 46 shots, camera-coupled warm fill light (`camFill`) preventing dark/backlit cutouts at Midnight, locked `H1_p1p4_bold` 3-angle characters (`FRONT`/`THREE_QUARTER`/`BACK_OTS`), and strict `speaker_id` lip-sync gating.
 
 ## Audio & Timing Verification Plan
 - **Real Voiceover:** `voice/voiceover.mp3` (`193.881s`, 18 lines, 429 words, `~2.21 wps`), aligned to exact silence gaps in `voice/timings.json`.
