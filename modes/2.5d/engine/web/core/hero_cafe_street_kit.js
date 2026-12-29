@@ -1481,14 +1481,14 @@ export function buildHeroJeepney() {
       ctx.beginPath(); ctx.arc(x, h * 0.80, 3, 0, Math.PI * 2); ctx.fill();
     }
 
-    // Painterly side calligraphy "MANILA EXPRESS"
+    // Painterly side calligraphy "CUBAO · ORTIGAS"
     ctx.fillStyle = '#ffe58c';
     ctx.strokeStyle = '#2d140a';
     ctx.lineWidth = 6;
-    ctx.font = 'italic bold 54px Georgia, serif';
+    ctx.font = 'italic bold 50px Georgia, serif';
     ctx.textAlign = 'center';
-    ctx.strokeText('MANILA EXPRESS', w * 0.52, h * 0.68);
-    ctx.fillText('MANILA EXPRESS', w * 0.52, h * 0.68);
+    ctx.strokeText('CUBAO · ORTIGAS', w * 0.52, h * 0.68);
+    ctx.fillText('CUBAO · ORTIGAS', w * 0.52, h * 0.68);
   }, { w: 1024, h: 512, roughness: 0.36, metalness: 0.58, bumpScale: 0.012, clamp: true });
 
   // Slatted passenger windows with silhouetted commuters inside
@@ -1755,27 +1755,37 @@ export function buildHeroTapsilogPlateAndUtensils() {
   rice.position.set(-0.042, 0.008, -0.015);
   grp.add(rice);
 
-  // 4 caramelized glossy beef tapa slices
+  // 6 organic irregular caramelized glossy beef tapa strips (ZERO boxy wood planks!)
   const tapaMat = makeCanvasPBR((ctx, w, h) => {
-    ctx.fillStyle = '#4e2210';
+    ctx.fillStyle = '#4a1e0e';
     ctx.fillRect(0, 0, w, h);
-    for (let i = 0; i < 240; i++) {
-      ctx.fillStyle = i % 3 === 0 ? '#2b1006' : (i % 3 === 1 ? '#783a1c' : '#9c562c');
-      ctx.fillRect((i * 53) % w, (i * 89) % h, 8 + (i % 10), 4 + (i % 6));
+    for (let i = 0; i < 320; i++) {
+      ctx.fillStyle = i % 3 === 0 ? '#240c04' : (i % 3 === 1 ? '#703216' : '#9c5228');
+      ctx.beginPath();
+      ctx.ellipse((i * 53) % w, (i * 89) % h, 9 + (i % 10), 4 + (i % 5), (i % 6) * 0.5, 0, Math.PI * 2);
+      ctx.fill();
     }
-  }, { w: 256, h: 256, roughness: 0.28, metalness: 0.06, bumpScale: 0.024 });
+    // Seared garlic bits on glazed tapa
+    for (let i = 0; i < 40; i++) {
+      ctx.fillStyle = '#d4a259';
+      ctx.fillRect((i * 71 + 11) % w, (i * 43 + 17) % h, 4, 3);
+    }
+  }, { w: 256, h: 256, roughness: 0.24, metalness: 0.08, bumpScale: 0.026 });
 
   const tapaCoords = [
-    [0.036, 0.015, -0.028, 0.25],
-    [0.054, 0.021, -0.002, -0.35],
-    [0.030, 0.019, 0.016, 0.62],
-    [0.058, 0.016, 0.028, -0.18],
+    [0.032, 0.016, -0.032, 0.35, 1.05, 0.58],
+    [0.056, 0.022, -0.014, -0.42, 0.92, 0.52],
+    [0.034, 0.023, 0.008, 0.68, 1.12, 0.55],
+    [0.062, 0.019, 0.018, -0.22, 0.88, 0.50],
+    [0.044, 0.027, -0.002, 0.14, 0.78, 0.46],
+    [0.024, 0.017, -0.012, -0.78, 0.82, 0.48],
   ];
-  for (const [tx, ty, tz, rotY] of tapaCoords) {
-    const slice = new THREE.Mesh(new THREE.BoxGeometry(0.056, 0.011, 0.026), tapaMat);
-    slice.position.set(tx, ty, tz);
-    slice.rotation.set(0.08, rotY, 0.06);
-    grp.add(slice);
+  for (const [tx, ty, tz, rotY, sx, sz] of tapaCoords) {
+    const strip = new THREE.Mesh(new THREE.SphereGeometry(0.026, 12, 8), tapaMat);
+    strip.scale.set(sx, 0.24, sz);
+    strip.position.set(tx, ty, tz);
+    strip.rotation.set(0.10, rotY, 0.08);
+    grp.add(strip);
   }
 
   // Crispy-edged sunny-side-up egg with glossy yolk
@@ -1815,7 +1825,7 @@ export function buildHeroTapsilogPlateAndUtensils() {
 
   const fork = new THREE.Group();
   fork.name = 'utensil_fork';
-  fork.position.set(-0.168, 0.008, 0.01);
+  fork.position.set(-0.145, 0.008, 0.01);
   const fHandle = new THREE.Mesh(new THREE.BoxGeometry(0.011, 0.0035, 0.115), utensilMat);
   fHandle.position.set(0, 0, 0.032);
   fork.add(fHandle);
@@ -1831,7 +1841,7 @@ export function buildHeroTapsilogPlateAndUtensils() {
 
   const spoon = new THREE.Group();
   spoon.name = 'utensil_spoon';
-  spoon.position.set(0.168, 0.008, 0.01);
+  spoon.position.set(0.145, 0.008, 0.01);
   const sHandle = new THREE.Mesh(new THREE.BoxGeometry(0.011, 0.0035, 0.115), utensilMat);
   sHandle.position.set(0, 0, 0.032);
   spoon.add(sHandle);

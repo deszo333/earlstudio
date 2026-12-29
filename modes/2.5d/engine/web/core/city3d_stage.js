@@ -117,10 +117,11 @@ function makeWallClockMat() {
       ctx.fillRect(-5, -14, 10, 28);
       ctx.restore();
     }
+    // Exact 7:00 hour hand (210 deg clockwise from 12: sin=-0.5, -cos=+0.866) + 12:00 minute hand!
     ctx.strokeStyle = '#1e1612';
     ctx.lineCap = 'round';
-    ctx.lineWidth = 14;
-    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx - r * 0.44, cy + r * 0.24); ctx.stroke();
+    ctx.lineWidth = 15;
+    ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx - r * 0.25, cy + r * 0.43); ctx.stroke();
     ctx.lineWidth = 10;
     ctx.beginPath(); ctx.moveTo(cx, cy); ctx.lineTo(cx, cy - r * 0.66); ctx.stroke();
     ctx.fillStyle = '#b91c1c';
@@ -605,6 +606,12 @@ export async function buildConnectedManilaBlock3D(scene, guard = null) {
     registerContract,
     setDoorOpenDeg,
     getDoorOpenDeg: () => currentDoorDeg,
+    setAct4Visible: (isAct4) => {
+      const v = Boolean(isAct4);
+      tapsiStall.visible = v;
+      tapsiTable.visible = v;
+      tapsiPlate.visible = v;
+    },
     setActMood,
     updateAmbient: (t) => {
       if (tapsiStall.userData?.updateSmoke) tapsiStall.userData.updateSmoke(t);

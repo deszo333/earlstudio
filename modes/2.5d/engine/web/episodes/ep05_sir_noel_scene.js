@@ -156,13 +156,37 @@ const rt = createEpisodeRuntime25D({
     }
 
     const { sh, actors, spatialGuard } = frameCtx;
-    const { icedLatte } = builtEnv.props;
+    const { icedLatte, heroForkBite } = builtEnv.props;
 
-    if (sh.actionPropSlot === 'hand_slot' && actors.sir_noel?.visible) {
-      spatialGuard.attachToActorHand(actors.sir_noel, 'right', icedLatte, [0.02, -0.02, 0.08], [0, 0, 0]);
+    // Give WALK_3Q actors a visible 3/4 yaw turn in direction of travel (zero flat crab-walk!)
+    for (const [aid, acfg] of Object.entries(sh.actors || {})) {
+      const a = actors[aid];
+      if (!a || !a.visible) continue;
+      if (String(acfg.pose || '').toUpperCase() === 'WALK_3Q' && acfg.to && acfg.pos) {
+        const dx = (acfg.to[0] || 0) - (acfg.pos[0] || 0);
+        a.rotation.y = dx >= 0 ? 0.48 : -0.48;
+      } else {
+        a.rotation.y = 0;
+      }
+    }
+
+    if ((sh.actionPropSlot === 'hand_slot' || sh.id === 'S15a') && actors.sir_noel?.visible) {
+      icedLatte.visible = true;
+      spatialGuard.attachToActorHand(actors.sir_noel, 'right', icedLatte, [0.02, 0.02, 0.12], [0, 0, sh.id === 'S15a' ? -0.10 : 0.18]);
     } else if (sh.latteVariant) {
       clearHandAttachment(icedLatte);
       icedLatte.position.set(-0.25, 0.925, -3.07);
+    }
+
+    // Hand-held Fork with Beef Tapa Bite on S17b (HOLD_FORK_BITE!)
+    if (heroForkBite) {
+      const showFork = sh.id === 'S17b' && actors.narrator?.visible;
+      heroForkBite.visible = showFork;
+      if (showFork) {
+        spatialGuard.attachToActorHand(actors.narrator, 'right', heroForkBite, [0.02, 0.02, 0.14], [0, 0, 0.25]);
+      } else {
+        clearHandAttachment(heroForkBite);
+      }
     }
 
     // Real illustrated H1 commuters (Act 3 Busy Cafe Line OR Real 180-deg Reverse Street Queue!)
@@ -170,16 +194,16 @@ const rt = createEpisodeRuntime25D({
     const showAcrossQueue = Boolean(sh.showAcrossQueue);
     const queueSpecs = showAcrossQueue
       ? [
-          ['cust_1', -1.45, 0.0, 0.72, false],
-          ['cust_2', -0.55, 0.0, 0.72, true],
+          ['cust_1', -1.25, 0.0, 0.72, false],
+          ['cust_2', -0.45, 0.0, 0.72, true],
           ['cust_3', 0.45, 0.0, 0.72, false],
-          ['cust_4', 1.35, 0.0, 0.72, true],
+          ['cust_4', 1.25, 0.0, 0.72, true],
         ]
       : [
-          ['cust_1', -1.35, 0.0, -2.05, false],
-          ['cust_2', -0.78, 0.0, -1.85, true],
-          ['cust_3', 0.58, 0.0, -2.00, false],
-          ['cust_4', 1.25, 0.0, -1.80, true],
+          ['cust_1', -1.02, 0.0, -2.02, false],
+          ['cust_2', -0.42, 0.0, -1.86, true],
+          ['cust_3', 0.42, 0.0, -1.96, false],
+          ['cust_4', 1.02, 0.0, -1.82, true],
         ];
     const showExtras = showBusyLine || showAcrossQueue;
     for (const [cid, x, y, z, flip] of queueSpecs) {

@@ -152,13 +152,15 @@ export const EP05_ACTING = {
       tapsi.userData.patchPoseState({ talking: false, handTremor: 0 });
     }
 
+    // Canvas2D +Y is DOWNWARD from shoulders (bodyTopY): +0.42 = chest, -0.26 = mouth, -0.58 = raised high toast!
+    const sipArcY = (uu) => (uu < 0.25 ? 0.38 - (uu / 0.25) * 0.64 : (uu < 0.65 ? -0.26 : -0.26 + ((uu - 0.65) / 0.35) * 0.56));
     if (sh.id === 'S01a' && noel?.visible) {
-      const scowl = u >= 0.45;
+      const scowl = u >= 0.52;
       noel.userData.patchPoseState({
         expr: scowl ? 'disgust' : 'neutral',
         lookX: 0.22,
-        lookY: scowl ? -0.06 : -0.18,
-        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.22, scowl ? 0.62 : 0.78, 'grip'], inFront: true },
+        lookY: scowl ? -0.06 : -0.14,
+        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.16, sipArcY(u), 'grip'], inFront: true },
       });
     } else if (sh.id === 'S01b') {
       if (noel?.visible) {
@@ -176,19 +178,21 @@ export const EP05_ACTING = {
         armReachTarget: { l: [-0.28, 0.48, 'relaxed'], r: [0.18, 0.66, 'open'], inFront: true },
       });
     } else if (sh.id === 'S03b' && noel?.visible) {
-      noel.userData.patchPoseState({ expr: 'neutral', lookX: -0.20, walkPhase: u * 15.0 });
+      noel.userData.patchPoseState({ expr: 'neutral', lookX: -0.78, headTilt: -0.06, walkPhase: u * 15.0 });
     } else if (sh.id === 'S04a' && noel?.visible) {
-      const scowl = u >= 0.50;
+      const scowl = u >= 0.55;
       noel.userData.patchPoseState({
         expr: scowl ? 'angry' : 'neutral',
-        lookX: 0.28,
+        lookX: 0.22,
         talking: u > 0.65,
         talkPhase: t * 9.0,
-        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.24, scowl ? 0.64 : 0.78, 'grip'], inFront: true },
+        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.16, sipArcY(u), 'grip'], inFront: true },
       });
     } else if (sh.id === 'S04b' && noel?.visible) {
       noel.userData.patchPoseState({
         expr: 'angry',
+        lookX: 0.78,
+        headTilt: 0.06,
         talking: u < 0.35,
         talkPhase: t * 9.0,
         walkPhase: u * 14.0,
@@ -199,7 +203,7 @@ export const EP05_ACTING = {
         talking: u > 0.35,
         talkPhase: t * 8.5,
         handTremor: 0.28,
-        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.24, 0.68, 'grip'], inFront: true },
+        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.16, sipArcY(u), 'grip'], inFront: true },
       });
     } else if (sh.id === 'S05b' && noel?.visible) {
       noel.userData.patchPoseState({
@@ -252,7 +256,7 @@ export const EP05_ACTING = {
         noel.userData.patchPoseState({
           expr: 'neutral',
           lookX: 0.34,
-          armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.24, 0.76, 'grip'], inFront: true },
+          armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.16, sipArcY(u), 'grip'], inFront: true },
         });
       }
       if (nar?.visible) nar.userData.patchPoseState({ expr: 'worried', sweat: true, lookX: -0.38 });
@@ -264,7 +268,7 @@ export const EP05_ACTING = {
         talking: u > 0.15,
         talkPhase: t * 8.5,
         headTilt: critique ? -0.06 : 0.08,
-        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.24, 0.62, 'grip'], inFront: true },
+        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.18, 0.12, 'grip'], inFront: true },
       });
     } else if (sh.id === 'S10a') {
       if (noel?.visible) {
@@ -288,14 +292,14 @@ export const EP05_ACTING = {
       noel.userData.patchPoseState({
         expr: 'neutral',
         lookX: 0.25,
-        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.24, 0.76, 'grip'], inFront: true },
+        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.16, sipArcY(u), 'grip'], inFront: true },
       });
     } else if (sh.id === 'S12b' && noel?.visible) {
       noel.userData.patchPoseState({
         expr: 'happy',
         lookX: 0.25,
         headTilt: 0.08,
-        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.24, 0.62, 'grip'], inFront: true },
+        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.20, 0.10, 'grip'], inFront: true },
       });
     } else if (sh.id === 'S13a') {
       if (noel?.visible) noel.userData.patchPoseState({ expr: 'happy', talking: true, talkPhase: t * 8.0, lookX: -0.40 });
@@ -312,16 +316,24 @@ export const EP05_ACTING = {
       if (nar?.visible) nar.userData.patchPoseState({ expr: 'worried', talking: true, talkPhase: t * 9.0, lookX: 0.42 });
       if (noel?.visible) noel.userData.patchPoseState({ expr: 'neutral', lookX: -0.45 });
     } else if (sh.id === 'S14a' && noel?.visible) {
-      noel.userData.patchPoseState({ expr: 'happy', talking: true, talkPhase: t * 8.0, lookX: 0.04 });
+      noel.userData.patchPoseState({ expr: 'happy', talking: true, talkPhase: t * 8.0, lookX: 0.04, headTilt: 0.08 });
     } else if (sh.id === 'S14b') {
       if (son?.visible) son.userData.patchPoseState({ expr: 'happy', lookX: 0.35, armReachTarget: { l: [-0.34, 0.46, 'open'], r: [0.44, 0.56, 'open'], inFront: true } });
-      if (actors.cust_2?.visible) actors.cust_2.userData.patchPoseState({ expr: 'disgust', lookX: -0.25, armReachTarget: { l: [-0.38, 0.62, 'open'], r: [0.24, 0.54, 'grip'], inFront: true } });
+      if (actors.cust_2?.visible) actors.cust_2.userData.patchPoseState({ expr: 'happy', lookX: -0.25, armReachTarget: { l: [-0.38, 0.62, 'open'], r: [0.24, 0.72, 'grip'], inFront: true } });
     } else if (sh.id === 'S14d' && noel?.visible) {
       // Wistful bittersweet sadness — NEVER a cheerful grin while talking about his son's failure!
       noel.userData.patchPoseState({ expr: 'sad', talking: true, talkPhase: t * 7.5, lookX: 0.04, blink: false });
     } else if (sh.id === 'S15a') {
-      // Actual doorway cup-raise toast (`toast_raise` lifts cup clearly into upper frame!)
-      if (noel?.visible) noel.userData.patchPoseState({ pose: 'toast_raise', expr: 'happy', talking: true, talkPhase: t * 8.0 });
+      // Actual doorway cup-raise toast (Canvas2D -0.58 = raised HIGH above shoulder!)
+      if (noel?.visible) {
+        noel.userData.patchPoseState({
+          pose: 'toast_raise',
+          expr: 'happy',
+          talking: true,
+          talkPhase: t * 8.0,
+          armReachTarget: { l: [-0.36, 0.34, 'relaxed'], r: [0.32, -0.58, 'grip'], inFront: true },
+        });
+      }
       if (nar?.visible) nar.userData.patchPoseState({ expr: 'happy', lookX: 0.32 });
     } else if (sh.id === 'S15b') {
       // Sir Noel exits out through the sunlit glass door (ZERO teleport!)
@@ -336,19 +348,21 @@ export const EP05_ACTING = {
         armReachTarget: { l: [-0.36, 0.42, 'relaxed'], r: [0.20 + wipe, 0.48, 'grip'], inFront: true },
       });
     } else if (sh.id === 'S17b' && nar?.visible) {
+      // Canvas2D -0.24 = raised right up to mouth for real fork bite!
+      const biteY = u < 0.22 ? 0.34 - (u / 0.22) * 0.58 : (u < 0.68 ? -0.24 : -0.24 + ((u - 0.68) / 0.32) * 0.44);
       nar.userData.patchPoseState({
-        expr: u < 0.35 ? 'neutral' : 'disgust',
-        lookY: -0.16,
-        armReachTarget: { l: [-0.36, 0.40, 'relaxed'], r: [0.22, u < 0.35 ? 0.68 : 0.54, 'grip'], inFront: true },
+        expr: u < 0.42 ? 'neutral' : 'disgust',
+        lookY: -0.06,
+        armReachTarget: { l: [-0.36, 0.40, 'relaxed'], r: [0.16, biteY, 'grip'], inFront: true },
       });
     } else if (sh.id === 'S18a' && nar?.visible) {
       nar.userData.patchPoseState({ expr: 'happy', talking: u > 0.35, talkPhase: t * 8.0, lookX: 0.04, headTilt: 0.08 });
     } else if (sh.id === 'S18b' && tapsi?.visible) {
       const blink = u > 0.22 && u < 0.30;
       tapsi.userData.patchPoseState({
-        expr: u < 0.48 ? 'shocked' : 'happy',
+        expr: u < 0.72 ? 'shocked' : 'happy',
         blink,
-        headTilt: u >= 0.55 ? 0.08 : 0.0,
+        headTilt: u >= 0.72 ? 0.08 : 0.0,
       });
     }
   },

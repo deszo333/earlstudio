@@ -159,6 +159,7 @@ def main() -> int:
             for idx, s in enumerate(shots, 1):
                 t0, t1 = float(s["start"]), float(s["end"])
                 mid = round((t0 + t1) * 0.5, 3)
+                s["_still_t"] = mid
                 page.evaluate("(t) => window.setFrame(t, false)", mid)
                 png = page.locator("#stage").screenshot(type="png")
                 im = Image.open(io.BytesIO(png)).convert("RGB").resize((360, 640), Image.LANCZOS)
@@ -196,7 +197,8 @@ def main() -> int:
             r, c = divmod(i, cols)
             x, y = c * pw, r * (ph + hdr)
             dur = float(s["end"]) - float(s["start"])
-            lbl = f"#{num:02d} | {s['id']} | {s['start']:.1f}-{s['end']:.1f}s ({dur:.1f}s) | {s.get('set', '')}"
+            st_t = float(s.get("_still_t", (float(s["start"]) + float(s["end"])) * 0.5))
+            lbl = f"#{num:02d} | {s['id']} | @{st_t:.1f}s ({s['start']:.1f}-{s['end']:.1f}s) | {s.get('set', '')}"
             draw.rectangle([x, y, x + pw, y + hdr], fill=(28, 24, 20))
             draw.text((x + 8, y + 8), lbl, fill=(240, 204, 118))
             sheet.paste(im, (x, y + hdr))
@@ -217,26 +219,41 @@ def main() -> int:
                 asheet.paste(im, (ci * aw, y + ahdr))
         asheet.save(out_dir / "qa_action_strips.jpg", "JPEG", quality=86)
 
-    # Write shot-by-shot story_promises.md
+    # Write full continuous script + shot-by-shot story_promises.md
+    full_script_lines = []
+    for line in timings.get("lines") or []:
+        txt = str(line.get("text") or "").strip()
+        if not txt and line.get("words"):
+            txt = " ".join(str(w.get("word", "")).strip() for w in line["words"]).strip()
+        if txt:
+            ls = float(line.get("start", 0))
+            le = float(line.get("end", ls))
+            full_script_lines.append(f"- `[{ls:05.1f}s–{le:05.1f}s]` {txt}")
+
     md_lines = [
         f"# Story Promises & Visual Alignment Spec — `{ep_dir.name}`",
         "",
         f"- **Total Shots:** `{len(shots)}` across `{len(sheet_paths)}` labeled QA sheets (`{', '.join(sheet_paths)}`)",
         f"- **Action Progression Sheet:** `qa_action_strips.jpg` (`{len(action_rows)}` key action shots)",
-        "- **Rule for `visual-inspector`:** Complete your **Blind Pass** on all `qa_sheet_XX.jpg` files BEFORE reading this table!",
+        "- **Rule for `visual-inspector`:** Complete your **Blind Pass** on all `qa_sheet_XX.jpg` files BEFORE reading this document!",
         "",
-        "| Panel # | Sheet | Shot ID | Time (Dur) | Set & Mood | Speaker Lock | Exact Locked Tagalog VO Line | Expected On-Screen Promises |",
-        "| :---: | :---: | :---: | :---: | :--- | :---: | :--- | :--- |",
+        "## Full Continuous Locked Tagalog Script (With Transcript Timestamps)",
+        *(full_script_lines or ["*(No transcript lines found in timings.json)*"]),
+        "",
+        "## Shot-by-Shot Still Alignment & Story Promises",
+        "| Panel # | Sheet | Shot ID | Still @ t | Shot Window (Dur) | Set & Mood | Speaker Lock | Exact Locked Tagalog VO Line | Expected On-Screen Promises |",
+        "| :---: | :---: | :---: | :---: | :---: | :--- | :---: | :--- | :--- |",
     ]
     for num, s, _ in panels:
         sh_idx = (num - 1) // per_sheet + 1
         t0, t1 = float(s["start"]), float(s["end"])
+        st_t = float(s.get("_still_t", (t0 + t1) * 0.5))
         vo = _extract_vo_for_window(timings, t0, t1).replace("|", "/")
         prom = _describe_promises(s).replace("|", "/")
         mood = s.get("actMood") or s.get("lightingPreset") or ""
         spk = s.get("speaker_id") or "NARRATOR_VO"
         md_lines.append(
-            f"| `#{num:02d}` | `qa_sheet_{sh_idx:02d}.jpg` | `{s['id']}` | `{t0:.1f}-{t1:.1f}s` (`{t1-t0:.1f}s`) | `{s.get('set', '')}` · `{mood}` | `{spk}` | \"{vo}\" | {prom} |"
+            f"| `#{num:02d}` | `qa_sheet_{sh_idx:02d}.jpg` | `{s['id']}` | `{st_t:.1f}s` | `{t0:.1f}-{t1:.1f}s` (`{t1-t0:.1f}s`) | `{s.get('set', '')}` · `{mood}` | `{spk}` | \"{vo}\" | {prom} |"
         )
     (out_dir / "story_promises.md").write_text("\n".join(md_lines) + "\n", encoding="utf-8")
 

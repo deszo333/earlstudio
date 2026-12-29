@@ -12,6 +12,7 @@
 import * as THREE from '../../../../../engine/web/vendor/three.module.js';
 import { buildConnectedManilaBlock3D } from '../core/city3d_stage.js';
 import {
+  buildHeroEspressoMachine,
   buildHeroMilkPitcherAndThermometer,
   buildHeroBaristaScale,
   buildHeroCoffeeBeanPouch,
@@ -19,7 +20,9 @@ import {
   buildHeroLaptop,
   buildHeroPhp500Bill,
 } from '../core/hero_cafe_street_kit.js';
-import { makeCanvasPBR } from '../core/env_25d_helpers.js';
+import { makeCanvasPBR, buildPracticalBulb } from '../core/env_25d_helpers.js';
+import { makeContactAOShadow } from '../core/lighting_engine_25d.js';
+import { buildSteamingMug } from '../core/props_25d_kit.js';
 
 export const EP05_SET_LIGHT_PRESETS = {
   MANILA_BLOCK: 'overcast_morning',
@@ -64,12 +67,12 @@ function buildFairyLightStrand() {
   const pts = [];
   for (let i = 0; i <= 14; i++) {
     const u = i / 14;
-    const x = -2.8 + u * 5.6;
-    const y = 3.12 - Math.sin(u * Math.PI) * 0.36;
-    pts.push(new THREE.Vector3(x, y, -2.05));
+    const x = -2.4 + u * 4.8;
+    const y = 2.68 - Math.sin(u * Math.PI) * 0.28;
+    pts.push(new THREE.Vector3(x, y, -3.45));
     if (i > 0 && i < 14) {
-      const b = new THREE.Mesh(new THREE.SphereGeometry(0.048, 10, 8), bulbMat);
-      b.position.set(x, y - 0.06, -2.05);
+      const b = new THREE.Mesh(new THREE.SphereGeometry(0.052, 10, 8), bulbMat);
+      b.position.set(x, y - 0.06, -3.45);
       grp.add(b);
     }
   }
@@ -128,7 +131,38 @@ function buildFlashbackCafeLot(guard) {
   );
   fbCounter.position.set(0, 0.41, -0.85);
   fbCounter.name = 'flashback_counter';
+  fbCounter.add(makeContactAOShadow(1.8, 0.55, 0.62));
   grp.add(fbCounter);
+
+  // Dress FLASHBACK_CAFE interior (chalkboard menu, espresso machine, wooden shelf w/ mugs, pendant bulb — ZERO bare wall!)
+  const fbChalkMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#221e1a'; ctx.fillRect(0, 0, w, h);
+    ctx.strokeStyle = '#6e4e32'; ctx.lineWidth = 18; ctx.strokeRect(9, 9, w - 18, h - 18);
+    ctx.fillStyle = '#efe2c6'; ctx.font = 'bold 38px Georgia, serif'; ctx.textAlign = 'center';
+    ctx.fillText("CAFE NI JUN", w * 0.5, 86);
+    ctx.font = 'bold 24px sans-serif'; ctx.fillStyle = '#d4c3a3';
+    ctx.fillText('BREWED COFFEE · P70', w * 0.5, 160);
+    ctx.fillText('ICED LATTE · P90', w * 0.5, 210);
+  }, { w: 512, h: 320, roughness: 0.90, clamp: true });
+  const fbMenu = new THREE.Mesh(new THREE.PlaneGeometry(1.55, 0.98), fbChalkMat);
+  fbMenu.position.set(-0.75, 2.05, -3.05);
+  grp.add(fbMenu);
+
+  const fbShelf = new THREE.Mesh(new THREE.BoxGeometry(1.45, 0.06, 0.24), floorMat);
+  fbShelf.position.set(0.95, 1.95, -3.02);
+  grp.add(fbShelf);
+  for (let i = 0; i < 3; i++) {
+    const mug = buildSteamingMug({ hex: i === 1 ? 0x8b6a4e : 0xe8dcc4 });
+    mug.position.set(0.55 + i * 0.38, 1.98, -3.02);
+    grp.add(mug);
+  }
+  const fbEsp = buildHeroEspressoMachine();
+  fbEsp.scale.setScalar(0.82);
+  fbEsp.position.set(0.82, 0.82, -0.88);
+  grp.add(fbEsp);
+  const fbPend = buildPracticalBulb({ cordLen: 0.85, bulbHex: 0xffd28a, lightIntensity: 0.0 });
+  fbPend.position.set(-0.2, 3.4, -0.85);
+  grp.add(fbPend);
 
   // Hanging wooden CLOSED sign on a brass hook (sways gently in S14c!)
   const closedMat = makeCanvasPBR((ctx, w, h) => {
@@ -210,6 +244,31 @@ export async function preloadAndBuildEP05City3D(guard) {
   php500Bill.visible = false;
   manilaBlock.add(php500Bill);
 
+  // Hand-held Stainless Fork with Glazed Beef Tapa Bite (S17b HOLD_FORK_BITE!)
+  const heroForkBite = new THREE.Group();
+  heroForkBite.name = 'hero_fork_bite';
+  const forkMetal = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#d4dce4'; ctx.fillRect(0, 0, w, h);
+  }, { w: 32, h: 32, roughness: 0.22, metalness: 0.88 });
+  const tapaPieceMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#522210'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#8c4420'; ctx.fillRect(6, 6, 16, 12);
+  }, { w: 32, h: 32, roughness: 0.26 });
+  const fH = new THREE.Mesh(new THREE.BoxGeometry(0.022, 0.24, 0.008), forkMetal);
+  fH.position.set(0, 0.08, 0);
+  heroForkBite.add(fH);
+  for (let i = -1.5; i <= 1.5; i += 1) {
+    const tMesh = new THREE.Mesh(new THREE.BoxGeometry(0.005, 0.075, 0.006), forkMetal);
+    tMesh.position.set(i * 0.011, 0.23, 0);
+    heroForkBite.add(tMesh);
+  }
+  const bite = new THREE.Mesh(new THREE.SphereGeometry(0.036, 10, 8), tapaPieceMat);
+  bite.scale.set(1.25, 0.65, 0.85);
+  bite.position.set(0, 0.255, 0.008);
+  heroForkBite.add(bite);
+  heroForkBite.visible = false;
+  manilaBlock.add(heroForkBite);
+
   const rentaNotice = buildRentaNoticeMesh();
   rentaNotice.position.set(-1.35, 1.55, -5.45);
   rentaNotice.visible = false;
@@ -257,6 +316,9 @@ export async function preloadAndBuildEP05City3D(guard) {
     const { sh, t, rawU } = ctx;
     const actKey = sh.actMood || 'ACT1_OVERCAST_EMPTY';
     world.setActMood(actKey, lights.hemi, lights.keyLight, lights.interiorLamp);
+    if (world.setAct4Visible) {
+      world.setAct4Visible(Number(sh.act || 1) === 4);
+    }
 
     // Hinged Glass Door synchronization (0..95 deg)
     if (Array.isArray(sh.doorOpenDeg)) {
@@ -266,13 +328,13 @@ export async function preloadAndBuildEP05City3D(guard) {
       world.setDoorOpenDeg(Number(sh.doorOpenDeg || 0));
     }
 
-    // Jeepney visibility & smooth curb stop in Lot 2
+    // Jeepney visibility & smooth curb stop in Lot 2 (show sculpted front hood + CUBAO-ORTIGAS livery!)
     const showJeep = Boolean(sh.showJeepney);
     world.heroes.jeepney.root.visible = showJeep;
     if (showJeep) {
       const stopU = Math.min(1, rawU * 1.45);
       const easeOut = 1 - Math.pow(1 - stopU, 3);
-      world.heroes.jeepney.root.position.x = 3.2 - easeOut * 2.85;
+      world.heroes.jeepney.root.position.x = -1.6 + easeOut * 1.85;
     }
 
     // Hero cafe props
@@ -300,7 +362,7 @@ export async function preloadAndBuildEP05City3D(guard) {
   return {
     sets,
     world,
-    props: { icedLatte, laptop, beanPouch, baristaScale, milkPitcher, php500Bill, rentaNotice },
+    props: { icedLatte, laptop, beanPouch, baristaScale, milkPitcher, php500Bill, rentaNotice, heroForkBite },
     lightRig: { getActiveEmitters: () => [] },
     updateForShot,
   };

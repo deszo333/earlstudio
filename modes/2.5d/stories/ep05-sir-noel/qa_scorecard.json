@@ -1,47 +1,63 @@
 {
   "schema": "earl_role2_qa_scorecard_v1",
   "episode_id": "ep05-sir-noel",
-  "reviewer_role": "role2_adversarial_qa",
+  "reviewer_role": "visual-inspector",
   "grade": "A-",
   "score_100": 91,
   "verdict": "PASS",
+  "p0_count": 0,
+  "p1_count": 1,
+  "p2_count": 3,
   "shots_inspected": 48,
+  "report_md": "qa/ep05-sir-noel/report.md",
   "pillar_scores": {
-    "visual_craft_e3_matte": 93,
+    "visual_craft_e3_matte": 92,
     "character_acting_framing": 89,
-    "hero_props_zero_neglect": 88,
-    "pacing_and_camera_grammar": 92,
-    "audio_and_subtitles": 91
+    "hero_props_zero_neglect": 91,
+    "pacing_and_camera_grammar": 90,
+    "subtitles_and_readability": 94
   },
-  "strengths": [
-    "E3 matte-PBR craft is tactile and warm across all interior and exterior sets (matte plaster walls, walnut wainscoting, ceiling battens, floating barista shelves, brick flashback wall, Kuya's Tapsilog checkered tiles) with zero washed-out white walls or plastic Blender look.",
-    "All 3 previous major defects are verified fixed in v6_fixes_strip.jpg: (1) S12c P500 bill insert is tightened to 2.4s (<= 2.5s) and followed by S12d Sir Noel reaction, (2) S17a macro reframing clearly shows the sinangag garlic rice with scallions/garlic, sliced beef tapa, glossy sunny-side-up egg yolk, and blue diner rim, and (3) S07 and S08e now keep Narrator's full face, mouth, and chin cleanly inside the frame.",
-    "S06c now prominently displays the red/white/blue/yellow Pinoy jeepney passing outside, and S09a's lifted camFill cleanly illuminates Sir Noel's face in balance with Narrator.",
-    "True 180-degree reverse shot across the street (S17b/S18a) lands cleanly with KAPE SA KANTO glowing warmly and 4 real illustrated customers inside/outside.",
-    "Strong pacing discipline across all 48 shots: S03a clock insert is 1.7s (<= 2s), S12c bill insert is 2.4s (<= 2.5s), and zero shots exceed 5.5s.",
-    "Audio gate passes cleanly (-14.1 LUFS, -1.5 dBTP, LRA 4.2, linear loudnorm, 5 safe non-guitar music beds) with crisp earl_bold_gold_pop subtitles."
+  "weakest_five": [
+    "Raised prop peak-height alignment in #46 S17b (fork+tapa crosses left eye up to eyebrow) and peak SIP_AT_MOUTH slightly overlapping left glasses lens",
+    "Toast cup right-edge margin in #41 S15a (raised cup slightly touches right frame edge)",
+    "Sir Noel solemn lip-sync mouth in #37 S14a instead of a warm gentle chuckle",
+    "Insert variety and polish (#11 flat-banded latte, #25 duplicate 65C milk pitcher insert from #20, #45 4.2s duration with utensils off-frame)",
+    "Minor staging details (#04 rent notice under public menu board, php500_bill barely visible in #33-#36, frozen background extras in #46-#47)"
   ],
   "defects_found": [
     {
-      "severity": "minor",
-      "shot_id": "S17a",
-      "detail": "In the macro tapsilog shot, the brown wood table grain is visible behind the tapa and egg yolk (plate interior slightly below table Y), and fork/spoon are outside the tight macro crop; food itself (sinangag, tapa, egg yolk, diner rim) reads clearly."
+      "id": "R3-P1-1",
+      "severity": "P1",
+      "panel": "#46 (and #01, #08, #10, #22, #30)",
+      "shot_id": "S17b (and S01a, S04a, S05a, S09a, S12a)",
+      "detail": "Raised heroForkBite in #46 sits slightly too high (fork handle crosses left eye, tapa bite at eyebrow height), and peak SIP_AT_MOUTH cup rim slightly overlaps Sir Noel's left glasses lens instead of stopping cleanly at mouth height."
     },
     {
-      "severity": "minor",
-      "shot_id": "S07, S08e",
-      "detail": "Full face is now cleanly uncropped, though because it is an extreme close-up, the earl_bold_gold_pop subtitles ('PARA SA', 'HANGGANG') still cross over Narrator's eyes."
+      "id": "R3-P2-1",
+      "severity": "P2",
+      "panel": "#41, #37",
+      "shot_id": "S15a, S14a",
+      "detail": "Raised toast cup in #41 slightly clips the right frame edge; Sir Noel's expression in #37 reads slightly solemn instead of a gentle chuckle."
     },
     {
-      "severity": "minor",
-      "shot_id": "S06a, S10b",
-      "detail": "S06a storefront sign is slightly cropped at the top ('APE SA KANT'); S10b repeats the S08d milk pitcher framing."
+      "id": "R3-P2-2",
+      "severity": "P2",
+      "panel": "#11, #25",
+      "shot_id": "S05b, S10b",
+      "detail": "Separated iced latte in #11 looks flatter than #29; #25 reuses the exact 65C milk pitcher insert from #20."
     },
     {
-      "severity": "minor",
-      "shot_id": "out/qa_gate_report.json",
-      "detail": "Automated qa_gate_report.json still reflects the prior 47-shot run (shots_checked: 47); re-run the automated QA gate on the final 48-shot render so bundle_sha256 and shot count stay in sync."
+      "id": "R3-P2-3",
+      "severity": "P2",
+      "panel": "#04, #33-#36, #45",
+      "shot_id": "S02b, S12d-S13c, S17a",
+      "detail": "Private 'RENTA DUE' notice sits beneath public menu board (#04); php500_bill barely/not visible in #33-#36; #45 tapsilog insert runs 4.2s with utensils off-frame."
     }
   ],
-  "summary": "EP05 v6 (post-fix) earns an A- (91/100) and PASSES Role-2 Independent Adversarial QA. Visual inspection of v6_fixes_strip.jpg confirms all three major defects and the two key minor defects are resolved: S12c bill insert is now 2.4s with S12d reaction, S17a macro tapsilog clearly shows sinangag, beef tapa, glossy egg yolk, and diner rim, S07/S08e no longer crop Narrator's lower face, S06c clearly shows the passing Pinoy jeepney, and S09a Sir Noel lighting is warm and balanced. Only minor polish items remain (slight plate-center wood clipping in S17a, tight close-up subtitle overlap in S07/S08e, and syncing qa_gate_report.json to 48 shots)."
+  "unverified": [
+    "Live 24fps motion smoothness",
+    "Audio playback sync and voice acting delivery",
+    "Transitions, fades, and SFX"
+  ],
+  "summary": "Round 3 PASS (GO — Grade A-, 91/100; 0 P0, 1 minor P1, 3 P2). All 6 P0 blockers and major P1s from Rounds 1-2 are verified fixed on screen: SIP_AT_MOUTH animates cleanly across frames, WALK_3Q strides and stays in frame, 7:00 clock is exact, CUBAO-ORTIGAS jeepney shows sculpted front hood/bumper with zero Act 4 spoiler, TOAST_RAISE lifts the sleeved latte high in #41, and HOLD_FORK_BITE displays the fork and tapa bite in #46. Only 1 minor P1 remains (raised fork/cup peak y slightly overlaps eye line)."
 }
