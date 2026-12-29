@@ -1,0 +1,108 @@
+{
+  "schema": "earl_studio_plate_sets_v1",
+  "description": "Permanent 2.5D Multi-Layer E3 Matte-PBR Location Plate Registry. Procedural boxes/spheres/stickmen are BANNED for scenery; every episode location must load a registered set from this registry.",
+  "sets": {
+    "CAFE_INT": {
+      "location_id": "CAFE_INT",
+      "category": "interior",
+      "display_name": "Kape sa Kanto — Neighborhood Coffee Shop Interior",
+      "floorY": 0.0,
+      "bgWidth": 6.8,
+      "bgHeight": 12.1,
+      "bgY": 2.35,
+      "bgZ": -5.80,
+      "defaultVariant": "overcast",
+      "bgVariants": {
+        "overcast": "cafe_int/L0_bg_overcast.png",
+        "midnight": "cafe_int/L0_bg_midnight.png",
+        "golden": "cafe_int/L0_bg_golden.png",
+        "grind_bench": "cafe_int/L4_grind_table_bg.png"
+      },
+      "allowedActorsZ": {
+        "barista": -1.35,
+        "counter": -0.35,
+        "customer": 0.55
+      },
+      "bannedExteriorAssets": ["jeepney", "tapsilog_stall", "tapsilog_banner"]
+    },
+    "STREET_EXT": {
+      "location_id": "STREET_EXT",
+      "category": "exterior",
+      "display_name": "Manila Neighborhood Sidewalk & Jeepney Curb",
+      "floorY": 0.0,
+      "bgWidth": 6.8,
+      "bgHeight": 12.1,
+      "bgY": 2.35,
+      "bgZ": -5.80,
+      "defaultVariant": "overcast",
+      "bgVariants": {
+        "overcast": "street_ext/L0_bg_street.png"
+      },
+      "allowedActorsZ": {
+        "vehicle": -2.20,
+        "curb_actor": 0.40
+      },
+      "bannedExteriorAssets": []
+    },
+    "FLASHBACK_CAFE": {
+      "location_id": "FLASHBACK_CAFE",
+      "category": "interior",
+      "display_name": "Sir Noel's Son's Failed Vintage Cafe (Sepia Flashback)",
+      "floorY": 0.0,
+      "bgWidth": 6.8,
+      "bgHeight": 12.1,
+      "bgY": 2.35,
+      "bgZ": -5.80,
+      "defaultVariant": "interior",
+      "bgVariants": {
+        "interior": "flashback_cafe/L0_bg_interior.png",
+        "closed_door": "flashback_cafe/L0_bg_closed_door.png"
+      },
+      "allowedActorsZ": {
+        "barista": -1.35,
+        "counter": -0.35,
+        "customer": 0.55
+      },
+      "bannedExteriorAssets": ["jeepney", "tapsilog_stall", "tapsilog_banner"]
+    },
+    "TAPSILOG_EXT": {
+      "location_id": "TAPSILOG_EXT",
+      "category": "exterior",
+      "display_name": "Kuya's Tapsilogan Sunlit Street-Corner Stall",
+      "floorY": 0.0,
+      "bgWidth": 6.8,
+      "bgHeight": 12.1,
+      "bgY": 2.35,
+      "bgZ": -5.80,
+      "defaultVariant": "morning",
+      "bgVariants": {
+        "morning": "tapsilog_ext/L0_bg_stall.png"
+      },
+      "allowedActorsZ": {
+        "cook": -1.35,
+        "counter": -0.35,
+        "diner": 0.55
+      },
+      "bannedExteriorAssets": []
+    },
+    "STREET_REVERSE": {
+      "location_id": "STREET_REVERSE",
+      "category": "exterior",
+      "display_name": "180-Deg Reverse View Looking Across Road to Thriving Kape sa Kanto",
+      "floorY": 0.0,
+      "bgWidth": 6.8,
+      "bgHeight": 12.1,
+      "bgY": 2.35,
+      "bgZ": -5.80,
+      "defaultVariant": "morning",
+      "bgVariants": {
+        "morning": "street_reverse/L0_bg_kape_across_street.png"
+      },
+      "allowedActorsZ": {
+        "across_queue": -3.10,
+        "diner": 0.55
+      },
+      "bannedExteriorAssets": []
+    }
+  }
+}

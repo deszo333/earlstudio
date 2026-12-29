@@ -1,5 +1,5 @@
 {
-  "job_id": "ep05-sir-noel-25d-v1",
+  "job_id": "ep05-sir-noel-25d-v4-plates",
   "branch": "production",
   "mode": "episode",
   "target": "modes/2.5d/stories/ep05-sir-noel",
@@ -12,8 +12,8 @@
   },
   "voice_provider": "elevenlabs_user_uploaded",
   "subtitle_style": "earl_bold_gold_pop",
-  "output_drive_dir": "EarlStudio/outputs/ep05-sir-noel-25d",
+  "output_drive_dir": "EarlStudio/outputs/ep05-sir-noel-25d-v4",
   "push_back_to_github": true,
-  "release_tag": "run-ep05-sir-noel-25d-v1",
-  "notes": "EP05 'Ang Kritiko ng Alas-Siyete' (3:13 4-act coffee shop & tapsilogan 2.5D story; Audio QA PASS linear loudnorm + approved_palette 4-act arc, Motion/Luma/Approval Lock PASS)."
+  "release_tag": "run-ep05-sir-noel-25d-v4",
+  "notes": "EP05 v4 Plate-Compositor Pivot ('plate_25d_v7'): 5 registered E3 matte-PBR art-plate locations (CAFE_INT Overcast/Midnight/Golden, STREET_EXT, FLASHBACK_CAFE, TAPSILOG_EXT, STREET_REVERSE), 3-angle turnarounds + Pose Enum + speaker_id lip-sync lock, non-guitar 4-act score, 0 P0 linter violations."
 }

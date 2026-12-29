@@ -22,6 +22,21 @@ import * as THREE from '../../../../../engine/web/vendor/three.module.js';
 const CW = 1024;
 const CH = 1536;
 
+export const ORIENTATION_ENUM = Object.freeze(['FRONT', 'THREE_QUARTER', 'BACK_OTS']);
+export const POSE_ENUM = Object.freeze([
+  'IDLE_COUNTER',
+  'WALK_3Q',
+  'SIP_AT_MOUTH',
+  'HOLD_FORK_BITE',
+  'TOAST_RAISE',
+  'PLACE_BILL',
+  'DOOR_OPEN_STEP',
+  'LEAN_SUSPICIOUS',
+  'SIGH_SLUMP',
+  'WIPING_COUNTER',
+  'QUEUE_CHAT_HOLDING_CUP',
+]);
+
 // Authentic Filipino role presets with strong visual character distinction
 export const PH_ROLES = {
   ate: {
@@ -1767,13 +1782,15 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   const rawPoseBlend = state.poseBlend !== undefined ? Math.max(0, Math.min(1, state.poseBlend)) : 1;
   const pBlend = rawPoseBlend * rawPoseBlend * (3 - 2 * rawPoseBlend);
   const effectivePose = (state.poseFrom && pBlend < 0.5) ? state.poseFrom : pose;
-  const isBackView = Boolean(state.backView);
+  const normOrientation = String(state.orientation || '').toUpperCase();
+  const isBackView = Boolean(state.backView) || normOrientation === 'BACK_OTS';
+  const isThreeQuarter = !isBackView && (normOrientation === 'THREE_QUARTER' || effectivePose === 'WALK_3Q' || effectivePose === 'DOOR_OPEN_STEP');
   const isKneel = effectivePose === 'kneel' || effectivePose === 'cry_crouch';
   const isSit = effectivePose === 'sit' || effectivePose === 'sit_typing' || effectivePose === 'sit_sad';
   const isRun = effectivePose === 'run';
   const isSneak = effectivePose === 'walk_sneak';
   const isWalkCarry = effectivePose === 'walk_carry';
-  const isWalk = effectivePose === 'walk' || isWalkCarry || isSneak;
+  const isWalk = effectivePose === 'walk' || effectivePose === 'WALK_3Q' || isWalkCarry || isSneak;
   const isKick = effectivePose === 'kick';
   const isReachUp = effectivePose === 'reach_up';
   const isScratchHead = effectivePose === 'scratch_head';
@@ -1791,10 +1808,10 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   const walkPhase = state.walkPhase !== undefined
     ? state.walkPhase
     : (isRun ? t * 11.5 * walkSpeed : (isSneak ? t * 4.8 * walkSpeed : t * 7.0 * walkSpeed));
-  // 3/4 directional cue (0 = front-on, +1 = brisk 3/4 walk forward!)
+  // 3/4 directional cue (0 = front-on, +0.85 = true 3/4 orientation!)
   const walkDir = state.walkDir !== undefined
     ? Math.max(-1, Math.min(1, state.walkDir))
-    : ((isWalk || isRun) ? 0.72 : 0);
+    : (isThreeQuarter ? 0.86 : ((isWalk || isRun) ? 0.80 : 0));
 
   // Subtle deterministic breathing + hair/dress secondary motion + horror micro-tremor (pure function of t!)
   const tremorX = isTremble ? Math.sin(t * 42) * 3.8 : 0;
@@ -1812,7 +1829,7 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   const footY = CH - 24;
   const legLen = cfg.legLen * sChild * (isKneel ? 0.48 : (isSit ? 0.56 : (isSneak ? 0.84 : (1.0 - 0.34 * doorCrouchU))));
   const bodyH = cfg.bodyH * sChild * (1.0 - 0.12 * doorCrouchU);
-  const bodyW = cfg.bodyW * sChild * (cfg.richTraits ? (o.shoulderScale || 1.0) : 1.0);
+  const bodyW = cfg.bodyW * sChild * (cfg.richTraits ? (o.shoulderScale || 1.0) : 1.0) * (isThreeQuarter ? 0.88 : 1.0);
   const headRX = cfg.headRX * (isChild ? 0.88 : 1.0);
   const headRY = cfg.headRY * (isChild ? 0.88 : 1.0);
   const legTopY = footY - legLen - hop
@@ -2042,13 +2059,53 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       lT = [cx - bodyW * 0.64 + tremorX, bodyTopY + bodyH * 0.54 + tremorY];
       rT = [cx + 22 + tremorX, headCY + headRY * 0.56 + tremorY];
       hL = 'open'; hR = 'cover_face'; bendL = 1; bendR = -1;
-    } else if (pName === 'walk') {
-      // Stronger natural counter-swing synced to walkPhase + directional 3/4 lean
-      const swingL = stride * 1.10;
-      const swingR = -stride * 1.10;
-      lT = [cx - bodyW * 0.72 + swingL + walkDir * 22, bodyTopY + bodyH * 0.66 - Math.abs(swingL) * 0.28];
-      rT = [cx + bodyW * 0.72 + swingR + walkDir * 22, bodyTopY + bodyH * 0.66 - Math.abs(swingR) * 0.28];
-      bendL = 1; bendR = -1;
+    } else if (pName === 'walk' || pName === 'WALK_3Q') {
+      // Grounded 3/4 natural opposite-arm swing tucked cleanly close to torso (NO jumping-jack flapping!)
+      const swingL = stride * 0.55;
+      const swingR = -stride * 0.55;
+      lT = [cx - bodyW * 0.56 + swingL + walkDir * 14, bodyTopY + bodyH * 0.74 - Math.abs(swingL) * 0.14];
+      rT = [cx + bodyW * 0.56 + swingR + walkDir * 14, bodyTopY + bodyH * 0.74 - Math.abs(swingR) * 0.14];
+      hL = 'relaxed'; hR = 'relaxed'; bendL = 1; bendR = -1;
+    } else if (pName === 'IDLE_COUNTER') {
+      lT = [cx - bodyW * 0.66, bodyTopY + bodyH * 0.74];
+      rT = [cx + bodyW * 0.66, bodyTopY + bodyH * 0.74];
+      hL = 'relaxed'; hR = 'relaxed'; bendL = 1; bendR = -1;
+    } else if (pName === 'SIP_AT_MOUTH') {
+      lT = [cx - bodyW * 0.66, bodyTopY + bodyH * 0.74];
+      rT = [cx + bodyW * 0.42, headCY + headRY * 0.74];
+      hL = 'relaxed'; hR = 'grip'; bendL = 1; bendR = 1;
+    } else if (pName === 'HOLD_FORK_BITE') {
+      lT = [cx - bodyW * 0.60, bodyTopY + bodyH * 0.72];
+      rT = [cx + bodyW * 0.36, headCY + headRY * 0.80];
+      hL = 'relaxed'; hR = 'grip'; bendL = 1; bendR = 1;
+    } else if (pName === 'TOAST_RAISE') {
+      lT = [cx - bodyW * 0.68, bodyTopY + bodyH * 0.74];
+      rT = [cx + bodyW * 0.86, headCY + headRY * 0.42];
+      hL = 'relaxed'; hR = 'grip'; bendL = 1; bendR = 1;
+    } else if (pName === 'PLACE_BILL') {
+      lT = [cx - bodyW * 0.66, bodyTopY + bodyH * 0.74];
+      rT = [cx + bodyW * 0.90, bodyTopY + bodyH * 0.64];
+      hL = 'relaxed'; hR = 'open'; bendL = 1; bendR = 1;
+    } else if (pName === 'DOOR_OPEN_STEP') {
+      lT = [cx - bodyW * 0.56, bodyTopY + bodyH * 0.74];
+      rT = [cx + bodyW * 1.00, bodyTopY + bodyH * 0.44];
+      hL = 'relaxed'; hR = 'grip'; bendL = 1; bendR = 1;
+    } else if (pName === 'LEAN_SUSPICIOUS') {
+      lT = [cx - bodyW * 0.68, bodyTopY + bodyH * 0.66];
+      rT = [cx + bodyW * 0.40, bodyTopY + bodyH * 0.24];
+      hL = 'relaxed'; hR = 'relaxed'; bendL = 1; bendR = 1;
+    } else if (pName === 'SIGH_SLUMP') {
+      lT = [cx - bodyW * 0.62, bodyTopY + bodyH * 0.74];
+      rT = [cx + bodyW * 0.24, headCY + headRY * 0.88];
+      hL = 'open'; hR = 'open'; bendL = 1; bendR = 1;
+    } else if (pName === 'WIPING_COUNTER') {
+      lT = [cx - bodyW * 0.66, bodyTopY + bodyH * 0.74];
+      rT = [cx + bodyW * 0.42 + Math.sin(t * 4.2) * 52, bodyTopY + bodyH * 0.68];
+      hL = 'relaxed'; hR = 'grip'; bendL = 1; bendR = 1;
+    } else if (pName === 'QUEUE_CHAT_HOLDING_CUP') {
+      lT = [cx - bodyW * 0.58, bodyTopY + bodyH * 0.74];
+      rT = [cx + bodyW * 0.56, bodyTopY + bodyH * 0.48];
+      hL = 'relaxed'; hR = 'grip'; bendL = 1; bendR = 1;
     } else if (pName === 'walk_carry') {
       // Heavy-load two-handed outer-corner box grip (Cut 05 & Cut 06 — clears box edges & chin!)
       const carryShift = (Math.abs(walkDir) > 0.1 ? walkDir : 0) * 28;
@@ -2351,7 +2408,7 @@ export function paintPHCutout(ctx, styleId, opts, state) {
   }
 
   // 6. Ears (warm kayumanggi) + authentic PH stud/pearl earrings + 3/4 profile far-ear tuck (fixes D05/D09!)
-  const profileTurn = Math.max(-1, Math.min(1, state.turn34 !== undefined ? state.turn34 : ((isWalk || isRun) && Math.abs(walkDir) > 0.25 ? walkDir * 0.82 : 0)));
+  const profileTurn = Math.max(-1, Math.min(1, state.turn34 !== undefined ? state.turn34 : (isThreeQuarter ? 0.88 : ((isWalk || isRun) && Math.abs(walkDir) > 0.25 ? walkDir * 0.82 : 0))));
   for (const s of [-1, 1]) {
     // Far-side ear tucks subtly behind head edge during 3/4 walks so silhouette reads genuinely 3/4!
     const isFarEar = (profileTurn > 0.25 && s === 1) || (profileTurn < -0.25 && s === -1);

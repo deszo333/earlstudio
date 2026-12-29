@@ -286,7 +286,7 @@ export function createEpisodeRuntime25D(config = {}) {
       const poseName = overriddenPose || cfg.pose || 'idle';
       const isMoving = Math.hypot(pt[0] - pf[0], pt[2] - pf[2]) > 0.15;
       if (isMoving) movingActorIds.push(aId);
-      const walkState = (poseName === 'walk' || poseName === 'run' || poseName === 'walk_carry' || poseName === 'walk_sneak')
+      const walkState = (poseName === 'walk' || poseName === 'WALK_3Q' || poseName === 'DOOR_OPEN_STEP' || poseName === 'run' || poseName === 'walk_carry' || poseName === 'walk_sneak')
         ? computeWalkState(pf, pt, rawU, dur, { isRun: poseName === 'run', flipX: cfg.flipX, t })
         : null;
       const effectiveFlipX = walkState ? walkState.flipX : Boolean(cfg.flipX);
@@ -311,7 +311,9 @@ export function createEpisodeRuntime25D(config = {}) {
       const expr = (cfg.exprTo && rawU > 0.50) ? cfg.exprTo : (cfg.expr || 'worried');
       const blinkCycle = (t * 0.9 + aId.length * 0.75) % 3.5;
       const blink = (blinkCycle > 3.35 && expr !== 'shocked' && expr !== 'scared') ? 0.92 : 0;
-      const talk = cfg.talk ? (0.28 + 0.48 * Math.abs(Math.sin(t * 13.5))) : 0;
+      const speakerNorm = String(sh.speaker_id || '').trim().toUpperCase();
+      const actorCanSpeak = !speakerNorm || (speakerNorm !== 'NARRATOR_VO' && speakerNorm === String(aId).toUpperCase());
+      const talk = (actorCanSpeak && cfg.talk) ? (0.28 + 0.48 * Math.abs(Math.sin(t * 13.5))) : 0;
       const lookX = cfg.lookX ?? Math.sin(t * 1.15 + aId.length) * 0.28;
       const lookY = cfg.lookY ?? 0;
 
@@ -331,9 +333,11 @@ export function createEpisodeRuntime25D(config = {}) {
       a.userData.setPose({
         expr,
         pose: poseName,
+        orientation: cfg.orientation || (poseName === 'WALK_3Q' ? 'THREE_QUARTER' : 'FRONT'),
         handL: cfg.handL,
         handR: cfg.handR,
         talk,
+        talking: actorCanSpeak ? Boolean(cfg.talking) : false,
         blink,
         lookX,
         lookY,
@@ -360,6 +364,19 @@ export function createEpisodeRuntime25D(config = {}) {
     // 5. Post-actor hooks (hand-attached props, window clips, doorway exits)
     if (typeof onFrameAfterActors === 'function') {
       onFrameAfterActors(frameCtx);
+    }
+
+    // 5b. HARD Studio v7 Speaker Lip-Sync Guard: NEVER allow character mouth motion on NARRATOR_VO!
+    if (sh.speaker_id) {
+      const spk = String(sh.speaker_id).trim().toUpperCase();
+      for (const [aId, a] of Object.entries(actors)) {
+        if (!a || !a.visible) continue;
+        if (spk === 'NARRATOR_VO' || spk !== String(aId).toUpperCase()) {
+          if (a.userData?.lastPoseState?.talking) {
+            a.userData.patchPoseState?.({ talking: false, talk: 0 });
+          }
+        }
+      }
     }
 
     // 6. Safe-Zone Title Badge, Sanitized End Card & Sentence-Safe Captions (D01, D16, D28!)

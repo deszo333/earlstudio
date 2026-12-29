@@ -1,53 +1,45 @@
 /**
- * Earl Studio (2.5D Mode) — EP05 v3 Scene Director (Grade-A Upgrade)
+ * Earl Studio (2.5D Mode v7) — EP05 "Ang Kritiko ng Alas-Siyete" Plate-Compositor Scene Director
  */
 import { createEpisodeRuntime25D } from '../core/runtime_25d.js';
 import { createSceneStateLedger } from '../core/scene_state_ledger_25d.js';
 import { buildEP05CastSpecs, EP05_ACTING } from './ep05_sir_noel_cast.js';
 import { buildEP05Sets, EP05_SET_LIGHT_PRESETS } from './ep05_sir_noel_sets.js';
+import { Z_PLANES } from '../core/plate_stage_25d.js';
 
-const COFFEE_SLOTS = {
-  barista_center: [0.0, 0.0, -1.25],
-  barista_right: [0.48, 0.0, -1.25],
-  barista_left: [-0.45, 0.0, -1.25],
-  customer_counter_left: [-0.30, 0.0, 0.42],
-  customer_counter_wide_left: [-0.52, 0.0, 0.38],
-  customer_counter_right: [0.38, 0.0, 0.38],
-  customer_center_door: [0.20, 0.0, 0.25],
-  customer_door_threshold: [1.22, 0.0, 0.28],
-  customer_door_outside: [1.55, 0.0, -2.55],
-  customer_exit_left: [-1.35, 0.0, 0.45],
-  customer_exit_right: [1.25, 0.0, 0.45],
-  peek_window_left: [-0.46, 0.0, 0.35],
-  jeepney_sidewalk: [0.45, 0.0, -3.10],
-  rival_center: [0.0, 0.0, 0.20],
-  son_barista_center: [-0.45, 0.0, -0.85],
-  son_friend_right: [0.45, 0.0, 0.35],
-  tapsi_cook_center: [0.0, 0.0, -1.35],
-  tapsi_diner_reverse: [0.0, 0.0, -0.15],
+const V7_SLOTS = {
+  // CAFE_INT: strict depth separation (barista z=-1.35 < counter z=-0.35 < customer z=+0.55)
+  barista_center: [0.0, 0.0, Z_PLANES.L3_ACTOR_BACK],
+  barista_right: [0.42, 0.0, Z_PLANES.L3_ACTOR_BACK],
+  barista_left: [-0.42, 0.0, Z_PLANES.L3_ACTOR_BACK],
+  customer_counter_left: [-0.28, 0.0, Z_PLANES.L5_ACTOR_FRONT],
+  customer_counter_right: [0.32, 0.0, Z_PLANES.L5_ACTOR_FRONT],
+  customer_door_enter: [1.35, 0.0, Z_PLANES.L5_ACTOR_FRONT],
+  customer_exit_right: [1.55, 0.0, Z_PLANES.L5_ACTOR_FRONT],
+  customer_exit_left: [-1.45, 0.0, Z_PLANES.L5_ACTOR_FRONT],
+  // STREET_EXT
+  jeepney_curb_left: [-0.65, 0.0, 0.40],
+  jeepney_curb_board: [0.45, 0.0, 0.40],
+  // FLASHBACK_CAFE
+  son_barista_center: [-0.38, 0.0, Z_PLANES.L3_ACTOR_BACK],
+  son_friend_right: [0.42, 0.0, Z_PLANES.L5_ACTOR_FRONT],
+  // TAPSILOG_EXT
+  tapsi_cook_center: [0.0, 0.0, Z_PLANES.L3_ACTOR_BACK],
+  // STREET_REVERSE
+  tapsi_diner_reverse: [0.0, 0.0, 0.55],
 };
 
 const sceneLedger = createSceneStateLedger({
   locations: {
-    coffee_shop: { isInterior: true, floorType: 'oak_plank_cafe', windowSide: 'front', windowType: 'storefront_glass' },
-    rival_cafe: { isInterior: false, floorType: 'city_asphalt', windowSide: 'none', windowType: 'none' },
-    son_flashback: { isInterior: true, floorType: 'walnut_cafe', windowSide: 'front', windowType: 'storefront_glass' },
-    tapsilogan: { isInterior: false, floorType: 'sidewalk_concrete', windowSide: 'open', windowType: 'none' },
-    tapsi_reverse: { isInterior: false, floorType: 'sidewalk_concrete', windowSide: 'open', windowType: 'none' },
+    CAFE_INT: { isInterior: true, floorType: 'e3_plate_wood', windowSide: 'right', windowType: 'storefront_glass' },
+    STREET_EXT: { isInterior: false, floorType: 'e3_plate_concrete', windowSide: 'none', windowType: 'none' },
+    FLASHBACK_CAFE: { isInterior: true, floorType: 'e3_plate_vintage_wood', windowSide: 'front', windowType: 'storefront_glass' },
+    TAPSILOG_EXT: { isInterior: false, floorType: 'e3_plate_sidewalk', windowSide: 'open', windowType: 'none' },
+    STREET_REVERSE: { isInterior: false, floorType: 'e3_plate_street', windowSide: 'open', windowType: 'none' },
   },
   propTimeline: {
     php500Bill: { revealAt: 118.90, removedAt: 140.00 },
   },
-  beatLocationLocks: [
-    { start: 0.00, end: 46.45, expectedSet: 'coffee_shop', beat: 'Act 1A: Slump & Mon-Wed critiques' },
-    { start: 46.45, end: 51.20, expectedSet: 'rival_cafe', beat: 'Shot 06a: Synced Rival Cafe fantasy' },
-    { start: 51.20, end: 144.80, expectedSet: 'coffee_shop', beat: 'Acts 1C-3A: Jeepney, midnight grind, boom & goodbye' },
-    { start: 144.80, end: 154.00, expectedSet: 'son_flashback', beat: 'Shot 14b-c: Warm sepia flashback of Sir Noel son' },
-    { start: 154.00, end: 166.80, expectedSet: 'coffee_shop', beat: 'Shot 14d-15b: Truth & doorway cup-raise toast' },
-    { start: 166.80, end: 180.70, expectedSet: 'tapsilogan', beat: 'Act 4A: Tapsilogan stall & hero tapsilog bite' },
-    { start: 180.70, end: 189.40, expectedSet: 'tapsi_reverse', beat: 'Act 4B: 180-deg reverse showing thriving coffee shop across street' },
-    { start: 189.40, end: 193.881, expectedSet: 'tapsilogan', beat: 'Act 4C: Young owner startled blink & grateful smile' },
-  ],
 });
 
 let builtEnv = null;
@@ -77,21 +69,19 @@ createEpisodeRuntime25D({
   onFrameBeforeActors: (ctx) => {
     if (!builtEnv) return;
     for (const cfg of Object.values(ctx.sh.actors || {})) {
-      if (cfg && cfg.slot && COFFEE_SLOTS[cfg.slot] && !cfg.pos) {
-        cfg.pos = COFFEE_SLOTS[cfg.slot];
+      if (cfg && cfg.slot && V7_SLOTS[cfg.slot] && !cfg.pos) {
+        cfg.pos = V7_SLOTS[cfg.slot];
       }
-      if (cfg && cfg.toSlot && COFFEE_SLOTS[cfg.toSlot] && !cfg.to) {
-        cfg.to = COFFEE_SLOTS[cfg.toSlot];
+      if (cfg && cfg.toSlot && V7_SLOTS[cfg.toSlot] && !cfg.to) {
+        cfg.to = V7_SLOTS[cfg.toSlot];
       }
     }
     builtEnv.updateForShot(ctx);
     const { sh } = ctx;
     const { icedLatte } = builtEnv.props;
-    const showLatte = ['S01a', 'S01b', 'S04a', 'S04b', 'S05a', 'S09a', 'S09b', 'S10a', 'S12a', 'S12b', 'S15a', 'S15b'].includes(sh.id);
+    const showLatte = Boolean(sh.latteVariant);
     icedLatte.visible = showLatte;
-    if (!showLatte) {
-      clearHandAttachment(icedLatte);
-    }
+    if (!showLatte) clearHandAttachment(icedLatte);
   },
 
   getActorPoseOverride: EP05_ACTING.getActorPoseOverride,
@@ -102,31 +92,47 @@ createEpisodeRuntime25D({
 
     const { sh, actors, spatialGuard } = frameCtx;
     const { icedLatte } = builtEnv.props;
+    const loc = sh.location_id || sh.set || 'CAFE_INT';
 
-    // Strictly parent iced latte to Sir Noel's hand whenever he holds or carries it (ZERO midair detach!)
-    const noelHoldsCup = ['S01a', 'S01b', 'S04a', 'S04b', 'S05a', 'S09a', 'S09b', 'S12a', 'S12b', 'S15a', 'S15b'].includes(sh.id);
-    if (noelHoldsCup && actors.sir_noel?.visible) {
-      spatialGuard.attachToActorHand(actors.sir_noel, 'right', icedLatte, [0.02, -0.02, 0.06], [0, 0, 0]);
-    } else if (sh.id === 'S10a') {
+    // Strict hand-socket parenting for iced latte whenever actionPropSlot === 'hand_slot'
+    if (sh.actionPropSlot === 'hand_slot' && actors.sir_noel?.visible) {
+      spatialGuard.attachToActorHand(actors.sir_noel, 'right', icedLatte, [0.02, -0.02, 0.08], [0, 0, 0]);
+    } else if (sh.latteVariant) {
       clearHandAttachment(icedLatte);
-      icedLatte.position.set(-0.08, 0.82, -0.35);
+      icedLatte.position.set(0.0, 0.88, Z_PLANES.L4_COUNTER_FG + 0.08);
     }
 
-    // Populate 4 diverse Manila morning regulars in Act 3 Boom (zero sliced edge figures!)
-    const showLine = !!sh.showBusyLine;
-    const linePos = [
-      ['cust_1', -1.05, 0.0, 0.45],
-      ['cust_2', -0.45, 0.0, 0.72],
-      ['cust_3', 0.55, 0.0, 0.65],
-      ['cust_4', 1.08, 0.0, 0.40],
-    ];
-    for (const [cid, x, y, z] of linePos) {
+    // Real illustrated H1 morning regulars (in QUEUE_CHAT_HOLDING_CUP — ZERO unison waving, ZERO stickmen!)
+    const showBusyQueue = Boolean(sh.showBusyLine);
+    const showAcrossQueue = loc === 'STREET_REVERSE';
+    const queueSpecs = showAcrossQueue
+      ? [
+          ['cust_1', -0.92, 0.0, -3.10, 0.56, true],
+          ['cust_2', -0.35, 0.0, -3.15, 0.56, false],
+          ['cust_3', 0.32, 0.0, -3.12, 0.56, true],
+          ['cust_4', 0.88, 0.0, -3.08, 0.56, false],
+        ]
+      : [
+          ['cust_1', -0.95, 0.0, Z_PLANES.L5_ACTOR_FRONT + 0.12, 1.0, false],
+          ['cust_2', -0.32, 0.0, Z_PLANES.L5_ACTOR_FRONT + 0.25, 1.0, true],
+          ['cust_3', 0.42, 0.0, Z_PLANES.L5_ACTOR_FRONT + 0.18, 1.0, false],
+          ['cust_4', 0.98, 0.0, Z_PLANES.L5_ACTOR_FRONT + 0.08, 1.0, true],
+        ];
+    const showExtras = showBusyQueue || showAcrossQueue;
+    for (const [cid, x, y, z, sc, flip] of queueSpecs) {
       const a = actors[cid];
       if (!a || sh.actors?.[cid]) continue;
-      a.visible = showLine;
-      if (showLine) {
+      a.visible = showExtras;
+      if (showExtras) {
         a.position.set(x, y, z);
-        spatialGuard.snapActorToSupport(a, 'coffee_shop', { defaultY: 0.0 });
+        a.scale.set(flip ? -sc : sc, sc, sc);
+        a.userData.setPose({
+          expr: 'happy',
+          pose: 'QUEUE_CHAT_HOLDING_CUP',
+          orientation: 'THREE_QUARTER',
+          talking: false,
+          t: frameCtx.t,
+        });
       }
     }
   },

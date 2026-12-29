@@ -39,6 +39,7 @@ sys.path.insert(0, str(ROOT_DIR / "engine"))
 from approval_lock import compute_lock_manifest
 from build_episode import _build_launch_kwargs, _find_chrome
 from qa_audio_audit import audit_audio
+from qa_plate_linter import lint_plate_episode
 from qa_mask_occlusion import (
     evaluate_fx_bleed,
     evaluate_mask_occlusion,
@@ -432,6 +433,12 @@ def run_episode_gate(
     # 1. DSL Gate
     dsl_res = validate_declarative_episode(episode, repo_root=ROOT_DIR)
 
+    # 1b. Studio v7 Plate & Rig Linter Gate (mandatory for plate_25d_v7 episodes!)
+    plate_res = {"required": False, "pass": True, "violation_count": 0, "violations": []}
+    if episode.get("render_architecture") == "plate_25d_v7":
+        plate_res = lint_plate_episode(ep_dir)
+        plate_res["required"] = True
+
     # 2. Audio Gate (--strict-palette)
     mix_wav = ep_dir / "out" / "audio" / "mix_final.wav"
     timings_p = ep_dir / "out" / "audio" / "timings.json"
@@ -466,6 +473,8 @@ def run_episode_gate(
         failures.append(f"md_rules_failed({md_res['violation_count']})")
     if not dsl_res["pass"]:
         failures.append(f"dsl_failed({len(dsl_res['violations'])})")
+    if plate_res.get("required") and not plate_res.get("pass"):
+        failures.append(f"plate_linter_failed({plate_res.get('violation_count', 0)})")
     if audio_res.get("verdict") != "PASS":
         failures.append(f"audio_failed({audio_res.get('failures', [])})")
     if not webgl_res["pass"]:

@@ -1834,9 +1834,9 @@ export function buildHeroTapsilogPlateAndUtensils() {
   const sHandle = new THREE.Mesh(new THREE.BoxGeometry(0.011, 0.0035, 0.115), utensilMat);
   sHandle.position.set(0, 0, 0.032);
   spoon.add(sHandle);
-  const sBowl = new THREE.Mesh(new THREE.SphereGeometry(0.018, 14, 10, 0, Math.PI * 2, Math.PI * 0.55, Math.PI * 0.45), utensilMat);
-  sBowl.scale.set(0.85, 0.55, 1.45);
-  sBowl.position.set(0, 0.007, -0.048);
+  const sBowl = new THREE.Mesh(new THREE.SphereGeometry(0.020, 16, 12), utensilMat);
+  sBowl.scale.set(0.95, 0.24, 1.52);
+  sBowl.position.set(0, 0.002, -0.048);
   spoon.add(sBowl);
   grp.add(spoon);
 
