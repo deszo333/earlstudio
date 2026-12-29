@@ -151,6 +151,48 @@
       "swellSec": 32.0,
       "relativeTrimDb": -1.5,
       "notes": "Quiet, grounded contemplative bed."
+    },
+    {
+      "id": "acoustic_folk_01",
+      "file": "assets/audio/kaino/music/acoustic-folk-01.mp3",
+      "allowedGenres": ["grounded_drama", "heartwarming_comedy"],
+      "energy": "warm_acoustic",
+      "hasPercussion": false,
+      "hasMelody": true,
+      "phoneAudible": true,
+      "startOffsetSec": 0.0,
+      "loopRangeSec": [0.0, 54.0],
+      "swellSec": 28.0,
+      "relativeTrimDb": -1.5,
+      "notes": "Warm acoustic guitar plucking for slice-of-life & heartfelt Pinoy stories."
+    },
+    {
+      "id": "lofi_hip_hop_03",
+      "file": "assets/audio/kaino/music/lofi-hip-hop-03.mp3",
+      "allowedGenres": ["grounded_drama", "heartwarming_comedy"],
+      "energy": "upbeat_grind",
+      "hasPercussion": true,
+      "hasMelody": true,
+      "phoneAudible": true,
+      "startOffsetSec": 0.0,
+      "loopRangeSec": [0.0, 52.0],
+      "swellSec": 26.0,
+      "relativeTrimDb": -2.0,
+      "notes": "Crisp percussive lo-fi groove for training/grinding montages."
+    },
+    {
+      "id": "solo_piano_03",
+      "file": "assets/audio/kaino/music/solo-piano-03.mp3",
+      "allowedGenres": ["grounded_drama", "heartwarming_comedy"],
+      "energy": "warm_emotional",
+      "hasPercussion": false,
+      "hasMelody": true,
+      "phoneAudible": true,
+      "startOffsetSec": 0.5,
+      "loopRangeSec": [0.5, 56.0],
+      "swellSec": 32.0,
+      "relativeTrimDb": -1.5,
+      "notes": "Warm emotional piano for heartfelt reveals and reconciliation."
     }
   ],
   "ambience": [
@@ -169,20 +211,32 @@
     {
       "id": "amb_night_crickets",
       "file": "assets/audio/ambience/crickets_night/crickets_1.mp3",
-      "allowedGenres": ["psychological_horror", "supernatural_dread", "mystery", "grounded_drama"],
+      "allowedGenres": ["psychological_horror", "supernatural_dread", "mystery", "grounded_drama", "heartwarming_comedy"],
       "notes": "Philippine subdivision night / porch crickets."
     },
     {
       "id": "amb_office_quiet",
       "file": "assets/audio/kaino/ambience_beds/amb-office-01.mp3",
-      "allowedGenres": ["psychological_horror", "mystery", "grounded_drama"],
+      "allowedGenres": ["psychological_horror", "mystery", "grounded_drama", "heartwarming_comedy"],
       "notes": "Subtle indoor room tone (prevents dead digital silence)."
     },
     {
       "id": "amb_village_day",
       "file": "assets/audio/kaino/ambience_beds/amb-village-01.mp3",
-      "allowedGenres": ["psychological_horror", "mystery", "grounded_drama"],
-      "notes": "Grounded PH daytime neighborhood ambience before the twist."
+      "allowedGenres": ["psychological_horror", "mystery", "grounded_drama", "heartwarming_comedy"],
+      "notes": "Grounded PH daytime neighborhood ambience."
+    },
+    {
+      "id": "amb_cafe_room",
+      "file": "assets/audio/kaino/ambience_beds/amb-cafe-01.mp3",
+      "allowedGenres": ["grounded_drama", "heartwarming_comedy"],
+      "notes": "Warm coffee shop room tone & soft chatter."
+    },
+    {
+      "id": "amb_city_street",
+      "file": "assets/audio/kaino/ambience_beds/amb-city-01.mp3",
+      "allowedGenres": ["grounded_drama", "heartwarming_comedy", "mystery"],
+      "notes": "Philippine daytime side-street traffic & morning ambience."
     }
   ]
 }

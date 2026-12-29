@@ -1,0 +1,1871 @@
+{
+  "id": "ep05-sir-noel-25d",
+  "title": "EP05 — Ang Kritiko ng Alas-Siyete (2.5D)",
+  "mode": "2.5d",
+  "genre": "grounded_drama",
+  "style_people": "H1_p1p4_bold",
+  "style_environment": "E3_cinematic_mood_25d",
+  "stage_html": "modes/2.5d/engine/web/stage_25d.html?scene=ep05_sir_noel_scene",
+  "voice_provider": "elevenlabs_user_uploaded",
+  "subtitle_style": "earl_bold_gold_pop",
+  "enforceCastContinuity": true,
+  "audio": {
+    "music_gap_gain": 0.44,
+    "music_vo_gain": 0.22,
+    "ambience_gap_gain": 0.32,
+    "ambience_vo_gain": 0.16,
+    "sfx_bus_gain": 0.46,
+    "silenceDrops": [
+      {
+        "startSec": 80.5,
+        "endSec": 82.25
+      },
+      {
+        "startSec": 114.1,
+        "endSec": 115.1
+      }
+    ]
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "text": "May regular customer ako sa maliit kong coffee shop na laging nilalait 'yung kape ko. Araw-araw siyang nakasimangot. Pero araw-araw pa rin siyang bumabalik.",
+      "display_text": "May regular customer ako sa maliit kong coffee shop na laging nilalait 'yung kape ko. Araw-araw siyang nakasimangot. Pero araw-araw pa rin siyang bumabalik."
+    },
+    {
+      "id": "L02",
+      "text": "Bago lang 'yung pwesto ko. Maliit lang, halos walang pumapasok, at nangangamba na akong magsara bago matapos 'yung kontrata ko sa renta.",
+      "display_text": "Bago lang 'yung pwesto ko. Maliit lang, halos walang pumapasok, at nangangamba na akong magsara bago matapos 'yung kontrata ko sa renta."
+    },
+    {
+      "id": "L03",
+      "text": "Tapos dumating si Sir Noel. Mga kwarenta anyos, naka-polo, laging dadaan eksaktong alas-siyete ng umaga bago pumasok sa trabaho.",
+      "display_text": "Tapos dumating si Sir Noel. Mga kwarenta anyos, naka-polo, laging dadaan eksaktong alas-siyete ng umaga bago pumasok sa trabaho."
+    },
+    {
+      "id": "L04",
+      "text": "Lunes, umorder siya ng iced latte. Isang higop pa lang, napakunot agad 'yung noo niya. 'Sunog 'yung beans mo, iho,' sabi niya, sabay lakad palabas.",
+      "display_text": "Lunes, umorder siya ng iced latte. Isang higop pa lang, napakunot agad 'yung noo niya. 'Sunog 'yung beans mo, iho,' sabi niya, sabay lakad palabas."
+    },
+    {
+      "id": "L05",
+      "text": "Martes, bumalik siya. 'Matabang naman ngayon. Puro yelo.' Miyerkules, nandiyan na naman siya. 'Hindi pantay 'yung halo.'",
+      "display_text": "Martes, bumalik siya. 'Matabang naman ngayon. Puro yelo.' Miyerkules, nandiyan na naman siya. 'Hindi pantay 'yung halo.'"
+    },
+    {
+      "id": "L06",
+      "text": "Akala ko talaga, may-ari siya ng katabing coffee shop na nanggugulo lang. Sinundan ko pa siya ng tingin sa labas isang umaga. Hindi naman, sumasakay lang ng jeep papasok ng opisina.",
+      "display_text": "Akala ko talaga, may-ari siya ng katabing coffee shop na nanggugulo lang. Sinundan ko pa siya ng tingin sa labas isang umaga. Hindi naman, sumasakay lang ng jeep papasok ng opisina."
+    },
+    {
+      "id": "L07",
+      "text": "Nainis na ako. Hindi na para sa negosyo. Pride ko na 'yung nakataya.",
+      "display_text": "Nainis na ako. Hindi na para sa negosyo. Pride ko na 'yung nakataya."
+    },
+    {
+      "id": "L08",
+      "text": "Nung gabing 'yon, nagpuyat ako kakapanood ng tutorials. Pinalitan ko 'yung supplier ng beans ko. Tinimbang ko 'yung kape, sinukat ko pati temperatura ng gatas, paulit-ulit kong tinikman hanggang manginig na ako sa kape.",
+      "display_text": "Nung gabing 'yon, nagpuyat ako kakapanood ng tutorials. Pinalitan ko 'yung supplier ng beans ko. Tinimbang ko 'yung kape, sinukat ko pati temperatura ng gatas, paulit-ulit kong tinikman hanggang manginig na ako sa kape."
+    },
+    {
+      "id": "L09",
+      "text": "Kinabukasan, dumating ulit si Sir Noel. Humigop siya. Naghintay ako. 'Mas okay na,' sabi niya ng seryoso. 'Pero kulang pa sa tamis.'",
+      "display_text": "Kinabukasan, dumating ulit si Sir Noel. Humigop siya. Naghintay ako. 'Mas okay na,' sabi niya ng seryoso. 'Pero kulang pa sa tamis.'"
+    },
+    {
+      "id": "L10",
+      "text": "Nanggigil ulit ako, kaya inayos ko na naman. Linggo-linggo, may bago siyang reklamo, at linggo-linggo ko namang pinapaganda para lang mapatahimik siya.",
+      "display_text": "Nanggigil ulit ako, kaya inayos ko na naman. Linggo-linggo, may bago siyang reklamo, at linggo-linggo ko namang pinapaganda para lang mapatahimik siya."
+    },
+    {
+      "id": "L11",
+      "text": "Hindi ko namalayan, dahil sa kakaayos ko, biglang dumami 'yung mga customer ko. Lagi nang may pila tuwing umaga. Sabi ng iba, ito na raw 'yung pinakamasarap na kape sa kanto.",
+      "display_text": "Hindi ko namalayan, dahil sa kakaayos ko, biglang dumami 'yung mga customer ko. Lagi nang may pila tuwing umaga. Sabi ng iba, ito na raw 'yung pinakamasarap na kape sa kanto."
+    },
+    {
+      "id": "L12",
+      "text": "Hanggang isang Biyernes, pumasok ulit si Sir Noel. Humigop siya. At sa unang pagkakataon sa tatlong buwan, hindi siya sumimangot. Tumango lang siya, nag-iwan ng limang daan sa counter, at ngumiti ng tipid.",
+      "display_text": "Hanggang isang Biyernes, pumasok ulit si Sir Noel. Humigop siya. At sa unang pagkakataon sa tatlong buwan, hindi siya sumimangot. Tumango lang siya, nag-iwan ng limang daan sa counter, at ngumiti ng tipid."
+    },
+    {
+      "id": "L13",
+      "text": "'Keep the change, iho. Nalipat na ako ng branch sa kabilang syudad. Huling daan ko na 'to.' Hindi na ako nakatiis. 'Sir, teka lang po! Tatlong buwan niyo akong nilalait araw-araw. Kung pangit pala 'yung kape ko, bakit kayo bumabalik ng bumabalik?'",
+      "display_text": "'Keep the change, iho. Nalipat na ako ng branch sa kabilang syudad. Huling daan ko na 'to.' Hindi na ako nakatiis. 'Sir, teka lang po! Tatlong buwan niyo akong nilalait araw-araw. Kung pangit pala 'yung kape ko, bakit kayo bumabalik ng bumabalik?'"
+    },
+    {
+      "id": "L14",
+      "text": "Natawa ng mahina si Sir Noel. 'Nung unang linggo mo, wala kang customer,' sabi niya. 'Barista rin 'yung anak ko dati. Nagsara 'yung shop niya pagkatapos ng anim na buwan. Kasi lahat ng kaibigan niya, masarap lang ng masarap kahit hindi naman. Walang naglakas loob magsabi ng totoo.'",
+      "display_text": "Natawa ng mahina si Sir Noel. 'Nung unang linggo mo, wala kang customer,' sabi niya. 'Barista rin 'yung anak ko dati. Nagsara 'yung shop niya pagkatapos ng anim na buwan. Kasi lahat ng kaibigan niya, masarap lang ng masarap kahit hindi naman. Walang naglakas loob magsabi ng totoo.'"
+    },
+    {
+      "id": "L15",
+      "text": "Itinaas niya 'yung baso niya bago lumabas ng pinto. 'At saka... masarap na talaga 'yung kape mo. Hindi mo na ako kailangan.'",
+      "display_text": "Itinaas niya 'yung baso niya bago lumabas ng pinto. 'At saka... masarap na talaga 'yung kape mo. Hindi mo na ako kailangan.'"
+    },
+    {
+      "id": "L16",
+      "text": "Kinabukasan, may bagong bukas na maliit na tapsilogan sa tapat ng shop ko. Halos walang tao, halatang kinakabahan 'yung batang may-ari.",
+      "display_text": "Kinabukasan, may bagong bukas na maliit na tapsilogan sa tapat ng shop ko. Halos walang tao, halatang kinakabahan 'yung batang may-ari."
+    },
+    {
+      "id": "L17",
+      "text": "Tumawid ako, umorder ng tapsilog, at sumubo ng isa. Medyo maalat 'yung tapa, hilaw pa ng konti 'yung itlog.",
+      "display_text": "Tumawid ako, umorder ng tapsilog, at sumubo ng isa. Medyo maalat 'yung tapa, hilaw pa ng konti 'yung itlog."
+    },
+    {
+      "id": "L18",
+      "text": "Tumingin ako doon sa may-ari at ngumiti ng bahagya. 'Boss, medyo maalat 'to ah. Babalik ako bukas, tignan ko kung naayos mo na.'",
+      "display_text": "Tumingin ako doon sa may-ari at ngumiti ng bahagya. 'Boss, medyo maalat 'to ah. Babalik ako bukas, tignan ko kung naayos mo na.'"
+    }
+  ],
+  "sfx_cues": [
+    {
+      "type": "cup_saucer_clink",
+      "time": 2.4,
+      "gain": 0.42
+    },
+    {
+      "type": "tape_stop",
+      "time": 6.88,
+      "gain": 0.34
+    },
+    {
+      "type": "wall_clock_tick",
+      "time": 10.2,
+      "gain": 0.32
+    },
+    {
+      "type": "sigh",
+      "time": 13.55,
+      "gain": 0.38
+    },
+    {
+      "type": "clock_tick",
+      "time": 18.2,
+      "gain": 0.42
+    },
+    {
+      "type": "shop_bell",
+      "time": 22.72,
+      "gain": 0.56
+    },
+    {
+      "type": "footstep_tile",
+      "time": 23.6,
+      "gain": 0.38
+    },
+    {
+      "type": "footstep_tile",
+      "time": 24.4,
+      "gain": 0.36
+    },
+    {
+      "type": "cup_saucer_clink",
+      "time": 28.4,
+      "gain": 0.42
+    },
+    {
+      "type": "shop_bell",
+      "time": 36.8,
+      "gain": 0.48
+    },
+    {
+      "type": "page_flip",
+      "time": 37.55,
+      "gain": 0.44
+    },
+    {
+      "type": "cup_saucer_clink",
+      "time": 40.4,
+      "gain": 0.4
+    },
+    {
+      "type": "page_flip",
+      "time": 42.3,
+      "gain": 0.44
+    },
+    {
+      "type": "transfer_whoosh",
+      "time": 46.6,
+      "gain": 0.36
+    },
+    {
+      "type": "door_creak",
+      "time": 51.2,
+      "gain": 0.28
+    },
+    {
+      "type": "cloth_rustle",
+      "time": 58.1,
+      "gain": 0.44
+    },
+    {
+      "type": "slam",
+      "time": 59.25,
+      "gain": 0.52
+    },
+    {
+      "type": "sub_boom",
+      "time": 61.1,
+      "gain": 0.44
+    },
+    {
+      "type": "laptop_slide",
+      "time": 63.1,
+      "gain": 0.38
+    },
+    {
+      "type": "bag_crinkle",
+      "time": 66.55,
+      "gain": 0.46
+    },
+    {
+      "type": "kitchen_tap",
+      "time": 70.15,
+      "gain": 0.38
+    },
+    {
+      "type": "heartbeat",
+      "time": 74.2,
+      "gain": 0.4
+    },
+    {
+      "type": "shop_bell",
+      "time": 76.72,
+      "gain": 0.48
+    },
+    {
+      "type": "cup_saucer_clink",
+      "time": 80.1,
+      "gain": 0.4
+    },
+    {
+      "type": "transfer_whoosh",
+      "time": 90.85,
+      "gain": 0.36
+    },
+    {
+      "type": "cup_saucer_clink",
+      "time": 94.2,
+      "gain": 0.38
+    },
+    {
+      "type": "coin_jingle",
+      "time": 100.4,
+      "gain": 0.44
+    },
+    {
+      "type": "shop_bell",
+      "time": 109.25,
+      "gain": 0.5
+    },
+    {
+      "type": "paper_rustle",
+      "time": 120.75,
+      "gain": 0.48
+    },
+    {
+      "type": "footstep_tile",
+      "time": 129.6,
+      "gain": 0.38
+    },
+    {
+      "type": "shop_bell",
+      "time": 161.4,
+      "gain": 0.54
+    },
+    {
+      "type": "cloth_rustle",
+      "time": 173.85,
+      "gain": 0.36
+    },
+    {
+      "type": "ceramic_plate_set",
+      "time": 177.2,
+      "gain": 0.44
+    },
+    {
+      "type": "spoon_clink",
+      "time": 179.4,
+      "gain": 0.46
+    },
+    {
+      "type": "ceramic_plate_clink",
+      "time": 188.35,
+      "gain": 0.42
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01",
+      "start_line": "L01",
+      "end_line": "L01",
+      "start": 0.0,
+      "end": 9.25,
+      "set": "coffee_shop",
+      "lightingPreset": "overcast_morning",
+      "act": 1,
+      "music_mood": "acoustic_folk_01",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          0.1,
+          1.72,
+          3.05
+        ],
+        "look": [
+          0.05,
+          1.62,
+          -0.45
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          0.02,
+          1.7,
+          2.65
+        ],
+        "look": [
+          0.06,
+          1.64,
+          -0.65
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "sir_noel": {
+          "pos": [
+            -0.32,
+            0.0,
+            0.42
+          ],
+          "pose": "hold_prop",
+          "expr": "neutral",
+          "poloTint": "#476a82",
+          "actingCut": "S01"
+        },
+        "narrator": {
+          "pos": [
+            0.52,
+            0.0,
+            -1.25
+          ],
+          "pose": "idle",
+          "expr": "worried",
+          "actingCut": "S01"
+        }
+      },
+      "partPill": true,
+      "enforceFrame1Margin": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S02",
+      "start_line": "L02",
+      "end_line": "L02",
+      "start": 9.25,
+      "end": 17.66,
+      "set": "coffee_shop",
+      "lightingPreset": "overcast_morning",
+      "act": 1,
+      "music_mood": "acoustic_folk_01",
+      "ambience": "city_street",
+      "cam_from": {
+        "pos": [
+          -0.75,
+          1.66,
+          4.35
+        ],
+        "look": [
+          -0.15,
+          1.38,
+          -1.2
+        ],
+        "fov": 52
+      },
+      "cam_to": {
+        "pos": [
+          0.65,
+          1.62,
+          4.15
+        ],
+        "look": [
+          0.15,
+          1.42,
+          -1.2
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.0,
+            0.0,
+            -1.25
+          ],
+          "pose": "lean",
+          "expr": "sad",
+          "actingCut": "S02"
+        }
+      },
+      "showRentaNote": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S03a",
+      "start_line": "L03",
+      "end_line": "L03",
+      "start": 17.66,
+      "end": 22.65,
+      "set": "coffee_shop",
+      "lightingPreset": "overcast_morning",
+      "act": 1,
+      "music_mood": "acoustic_folk_01",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          -1.55,
+          2.48,
+          0.95
+        ],
+        "look": [
+          -1.55,
+          2.48,
+          -2.85
+        ],
+        "fov": 36
+      },
+      "cam_to": {
+        "pos": [
+          -1.55,
+          2.46,
+          0.65
+        ],
+        "look": [
+          -1.55,
+          2.48,
+          -2.85
+        ],
+        "fov": 34
+      },
+      "actors": {},
+      "insertOnly": true,
+      "clockSnap7": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S03b",
+      "start_line": "L03",
+      "end_line": "L03",
+      "start": 22.65,
+      "end": 27.2,
+      "set": "coffee_shop",
+      "lightingPreset": "overcast_morning",
+      "act": 1,
+      "music_mood": "acoustic_folk_01",
+      "ambience": "city_street",
+      "cam_from": {
+        "pos": [
+          0.25,
+          1.64,
+          3.85
+        ],
+        "look": [
+          0.1,
+          1.45,
+          -1.1
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          0.05,
+          1.6,
+          3.35
+        ],
+        "look": [
+          -0.15,
+          1.45,
+          -0.35
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "sir_noel": {
+          "pos": [
+            1.35,
+            0.0,
+            -2.15
+          ],
+          "to": [
+            -0.3,
+            0.0,
+            0.42
+          ],
+          "pose": "walk",
+          "expr": "neutral",
+          "poloTint": "#3e6580",
+          "actingCut": "S03b"
+        },
+        "narrator": {
+          "pos": [
+            0.45,
+            0.0,
+            -1.25
+          ],
+          "pose": "idle",
+          "expr": "neutral",
+          "actingCut": "S03b"
+        }
+      },
+      "glassDoorOpen": [
+        0.0,
+        0.82
+      ],
+      "allowCastChange": true
+    },
+    {
+      "id": "S04",
+      "start_line": "L04",
+      "end_line": "L04",
+      "start": 27.2,
+      "end": 37.4,
+      "set": "coffee_shop",
+      "lightingPreset": "overcast_morning",
+      "act": 1,
+      "music_mood": "acoustic_folk_01",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          0.42,
+          1.56,
+          2.65
+        ],
+        "look": [
+          -0.25,
+          1.44,
+          0.35
+        ],
+        "fov": 46
+      },
+      "cam_to": {
+        "pos": [
+          0.12,
+          1.54,
+          2.25
+        ],
+        "look": [
+          -0.28,
+          1.48,
+          0.35
+        ],
+        "fov": 41
+      },
+      "actors": {
+        "sir_noel": {
+          "pos": [
+            -0.3,
+            0.0,
+            0.42
+          ],
+          "pose": "hold_prop",
+          "expr": "angry",
+          "poloTint": "#3e6580",
+          "actingCut": "S04"
+        },
+        "narrator": {
+          "pos": [
+            0.58,
+            0.0,
+            -1.25
+          ],
+          "pose": "hand_off",
+          "expr": "worried",
+          "actingCut": "S04"
+        }
+      },
+      "dayStamp": "LUNES",
+      "latteVariant": "burnt",
+      "showSteamPuff": true
+    },
+    {
+      "id": "S05a",
+      "start_line": "L05",
+      "end_line": "L05",
+      "start": 37.4,
+      "end": 42.18,
+      "set": "coffee_shop",
+      "lightingPreset": "overcast_morning",
+      "act": 1,
+      "music_mood": "acoustic_folk_01",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          0.22,
+          1.56,
+          2.45
+        ],
+        "look": [
+          -0.24,
+          1.46,
+          0.42
+        ],
+        "fov": 45
+      },
+      "cam_to": {
+        "pos": [
+          0.16,
+          1.55,
+          2.28
+        ],
+        "look": [
+          -0.24,
+          1.46,
+          0.42
+        ],
+        "fov": 43
+      },
+      "actors": {
+        "sir_noel": {
+          "pos": [
+            -0.28,
+            0.0,
+            0.42
+          ],
+          "pose": "hold_prop",
+          "expr": "disgust",
+          "poloTint": "#6f7780",
+          "actingCut": "S05a"
+        },
+        "narrator": {
+          "pos": [
+            0.58,
+            0.0,
+            -1.25
+          ],
+          "pose": "idle",
+          "expr": "worried",
+          "actingCut": "S05a"
+        }
+      },
+      "dayStamp": "MARTES",
+      "latteVariant": "watery"
+    },
+    {
+      "id": "S05b",
+      "start_line": "L05",
+      "end_line": "L05",
+      "start": 42.18,
+      "end": 46.45,
+      "set": "coffee_shop",
+      "lightingPreset": "overcast_morning",
+      "act": 1,
+      "music_mood": "acoustic_folk_01",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          0.24,
+          1.56,
+          2.42
+        ],
+        "look": [
+          -0.24,
+          1.46,
+          0.42
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          0.14,
+          1.54,
+          2.2
+        ],
+        "look": [
+          -0.24,
+          1.46,
+          0.42
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "sir_noel": {
+          "pos": [
+            -0.28,
+            0.0,
+            0.42
+          ],
+          "pose": "point",
+          "expr": "angry",
+          "poloTint": "#b5a68e",
+          "actingCut": "S05b"
+        },
+        "narrator": {
+          "pos": [
+            0.58,
+            0.0,
+            -1.25
+          ],
+          "pose": "idle",
+          "expr": "angry",
+          "actingCut": "S05b"
+        }
+      },
+      "dayStamp": "MIYERKULES",
+      "latteVariant": "separated"
+    },
+    {
+      "id": "S06a",
+      "start_line": "L06",
+      "end_line": "L06",
+      "start": 46.45,
+      "end": 54.15,
+      "set": "coffee_shop",
+      "lightingPreset": "overcast_morning",
+      "act": 1,
+      "music_mood": "acoustic_folk_01",
+      "ambience": "city_street",
+      "cam_from": {
+        "pos": [
+          -0.35,
+          1.76,
+          2.55
+        ],
+        "look": [
+          -0.05,
+          1.65,
+          -2.5
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          -0.25,
+          1.74,
+          2.25
+        ],
+        "look": [
+          0.05,
+          1.65,
+          -2.5
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.52,
+            0.0,
+            0.35
+          ],
+          "pose": "peek",
+          "expr": "worried",
+          "actingCut": "S06a"
+        }
+      },
+      "showBlinds": true,
+      "showRivalBubble": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S06b",
+      "start_line": "L06",
+      "end_line": "L06",
+      "start": 54.15,
+      "end": 57.84,
+      "set": "coffee_shop",
+      "lightingPreset": "overcast_morning",
+      "act": 1,
+      "music_mood": "acoustic_folk_01",
+      "ambience": "city_street",
+      "cam_from": {
+        "pos": [
+          -0.25,
+          1.76,
+          2.45
+        ],
+        "look": [
+          -0.05,
+          1.55,
+          -3.5
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          -0.15,
+          1.74,
+          2.15
+        ],
+        "look": [
+          -0.25,
+          1.55,
+          -3.5
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.52,
+            0.0,
+            0.35
+          ],
+          "pose": "peek",
+          "expr": "neutral",
+          "actingCut": "S06b"
+        }
+      },
+      "showBlinds": true,
+      "showJeepney": true
+    },
+    {
+      "id": "S07",
+      "start_line": "L07",
+      "end_line": "L07",
+      "start": 57.84,
+      "end": 62.72,
+      "set": "coffee_shop",
+      "lightingPreset": "midnight_amber_indigo",
+      "act": 2,
+      "music_mood": "lofi_hip_hop_03",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          0.0,
+          1.62,
+          2.25
+        ],
+        "look": [
+          0.0,
+          1.5,
+          -1.25
+        ],
+        "fov": 46
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          1.58,
+          1.15
+        ],
+        "look": [
+          0.0,
+          1.56,
+          -1.25
+        ],
+        "fov": 38
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.0,
+            0.0,
+            -1.25
+          ],
+          "pose": "towel_slap",
+          "expr": "angry",
+          "actingCut": "S07"
+        }
+      },
+      "showTowel": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S08a",
+      "start_line": "L08",
+      "end_line": "L08",
+      "start": 62.72,
+      "end": 66.33,
+      "set": "coffee_shop",
+      "lightingPreset": "midnight_amber_indigo",
+      "act": 2,
+      "music_mood": "lofi_hip_hop_03",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          -0.25,
+          1.58,
+          1.75
+        ],
+        "look": [
+          0.0,
+          1.46,
+          -1.25
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          0.1,
+          1.56,
+          1.42
+        ],
+        "look": [
+          0.0,
+          1.48,
+          -1.25
+        ],
+        "fov": 41
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.0,
+            0.0,
+            -1.25
+          ],
+          "pose": "lean",
+          "expr": "determined",
+          "actingCut": "S08a"
+        }
+      },
+      "showLaptop": true
+    },
+    {
+      "id": "S08b",
+      "start_line": "L08",
+      "end_line": "L08",
+      "start": 66.33,
+      "end": 68.74,
+      "set": "coffee_shop",
+      "lightingPreset": "midnight_amber_indigo",
+      "act": 2,
+      "music_mood": "lofi_hip_hop_03",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          0.0,
+          1.98,
+          0.42
+        ],
+        "look": [
+          0.0,
+          1.02,
+          -0.52
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          1.78,
+          0.28
+        ],
+        "look": [
+          0.0,
+          1.02,
+          -0.52
+        ],
+        "fov": 38
+      },
+      "actors": {},
+      "insertOnly": true,
+      "showBeanSwap": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S08c",
+      "start_line": "L08",
+      "end_line": "L08",
+      "start": 68.74,
+      "end": 72.82,
+      "set": "coffee_shop",
+      "lightingPreset": "midnight_amber_indigo",
+      "act": 2,
+      "music_mood": "lofi_hip_hop_03",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          0.02,
+          1.72,
+          1.05
+        ],
+        "look": [
+          0.04,
+          1.06,
+          -0.52
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          0.06,
+          1.62,
+          0.85
+        ],
+        "look": [
+          0.04,
+          1.06,
+          -0.52
+        ],
+        "fov": 40
+      },
+      "actors": {},
+      "insertOnly": true,
+      "showScaleAndTemp": true
+    },
+    {
+      "id": "S08d",
+      "start_line": "L08",
+      "end_line": "L08",
+      "start": 72.82,
+      "end": 76.54,
+      "set": "coffee_shop",
+      "lightingPreset": "midnight_amber_indigo",
+      "act": 2,
+      "music_mood": "lofi_hip_hop_03",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          0.0,
+          1.6,
+          2.75
+        ],
+        "look": [
+          0.0,
+          1.38,
+          -1.25
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          0.08,
+          1.56,
+          2.35
+        ],
+        "look": [
+          0.0,
+          1.42,
+          -1.25
+        ],
+        "fov": 45
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.0,
+            0.0,
+            -1.25
+          ],
+          "pose": "caffeine_jitter",
+          "expr": "shocked",
+          "actingCut": "S08d"
+        }
+      },
+      "showTestCups": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S09",
+      "start_line": "L09",
+      "end_line": "L09",
+      "start": 76.54,
+      "end": 87.3,
+      "set": "coffee_shop",
+      "lightingPreset": "morning_warm_shift",
+      "act": 2,
+      "music_mood": "lofi_hip_hop_03",
+      "ambience": "cafe_room",
+      "cam_from": {
+        "pos": [
+          0.04,
+          1.76,
+          3.65
+        ],
+        "look": [
+          0.02,
+          1.64,
+          -0.35
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          0.02,
+          1.74,
+          3.05
+        ],
+        "look": [
+          0.02,
+          1.64,
+          -0.35
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "sir_noel": {
+          "pos": [
+            -0.42,
+            0.0,
+            0.42
+          ],
+          "pose": "hold_prop",
+          "expr": "neutral",
+          "poloTint": "#6fa3c7",
+          "actingCut": "S09"
+        },
+        "narrator": {
+          "pos": [
+            0.46,
+            0.0,
+            -1.25
+          ],
+          "pose": "lean",
+          "expr": "worried",
+          "actingCut": "S09"
+        }
+      },
+      "latteVariant": "good",
+      "allowCastChange": true
+    },
+    {
+      "id": "S10",
+      "start_line": "L10",
+      "end_line": "L10",
+      "start": 87.3,
+      "end": 97.28,
+      "set": "coffee_shop",
+      "lightingPreset": "morning_warm_shift",
+      "act": 2,
+      "music_mood": "lofi_hip_hop_03",
+      "ambience": "cafe_room",
+      "cam_from": {
+        "pos": [
+          0.0,
+          1.6,
+          3.45
+        ],
+        "look": [
+          0.0,
+          1.46,
+          -0.45
+        ],
+        "fov": 50
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          1.58,
+          3.05
+        ],
+        "look": [
+          0.0,
+          1.46,
+          -0.45
+        ],
+        "fov": 47
+      },
+      "actors": {
+        "sir_noel": {
+          "pos": [
+            -0.62,
+            0.0,
+            0.35
+          ],
+          "pose": "point",
+          "expr": "worried",
+          "poloTint": "#52796f",
+          "actingCut": "S10"
+        },
+        "narrator": {
+          "pos": [
+            0.58,
+            0.0,
+            -1.25
+          ],
+          "pose": "pour_coffee",
+          "expr": "determined",
+          "actingCut": "S10"
+        }
+      },
+      "weeklyCycle": true,
+      "latteVariant": "perfect"
+    },
+    {
+      "id": "S11",
+      "start_line": "L11",
+      "end_line": "L11",
+      "start": 97.28,
+      "end": 109.06,
+      "set": "coffee_shop",
+      "lightingPreset": "golden_morning_boom",
+      "act": 3,
+      "music_mood": "solo_piano_03",
+      "ambience": "cafe_room",
+      "cam_from": {
+        "pos": [
+          0.55,
+          1.62,
+          3.15
+        ],
+        "look": [
+          0.05,
+          1.44,
+          -1.05
+        ],
+        "fov": 46
+      },
+      "cam_to": {
+        "pos": [
+          -0.55,
+          1.68,
+          4.45
+        ],
+        "look": [
+          0.0,
+          1.4,
+          -1.05
+        ],
+        "fov": 54
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.05,
+            0.0,
+            -1.25
+          ],
+          "pose": "wave",
+          "expr": "happy",
+          "actingCut": "S11"
+        }
+      },
+      "showBusyLine": true,
+      "showFairyLights": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S12a",
+      "start_line": "L12",
+      "end_line": "L12",
+      "start": 109.06,
+      "end": 118.94,
+      "set": "coffee_shop",
+      "lightingPreset": "golden_morning_boom",
+      "act": 3,
+      "music_mood": "solo_piano_03",
+      "ambience": "cafe_room",
+      "cam_from": {
+        "pos": [
+          0.16,
+          1.58,
+          2.55
+        ],
+        "look": [
+          -0.28,
+          1.48,
+          0.42
+        ],
+        "fov": 45
+      },
+      "cam_to": {
+        "pos": [
+          0.06,
+          1.56,
+          2.05
+        ],
+        "look": [
+          -0.28,
+          1.5,
+          0.42
+        ],
+        "fov": 40
+      },
+      "actors": {
+        "sir_noel": {
+          "pos": [
+            -0.28,
+            0.0,
+            0.42
+          ],
+          "pose": "hold_prop",
+          "expr": "happy",
+          "poloTint": "#2b3e58",
+          "actingCut": "S12a"
+        },
+        "narrator": {
+          "pos": [
+            0.55,
+            0.0,
+            -1.25
+          ],
+          "pose": "idle",
+          "expr": "happy",
+          "actingCut": "S12a"
+        }
+      },
+      "latteVariant": "perfect",
+      "showFairyLights": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S12b",
+      "start_line": "L12",
+      "end_line": "L12",
+      "start": 118.94,
+      "end": 124.34,
+      "set": "coffee_shop",
+      "lightingPreset": "golden_morning_boom",
+      "act": 3,
+      "music_mood": "solo_piano_03",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          -0.04,
+          1.88,
+          0.35
+        ],
+        "look": [
+          -0.04,
+          1.01,
+          -0.52
+        ],
+        "fov": 38
+      },
+      "cam_to": {
+        "pos": [
+          -0.04,
+          1.62,
+          0.22
+        ],
+        "look": [
+          -0.04,
+          1.01,
+          -0.52
+        ],
+        "fov": 35
+      },
+      "actors": {},
+      "insertOnly": true,
+      "showPhp500": true,
+      "showFairyLights": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S13a",
+      "start_line": "L13",
+      "end_line": "L13",
+      "start": 124.34,
+      "end": 129.65,
+      "set": "coffee_shop",
+      "lightingPreset": "golden_morning_boom",
+      "act": 3,
+      "music_mood": "solo_piano_03",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          -0.15,
+          1.6,
+          2.85
+        ],
+        "look": [
+          0.25,
+          1.48,
+          -0.6
+        ],
+        "fov": 46
+      },
+      "cam_to": {
+        "pos": [
+          0.02,
+          1.58,
+          2.55
+        ],
+        "look": [
+          0.35,
+          1.48,
+          -0.6
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "sir_noel": {
+          "pos": [
+            0.35,
+            0.0,
+            0.35
+          ],
+          "flipX": true,
+          "pose": "idle",
+          "expr": "happy",
+          "poloTint": "#2b3e58",
+          "actingCut": "S13a"
+        },
+        "narrator": {
+          "pos": [
+            -0.45,
+            0.0,
+            -1.25
+          ],
+          "pose": "idle",
+          "expr": "worried",
+          "actingCut": "S13a"
+        }
+      },
+      "showPhp500": true,
+      "showFairyLights": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S13b",
+      "start_line": "L13",
+      "end_line": "L13",
+      "start": 129.65,
+      "end": 139.65,
+      "set": "coffee_shop",
+      "lightingPreset": "golden_morning_boom",
+      "act": 3,
+      "music_mood": "solo_piano_03",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          -0.32,
+          1.6,
+          1.95
+        ],
+        "look": [
+          -0.35,
+          1.5,
+          -1.25
+        ],
+        "fov": 45
+      },
+      "cam_to": {
+        "pos": [
+          -0.38,
+          1.58,
+          1.52
+        ],
+        "look": [
+          -0.35,
+          1.52,
+          -1.25
+        ],
+        "fov": 41
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.35,
+            0.0,
+            -1.25
+          ],
+          "pose": "lean",
+          "expr": "shocked",
+          "actingCut": "S13b"
+        },
+        "sir_noel": {
+          "pos": [
+            0.58,
+            0.0,
+            0.35
+          ],
+          "flipX": true,
+          "pose": "idle",
+          "expr": "neutral",
+          "poloTint": "#2b3e58",
+          "actingCut": "S13b"
+        }
+      },
+      "showPhp500": true,
+      "showFairyLights": true
+    },
+    {
+      "id": "S14",
+      "start_line": "L14",
+      "end_line": "L14",
+      "start": 139.65,
+      "end": 158.26,
+      "set": "coffee_shop",
+      "lightingPreset": "golden_morning_boom",
+      "act": 3,
+      "music_mood": "solo_piano_03",
+      "ambience": "morning_birds",
+      "cam_from": {
+        "pos": [
+          0.22,
+          1.82,
+          2.95
+        ],
+        "look": [
+          0.26,
+          1.72,
+          0.1
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          0.22,
+          1.8,
+          2.55
+        ],
+        "look": [
+          0.26,
+          1.72,
+          0.1
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "sir_noel": {
+          "pos": [
+            0.18,
+            0.0,
+            0.25
+          ],
+          "pose": "idle",
+          "expr": "sad",
+          "poloTint": "#2b3e58",
+          "actingCut": "S14"
+        }
+      },
+      "showClosedVignette": true,
+      "showFairyLights": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S15",
+      "start_line": "L15",
+      "end_line": "L15",
+      "start": 158.26,
+      "end": 166.8,
+      "set": "coffee_shop",
+      "lightingPreset": "golden_morning_boom",
+      "act": 3,
+      "music_mood": "solo_piano_03",
+      "ambience": "morning_birds",
+      "cam_from": {
+        "pos": [
+          0.12,
+          1.6,
+          2.65
+        ],
+        "look": [
+          0.18,
+          1.5,
+          -0.25
+        ],
+        "fov": 46
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          1.64,
+          3.35
+        ],
+        "look": [
+          0.18,
+          1.5,
+          -0.25
+        ],
+        "fov": 50
+      },
+      "actors": {
+        "sir_noel": {
+          "pos": [
+            0.22,
+            0.0,
+            0.1
+          ],
+          "to": [
+            0.65,
+            0.0,
+            -1.6
+          ],
+          "pose": "toast_exit",
+          "expr": "happy",
+          "poloTint": "#2b3e58",
+          "actingCut": "S15"
+        },
+        "narrator": {
+          "pos": [
+            -0.52,
+            0.0,
+            -1.25
+          ],
+          "pose": "idle",
+          "expr": "happy",
+          "actingCut": "S15"
+        }
+      },
+      "latteVariant": "perfect",
+      "glassDoorOpen": [
+        0.25,
+        0.85
+      ],
+      "sunFlareWipe": true,
+      "showFairyLights": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S16",
+      "start_line": "L16",
+      "end_line": "L16",
+      "start": 166.8,
+      "end": 176.46,
+      "set": "tapsilogan",
+      "lightingPreset": "bright_morning_daylight",
+      "act": 4,
+      "music_mood": "acoustic_folk_01",
+      "ambience": "city_street",
+      "cam_from": {
+        "pos": [
+          -1.25,
+          1.66,
+          4.45
+        ],
+        "look": [
+          -0.55,
+          1.42,
+          -1.2
+        ],
+        "fov": 52
+      },
+      "cam_to": {
+        "pos": [
+          0.1,
+          1.62,
+          4.05
+        ],
+        "look": [
+          0.0,
+          1.42,
+          -1.2
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "tapsi_owner": {
+          "pos": [
+            0.0,
+            0.0,
+            -1.35
+          ],
+          "pose": "wipe_counter",
+          "expr": "worried",
+          "actingCut": "S16"
+        }
+      },
+      "allowCastChange": true
+    },
+    {
+      "id": "S17a",
+      "start_line": "L17",
+      "end_line": "L17",
+      "start": 176.46,
+      "end": 180.7,
+      "set": "tapsilogan",
+      "lightingPreset": "bright_morning_daylight",
+      "act": 4,
+      "music_mood": "acoustic_folk_01",
+      "ambience": "city_street",
+      "cam_from": {
+        "pos": [
+          0.0,
+          1.86,
+          1.38
+        ],
+        "look": [
+          0.0,
+          0.86,
+          0.62
+        ],
+        "fov": 38
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          1.56,
+          1.24
+        ],
+        "look": [
+          0.0,
+          0.86,
+          0.62
+        ],
+        "fov": 35
+      },
+      "actors": {},
+      "insertOnly": true,
+      "showTapsilogFork": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S17b",
+      "start_line": "L17",
+      "end_line": "L17",
+      "start": 180.7,
+      "end": 184.57,
+      "set": "tapsilogan",
+      "lightingPreset": "bright_morning_daylight",
+      "act": 4,
+      "music_mood": "acoustic_folk_01",
+      "ambience": "city_street",
+      "cam_from": {
+        "pos": [
+          0.12,
+          1.48,
+          2.75
+        ],
+        "look": [
+          0.0,
+          1.32,
+          0.35
+        ],
+        "fov": 45
+      },
+      "cam_to": {
+        "pos": [
+          0.04,
+          1.46,
+          2.38
+        ],
+        "look": [
+          0.0,
+          1.34,
+          0.35
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.0,
+            0.0,
+            0.35
+          ],
+          "pose": "taste_tapsilog",
+          "expr": "disgust",
+          "actingCut": "S17b"
+        },
+        "tapsi_owner": {
+          "pos": [
+            0.0,
+            0.0,
+            -1.35
+          ],
+          "pose": "idle",
+          "expr": "worried",
+          "actingCut": "S17b"
+        }
+      },
+      "allowCastChange": true
+    },
+    {
+      "id": "S18a",
+      "start_line": "L18",
+      "end_line": "L18",
+      "start": 184.57,
+      "end": 190.67,
+      "set": "tapsilogan",
+      "lightingPreset": "bright_morning_daylight",
+      "act": 4,
+      "music_mood": "acoustic_folk_01",
+      "ambience": "morning_birds",
+      "cam_from": {
+        "pos": [
+          0.05,
+          1.48,
+          2.45
+        ],
+        "look": [
+          0.0,
+          1.36,
+          0.35
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          1.46,
+          2.02
+        ],
+        "look": [
+          0.0,
+          1.38,
+          0.35
+        ],
+        "fov": 39
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.0,
+            0.0,
+            0.35
+          ],
+          "pose": "idle",
+          "expr": "happy",
+          "actingCut": "S18a"
+        },
+        "tapsi_owner": {
+          "pos": [
+            0.0,
+            0.0,
+            -1.35
+          ],
+          "pose": "idle",
+          "expr": "worried",
+          "actingCut": "S18a"
+        }
+      }
+    },
+    {
+      "id": "S18b",
+      "start_line": "L18",
+      "end_line": "L18",
+      "start": 190.67,
+      "end": 193.881,
+      "set": "tapsilogan",
+      "lightingPreset": "bright_morning_daylight",
+      "act": 4,
+      "music_mood": "acoustic_folk_01",
+      "ambience": "morning_birds",
+      "cam_from": {
+        "pos": [
+          0.0,
+          1.56,
+          1.45
+        ],
+        "look": [
+          0.0,
+          1.48,
+          -1.35
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          1.54,
+          1.05
+        ],
+        "look": [
+          0.0,
+          1.5,
+          -1.35
+        ],
+        "fov": 40
+      },
+      "actors": {
+        "tapsi_owner": {
+          "pos": [
+            0.0,
+            0.0,
+            -1.35
+          ],
+          "pose": "idle",
+          "expr": "shocked",
+          "actingCut": "S18b"
+        }
+      },
+      "cutToBlackAtU": 0.94,
+      "allowCastChange": true
+    }
+  ]
+}
