@@ -2326,6 +2326,7 @@ export function paintPHCutout(ctx, styleId, opts, state) {
 
   // Exposed world-space anchor coordinates (computed accurately every render!)
   let leftHandPx = [lEnd[0], lEnd[1]];
+  let exactMouthPx = null;
   let rightHandPx = [rEnd[0], rEnd[1]];
 
   const armsSpec = [
@@ -3043,11 +3044,13 @@ export function paintPHCutout(ctx, styleId, opts, state) {
         swallowU: Number(state.swallowU || 0),
       }
     : null;
+  const mouthScale = cfg.tag === 'P3' ? 0.80 : 0.96;
+  const mouthLocalY = eyeY + (cfg.tag === 'P3' ? 76 : (o.mustache ? 96 : 90));
   drawPHMouth(
     ctx,
     fcx,
-    eyeY + (cfg.tag === 'P3' ? 76 : (o.mustache ? 96 : 90)),
-    cfg.tag === 'P3' ? 0.80 : 0.96,
+    mouthLocalY,
+    mouthScale,
     expr,
     state.talking === false ? 0 : (state.talk || 0),
     faceInk,
@@ -3055,6 +3058,13 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     cfg.softLips,
     mouthTalkOpts,
   );
+  // Capture exact canvas-space center of the puckered mouth (includes headTilt, stride lean, breath bob!)
+  try {
+    const m = ctx.getTransform();
+    const mx = fcx;
+    const my = mouthLocalY + 5 * mouthScale;
+    exactMouthPx = [m.a * mx + m.c * my + m.e, m.b * mx + m.d * my + m.f];
+  } catch (_) {}
 
   // Nanay delicate warm gold/espresso reading glasses (distinct silhouette!)
   if (cfg.richTraits && o.glasses) {
@@ -3521,6 +3531,7 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     rightShoulderPx: finalRightShoulderPx,
     headTopPx: finalHeadTopPx,
     headCenterPx: finalHeadCenterPx,
+    mouthPx: exactMouthPx || [finalHeadCenterPx[0], finalHeadCenterPx[1] + 90],
     topReachPx: [finalHeadTopPx[0], topReachY],
     supports,
     supportContactCanvasY,
@@ -3763,6 +3774,10 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
     return _pxToWorld(lastAnchors.headCenterPx || [CW * 0.5, CH * 0.43], 0.04, outVec);
   }
 
+  function getMouthWorldPos(outVec = new THREE.Vector3()) {
+    return _pxToWorld(lastAnchors.mouthPx || [CW * 0.5, CH * 0.49], 0.04, outVec);
+  }
+
   function getHeadTopWorldPos(outVec = new THREE.Vector3()) {
     return _pxToWorld(lastAnchors.headTopPx || [CW * 0.5, CH * 0.31], 0.04, outVec);
   }
@@ -3825,6 +3840,7 @@ export function buildPHCutoutPerson(styleId = 'P2_pinoy_chibi_cel', opts = {}) {
   root.userData.getCarryCenterWorldPos = getCarryCenterWorldPos;
   root.userData.getTopReachWorldPos = getTopReachWorldPos;
   root.userData.getHeadCenterWorldPos = getHeadCenterWorldPos;
+  root.userData.getMouthWorldPos = getMouthWorldPos;
   root.userData.getHeadTopWorldPos = getHeadTopWorldPos;
   root.userData.getArmWorldDir = getArmWorldDir;
   root.userData.getShoulderWorldPos = getShoulderWorldPos;

@@ -1141,6 +1141,12 @@ export function buildHeroIcedLatte() {
   strawTopRing.position.set(0, 0.102, 0);
   strawGrp.add(strawTopRing);
 
+  const strawTipSocket = new THREE.Object3D();
+  strawTipSocket.name = 'straw_tip_socket';
+  strawTipSocket.position.set(0, 0.102, 0);
+  strawGrp.add(strawTipSocket);
+  grp.userData.strawTipSocket = strawTipSocket;
+
   const strawLiqMat = new THREE.MeshStandardMaterial({ color: 0x240f05, roughness: 0.18, metalness: 0.04 });
   // Base length 0.198; anchored at bottom of straw (-0.096) and scaled vertically by fill01 (0.20 -> 1.0)
   const strawLiqPivot = new THREE.Group();

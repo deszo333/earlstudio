@@ -200,23 +200,31 @@ export const EP05_ACTING = {
     const swallowHeadNod = (swU) => (swU > 0 ? Math.sin(swU * Math.PI * 2.0) * -0.055 : 0);
 
     if (sh.id === 'S01a' && noel?.visible) {
-      // HERO 1-SECOND HOOK: Fast lift (0.0-0.35s) -> STRAW-IN-MOUTH SIP w/ coffee rising (0.35-1.15s) -> LUNOK swallow (1.15-1.60s) -> HARD DISGUST SCOWL (1.60s+)!
-      const sip = computeSipRig(t, 0.02, 0.35, 1.15, 0.45);
+      // HERO 1-SECOND HOOK (EXTENDED!):
+      // 0.00-0.28s: Fast lift already in motion -> 0.28-2.55s: LONG 2.27s STRAW-IN-MOUTH SIP w/ dark coffee rising!
+      //   - 0.28-1.05s: Eyes closed savoring/drawing coffee up the clear straw
+      //   - 1.05-2.55s: BITTER TASTE HITS MID-SIP -> HARD DISGUST BAD FACE WHILE STILL SIPPING THE STRAW (+ bitter shiver/tremor)!
+      // 2.55-3.15s: LUNOK (cringe swallow + puffed cheeks + throat gulp) while slowly lowering cup
+      // 3.15-5.10s: Full unobstructed disgust critic glare + disgusted head-shake on "nilalait" (3.44-4.15s)!
+      const sip = computeSipRig(t, -0.05, 0.28, 2.55, 0.60);
       noel.userData._sipFill = sip.fill01;
       noel.userData._isSipping = sip.isSipping;
-      const afterDisgust = sip.afterSwallow;
-      const shake1 = afterDisgust ? Math.sin((t - 1.60) * 16.0) * Math.exp(-(t - 1.60) * 2.4) * 0.11 : 0;
-      const shake2 = (t >= 3.44 && t <= 4.15) ? Math.sin((t - 3.44) * 14.0) * 0.08 : 0;
+      const midSipBadFace = sip.isSipping && t >= 1.05;
+      const afterSipBadFace = t >= 1.05;
+      const bitterShiver = midSipBadFace ? Math.sin((t - 1.05) * 15.0) * 0.065 : 0;
+      const shake1 = sip.afterSwallow ? Math.sin((t - 3.15) * 14.0) * Math.exp(-(t - 3.15) * 2.4) * 0.09 : 0;
+      const shake2 = (t >= 3.44 && t <= 4.15) ? Math.sin((t - 3.44) * 14.0) * 0.085 : 0;
       noel.userData.patchPoseState({
-        expr: afterDisgust ? 'disgust' : 'neutral',
-        blink: (sip.isSipping && sip.sipU > 0.12 && sip.sipU < 0.88) || (sip.swallowU > 0.45 && sip.swallowU < 0.85),
+        expr: afterSipBadFace ? 'disgust' : 'neutral',
+        blink: (sip.isSipping && !midSipBadFace && sip.sipU > 0.06) || (sip.swallowU > 0.28 && sip.swallowU < 0.86),
         sipping: sip.isSipping,
         swallowU: sip.swallowU,
-        lookX: afterDisgust ? 0.24 : 0.04,
-        lookY: sip.isSipping ? -0.18 : (afterDisgust ? -0.06 : -0.10),
-        headTilt: sip.isSipping ? -0.05 : (sip.swallowU > 0 ? swallowHeadNod(sip.swallowU) : (shake1 + shake2)),
+        handTremor: midSipBadFace ? 0.26 : 0,
+        lookX: midSipBadFace ? 0.14 : (sip.afterSwallow ? 0.24 : 0.02),
+        lookY: sip.isSipping ? (midSipBadFace ? -0.10 : -0.18) : -0.06,
+        headTilt: sip.isSipping ? (-0.04 + bitterShiver) : (sip.swallowU > 0 ? swallowHeadNod(sip.swallowU) : (shake1 + shake2)),
         talking: false,
-        talkPhase: t * 8.0,
+        talkPhase: t * 8.5,
         armReachTarget: { l: relaxedLeft, r: [sip.x, sip.y, 'grip'], inFront: true },
       });
     } else if (sh.id === 'S01b') {
@@ -237,21 +245,23 @@ export const EP05_ACTING = {
     } else if (sh.id === 'S03b' && noel?.visible) {
       noel.userData.patchPoseState({ expr: 'neutral', lookX: -0.78, headTilt: -0.06, walkPhase: u * 15.0 });
     } else if (sh.id === 'S04a' && noel?.visible) {
-      // Monday Roast: Straw-in-mouth Sip on "Isang higop pa lang" (30.00-31.05s) -> LUNOK (31.05-31.50s) -> disgust scowl on "napakunot" (31.50s+) -> exact lip-sync on "'Sunog 'yung beans mo, iho,'" (33.54-34.86s)!
-      const sip = computeSipRig(t, 29.45, 30.00, 31.05, 0.44);
+      // Monday Roast: Extended 1.75s Straw-in-mouth Sip on "Isang higop pa lang" (29.60-31.35s) w/ MID-SIP DISGUST at 30.40s -> LUNOK (31.35-31.85s) -> exact lip-sync on "'Sunog 'yung beans mo, iho,'" (33.54-34.86s)!
+      const sip = computeSipRig(t, 29.15, 29.60, 31.35, 0.50);
       noel.userData._sipFill = sip.fill01;
       noel.userData._isSipping = sip.isSipping;
+      const midSipBadFace = sip.isSipping && t >= 30.40;
       const isSpeaking = t >= 33.54 && t <= 34.86;
-      const scowl = sip.afterSwallow;
-      const recoil = (scowl && t < 33.00) ? Math.sin((t - 31.50) * 14.0) * Math.exp(-(t - 31.50) * 2.6) * 0.09 : 0;
+      const scowl = t >= 30.40;
+      const recoil = (sip.afterSwallow && t < 33.20) ? Math.sin((t - 31.85) * 14.0) * Math.exp(-(t - 31.85) * 2.6) * 0.09 : 0;
       noel.userData.patchPoseState({
         expr: isSpeaking ? 'angry' : (scowl ? 'disgust' : 'neutral'),
-        blink: (sip.isSipping && sip.sipU > 0.14 && sip.sipU < 0.86) || (sip.swallowU > 0.45 && sip.swallowU < 0.85),
+        blink: (sip.isSipping && !midSipBadFace && sip.sipU > 0.08) || (sip.swallowU > 0.30 && sip.swallowU < 0.85),
         sipping: sip.isSipping,
         swallowU: sip.swallowU,
-        lookX: isSpeaking ? -0.18 : 0.18,
-        lookY: sip.isSipping ? -0.18 : -0.06,
-        headTilt: sip.isSipping ? -0.05 : (sip.swallowU > 0 ? swallowHeadNod(sip.swallowU) : recoil),
+        handTremor: midSipBadFace ? 0.22 : 0,
+        lookX: isSpeaking ? -0.18 : 0.16,
+        lookY: sip.isSipping ? -0.16 : -0.06,
+        headTilt: sip.isSipping ? (-0.04 + (midSipBadFace ? Math.sin((t - 30.40) * 14.0) * 0.05 : 0)) : (sip.swallowU > 0 ? swallowHeadNod(sip.swallowU) : recoil),
         talking: isSpeaking,
         talkPhase: t * 10.5,
         armReachTarget: { l: relaxedLeft, r: [sip.x, sip.y, 'grip'], inFront: true },
@@ -268,22 +278,23 @@ export const EP05_ACTING = {
         walkPhase: isSpeaking ? 0 : u * 14.0,
       });
     } else if (sh.id === 'S05a' && noel?.visible) {
-      // Martes: Straw-in-mouth Sip (38.20-39.05s) -> LUNOK (39.05-39.48s) -> disgust + cup rattle + exact lip-sync on "'Matabang naman ngayon. Puro yelo.'" (39.84-41.86s)!
-      const sip = computeSipRig(t, 37.85, 38.20, 39.05, 0.42);
+      // Martes: Extended 1.35s Straw-in-mouth Sip (38.00-39.35s) w/ MID-SIP DISGUST at 38.65s -> LUNOK (39.35-39.80s) -> exact lip-sync on "'Matabang naman ngayon. Puro yelo.'" (39.84-41.86s)!
+      const sip = computeSipRig(t, 37.76, 38.00, 39.35, 0.45);
       noel.userData._sipFill = sip.fill01;
       noel.userData._isSipping = sip.isSipping;
+      const midSipBadFace = sip.isSipping && t >= 38.65;
       const isSpeaking = t >= 39.84 && t <= 41.86;
-      const scowl = sip.afterSwallow;
+      const scowl = t >= 38.65;
       noel.userData.patchPoseState({
         expr: scowl ? 'disgust' : 'neutral',
-        blink: (sip.isSipping && sip.sipU > 0.16 && sip.sipU < 0.84) || (sip.swallowU > 0.45 && sip.swallowU < 0.85),
+        blink: (sip.isSipping && !midSipBadFace && sip.sipU > 0.08) || (sip.swallowU > 0.30 && sip.swallowU < 0.85),
         sipping: sip.isSipping,
         swallowU: sip.swallowU,
-        lookX: isSpeaking ? -0.12 : 0.16,
-        headTilt: sip.isSipping ? -0.04 : (sip.swallowU > 0 ? swallowHeadNod(sip.swallowU) : (isSpeaking ? Math.sin(t * 7.0) * 0.04 : 0)),
+        lookX: isSpeaking ? -0.12 : 0.14,
+        headTilt: sip.isSipping ? (-0.04 + (midSipBadFace ? Math.sin((t - 38.65) * 14.0) * 0.05 : 0)) : (sip.swallowU > 0 ? swallowHeadNod(sip.swallowU) : (isSpeaking ? Math.sin(t * 7.0) * 0.04 : 0)),
         talking: isSpeaking,
         talkPhase: t * 10.5,
-        handTremor: (t >= 41.10 && t <= 41.90) ? 0.38 : 0,
+        handTremor: (midSipBadFace || (t >= 41.10 && t <= 41.90)) ? 0.35 : 0,
         armReachTarget: { l: relaxedLeft, r: [sip.x, sip.y, 'grip'], inFront: true },
       });
     } else if (sh.id === 'S05b' && noel?.visible) {

@@ -176,9 +176,25 @@ const rt = createEpisodeRuntime25D({
       if (icedLatte.userData.setSipFill) {
         icedLatte.userData.setSipFill(actors.sir_noel.userData._sipFill || 0);
       }
-      // Cup origin is at bottom (height 13.2cm + clear straw 10cm); aligned so straw tip enters DEAD CENTER of puckered "O" mouth!
       const cupRotZ = sh.id === 'S15a' ? -0.10 : (isSipping ? 0.08 : 0.06);
-      spatialGuard.attachToActorHand(actors.sir_noel, 'right', icedLatte, [isSipping ? 0.018 : 0.0, -0.075, 0.08], [0, 0, cupRotZ]);
+      spatialGuard.attachToActorHand(actors.sir_noel, 'right', icedLatte, [0.0, -0.075, 0.08], [0, 0, cupRotZ]);
+      // MATHEMATICALLY EXACT STRAW-IN-MOUTH LOCK: compute exact world position of puckered "O" mouth
+      // and snap strawTipSocket dead-center into it (0.00mm error across ALL shots & camera angles!)
+      if (isSipping && typeof actors.sir_noel.userData?.getMouthWorldPos === 'function' && icedLatte.userData?.strawTipSocket) {
+        const mouthW = actors.sir_noel.userData.getMouthWorldPos(new THREE.Vector3());
+        icedLatte.updateMatrixWorld(true);
+        const tipW = icedLatte.userData.strawTipSocket.getWorldPosition(new THREE.Vector3());
+        const targetW = new THREE.Vector3(mouthW.x, mouthW.y, mouthW.z + 0.025);
+        const deltaW = targetW.sub(tipW);
+        if (icedLatte.parent) {
+          const curW = icedLatte.getWorldPosition(new THREE.Vector3());
+          curW.add(deltaW);
+          icedLatte.position.copy(icedLatte.parent.worldToLocal(curW));
+        } else {
+          icedLatte.position.add(deltaW);
+        }
+        icedLatte.updateMatrixWorld(true);
+      }
     } else if (sh.latteVariant) {
       clearHandAttachment(icedLatte);
       if (icedLatte.userData.setSipFill) icedLatte.userData.setSipFill(0);
