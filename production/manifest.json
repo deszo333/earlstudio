@@ -1,8 +1,8 @@
 {
-  "job_id": "ep04-return-to-sender-pt1-25d-v2-m1",
+  "job_id": "ep05-sir-noel-25d-v1",
   "branch": "production",
   "mode": "episode",
-  "target": "modes/2.5d/stories/ep04-return-to-sender/pt1",
+  "target": "modes/2.5d/stories/ep05-sir-noel",
   "quality": {
     "width": 1080,
     "height": 1920,
@@ -10,10 +10,10 @@
     "workers": "auto",
     "scale": 0.6667
   },
-  "voice_provider": "elevenlabs_john_henry_male",
+  "voice_provider": "elevenlabs_user_uploaded",
   "subtitle_style": "earl_bold_gold_pop",
-  "output_drive_dir": "EarlStudio/outputs/ep04-return-to-sender-pt1-25d",
+  "output_drive_dir": "EarlStudio/outputs/ep05-sir-noel-25d",
   "push_back_to_github": true,
-  "release_tag": "run-ep04-return-to-sender-pt1-25d-v2-m1",
-  "notes": "2.5D Engine v6 M1 proof run: EP04 Part 1 'Ang Mabigat na Kahon' (fresh-page-per-shot <=3 GPU workers, pre-render canary gate, atomic shot resume, approved_palette Option A dark_ambient_03 + horror_drone_01 climax, linear loudnorm, 0 acoustic guitar)."
+  "release_tag": "run-ep05-sir-noel-25d-v1",
+  "notes": "EP05 'Ang Kritiko ng Alas-Siyete' (3:13 4-act coffee shop & tapsilogan 2.5D story; Audio QA PASS linear loudnorm + approved_palette 4-act arc, Motion/Luma/Approval Lock PASS)."
 }
