@@ -2305,8 +2305,14 @@ def mix_audio(
         return synth_music_mood(mood_name, seg_dur, sr=seg_sr, seed=seg_seed)
 
     music_bus = _build_crossfaded_bed(resolved_music_segs, n, sr, fade_s=0.80, synth_fn=_render_music_key)
-    # Gentle overall fade-in & fade-out on music bus so start/end feel relaxed and intentional
-    music_bus = _fade_edges(music_bus, sr, fade_in_s=min(0.65, dur * 0.1), fade_out_s=min(1.25, dur * 0.15))
+    # Gentle overall fade-in + smooth 1.5s raised-cosine musical ending fade-out (duration - 1.5s -> duration)
+    # so BGM NEVER hard-chops mid-loop at the final frame.
+    music_bus = _fade_edges(music_bus, sr, fade_in_s=min(0.65, dur * 0.1), fade_out_s=0.0)
+    end_fade_s = min(1.5, dur * 0.5)
+    end_fade_n = min(music_bus.shape[0], max(2, int(round(end_fade_s * sr))))
+    if end_fade_n > 1:
+        cos_ramp = (0.5 * (1.0 + np.cos(np.linspace(0.0, math.pi, end_fade_n, dtype=np.float32)))).astype(np.float32)
+        music_bus[-end_fade_n:] *= cos_ramp[:, None]
 
     # Bus 3: Layered Scene Ambience Beds (quiet, warm, smooth crossfades)
     amb_map = cue_map.get("ambience", {}) if isinstance(cue_map.get("ambience"), dict) else {}

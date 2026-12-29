@@ -70,6 +70,129 @@ def _pick_gpu_backend(req: str) -> str:
     return "angle_egl"
 
 
+_DARK_LIGHTING_PREFIXES = ("midnight_", "moonlit_", "dark_")
+
+
+def evaluate_hero_props_visibility(
+    scene_id_rgb: np.ndarray,
+    id_to_name: dict[str, str],
+    hero_props: list[str],
+    min_visible_frac: float = 0.0025,
+) -> list[dict[str, Any]]:
+    """Verify every declared heroProp has >= min_visible_frac (0.25%) visible pixels in scene_id pass."""
+    if not hero_props:
+        return []
+    scn = np.asarray(scene_id_rgb, dtype=np.uint8)
+    if scn.ndim < 3 or scn.shape[0] == 0 or scn.shape[1] == 0:
+        return []
+    total_px = max(1, int(scn.shape[0] * scn.shape[1]))
+
+    parsed_ids: list[tuple[str, int, int, int]] = []
+    for key, obj_name in (id_to_name or {}).items():
+        parts = str(key).split(",")
+        if len(parts) != 3:
+            continue
+        try:
+            r, g, b = int(parts[0]), int(parts[1]), int(parts[2])
+        except ValueError:
+            continue
+        parsed_ids.append((str(obj_name).lower(), r, g, b))
+
+    violations: list[dict[str, Any]] = []
+    for prop in hero_props:
+        target = str(prop).strip().lower()
+        if not target:
+            continue
+        vis_px = 0
+        for obj_low, r, g, b in parsed_ids:
+            if target in obj_low:
+                vis_px += int(
+                    ((scn[:, :, 0] == r) & (scn[:, :, 1] == g) & (scn[:, :, 2] == b)).sum()
+                )
+        vis_frac = vis_px / total_px
+        if vis_frac < min_visible_frac:
+            violations.append({
+                "code": "HERO_PROP_NOT_VISIBLE",
+                "prop": str(prop),
+                "visible_frac": round(vis_frac, 6),
+                "min_visible_frac": min_visible_frac,
+                "detail": (
+                    f"Declared heroProp '{prop}' has only {vis_frac * 100:.3f}% visible pixels "
+                    f"(minimum {min_visible_frac * 100:.2f}%)"
+                ),
+            })
+    return violations
+
+
+def evaluate_signage_bounds(
+    projected_boxes: dict[str, Any] | None,
+    signage_names: list[str],
+    ndc_x_limit: float = 0.99,
+) -> list[dict[str, Any]]:
+    """Verify declared signage meshes do not clip beyond screen NDC X [-0.99, 0.99]."""
+    if not signage_names or not isinstance(projected_boxes, dict):
+        return []
+    violations: list[dict[str, Any]] = []
+    for sname in signage_names:
+        box = projected_boxes.get(sname)
+        if not isinstance(box, dict):
+            continue
+        min_x = box.get("minX")
+        max_x = box.get("maxX")
+        if (min_x is None or max_x is None) and isinstance(box.get("corners"), list):
+            xs = [float(c[0]) for c in box["corners"] if isinstance(c, (list, tuple)) and len(c) >= 1]
+            if xs:
+                min_x, max_x = min(xs), max(xs)
+        if min_x is None or max_x is None:
+            continue
+        try:
+            min_xf = float(min_x)
+            max_xf = float(max_x)
+        except (TypeError, ValueError):
+            continue
+        if min_xf < -ndc_x_limit or max_xf > ndc_x_limit:
+            violations.append({
+                "code": "SIGNAGE_EDGE_CLIPPED",
+                "signage": str(sname),
+                "min_ndc_x": round(min_xf, 4),
+                "max_ndc_x": round(max_xf, 4),
+                "detail": (
+                    f"Signage '{sname}' clipped at screen edge "
+                    f"(NDC X [{min_xf:.3f}, {max_xf:.3f}], allowed [-{ndc_x_limit}, {ndc_x_limit}])"
+                ),
+            })
+    return violations
+
+
+def evaluate_sky_mood(
+    img_rgb: np.ndarray,
+    lighting_preset: str | None,
+) -> dict[str, Any] | None:
+    """Fail with SKY_MOOD_MISMATCH if a midnight_/moonlit_/dark_ shot has a bright daytime cyan sky band."""
+    preset = str(lighting_preset or "").strip().lower()
+    if not preset.startswith(_DARK_LIGHTING_PREFIXES):
+        return None
+    arr = np.asarray(img_rgb)
+    if arr.ndim < 3 or arr.shape[0] == 0 or arr.shape[1] == 0:
+        return None
+    band_h = max(1, int(arr.shape[0] * 0.18))
+    sky_band = arr[:band_h, :, :3]
+    mean_r = float(np.mean(sky_band[:, :, 0]))
+    mean_g = float(np.mean(sky_band[:, :, 1]))
+    mean_b = float(np.mean(sky_band[:, :, 2]))
+    if mean_b > 145.0 and mean_g > 145.0 and mean_r < 130.0:
+        return {
+            "code": "SKY_MOOD_MISMATCH",
+            "lighting_preset": str(lighting_preset),
+            "sky_mean_rgb": [round(mean_r, 1), round(mean_g, 1), round(mean_b, 1)],
+            "detail": (
+                f"Dark lightingPreset '{lighting_preset}' has bright daytime cyan top-18% sky band "
+                f"(mean RGB=[{mean_r:.1f}, {mean_g:.1f}, {mean_b:.1f}])"
+            ),
+        }
+    return None
+
+
 def run_webgl_qa(ep_dir: Path, episode: dict[str, Any], gpu: str = "auto") -> dict[str, Any]:
     from playwright.sync_api import sync_playwright
 
@@ -87,6 +210,9 @@ def run_webgl_qa(ep_dir: Path, episode: dict[str, Any], gpu: str = "auto") -> di
     luma_issues: list[dict[str, Any]] = []
     occ_fails: list[dict[str, Any]] = []
     fx_fails: list[dict[str, Any]] = []
+    hero_prop_fails: list[dict[str, Any]] = []
+    signage_fails: list[dict[str, Any]] = []
+    sky_mood_fails: list[dict[str, Any]] = []
     motion_res: dict[str, Any] = {"pass": False, "frames_checked": 0, "violations": []}
 
     try:
@@ -140,9 +266,16 @@ def run_webgl_qa(ep_dir: Path, episode: dict[str, Any], gpu: str = "auto") -> di
                 if luma < 10.0 or luma > 228.0:
                     luma_issues.append({"shot_id": sid, "t": mid, "luma": round(luma, 1)})
 
+                sky_viol = evaluate_sky_mood(img, s.get("lightingPreset"))
+                if sky_viol is not None:
+                    sky_mood_fails.append({"shot_id": sid, "t": mid, **sky_viol})
+
                 shot_allowed = dict(base_allowed)
                 if isinstance(s.get("allowOcclusion"), dict):
                     shot_allowed.update(s["allowOcclusion"])
+
+                shot_scene_id_arr: np.ndarray | None = None
+                shot_id_to_name: dict[str, str] | None = None
 
                 for aid, acfg in (s.get("actors") or {}).items():
                     actor_allowed = dict(shot_allowed)
@@ -154,6 +287,9 @@ def run_webgl_qa(ep_dir: Path, episode: dict[str, Any], gpu: str = "auto") -> di
                     r_fx = page.evaluate("([t,a]) => window.__qaRenderMaskPass(t, a, 'with_fx')", [mid, aid])
                     solo = _decode_data_url(r_solo["dataUrl"])
                     id_arr = _decode_data_url(r_id["dataUrl"])
+                    if shot_scene_id_arr is None:
+                        shot_scene_id_arr = id_arr
+                        shot_id_to_name = r_id.get("idToName") or {}
                     occ = evaluate_mask_occlusion(solo, id_arr, r_id["idToName"], allowed_occluders=actor_allowed)
                     fx = evaluate_fx_bleed(_decode_data_url(r_nofx["dataUrl"]), _decode_data_url(r_fx["dataUrl"]), solo)
                     if not occ["pass"]:
@@ -174,6 +310,70 @@ def run_webgl_qa(ep_dir: Path, episode: dict[str, Any], gpu: str = "auto") -> di
                             "violations": fx["violations"],
                         })
 
+                hero_props = s.get("heroProps")
+                if isinstance(hero_props, list) and hero_props:
+                    if shot_scene_id_arr is None:
+                        r_id_prop = page.evaluate(
+                            "(t) => window.__qaRenderMaskPass(t, '', 'scene_id')",
+                            mid,
+                        )
+                        shot_scene_id_arr = _decode_data_url(r_id_prop["dataUrl"])
+                        shot_id_to_name = r_id_prop.get("idToName") or {}
+                    for hp_v in evaluate_hero_props_visibility(
+                        shot_scene_id_arr, shot_id_to_name or {}, hero_props
+                    ):
+                        hero_prop_fails.append({"shot_id": sid, "t": mid, **hp_v})
+
+                signage_names = s.get("signage")
+                if isinstance(signage_names, list) and signage_names:
+                    try:
+                        projected_boxes = page.evaluate(
+                            """([t, names]) => {
+                                if (typeof window.setFrame === 'function') window.setFrame(t);
+                                const out = {};
+                                if (typeof window.__qaProjectMeshBox === 'function') {
+                                    for (const name of names) {
+                                        try { out[name] = window.__qaProjectMeshBox(name) || null; }
+                                        catch (e) { out[name] = null; }
+                                    }
+                                    return out;
+                                }
+                                const scene = window.__qaScene || window.scene;
+                                const cam = window.__qaCamera || window.camera;
+                                const THREE_NS = window.THREE;
+                                if (!scene || !cam || !THREE_NS) return out;
+                                cam.updateMatrixWorld(true);
+                                for (const name of names) {
+                                    const low = String(name).toLowerCase();
+                                    let target = null;
+                                    scene.traverse((obj) => {
+                                        if (!target && obj && obj.name && String(obj.name).toLowerCase().includes(low)) {
+                                            target = obj;
+                                        }
+                                    });
+                                    if (!target) { out[name] = null; continue; }
+                                    const box = new THREE_NS.Box3().setFromObject(target);
+                                    if (box.isEmpty()) { out[name] = null; continue; }
+                                    const xs = [box.min.x, box.max.x];
+                                    const ys = [box.min.y, box.max.y];
+                                    const zs = [box.min.z, box.max.z];
+                                    let minX = Infinity, maxX = -Infinity;
+                                    for (const x of xs) for (const y of ys) for (const z of zs) {
+                                        const v = new THREE_NS.Vector3(x, y, z).project(cam);
+                                        if (v.x < minX) minX = v.x;
+                                        if (v.x > maxX) maxX = v.x;
+                                    }
+                                    out[name] = (Number.isFinite(minX) && Number.isFinite(maxX)) ? { minX, maxX } : null;
+                                }
+                                return out;
+                            }""",
+                            [mid, signage_names],
+                        )
+                    except Exception:
+                        projected_boxes = {}
+                    for sg_v in evaluate_signage_bounds(projected_boxes, signage_names):
+                        signage_fails.append({"shot_id": sid, "t": mid, **sg_v})
+
             browser.close()
     finally:
         server.shutdown()
@@ -184,6 +384,9 @@ def run_webgl_qa(ep_dir: Path, episode: dict[str, Any], gpu: str = "auto") -> di
         and motion_res.get("pass", False)
         and len(occ_fails) == 0
         and len(fx_fails) == 0
+        and len(hero_prop_fails) == 0
+        and len(signage_fails) == 0
+        and len(sky_mood_fails) == 0
     )
     return {
         "pass": passed,
@@ -193,6 +396,9 @@ def run_webgl_qa(ep_dir: Path, episode: dict[str, Any], gpu: str = "auto") -> di
         "motion": motion_res,
         "occlusion_fails": occ_fails,
         "fx_fails": fx_fails,
+        "hero_prop_fails": hero_prop_fails,
+        "signage_fails": signage_fails,
+        "sky_mood_fails": sky_mood_fails,
     }
 
 
@@ -255,7 +461,10 @@ def run_episode_gate(
         failures.append(
             f"webgl_failed(err={len(webgl_res['console_errors'])},luma={len(webgl_res['luma_issues'])},"
             f"motion={len(webgl_res['motion'].get('violations', []))},"
-            f"occ={len(webgl_res['occlusion_fails'])},fx={len(webgl_res['fx_fails'])})"
+            f"occ={len(webgl_res['occlusion_fails'])},fx={len(webgl_res['fx_fails'])},"
+            f"hero_props={len(webgl_res.get('hero_prop_fails', []))},"
+            f"signage={len(webgl_res.get('signage_fails', []))},"
+            f"sky_mood={len(webgl_res.get('sky_mood_fails', []))})"
         )
     if not human_res["pass"]:
         failures.append("human_signoff_missing")
@@ -307,6 +516,9 @@ def main() -> None:
         "webgl_pass": rep["webgl"]["pass"],
         "occ_fails": len(rep["webgl"]["occlusion_fails"]),
         "fx_fails": len(rep["webgl"]["fx_fails"]),
+        "hero_prop_fails": len(rep["webgl"].get("hero_prop_fails", [])),
+        "signage_fails": len(rep["webgl"].get("signage_fails", [])),
+        "sky_mood_fails": len(rep["webgl"].get("sky_mood_fails", [])),
         "motion_viols": len(rep["webgl"]["motion"].get("violations", [])),
     }, indent=2))
     sys.exit(0 if rep["verdict"] == "PASS" else 2)

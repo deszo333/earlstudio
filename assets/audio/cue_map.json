@@ -328,10 +328,10 @@
       "trim_silence": true
     },
     "shop_bell": {
-      "file": "assets/audio/sfx/phone/879797_shine_chime.ogg",
-      "max_dur": 1.1,
-      "gain": 0.52,
-      "lp_hz": 5500,
+      "file": "assets/audio/sfx/general_100/bell_01.ogg",
+      "max_dur": 1.0,
+      "gain": 0.56,
+      "lp_hz": 4800,
       "trim_silence": true
     },
     "phone_chime": {
@@ -868,6 +868,50 @@
       "gain": 0.65,
       "lp_hz": 3200,
       "trim_silence": true
+    },
+    "scale_beep": {
+      "file": "assets/audio/sfx/phone/545338_beep_boop_ogg.ogg",
+      "max_dur": 0.35,
+      "gain": 0.48,
+      "lp_hz": 4200,
+      "trim_silence": true
+    },
+    "steam_hiss": {
+      "variants": [
+        "assets/audio/sfx/general_100/noise_01.ogg",
+        "assets/audio/sfx/general_100/noise_02.ogg"
+      ],
+      "max_dur": 0.85,
+      "gain": 0.52,
+      "lp_hz": 4600,
+      "trim_silence": true
+    },
+    "jeepney_engine": {
+      "file": "assets/audio/kaino/ambience_beds/amb-city-01.mp3",
+      "max_dur": 2.2,
+      "gain": 0.54,
+      "lp_hz": 2400,
+      "trim_silence": false
+    },
+    "street_traffic": {
+      "variants": [
+        "assets/audio/kaino/ambience_beds/amb-city-01.mp3",
+        "assets/audio/kaino/ambience_beds/amb-city-02.mp3"
+      ],
+      "max_dur": 2.8,
+      "gain": 0.5,
+      "lp_hz": 3200,
+      "trim_silence": false
+    },
+    "cafe_chatter": {
+      "variants": [
+        "assets/audio/kaino/ambience_beds/amb-cafe-01.mp3",
+        "assets/audio/kaino/ambience_beds/amb-cafe-02.mp3"
+      ],
+      "max_dur": 2.8,
+      "gain": 0.48,
+      "lp_hz": 3800,
+      "trim_silence": false
     }
   }
 }

@@ -11,6 +11,11 @@ with exact `.md` file citations (regardless of how short the user's prompt was):
   7. Missing ambient motion in *_sets.js -> NO_AMBIENT_MOTION
   8. approval_lock.py lock without PASS qa_gate_report.json -> LOCK_BLOCKED_BY_QA
   9. Clean episode obeying all MD rules -> PASS
+ 10. Consecutive static angle hold > 6.5s -> CONSECUTIVE_STATIC_ANGLE
+ 11. High-frequency whole-sprite shake in *_cast.js / *_scene.js -> WHOLE_SPRITE_SHAKE_BAN
+ 12. Dark lightingPreset with bright daytime cyan sky band -> SKY_MOOD_MISMATCH
+ 13. Declared heroProp < 0.25% visible pixels -> HERO_PROP_NOT_VISIBLE
+ 14. Declared signage clipped past NDC X [-0.99, 0.99] -> SIGNAGE_EDGE_CLIPPED
 """
 
 from __future__ import annotations
@@ -21,10 +26,17 @@ import tempfile
 import unittest
 from pathlib import Path
 
+import numpy as np
+
 ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "engine"))
 
 from approval_lock import compute_lock_manifest, write_approval_lock
+from qa_episode_gate import (
+    evaluate_hero_props_visibility,
+    evaluate_signage_bounds,
+    evaluate_sky_mood,
+)
 from qa_md_rules import check_md_rules, get_live_failure_count
 
 
@@ -169,6 +181,148 @@ class TestMdEnforcementGates(unittest.TestCase):
         cnt = get_live_failure_count(ROOT)
         self.assertIsNotNone(cnt)
         self.assertGreaterEqual(cnt, 26)
+
+    def test_consecutive_static_angle_blocked_and_clean_passes(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo, ep_dir = _make_clean_repo(Path(td))
+            ep = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
+            # Broken: 3 consecutive 3.0s shots (9.0s total > 6.5s) on same set, same actors, tiny cam delta
+            ep["shots"] = [
+                {
+                    "id": "S01a",
+                    "start": 0.0,
+                    "end": 3.0,
+                    "set": "coffee_shop",
+                    "actors": {"narrator": {}, "sir_noel": {}},
+                    "cam_from": {"pos": [0.0, 1.7, 3.0], "look": [0.0, 1.5, -1.0]},
+                    "cam_to": {"pos": [0.1, 1.7, 2.9], "look": [0.0, 1.5, -1.0]},
+                },
+                {
+                    "id": "S01b",
+                    "start": 3.0,
+                    "end": 6.0,
+                    "set": "coffee_shop",
+                    "actors": {"narrator": {}, "sir_noel": {}},
+                    "cam_from": {"pos": [0.2, 1.7, 2.85], "look": [0.05, 1.5, -1.0]},
+                    "cam_to": {"pos": [0.25, 1.7, 2.8], "look": [0.05, 1.5, -1.0]},
+                },
+                {
+                    "id": "S01c",
+                    "start": 6.0,
+                    "end": 9.0,
+                    "set": "coffee_shop",
+                    "actors": {"narrator": {}, "sir_noel": {}},
+                    "cam_from": {"pos": [0.3, 1.7, 2.75], "look": [0.1, 1.5, -1.0]},
+                    "cam_to": {"pos": [0.35, 1.7, 2.7], "look": [0.1, 1.5, -1.0]},
+                },
+            ]
+            (ep_dir / "episode.json").write_text(json.dumps(ep), encoding="utf-8")
+            res = check_md_rules(ep_dir, repo_root=repo)
+            self.assertFalse(res["pass"])
+            self.assertIn("CONSECUTIVE_STATIC_ANGLE", {v["code"] for v in res["violations"]})
+
+            # Clean: move S01b camera pos by > 0.65m so no static run exceeds 6.5s
+            ep["shots"][1]["cam_from"]["pos"] = [1.5, 1.7, 2.2]
+            ep["shots"][1]["cam_to"]["pos"] = [1.6, 1.7, 2.1]
+            (ep_dir / "episode.json").write_text(json.dumps(ep), encoding="utf-8")
+            res_ok = check_md_rules(ep_dir, repo_root=repo)
+            self.assertTrue(res_ok["pass"], res_ok)
+
+    def test_whole_sprite_shake_ban_blocked_and_clean_passes(self):
+        with tempfile.TemporaryDirectory() as td:
+            repo, ep_dir = _make_clean_repo(Path(td))
+            ep_web = repo / "modes" / "2.5d" / "engine" / "web" / "episodes"
+
+            # Broken in *_cast.js: high-freq root rotation shake (>= 18 rad/s)
+            cast_p = ep_web / "ep_test_cast.js"
+            cast_p.write_text(
+                "export function updateCast(actor, t) {\n"
+                "  actor.rotation.z = Math.sin(t * 26) * 0.04;\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            res = check_md_rules(ep_dir, repo_root=repo)
+            self.assertFalse(res["pass"])
+            self.assertIn("WHOLE_SPRITE_SHAKE_BAN", {v["code"] for v in res["violations"]})
+            detail = next(v["detail"] for v in res["violations"] if v["code"] == "WHOLE_SPRITE_SHAKE_BAN")
+            self.assertIn("handTremor", detail)
+
+            # Broken in *_scene.js: high-freq root position shake (>= 18 rad/s)
+            cast_p.unlink()
+            scene_p = ep_web / "ep_test_scene.js"
+            scene_p.write_text(
+                "export function updateScene(rig, t) {\n"
+                "  rig.position.x += Math.sin(t * 20) * 0.02;\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            res2 = check_md_rules(ep_dir, repo_root=repo)
+            self.assertFalse(res2["pass"])
+            self.assertIn("WHOLE_SPRITE_SHAKE_BAN", {v["code"] for v in res2["violations"]})
+
+            # Clean: gentle breathing sway (< 18 rad/s) + localized handTremor
+            scene_p.write_text(
+                "export function updateScene(rig, t) {\n"
+                "  rig.rotation.z = Math.sin(t * 2.2) * 0.015;\n"
+                "  rig.userData.handTremor = 0.6;\n"
+                "}\n",
+                encoding="utf-8",
+            )
+            res_ok = check_md_rules(ep_dir, repo_root=repo)
+            self.assertTrue(res_ok["pass"], res_ok)
+
+    def test_sky_mood_mismatch_helper(self):
+        # Broken: bright daytime cyan top band in a midnight_ shot
+        daytime_cyan = np.zeros((100, 100, 4), dtype=np.uint8)
+        daytime_cyan[:25, :, :3] = [90, 185, 225]  # mean_r=90<130, mean_g=185>145, mean_b=225>145
+        daytime_cyan[:, :, 3] = 255
+        viol = evaluate_sky_mood(daytime_cyan, "midnight_alley")
+        self.assertIsNotNone(viol)
+        self.assertEqual(viol["code"], "SKY_MOOD_MISMATCH")
+
+        viol_moon = evaluate_sky_mood(daytime_cyan, "moonlit_street")
+        self.assertIsNotNone(viol_moon)
+        self.assertEqual(viol_moon["code"], "SKY_MOOD_MISMATCH")
+
+        viol_dark = evaluate_sky_mood(daytime_cyan, "dark_interior")
+        self.assertIsNotNone(viol_dark)
+        self.assertEqual(viol_dark["code"], "SKY_MOOD_MISMATCH")
+
+        # Clean: dark night sky in midnight_ shot -> PASS (None)
+        night_sky = np.zeros((100, 100, 4), dtype=np.uint8)
+        night_sky[:25, :, :3] = [12, 18, 36]
+        night_sky[:, :, 3] = 255
+        self.assertIsNone(evaluate_sky_mood(night_sky, "midnight_alley"))
+
+        # Clean: bright daytime cyan in a morning_ shot -> PASS (None)
+        self.assertIsNone(evaluate_sky_mood(daytime_cyan, "morning_bright"))
+
+    def test_hero_prop_visibility_and_signage_bounds_helpers(self):
+        # Hero prop: 100x100 = 10,000 px. 0.25% = 25 px.
+        scn = np.zeros((100, 100, 4), dtype=np.uint8)
+        id_map = {"10,20,30": "prop_tapsilog_plate"}
+        # Broken: 10 pixels (0.10% < 0.25%) -> HERO_PROP_NOT_VISIBLE
+        scn[50:52, 50:55, :3] = [10, 20, 30]
+        viols = evaluate_hero_props_visibility(scn, id_map, ["tapsilog_plate"])
+        self.assertEqual(len(viols), 1)
+        self.assertEqual(viols[0]["code"], "HERO_PROP_NOT_VISIBLE")
+
+        # Clean: 100 pixels (1.0% >= 0.25%) -> PASS
+        scn[50:60, 50:60, :3] = [10, 20, 30]
+        self.assertEqual(evaluate_hero_props_visibility(scn, id_map, ["tapsilog_plate"]), [])
+
+        # Signage bounds: clipped vs safe vs absent
+        clipped = evaluate_signage_bounds({"tapsilog_banner": {"minX": -1.08, "maxX": 0.45}}, ["tapsilog_banner"])
+        self.assertEqual(len(clipped), 1)
+        self.assertEqual(clipped[0]["code"], "SIGNAGE_EDGE_CLIPPED")
+
+        self.assertEqual(
+            evaluate_signage_bounds({"tapsilog_banner": {"minX": -0.82, "maxX": 0.85}}, ["tapsilog_banner"]),
+            [],
+        )
+        # Safe non-crashing when mesh projection is absent/None
+        self.assertEqual(evaluate_signage_bounds({}, ["tapsilog_banner"]), [])
+        self.assertEqual(evaluate_signage_bounds(None, ["tapsilog_banner"]), [])
 
 
 if __name__ == "__main__":

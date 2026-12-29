@@ -21,6 +21,12 @@ Enforced rules (with exact `.md` citations):
      - `*_sets.js` MUST define ambient motion (`updateAmbient` or animated dust/steam/sway).
   6. Genre Declared (`EPISODE_CHECKLIST.md §1`):
      - `episode.json` MUST declare `"genre"`.
+  7. Consecutive Static Angle Cap (`PRE_FLIGHT §2`, `AGENT_RULES.md §2.4`):
+     - Consecutive shots sharing the same `set`, same actor keys, and nearly identical camera
+       `pos` (< 0.65m) + `look` (< 0.45m) MUST NOT exceed `6.5s` combined duration (`CONSECUTIVE_STATIC_ANGLE`).
+  8. Whole-Sprite Shake Ban (`FAILURE_LEDGER.md`, `PRE_FLIGHT`):
+     - `*_cast.js` and `*_scene.js` MUST NOT apply high-frequency (>= 18 rad/s) root transform
+       shaking on `.rotation` / `.position` (`WHOLE_SPRITE_SHAKE_BAN`). Use localized `handTremor` instead.
 
 CLI:
     python engine/qa_md_rules.py modes/2.5d/stories/<ep_slug>
@@ -30,6 +36,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -47,15 +54,64 @@ def get_live_failure_count(repo_root: Path = ROOT_DIR) -> int | None:
     return int(m.group(1)) if m else None
 
 
-def _find_episode_sets_js(ep: dict[str, Any], repo_root: Path) -> Path | None:
+def _find_episode_js_prefix(ep: dict[str, Any], repo_root: Path) -> tuple[Path, str] | None:
     stage_html = str(ep.get("stage_html", ""))
     m = re.search(r"scene=([a-zA-Z0-9_./-]+)", stage_html)
     if not m:
         return None
     tok = m.group(1).replace("./episodes/", "").replace(".js", "")
     prefix = tok.replace("_scene", "")
-    cand = repo_root / "modes" / "2.5d" / "engine" / "web" / "episodes" / f"{prefix}_sets.js"
+    ep_web_dir = repo_root / "modes" / "2.5d" / "engine" / "web" / "episodes"
+    return ep_web_dir, prefix
+
+
+def _find_episode_sets_js(ep: dict[str, Any], repo_root: Path) -> Path | None:
+    found = _find_episode_js_prefix(ep, repo_root)
+    if not found:
+        return None
+    ep_web_dir, prefix = found
+    cand = ep_web_dir / f"{prefix}_sets.js"
     return cand if cand.exists() else None
+
+
+def _find_episode_cast_and_scene_js(ep: dict[str, Any], repo_root: Path) -> list[Path]:
+    found = _find_episode_js_prefix(ep, repo_root)
+    if not found:
+        return []
+    ep_web_dir, prefix = found
+    out: list[Path] = []
+    for suffix in ("_cast.js", "_scene.js"):
+        cand = ep_web_dir / f"{prefix}{suffix}"
+        if cand.exists():
+            out.append(cand)
+    return out
+
+
+def _vec3_dist(a: Any, b: Any) -> float | None:
+    if not (isinstance(a, (list, tuple)) and isinstance(b, (list, tuple))):
+        return None
+    if len(a) < 3 or len(b) < 3:
+        return None
+    try:
+        dx = float(a[0]) - float(b[0])
+        dy = float(a[1]) - float(b[1])
+        dz = float(a[2]) - float(b[2])
+    except (TypeError, ValueError):
+        return None
+    return math.sqrt(dx * dx + dy * dy + dz * dz)
+
+
+_SHAKE_ASSIGN_RE = re.compile(
+    r"(?P<recv>[A-Za-z_$][\w$.]*)\.(?P<prop>rotation|position)\.(?P<axis>[xyz])"
+    r"\s*(?:\+|-)?=[^;\n]{0,160}?Math\.(?:sin|cos)\s*\((?P<arg>[^)\n]{1,80})\)"
+)
+_SHAKE_FREQ_RE = re.compile(
+    r"(?:\b[A-Za-z_$]\w*\s*\*\s*(\d+(?:\.\d+)?)|(\d+(?:\.\d+)?)\s*\*\s*[A-Za-z_$]\w*\b)"
+)
+_SHAKE_LOCALIZED_EXEMPT_RE = re.compile(
+    r"(handtremor|hand|wrist|finger|cup|mug|steam|dust|particle|flame|spark)",
+    re.I,
+)
 
 
 def check_md_rules(ep_dir: Path, repo_root: Path = ROOT_DIR) -> dict[str, Any]:
@@ -135,6 +191,58 @@ def check_md_rules(ep_dir: Path, repo_root: Path = ROOT_DIR) -> dict[str, Any]:
             ),
         })
 
+    # 3b. Consecutive static angle hold > 6.5s (prevents long static holds disguised as sub-cuts)
+    static_runs: list[str] = []
+    if len(shots) >= 2:
+        run_shots: list[dict[str, Any]] = [shots[0]]
+        run_dur = max(0.0, float(shots[0].get("end", 0)) - float(shots[0].get("start", 0)))
+
+        def _flush_static_run(r_shots: list[dict[str, Any]], r_dur: float) -> None:
+            if len(r_shots) >= 2 and r_dur > 6.5:
+                ids = "+".join(str(x.get("id", "?")) for x in r_shots)
+                static_runs.append(f"{ids}({r_dur:.2f}s)")
+
+        for curr in shots[1:]:
+            prev = run_shots[-1]
+            curr_dur = max(0.0, float(curr.get("end", 0)) - float(curr.get("start", 0)))
+            same_set = prev.get("set") == curr.get("set")
+            prev_actors = set((prev.get("actors") or {}).keys())
+            curr_actors = set((curr.get("actors") or {}).keys())
+            same_actors = prev_actors == curr_actors
+
+            prev_cam = prev.get("cam_to") or prev.get("cam_from") or {}
+            curr_cam = curr.get("cam_from") or curr.get("cam_to") or {}
+            pos_delta = _vec3_dist(prev_cam.get("pos"), curr_cam.get("pos"))
+            look_delta = _vec3_dist(prev_cam.get("look"), curr_cam.get("look"))
+
+            is_static_cont = (
+                same_set
+                and same_actors
+                and pos_delta is not None
+                and look_delta is not None
+                and pos_delta < 0.65
+                and look_delta < 0.45
+            )
+            if is_static_cont:
+                run_shots.append(curr)
+                run_dur += curr_dur
+            else:
+                _flush_static_run(run_shots, run_dur)
+                run_shots = [curr]
+                run_dur = curr_dur
+        _flush_static_run(run_shots, run_dur)
+
+    if static_runs:
+        violations.append({
+            "code": "CONSECUTIVE_STATIC_ANGLE",
+            "rule_md": "modes/2.5d/design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md §2 & AGENT_RULES.md §2.4",
+            "detail": (
+                f"{len(static_runs)} consecutive static-angle run(s) exceed 6.5s combined duration: "
+                f"{static_runs[:6]}. Change camera angle (pos >= 0.65m or look >= 0.45m), "
+                "switch set, or change framing/cast between sub-cuts!"
+            ),
+        })
+
     # 4. Inspect bespoke *_sets.js (if present) for Zero Solid Colors, Thought Bubbles, and Library Reuse
     sets_js = _find_episode_sets_js(ep, repo_root)
     if sets_js is not None:
@@ -185,6 +293,36 @@ def check_md_rules(ep_dir: Path, repo_root: Path = ROOT_DIR) -> dict[str, Any]:
                 "rule_md": "modes/2.5d/AGENT_RULES.md §0 & modes/2.5d/RESOURCE_CATALOG.md",
                 "detail": f"{sets_js.name} does not import from props_25d_kit.js, env_25d_helpers.js, or themes/. Read RESOURCE_CATALOG.md first!",
             })
+
+    # 5. Scan *_cast.js and *_scene.js for banned high-frequency whole-sprite root transform shaking
+    shake_hits: list[str] = []
+    for js_path in _find_episode_cast_and_scene_js(ep, repo_root):
+        jtxt = js_path.read_text(encoding="utf-8", errors="ignore")
+        jcleaned = re.sub(r"/\*.*?\*/", "", jtxt, flags=re.S)
+        jcleaned = re.sub(r"//.*", "", jcleaned)
+        for m_sh in _SHAKE_ASSIGN_RE.finditer(jcleaned):
+            recv = m_sh.group("recv")
+            if _SHAKE_LOCALIZED_EXEMPT_RE.search(recv):
+                continue
+            arg = m_sh.group("arg")
+            max_freq = 0.0
+            for m_fr in _SHAKE_FREQ_RE.finditer(arg):
+                val = float(m_fr.group(1) or m_fr.group(2))
+                if val > max_freq:
+                    max_freq = val
+            if max_freq >= 18.0:
+                shake_hits.append(
+                    f"{js_path.name}:{recv}.{m_sh.group('prop')}.{m_sh.group('axis')}({max_freq:g} rad/s)"
+                )
+    if shake_hits:
+        violations.append({
+            "code": "WHOLE_SPRITE_SHAKE_BAN",
+            "rule_md": "FAILURE_LEDGER.md & modes/2.5d/design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md",
+            "detail": (
+                f"Found {len(shake_hits)} high-frequency (>= 18 rad/s) whole-sprite root transform shake(s): "
+                f"{shake_hits[:5]}. Whole-sprite shaking is BANNED — use localized `handTremor` instead!"
+            ),
+        })
 
     return {
         "pass": len(violations) == 0,

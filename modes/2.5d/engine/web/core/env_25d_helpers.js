@@ -792,3 +792,346 @@ export function enforceFxDepthPlacement(fxObj, cameraOrMinZ, opts = {}) {
   }
   return { pass: true };
 }
+
+/**
+ * Dynamic multi-mood atmospheric sky backdrop rig (pre-generated 4x CanvasTextures, 0ms switching).
+ * Pure function of shot preset via `rig.userData.setMood(presetName)` — parallel-render safe!
+ *
+ * Presets:
+ *  - `overcast_morning`: moody cool slate-blue/grey overcast clouds + muted Manila skyline silhouette
+ *  - `midnight_amber_indigo`: deep midnight indigo (`#0b1224` -> `#182442`) + warm bokeh + crescent moon
+ *  - `golden_morning_boom`: warm 3800K golden-hour sunrise glow + amber-lit clouds + warm city glow
+ *  - `bright_morning_daylight`: crisp sunlit warm Filipino morning sky + layered clouds + street buildings
+ */
+export function createDynamicSkyRig({ width = 18, height = 8, pos = [0, 2.9, -6.2] } = {}) {
+  const W = 1024;
+  const H = 512;
+
+  const drawSkyline = (ctx, w, h, {
+    fill = '#2c3544',
+    backFill = '#3b4658',
+    litWindows = false,
+    hazeColor = 'rgba(180,192,208,0.22)',
+  } = {}) => {
+    const horizonY = h * 0.78;
+    // Far hazy mid-rise Manila skyline silhouettes
+    ctx.fillStyle = backFill;
+    let bx = 0;
+    for (let i = 0; i < 26; i++) {
+      const bw = 28 + ((i * 23) % 42);
+      const bh = 36 + ((i * 47 + 19) % 88);
+      ctx.fillRect(bx, horizonY - bh, bw - 3, bh + h * 0.25);
+      // Occasional rooftop water tank / antenna
+      if (i % 5 === 1) {
+        ctx.fillRect(bx + bw * 0.35, horizonY - bh - 12, 10, 12);
+      }
+      if (i % 7 === 2) {
+        ctx.fillRect(bx + bw * 0.5, horizonY - bh - 24, 2, 24);
+      }
+      bx += bw;
+      if (bx > w) break;
+    }
+
+    // Mid atmospheric haze band separating far & near buildings
+    const haze = ctx.createLinearGradient(0, horizonY - 75, 0, horizonY + 25);
+    haze.addColorStop(0, 'rgba(0,0,0,0)');
+    haze.addColorStop(1, hazeColor);
+    ctx.fillStyle = haze;
+    ctx.fillRect(0, horizonY - 75, w, 100);
+
+    // Near neighborhood rooflines & shop-houses
+    ctx.fillStyle = fill;
+    let nx = -10;
+    for (let i = 0; i < 20; i++) {
+      const nw = 44 + ((i * 31) % 52);
+      const nh = 26 + ((i * 29 + 13) % 56);
+      const topY = horizonY + 14 - nh;
+      ctx.fillRect(nx, topY, nw - 2, nh + h * 0.25);
+      // Slight pitched roof or parapet lip
+      if (i % 3 === 0) {
+        ctx.beginPath();
+        ctx.moveTo(nx - 2, topY);
+        ctx.lineTo(nx + nw * 0.5, topY - 12);
+        ctx.lineTo(nx + nw, topY);
+        ctx.closePath();
+        ctx.fill();
+      }
+      if (litWindows) {
+        for (let wy = topY + 10; wy < horizonY + 18; wy += 13) {
+          for (let wx = nx + 6; wx < nx + nw - 10; wx += 11) {
+            const hash = (i * 97 + wx * 13 + wy * 7) % 19;
+            if (hash < 6) {
+              ctx.fillStyle = hash % 2 === 0 ? 'rgba(255,204,118,0.82)' : 'rgba(255,168,84,0.68)';
+              ctx.fillRect(wx, wy, 5, 6);
+            }
+          }
+        }
+        ctx.fillStyle = fill;
+      }
+      nx += nw - 4;
+      if (nx > w + 20) break;
+    }
+  };
+
+  const makeTex = (drawFn) => {
+    const c = document.createElement('canvas');
+    c.width = W;
+    c.height = H;
+    const ctx = c.getContext('2d');
+    drawFn(ctx, W, H);
+    const tex = new THREE.CanvasTexture(c);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    tex.wrapS = tex.wrapT = THREE.ClampToEdgeWrapping;
+    tex.anisotropy = 4;
+    return tex;
+  };
+
+  const drawCloudPuff = (ctx, cx, cy, rx, ry, fillStyle) => {
+    ctx.fillStyle = fillStyle;
+    ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx - rx * 0.36, cy - ry * 0.34, rx * 0.56, ry * 0.78, 0, 0, Math.PI * 2); ctx.fill();
+    ctx.beginPath(); ctx.ellipse(cx + rx * 0.34, cy - ry * 0.24, rx * 0.50, ry * 0.68, 0, 0, Math.PI * 2); ctx.fill();
+  };
+
+  const presetDefs = {
+    overcast_morning: {
+      emissive: 0x3b485a,
+      emissiveIntensity: 0.36,
+      tex: makeTex((ctx, w, h) => {
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#4c5b6e');
+        g.addColorStop(0.45, '#7c8b9c');
+        g.addColorStop(0.76, '#b4bec8');
+        g.addColorStop(1, '#c8cfd6');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        // Layered heavy slate-grey overcast cloud banks
+        for (let i = 0; i < 14; i++) {
+          const cx = ((i * 97 + 45) % (w + 140)) - 70;
+          const cy = h * (0.12 + (i % 4) * 0.12);
+          drawCloudPuff(ctx, cx, cy, 115 + (i % 3) * 35, 28 + (i % 2) * 12, 'rgba(92,104,120,0.28)');
+          drawCloudPuff(ctx, cx + 18, cy - 8, 90 + (i % 3) * 26, 20 + (i % 2) * 8, 'rgba(210,218,226,0.22)');
+        }
+
+        // Diffused overcast veil
+        const veil = ctx.createLinearGradient(0, h * 0.45, 0, h * 0.85);
+        veil.addColorStop(0, 'rgba(182,192,204,0)');
+        veil.addColorStop(1, 'rgba(196,204,212,0.45)');
+        ctx.fillStyle = veil;
+        ctx.fillRect(0, h * 0.45, w, h * 0.42);
+
+        drawSkyline(ctx, w, h, {
+          backFill: '#64707f',
+          fill: '#485260',
+          litWindows: false,
+          hazeColor: 'rgba(188,196,206,0.42)',
+        });
+      }),
+    },
+
+    midnight_amber_indigo: {
+      emissive: 0x16223c,
+      emissiveIntensity: 0.44,
+      tex: makeTex((ctx, w, h) => {
+        // Deep midnight indigo sky — NEVER daytime cyan!
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#0b1224');
+        g.addColorStop(0.52, '#131d36');
+        g.addColorStop(0.80, '#182442');
+        g.addColorStop(1, '#261f33');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        // Subtle stars in upper canopy
+        for (let i = 0; i < 95; i++) {
+          const sx = (i * 193 + 37) % w;
+          const sy = (i * 71 + 19) % Math.floor(h * 0.52);
+          const alpha = 0.22 + (i % 5) * 0.14;
+          ctx.fillStyle = `rgba(232,240,255,${alpha.toFixed(2)})`;
+          ctx.fillRect(sx, sy, 1.5 + (i % 2), 1.5 + (i % 2));
+        }
+
+        // Faint crescent moon with soft halo
+        const mx = w * 0.78;
+        const my = h * 0.20;
+        const moonHalo = ctx.createRadialGradient(mx, my, 8, mx, my, 68);
+        moonHalo.addColorStop(0, 'rgba(218,230,255,0.34)');
+        moonHalo.addColorStop(0.45, 'rgba(140,165,215,0.12)');
+        moonHalo.addColorStop(1, 'rgba(24,36,66,0)');
+        ctx.fillStyle = moonHalo;
+        ctx.fillRect(mx - 70, my - 70, 140, 140);
+        ctx.fillStyle = 'rgba(242,246,255,0.88)';
+        ctx.beginPath(); ctx.arc(mx, my, 15, 0, Math.PI * 2); ctx.fill();
+        ctx.fillStyle = '#0e162b';
+        ctx.beginPath(); ctx.arc(mx + 7, my - 4, 14, 0, Math.PI * 2); ctx.fill();
+
+        // Subtle night clouds
+        for (let i = 0; i < 6; i++) {
+          drawCloudPuff(ctx, (i * 185 + 70) % w, h * (0.24 + (i % 3) * 0.11), 110, 22, 'rgba(42,56,92,0.22)');
+        }
+
+        // Warm city horizon amber glow
+        const cityGlow = ctx.createLinearGradient(0, h * 0.58, 0, h);
+        cityGlow.addColorStop(0, 'rgba(255,152,64,0)');
+        cityGlow.addColorStop(0.75, 'rgba(218,128,58,0.18)');
+        cityGlow.addColorStop(1, 'rgba(255,168,82,0.28)');
+        ctx.fillStyle = cityGlow;
+        ctx.fillRect(0, h * 0.58, w, h * 0.42);
+
+        drawSkyline(ctx, w, h, {
+          backFill: '#121a2e',
+          fill: '#0b101d',
+          litWindows: true,
+          hazeColor: 'rgba(180,108,52,0.20)',
+        });
+
+        // Warm blurred streetlamp & city window bokeh circles near lower third
+        for (let i = 0; i < 24; i++) {
+          const bx = ((i * 89 + 28) % (w - 40)) + 20;
+          const by = h * 0.68 + ((i * 53) % Math.floor(h * 0.28));
+          const br = 9 + (i % 4) * 7;
+          const bg = ctx.createRadialGradient(bx, by, 1, bx, by, br);
+          const warm = i % 3 === 0 ? '255,196,104' : (i % 3 === 1 ? '255,156,74' : '255,226,158');
+          bg.addColorStop(0, `rgba(${warm},0.52)`);
+          bg.addColorStop(0.55, `rgba(${warm},0.20)`);
+          bg.addColorStop(1, `rgba(${warm},0)`);
+          ctx.fillStyle = bg;
+          ctx.beginPath(); ctx.arc(bx, by, br, 0, Math.PI * 2); ctx.fill();
+        }
+      }),
+    },
+
+    golden_morning_boom: {
+      emissive: 0x6a4320,
+      emissiveIntensity: 0.42,
+      tex: makeTex((ctx, w, h) => {
+        // Warm 3800K golden-hour sunrise gradient
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#3f5b82');
+        g.addColorStop(0.32, '#8b7783');
+        g.addColorStop(0.62, '#e29855');
+        g.addColorStop(0.84, '#ffcb7c');
+        g.addColorStop(1, '#ffe4a8');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        // Rising golden sun bloom
+        const sx = w * 0.28;
+        const sy = h * 0.64;
+        const sun = ctx.createRadialGradient(sx, sy, 14, sx, sy, 270);
+        sun.addColorStop(0, 'rgba(255,248,216,0.96)');
+        sun.addColorStop(0.24, 'rgba(255,204,118,0.68)');
+        sun.addColorStop(0.58, 'rgba(240,144,68,0.28)');
+        sun.addColorStop(1, 'rgba(240,144,68,0)');
+        ctx.fillStyle = sun;
+        ctx.fillRect(0, 0, w, h);
+
+        // Amber-lit soft clouds with warm under-rim
+        for (let i = 0; i < 10; i++) {
+          const cx = ((i * 118 + 60) % (w + 120)) - 60;
+          const cy = h * (0.18 + (i % 3) * 0.13);
+          drawCloudPuff(ctx, cx, cy, 108 + (i % 3) * 24, 22 + (i % 2) * 8, 'rgba(148,108,102,0.28)');
+          drawCloudPuff(ctx, cx, cy + 7, 94 + (i % 3) * 20, 14 + (i % 2) * 6, 'rgba(255,204,122,0.44)');
+        }
+
+        drawSkyline(ctx, w, h, {
+          backFill: '#7a5952',
+          fill: '#513936',
+          litWindows: false,
+          hazeColor: 'rgba(255,196,112,0.46)',
+        });
+      }),
+    },
+
+    bright_morning_daylight: {
+      emissive: 0x3b628c,
+      emissiveIntensity: 0.38,
+      tex: makeTex((ctx, w, h) => {
+        // Crisp sunlit warm Filipino morning sky
+        const g = ctx.createLinearGradient(0, 0, 0, h);
+        g.addColorStop(0, '#3e84cf');
+        g.addColorStop(0.45, '#7cb9ec');
+        g.addColorStop(0.78, '#cbe4f7');
+        g.addColorStop(1, '#f4ebd8');
+        ctx.fillStyle = g;
+        ctx.fillRect(0, 0, w, h);
+
+        // Warm morning sun glow
+        const sx = w * 0.76;
+        const sy = h * 0.24;
+        const sun = ctx.createRadialGradient(sx, sy, 10, sx, sy, 190);
+        sun.addColorStop(0, 'rgba(255,252,226,0.92)');
+        sun.addColorStop(0.32, 'rgba(255,236,180,0.42)');
+        sun.addColorStop(1, 'rgba(255,236,180,0)');
+        ctx.fillStyle = sun;
+        ctx.fillRect(0, 0, w, h);
+
+        // Soft layered cumulus clouds
+        for (let i = 0; i < 10; i++) {
+          const cx = ((i * 112 + 34) % (w + 100)) - 50;
+          const cy = h * (0.16 + (i % 3) * 0.12);
+          drawCloudPuff(ctx, cx, cy + 6, 98 + (i % 3) * 24, 22 + (i % 2) * 7, 'rgba(176,198,220,0.34)');
+          drawCloudPuff(ctx, cx - 6, cy, 92 + (i % 3) * 22, 20 + (i % 2) * 7, 'rgba(255,253,248,0.68)');
+        }
+
+        drawSkyline(ctx, w, h, {
+          backFill: '#9cb2c6',
+          fill: '#7d8c98',
+          litWindows: false,
+          hazeColor: 'rgba(244,238,224,0.42)',
+        });
+      }),
+    },
+  };
+
+  const aliases = {
+    sunny_morning: 'bright_morning_daylight',
+    golden_afternoon: 'golden_morning_boom',
+    dusk_amber_indigo: 'midnight_amber_indigo',
+    moonlit_night: 'midnight_amber_indigo',
+    overcast: 'overcast_morning',
+    night: 'midnight_amber_indigo',
+    golden: 'golden_morning_boom',
+    daylight: 'bright_morning_daylight',
+  };
+
+  const initialKey = 'overcast_morning';
+  const initialDef = presetDefs[initialKey];
+  const mat = new THREE.MeshStandardMaterial({
+    map: initialDef.tex,
+    bumpMap: initialDef.tex,
+    bumpScale: 0.002,
+    roughness: 1.0,
+    metalness: 0.0,
+    emissive: new THREE.Color(initialDef.emissive),
+    emissiveIntensity: initialDef.emissiveIntensity,
+  });
+
+  const rig = new THREE.Mesh(new THREE.PlaneGeometry(width, height), mat);
+  rig.position.set(pos[0], pos[1], pos[2]);
+  rig.name = 'dynamic_sky_rig';
+  rig.userData.isPracticalLight = true;
+  rig.userData.currentMood = initialKey;
+  rig.userData.presets = Object.keys(presetDefs);
+  rig.userData.textures = Object.fromEntries(
+    Object.entries(presetDefs).map(([k, v]) => [k, v.tex]),
+  );
+
+  rig.userData.setMood = (presetName) => {
+    const resolved = presetDefs[presetName]
+      ? presetName
+      : (aliases[presetName] || 'overcast_morning');
+    if (rig.userData.currentMood === resolved) return resolved;
+    const def = presetDefs[resolved];
+    mat.map = def.tex;
+    mat.bumpMap = def.tex;
+    mat.emissive.setHex(def.emissive);
+    mat.emissiveIntensity = def.emissiveIntensity;
+    mat.needsUpdate = true;
+    rig.userData.currentMood = resolved;
+    return resolved;
+  };
+
+  return rig;
+}
