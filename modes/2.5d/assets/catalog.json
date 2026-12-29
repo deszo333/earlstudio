@@ -7,18 +7,18 @@
     "subtitles": "earl_bold_gold_pop"
   },
   "counts": {
-    "themes": 2,
+    "themes": 3,
     "cross_theme_props": 57,
     "character_presets": 14,
     "hairstyles": 12,
     "outfits": 14,
-    "poses": 40,
+    "poses": 41,
     "hand_shapes": 7,
     "lighting_presets": 6,
     "staging_recipes": 6,
     "audio_music": 19,
     "audio_ambience": 17,
-    "audio_sfx": 83
+    "audio_sfx": 88
   },
   "themes": {
     "ph_barrio_dusk": {
@@ -68,6 +68,25 @@
           "heartbeat",
           "shock"
         ]
+      }
+    },
+    "ph_coffee_shop": {
+      "id": "ph_coffee_shop",
+      "label": "ph_coffee_shop",
+      "style_environment": "",
+      "lighting_default": "",
+      "supported_lighting_presets": [],
+      "tags": [],
+      "usage_md": "modes/2.5d/themes/ph_coffee_shop/USAGE.md",
+      "exports": {
+        "textures": [],
+        "architecture": [],
+        "props": []
+      },
+      "audio_cues": {
+        "music": [],
+        "ambience": [],
+        "sfx": []
       }
     },
     "ph_suburban_home": {
@@ -539,10 +558,16 @@
           "doc": "Fast luminance contrast telemetry for qa_env_audit.py luminanceCheck:"
         },
         {
+          "name": "createDynamicSkyRig",
+          "kind": "function",
+          "params": "{ width = 18, height = 8, pos = [0, 2.9, -6.2] } = {}",
+          "doc": "Dynamic multi-mood atmospheric sky backdrop rig (pre-generated 4x CanvasTextures, 0ms switching)."
+        },
+        {
           "name": "enforceFxDepthPlacement",
           "kind": "function",
-          "params": "fxObj, minActorZ, { clearance = 0.60 } = {}",
-          "doc": "Engine v6 (M2): Background Dust / Smoke FX Depth-Z Discipline."
+          "params": "fxObj, cameraOrMinZ, opts = {}",
+          "doc": ""
         },
         {
           "name": "makeCanvasPBR",
@@ -585,6 +610,12 @@
           "kind": "function",
           "params": "group, { isInterior = false } = {}",
           "doc": ""
+        },
+        {
+          "name": "verifyFxDepthPlacement",
+          "kind": "function",
+          "params": "fxObj, camera, actorWorldPositions = [], { band = 'behind_act...",
+          "doc": "Engine v6 (M2/M3): Camera-View-Direction FX Depth Verification (FAIL, never silently move!)."
         }
       ]
     },
@@ -685,6 +716,12 @@
       "path": "modes/2.5d/engine/web/core/cutout_people_v2_ph.js",
       "exports": [
         {
+          "name": "ORIENTATION_ENUM",
+          "kind": "const",
+          "params": "",
+          "doc": ""
+        },
+        {
           "name": "PH_HAIR_CATALOG",
           "kind": "const",
           "params": "",
@@ -692,6 +729,12 @@
         },
         {
           "name": "PH_ROLES",
+          "kind": "const",
+          "params": "",
+          "doc": ""
+        },
+        {
+          "name": "POSE_ENUM",
           "kind": "const",
           "params": "",
           "doc": ""
@@ -1194,6 +1237,7 @@
       "sit",
       "sit_sad",
       "sit_typing",
+      "toast_raise",
       "tremble_fear",
       "walk",
       "walk_carry",
@@ -1341,6 +1385,7 @@
     "sfx": [
       "bag_crinkle",
       "book_thud",
+      "cafe_chatter",
       "ceramic_plate_alt",
       "ceramic_plate_clink",
       "ceramic_plate_set",
@@ -1381,6 +1426,7 @@
       "horror_hit",
       "horror_riser",
       "horror_stab",
+      "jeepney_engine",
       "jumpscare",
       "kitchen_tap",
       "ladder_climb",
@@ -1400,6 +1446,7 @@
       "phone_ring",
       "phone_vibrate",
       "power_drill",
+      "scale_beep",
       "school_bell",
       "sfx_crack",
       "sfx_screech",
@@ -1410,6 +1457,8 @@
       "slippers_shuffle",
       "spoon_clink",
       "stamp_thunk",
+      "steam_hiss",
+      "street_traffic",
       "sub_boom",
       "tape_stop",
       "transfer_whoosh",

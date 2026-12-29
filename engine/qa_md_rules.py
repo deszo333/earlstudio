@@ -173,14 +173,54 @@ def check_md_rules(ep_dir: Path, repo_root: Path = ROOT_DIR) -> dict[str, Any]:
                 "rule_md": "AGENTS.md §0 & modes/2.5d/AGENT_RULES.md §0",
                 "detail": "DIRECTOR_RATIONALE.md must include 'Every-Shot Rationalization'.",
             })
+        if "e3_connected_diorama_standard" not in rtxt.lower():
+            violations.append({
+                "code": "MISSING_E3_DIORAMA_STANDARD_ACK",
+                "rule_md": "AGENTS.md & modes/2.5d/design-system/E3_CONNECTED_DIORAMA_STANDARD.md",
+                "detail": "DIRECTOR_RATIONALE.md must acknowledge E3_CONNECTED_DIORAMA_STANDARD.md (Upgraded Ang Mantsa matte-PBR diorama + Inspector workflow).",
+            })
 
-    # 3. Shot duration cap <= 5.5s (PRE_FLIGHT §2, AGENT_RULES §2.4)
+    # 2b. Repo-wide MD sync checks (HANDOVER.md + DECISIONS_25D.md)
+    handover_p = repo_root / "modes" / "2.5d" / "HANDOVER.md"
+    if handover_p.exists() and live_count is not None:
+        htxt = handover_p.read_text(encoding="utf-8", errors="ignore")
+        if str(live_count) not in htxt:
+            violations.append({
+                "code": "STALE_HANDOVER_MD",
+                "rule_md": "modes/2.5d/HANDOVER.md & modes/2.5d/AGENT_RULES.md §2.7",
+                "detail": f"modes/2.5d/HANDOVER.md does not cite current live failure count ({live_count}). Update HANDOVER.md!",
+            })
+    decisions_p = repo_root / "modes" / "2.5d" / "DECISIONS_25D.md"
+    if decisions_p.exists():
+        dtxt = decisions_p.read_text(encoding="utf-8", errors="ignore").lower()
+        ep_slug = ep_dir.name.lower()
+        ep_prefix = ep_slug.split("-")[0]  # e.g. ep05
+        if ep_slug not in dtxt and ep_prefix not in dtxt:
+            violations.append({
+                "code": "MISSING_DECISIONS_25D_ENTRY",
+                "rule_md": "modes/2.5d/DECISIONS_25D.md & modes/2.5d/AGENT_RULES.md §2.7",
+                "detail": f"modes/2.5d/DECISIONS_25D.md has no DP25-XXX decision logged for '{ep_slug}'. Log your architecture decision!",
+            })
+
+    # 3. Shot duration cap <= 5.5s AND actor-less insert shot cap <= 4.2s
     shots = ep.get("shots") or []
     long_shots = []
+    long_inserts = []
     for s in shots:
         dur = round(float(s.get("end", 0)) - float(s.get("start", 0)), 3)
         if dur > 5.55:
             long_shots.append(f"{s.get('id', '?')}({dur:.2f}s)")
+        elif not (s.get("actors") or {}) and dur > 4.25:
+            long_inserts.append(f"{s.get('id', '?')}({dur:.2f}s)")
+    if long_inserts:
+        violations.append({
+            "code": "INSERT_SHOT_TOO_LONG",
+            "rule_md": "modes/2.5d/design-system/E3_CONNECTED_DIORAMA_STANDARD.md §3 & FAILURE_LEDGER.md (F-028)",
+            "detail": (
+                f"{len(long_inserts)} actor-less insert shot(s) exceed 4.2s: {long_inserts[:6]}. "
+                "Keep clock/bill/object inserts crisp (1.5-3.5s) and cut to the character while describing them!"
+            ),
+        })
     if long_shots:
         violations.append({
             "code": "SHOT_TOO_LONG",
@@ -259,6 +299,24 @@ def check_md_rules(ep_dir: Path, repo_root: Path = ROOT_DIR) -> dict[str, Any]:
                 "rule_md": "AGENTS.md & modes/2.5d/design-system/STYLE_BIBLE.md §3",
                 "detail": f"Found banned literal thought/memory bubble '{m_bub.group(1)}' in {sets_js.name}. Use a real visual cut/flashback instead.",
             })
+
+        # 4a2. Ban object-arg bug on makeSmoothMattePlasterMat({ ... }) which silently turns walls pure white (F-028)
+        scan_files = [(sets_js.name, cleaned)]
+        city_js = repo_root / "modes" / "2.5d" / "engine" / "web" / "core" / "city3d_stage.js"
+        if "city3d_stage.js" in stxt and city_js.exists():
+            ctxt = re.sub(r"/\*.*?\*/", "", city_js.read_text(encoding="utf-8", errors="ignore"), flags=re.S)
+            ctxt = re.sub(r"//.*", "", ctxt)
+            scan_files.append((city_js.name, ctxt))
+        for fname, src in scan_files:
+            if re.search(r"makeSmoothMattePlasterMat\s*\(\s*\{", src):
+                violations.append({
+                    "code": "PLASTER_MAT_OBJECT_ARG_BUG",
+                    "rule_md": "modes/2.5d/design-system/E3_CONNECTED_DIORAMA_STANDARD.md §1 & FAILURE_LEDGER.md (F-028)",
+                    "detail": (
+                        f"Found makeSmoothMattePlasterMat({{ ... }}) in {fname}. "
+                        "First argument MUST be a numeric hex (e.g. 0x9c8b73), otherwise Three.js renders pure white untextured walls!"
+                    ),
+                })
 
         # 4b. Zero flat untextured solid-color MeshStandardMaterial / MeshBasicMaterial (except transparent/glass/emissive/dark-metal)
         flat_hits = 0
@@ -342,23 +400,59 @@ def format_violation_banner(res: dict[str, Any]) -> str:
     for i, v in enumerate(res.get("violations", []), 1):
         lines.append(f" {i}. [{v['code']}] ({v['rule_md']})")
         lines.append(f"    -> {v['detail']}")
-    lines.append(" Required reading: FAILURE_LEDGER.md | modes/2.5d/AGENT_RULES.md |")
-    lines.append("   modes/2.5d/RESOURCE_CATALOG.md | modes/2.5d/design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md")
+    lines.append(" Mandatory MD Backtrack Checklist (GO BACK & READ BEFORE RE-RUNNING):")
+    lines.append("   [ ] FAILURE_LEDGER.md (check live count & log new F-XXX on any defect)")
+    lines.append("   [ ] modes/2.5d/design-system/E3_CONNECTED_DIORAMA_STANDARD.md (Ang Mantsa matte-PBR recipe)")
+    lines.append("   [ ] modes/2.5d/design-system/ORCHESTRATOR_QA_PROTOCOL.md (Role-2 independent QA scorecard)")
+    lines.append("   [ ] modes/2.5d/DECISIONS_25D.md & modes/2.5d/RESOURCE_CATALOG.md")
     lines.append("======================================================================")
     return "\n".join(lines)
 
 
+def check_role2_scorecard(ep_dir: Path) -> dict[str, Any] | None:
+    sc_path = ep_dir / "qa_scorecard.json"
+    if not sc_path.exists():
+        return {
+            "code": "MISSING_ROLE2_SCORECARD",
+            "rule_md": "modes/2.5d/design-system/ORCHESTRATOR_QA_PROTOCOL.md",
+            "detail": f"Missing {sc_path.name}. Spawn an independent Role-2 Adversarial QA subagent to grade real frames before shipping!",
+        }
+    try:
+        sc = json.loads(sc_path.read_text(encoding="utf-8"))
+    except Exception as exc:
+        return {
+            "code": "INVALID_ROLE2_SCORECARD",
+            "rule_md": "modes/2.5d/design-system/ORCHESTRATOR_QA_PROTOCOL.md",
+            "detail": f"Corrupt qa_scorecard.json: {exc}",
+        }
+    grade = str(sc.get("grade") or "").strip().upper()
+    if not grade.startswith("A"):
+        return {
+            "code": "ROLE2_GRADE_BELOW_A",
+            "rule_md": "modes/2.5d/design-system/ORCHESTRATOR_QA_PROTOCOL.md",
+            "detail": f"Role-2 Adversarial QA graded this episode '{grade or 'MISSING'}' (must be A-/A/A+ before shipping!).",
+        }
+    return None
+
+
 def main() -> None:
-    ap = argparse.ArgumentParser(description="Enforce Earl Studio repo MD rules in code.")
+    ap = argparse.ArgumentParser(description="Enforce ALL Earl Studio repo MD rules & Role-2 scorecard in code.")
     ap.add_argument("episode_dir", help="Episode directory path (e.g. modes/2.5d/stories/ep05-sir-noel)")
+    ap.add_argument("--draft", action="store_true", help="Allow pre-QA draft check without Role-2 qa_scorecard.json")
     ap.add_argument("--json", action="store_true", help="Output raw JSON")
     args = ap.parse_args()
     res = check_md_rules(Path(args.episode_dir))
+    if not args.draft:
+        sc_viol = check_role2_scorecard(Path(args.episode_dir).resolve())
+        if sc_viol:
+            res["violations"].append(sc_viol)
+            res["violation_count"] = len(res["violations"])
+            res["pass"] = False
     if args.json:
         print(json.dumps(res, indent=2))
     else:
         if res["pass"]:
-            print(f"[MD-RULE GATE] PASS ({res['episode_dir']}, live_failures={res['live_failure_count']})")
+            print(f"[MD-RULE GATE] PASS ({res['episode_dir']}, live_failures={res['live_failure_count']}, role2_scorecard={'SKIPPED(draft)' if args.draft else 'GRADE_A_VERIFIED'})")
         else:
             print(format_violation_banner(res), file=sys.stderr)
     sys.exit(0 if res["pass"] else 2)

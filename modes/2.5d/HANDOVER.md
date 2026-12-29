@@ -5,7 +5,7 @@
 > **Canonical Craft Standard:** **[`modes/2.5d/design-system/E3_CONNECTED_DIORAMA_STANDARD.md`](./design-system/E3_CONNECTED_DIORAMA_STANDARD.md)**
 > **Turn-1 Resource Map:** **[`modes/2.5d/RESOURCE_CATALOG.md`](./RESOURCE_CATALOG.md)** (`catalog.json` + `engine/query_catalog.py`)
 > **Locked Visual Stack:** **`H1_p1p4_bold`** (People + `drawLocked25DPortrait`) + **Upgraded *Ang Mantsa* `E3_cinematic_mood_25d`** (Connected Matte-PBR Diorama)
-> **Live Failure Ledger Count:** **`27`** (`FAILURE_LEDGER.md` — `F-001`–`F-027`)
+> **Live Failure Ledger Count:** **`28`** (`FAILURE_LEDGER.md` — `F-001`–`F-028`)
 
 ## Reusable 2.5D Engine v5 Core Modules & Self-Growing Library
 | Module / Tool | Purpose |

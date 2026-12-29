@@ -12,8 +12,8 @@
 
 | Metric | Count | Notes |
 | :--- | :---: | :--- |
-| **Total Recorded Failures** | **`27`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) + `F-011`–`F-012` (EP02 Pt 3) + `F-013`–`F-023` (EP03 Pt 1 Forensic Audit) + `F-024` (EP03 Pt 2 Role 2 Visual QA) + `F-025` (EP03 Pt 2 Finale Pre-Push Visual QA) + `F-026` (EP03 Pt 2 Finale Horror Craft, POV Logic & Zero-Neglect User Review — D-Grade Rejection) + `F-027` (EP05 Speed-Run Ignoring Repo MD Rules — Zero-Neglect, Solid Colors, >5.5s Shots, Thought Bubble & Missing Rationale) |
-| **2.5D Failures** | **`25`** | `F-001`, `F-002`, `F-003`, `F-006`–`F-027` |
+| **Total Recorded Failures** | **`28`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) + `F-011`–`F-012` (EP02 Pt 3) + `F-013`–`F-023` (EP03 Pt 1 Forensic Audit) + `F-024` (EP03 Pt 2 Role 2 Visual QA) + `F-025` (EP03 Pt 2 Finale Pre-Push Visual QA) + `F-026` (EP03 Pt 2 Finale Horror Craft, POV Logic & Zero-Neglect User Review — D-Grade Rejection) + `F-027` (EP05 Speed-Run Ignoring Repo MD Rules) + `F-028` (EP05 v5/v6 Plastic Blender Look, `makeSmoothMattePlasterMat({ object })` White Wall Bug, 4.99s `S03a` Clock Hold & Skipped Role-2 QA Scorecard / MD Housekeeping) |
+| **2.5D Failures** | **`26`** | `F-001`, `F-002`, `F-003`, `F-006`–`F-028` |
 | **Pipeline / Shared Failures** | **`2`** | `F-004`, `F-005` |
 | **3D Failures (Pre-Ledger Archive)** | *see `DECISIONS.md`* | Earlier 3D `C+` lessons distilled in `design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` |
 | **Target For Next Part (Submission #1)** | **`0`** | **Every defect or polish pass = `+1` failure logged here** |
@@ -280,6 +280,14 @@ Before writing **any** scene code, set file, prop texture, or `episode.json` for
 - **Why It Was Overlooked:** Prose rules in `.md` files had zero mechanical enforcement inside `preview_animatic.py`, `approval_lock.py`, or `build_episode.py`, so an agent optimizing for speed bypassed them completely.
 - **Permanent Prevention:** Built `engine/qa_md_rules.py` + `engine/qa_episode_gate.py` and wired them directly into `preview_animatic.py`, `approval_lock.py lock`, and `build_episode.py` (Colab) so **any** agent making an episode is mechanically blocked along the way with exact `.md` file citations (plus 9/9 permanent mutation tests in `tests/test_md_enforcement_gates.py`). Human-in-the-loop audition/sign-off stays optional (`--require-human-signoff`), while production quality gates are always strictly enforced.
 - **Rule Location:** `engine/qa_md_rules.py`; `engine/qa_episode_gate.py`; `engine/preview_animatic.py`; `engine/approval_lock.py`; `engine/build_episode.py`; `tests/test_md_enforcement_gates.py`; `modes/2.5d/EPISODE_CHECKLIST.md`.
+
+### `F-028` — EP05 v5/v6 Plastic Blender Look, `makeSmoothMattePlasterMat({ object })` White Wall Bug, 4.99s `S03a` Clock Hold & Skipped Role-2 QA Scorecard
+- **Date:** `2026-12-29` | **Mode:** `2.5D` | **Episode:** `ep05-sir-noel` | **Part:** `Full (3:13)` | **Status:** `Fixed & Code-Gated`
+- **Exact Oversight:** (1) Blender-authored `.glb`s used flat uniform PBR colors with zero bump/roughness maps or contact AO, looking smooth/plastic vs. *Ang Mantsa sa Kisame*'s tactile matte-PBR diorama; (2) when rebuilding `city3d_stage.js`, called `makeSmoothMattePlasterMat({ baseHex: '#b8a890' })` instead of numeric hex `0x9c8b73`, silently turning the cafe walls pure white; (3) left `S03a` wall-clock insert at `4.99s` while the voiceover was describing Sir Noel's appearance; (4) skipped updating `FAILURE_LEDGER.md`, `DIRECTOR_RATIONALE.md`, `DECISIONS_25D.md`, and running independent Role-2 Adversarial QA (`qa_scorecard.json`) before pushing.
+- **Evidence:** User screenshot `media_1798531748013_2d2c685e.jpg` (white plaster wall); `city3d_stage.js:295` (`makeSmoothMattePlasterMat({ baseHex })`); `episode.json` (`S03a: 17.66 -> 22.65 = 4.99s`).
+- **Why It Was Overlooked:** `qa_md_rules.py` did not check for `makeSmoothMattePlasterMat({ ... })`, did not cap actor-less insert shots below `4.2s`, and did not enforce `--require-scorecard` for Role-2 independent grading.
+- **Permanent Prevention:** Added `PLASTER_MAT_OBJECT_ARG_BUG`, `INSERT_SHOT_TOO_LONG`, `MISSING_E3_DIORAMA_STANDARD_ACK`, and `check_role2_scorecard()` (`--require-scorecard`) to `engine/qa_md_rules.py`; codified the Upgraded *Ang Mantsa* `E3` Connected Diorama recipe in `modes/2.5d/design-system/E3_CONNECTED_DIORAMA_STANDARD.md`; fixed plaster texture + barista shelves + `1.74s` `S03a` clock snap; and ran fresh independent Role-2 Adversarial QA (`qa_scorecard.json`).
+- **Rule Location:** `engine/qa_md_rules.py`; `modes/2.5d/design-system/E3_CONNECTED_DIORAMA_STANDARD.md`; `modes/2.5d/engine/web/core/city3d_stage.js`; `modes/2.5d/stories/ep05-sir-noel/qa_scorecard.json`.
 
 ---
 

@@ -515,8 +515,8 @@ export async function buildConnectedManilaBlock3D(scene, guard = null) {
 
   const tapsiPlate = buildHeroTapsilogPlateAndUtensils();
   tapsiPlate.name = 'ph_tapsilog_plate';
-  tapsiPlate.position.set(0.0, 0.765, 9.55);
-  tapsiPlate.scale.setScalar(1.08);
+  tapsiPlate.position.set(0.0, 0.805, 9.55);
+  tapsiPlate.scale.setScalar(1.75);
   block.add(tapsiPlate);
 
   if (scene) scene.add(block);

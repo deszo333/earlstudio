@@ -1,0 +1,47 @@
+{
+  "schema": "earl_role2_qa_scorecard_v1",
+  "episode_id": "ep05-sir-noel",
+  "reviewer_role": "role2_adversarial_qa",
+  "grade": "A-",
+  "score_100": 91,
+  "verdict": "PASS",
+  "shots_inspected": 48,
+  "pillar_scores": {
+    "visual_craft_e3_matte": 93,
+    "character_acting_framing": 89,
+    "hero_props_zero_neglect": 88,
+    "pacing_and_camera_grammar": 92,
+    "audio_and_subtitles": 91
+  },
+  "strengths": [
+    "E3 matte-PBR craft is tactile and warm across all interior and exterior sets (matte plaster walls, walnut wainscoting, ceiling battens, floating barista shelves, brick flashback wall, Kuya's Tapsilog checkered tiles) with zero washed-out white walls or plastic Blender look.",
+    "All 3 previous major defects are verified fixed in v6_fixes_strip.jpg: (1) S12c P500 bill insert is tightened to 2.4s (<= 2.5s) and followed by S12d Sir Noel reaction, (2) S17a macro reframing clearly shows the sinangag garlic rice with scallions/garlic, sliced beef tapa, glossy sunny-side-up egg yolk, and blue diner rim, and (3) S07 and S08e now keep Narrator's full face, mouth, and chin cleanly inside the frame.",
+    "S06c now prominently displays the red/white/blue/yellow Pinoy jeepney passing outside, and S09a's lifted camFill cleanly illuminates Sir Noel's face in balance with Narrator.",
+    "True 180-degree reverse shot across the street (S17b/S18a) lands cleanly with KAPE SA KANTO glowing warmly and 4 real illustrated customers inside/outside.",
+    "Strong pacing discipline across all 48 shots: S03a clock insert is 1.7s (<= 2s), S12c bill insert is 2.4s (<= 2.5s), and zero shots exceed 5.5s.",
+    "Audio gate passes cleanly (-14.1 LUFS, -1.5 dBTP, LRA 4.2, linear loudnorm, 5 safe non-guitar music beds) with crisp earl_bold_gold_pop subtitles."
+  ],
+  "defects_found": [
+    {
+      "severity": "minor",
+      "shot_id": "S17a",
+      "detail": "In the macro tapsilog shot, the brown wood table grain is visible behind the tapa and egg yolk (plate interior slightly below table Y), and fork/spoon are outside the tight macro crop; food itself (sinangag, tapa, egg yolk, diner rim) reads clearly."
+    },
+    {
+      "severity": "minor",
+      "shot_id": "S07, S08e",
+      "detail": "Full face is now cleanly uncropped, though because it is an extreme close-up, the earl_bold_gold_pop subtitles ('PARA SA', 'HANGGANG') still cross over Narrator's eyes."
+    },
+    {
+      "severity": "minor",
+      "shot_id": "S06a, S10b",
+      "detail": "S06a storefront sign is slightly cropped at the top ('APE SA KANT'); S10b repeats the S08d milk pitcher framing."
+    },
+    {
+      "severity": "minor",
+      "shot_id": "out/qa_gate_report.json",
+      "detail": "Automated qa_gate_report.json still reflects the prior 47-shot run (shots_checked: 47); re-run the automated QA gate on the final 48-shot render so bundle_sha256 and shot count stay in sync."
+    }
+  ],
+  "summary": "EP05 v6 (post-fix) earns an A- (91/100) and PASSES Role-2 Independent Adversarial QA. Visual inspection of v6_fixes_strip.jpg confirms all three major defects and the two key minor defects are resolved: S12c bill insert is now 2.4s with S12d reaction, S17a macro tapsilog clearly shows sinangag, beef tapa, glossy egg yolk, and diner rim, S07/S08e no longer crop Narrator's lower face, S06c clearly shows the passing Pinoy jeepney, and S09a Sir Noel lighting is warm and balanced. Only minor polish items remain (slight plate-center wood clipping in S17a, tight close-up subtitle overlap in S07/S08e, and syncing qa_gate_report.json to 48 shots)."
+}

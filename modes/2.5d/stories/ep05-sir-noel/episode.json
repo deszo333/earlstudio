@@ -1310,41 +1310,31 @@
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          -2.35,
-          1.7,
-          3.15
+          -1.85,
+          1.68,
+          0.95
         ],
         "look": [
           0.45,
-          1.38,
-          2.35
+          1.32,
+          3.85
         ],
-        "fov": 50
+        "fov": 52
       },
       "cam_to": {
         "pos": [
-          -1.85,
-          1.7,
-          2.95
+          -1.45,
+          1.68,
+          1.15
         ],
         "look": [
           0.55,
-          1.38,
-          2.35
+          1.32,
+          3.85
         ],
-        "fov": 48
+        "fov": 50
       },
-      "actors": {
-        "sir_noel": {
-          "slot": "jeepney_curb_left",
-          "pose": "WALK_3Q",
-          "expr": "neutral",
-          "actingCut": "S06c",
-          "toSlot": "jeepney_curb_board",
-          "orientation": "THREE_QUARTER",
-          "talking": false
-        }
-      },
+      "actors": {},
       "showJeepney": true,
       "allowOcclusion": {
         "cafe_counter": 0.78,
@@ -1380,12 +1370,12 @@
       "cam_from": {
         "pos": [
           -0.15,
-          1.62,
-          -5.25
+          1.5,
+          -5.2
         ],
         "look": [
           -0.1,
-          1.5,
+          1.18,
           -0.5
         ],
         "fov": 48
@@ -1393,12 +1383,12 @@
       "cam_to": {
         "pos": [
           -0.05,
-          1.62,
-          -5.05
+          1.5,
+          -5.0
         ],
         "look": [
           -0.1,
-          1.5,
+          1.18,
           -0.5
         ],
         "fov": 46
@@ -1705,12 +1695,12 @@
       "cam_from": {
         "pos": [
           -0.15,
-          1.62,
-          -5.25
+          1.5,
+          -5.2
         ],
         "look": [
           -0.1,
-          1.5,
+          1.18,
           -0.5
         ],
         "fov": 48
@@ -1718,12 +1708,12 @@
       "cam_to": {
         "pos": [
           -0.05,
-          1.62,
-          -5.05
+          1.5,
+          -5.0
         ],
         "look": [
           -0.1,
-          1.5,
+          1.18,
           -0.5
         ],
         "fov": 46
@@ -2488,7 +2478,7 @@
       "start_line": "L12",
       "end_line": "L12",
       "start": 118.94,
-      "end": 124.34,
+      "end": 121.34,
       "set": "MANILA_BLOCK",
       "lightingPreset": "golden_morning_boom",
       "act": 3,
@@ -2521,6 +2511,81 @@
         "fov": 38
       },
       "actors": {},
+      "insertOnly": true,
+      "showPhp500": true,
+      "showFairyLights": true,
+      "allowCastChange": true,
+      "bgVariant": "golden",
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "PAY",
+      "actionProp": "php_500_bill",
+      "actionPropSlot": "table_slot",
+      "actMood": "ACT3_GOLDEN_SUNBEAM",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": 0,
+      "allowOcclusion": {
+        "cafe_counter": 0.78,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.62,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.58,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      }
+    },
+    {
+      "id": "S12d",
+      "start_line": "L12",
+      "end_line": "L12",
+      "start": 121.34,
+      "end": 124.34,
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "golden_morning_boom",
+      "act": 3,
+      "music_mood": "solo_piano_03",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          -0.15,
+          1.58,
+          -1.55
+        ],
+        "look": [
+          -0.15,
+          1.48,
+          -4.05
+        ],
+        "fov": 46
+      },
+      "cam_to": {
+        "pos": [
+          -0.15,
+          1.58,
+          -1.78
+        ],
+        "look": [
+          -0.15,
+          1.48,
+          -4.05
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "narrator": {
+          "slot": "barista_center",
+          "pose": "IDLE_COUNTER",
+          "expr": "shocked",
+          "actingCut": "S12b",
+          "orientation": "FRONT",
+          "talking": false
+        }
+      },
       "insertOnly": true,
       "showPhp500": true,
       "showFairyLights": true,
@@ -3385,28 +3450,28 @@
       "cam_from": {
         "pos": [
           0.0,
-          1.48,
-          8.84
+          1.18,
+          9.18
         ],
         "look": [
           0.0,
-          0.8,
+          0.77,
           9.55
         ],
-        "fov": 42
+        "fov": 38
       },
       "cam_to": {
         "pos": [
           0.0,
-          1.34,
-          8.98
+          1.1,
+          9.26
         ],
         "look": [
           0.0,
-          0.8,
+          0.77,
           9.55
         ],
-        "fov": 38
+        "fov": 34
       },
       "actors": {},
       "insertOnly": true,

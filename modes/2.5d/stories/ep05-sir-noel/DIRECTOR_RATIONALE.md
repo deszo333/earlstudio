@@ -1,11 +1,12 @@
 # EP05 — "Ang Kritiko ng Alas-Siyete" (`ep05-sir-noel`) — Director Rationale & Zero-Neglect Blueprint
 
 ## Failure-Ledger Acknowledgment
-- **Current Total Recorded Failures in `FAILURE_LEDGER.md`:** **`27`** (`F-001`–`F-027`).
-- **3 Most Relevant Past Failures & Concrete Preventions in EP05:**
-  1. **`F-027` (EP05 Previous Speed-Run — Untextured Solid Colors, >5.5s Static Holds, Literal Thought Bubble, Missing Rationale):** Rebuilt 100% from scratch with ZERO reused EP05 code. Every single surface uses textured PBR (`makeCanvasPBR`, `makeSmoothMattePlasterMat`, `makePlywoodListonCeilingMat`, `makeConcreteMat`, `makeSubtleAsphaltMat`), ALL 45 shots are strictly `<= 5.1s` (zero 8–18s static slides), `updateAmbient(t, rawU)` animates live coffee steam, golden dust motes, swaying Edison pendants, drifting clouds, clock ticks, and griddle sizzle, and Shot 06a uses a real desaturated Rival Cafe visual cut instead of a banned literal thought bubble.
-  2. **`F-026` & `F-001` (Neglected Props & Placeholder Person Art):** Every single visible prop — espresso machine, milk pitcher, barista towel, tapsilog plate, jeepney, ₱500 bill, digital scale, kraft bean bag, condiment bottles — gets bespoke multi-part geometry + rich Canvas2D PBR textures. Any pictured character uses real `H1_p1p4_bold` cutouts (zero circle/rect stand-ins).
-  3. **`F-008` & `F-013` (Spatial Grounding, Counter Sightlines, Off-Camera Actors):** All actors stand on registered walkable surfaces (`shop_floor`, `tapsi_floor`) at canonical `H1` adult heights (`2.50–2.66m`) behind waist-level counters (`0.78m`, declared `allowOcclusion`), with zero off-camera actors left in tight single-subject close-ups (`0` `ACTOR_NOT_VISIBLE` errors).
+- **Current Total Recorded Failures in `FAILURE_LEDGER.md`:** **`28`** (`F-001`–`F-028`).
+- **Canonical Visual Standard:** Follows [`modes/2.5d/design-system/E3_CONNECTED_DIORAMA_STANDARD.md`](../../design-system/E3_CONNECTED_DIORAMA_STANDARD.md) (Upgraded *Ang Mantsa sa Kisame* `E3` matte-PBR diorama + Connected 3-Lot 3D World + Interactive Free-Walk Inspector + calm diorama camera grammar).
+- **3 Most Relevant Past Failures & Concrete Preventions in EP05 v6:**
+  1. **`F-028` (Plastic Blender Look, `makeSmoothMattePlasterMat({ object })` White Wall Bug, 4.99s Clock Hold & Skipped Role-2 QA):** Retired plastic Blender `.glb`s in favor of pure *Ang Mantsa* `E3` matte-PBR (`makeSmoothMattePlasterMat(0x9c8b73, 3, 2)`, walnut wainscoting, chair rail, crown molding, plywood *liston* ceiling, floating barista shelves with roast jars & mugs, `makeContactAOShadow`, `buildPracticalBulb`, Act 3 window sunbeams); tightened `S03a` clock insert to `1.74s` (`S03a` → `S03b` → `S03c`, `47` shots total); and verified via independent Role-2 Adversarial QA (`qa_scorecard.json`).
+  2. **`F-027` (EP05 Previous Speed-Run — Untextured Solid Colors, >5.5s Static Holds, Literal Thought Bubble):** Every single surface uses textured PBR (`makeCanvasPBR`, `makeSmoothMattePlasterMat`, `makePlywoodListonCeilingMat`, `makeConcreteMat`, `makeSubtleAsphaltMat`, `makeWoodMat`), ALL 47 shots are `<= 5.3s` and all actor-less inserts `<= 4.2s`, `updateAmbient(t)` animates live coffee steam, griddle smoke, jeepney exhaust, and swaying CLOSED sign, and Shot 06a uses a real visual cut instead of a literal thought bubble.
+  3. **`F-008` & `F-013` (Spatial Grounding, Counter Sightlines, Off-Camera Actors):** All actors stand on registered walkable surfaces (`manila_walk_floor`, `flashback_floor`) with full `spatialGuard` solid colliders, hinged door (`DOOR`, blocks `< 45°`), green sockets, and blue axes verifiable interactively via `python engine/serve_inspector.py`.
 
 ## Asset Reuse & Promotion Plan
 - **Reused Core Kits & Helpers:**
@@ -43,7 +44,7 @@
 12. **Act 3 Boom & Reveal Props:** Warm glowing fairy-light string, detailed yellow `"₱500 · LIMANG DAANG PISO"` banknote on oak counter, tasteful sepia framed vignette of a shuttered storefront (`"CLOSED"` sign + empty ceramic cup).
 13. **Act 4 Tapsilogan Set & Props:** Weathered red-and-yellow `"KUYA'S TAPSILOGAN"` tarpaulin banner with grommets, tiled stall backsplash (`makeCanvasPBR`), brushed-steel griddle with sizzling steam (`updateAmbient`), condiment bottles (toyo/suka/chili), reused `buildTable` + `buildChair`, ceramic tapsilog plate (blue diner rim, garlic rice, glazed beef tapa, crispy-edged sunny-side-up egg) + brushed metal fork.
 
-## Every-Shot Rationalization (45 Crisp Cuts — ALL `<= 5.1s`, Zero Static Slides!)
+## Every-Shot Rationalization (48 Crisp Cuts — ALL `<= 5.3s`, All Inserts `<= 4.2s`, Zero Static Slides!)
 - **Act 1 (The Empty Shop & 7:00 AM Critic, `0.00–57.84s`):**
   - `S01a` (`0.00–4.88s`): Sir Noel sipping iced latte, snapping to disgusted scowl on `"nilalait"`.
   - `S01b` (`4.88–9.25s`): Reaction cut to Narrator behind counter blinking twice in confusion on `"Pero araw-araw pa rin siyang bumabalik."`

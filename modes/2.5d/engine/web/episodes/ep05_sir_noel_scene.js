@@ -133,7 +133,7 @@ const rt = createEpisodeRuntime25D({
     const isNight = ctx.sh.actMood === 'ACT2_MIDNIGHT_AMBER_INDIGO';
     extraLights.amb.intensity = isNight ? 0.44 : 0.62;
     extraLights.camFill.color.setHex(isNight ? 0xffcf88 : 0xffeed8);
-    extraLights.camFill.intensity = isNight ? 0.85 : 0.62;
+    extraLights.camFill.intensity = isNight ? 0.90 : 0.78;
     if (extraLights.propBounceLight) {
       extraLights.propBounceLight.intensity = ctx.sh.showLaptop ? 1.65 : 0.0;
     }
