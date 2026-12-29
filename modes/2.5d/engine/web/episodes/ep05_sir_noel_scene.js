@@ -172,9 +172,16 @@ const rt = createEpisodeRuntime25D({
 
     if ((sh.actionPropSlot === 'hand_slot' || sh.id === 'S15a') && actors.sir_noel?.visible) {
       icedLatte.visible = true;
-      spatialGuard.attachToActorHand(actors.sir_noel, 'right', icedLatte, [0.02, 0.02, 0.12], [0, 0, sh.id === 'S15a' ? -0.10 : 0.18]);
+      const isSipping = Boolean(actors.sir_noel.userData._isSipping);
+      if (icedLatte.userData.setSipFill) {
+        icedLatte.userData.setSipFill(actors.sir_noel.userData._sipFill || 0);
+      }
+      // Cup origin is at bottom (height 13.2cm + clear straw 10cm); aligned so straw tip enters DEAD CENTER of puckered "O" mouth!
+      const cupRotZ = sh.id === 'S15a' ? -0.10 : (isSipping ? 0.08 : 0.06);
+      spatialGuard.attachToActorHand(actors.sir_noel, 'right', icedLatte, [isSipping ? 0.018 : 0.0, -0.075, 0.08], [0, 0, cupRotZ]);
     } else if (sh.latteVariant) {
       clearHandAttachment(icedLatte);
+      if (icedLatte.userData.setSipFill) icedLatte.userData.setSipFill(0);
       icedLatte.position.set(-0.25, 0.925, -3.07);
     }
 

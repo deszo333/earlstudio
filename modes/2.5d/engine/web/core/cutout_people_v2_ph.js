@@ -497,6 +497,68 @@ function drawPHMouth(ctx, cx, my, scale, expr, talk, strokeCol, lw, softLips = f
   const talkingFlag = talkOpts && talkOpts.talking !== undefined ? Boolean(talkOpts.talking) : null;
   const open = talkingFlag === false ? 0 : Math.max(0, Math.min(1, talk || 0));
 
+  // Special Action Mouths: 1) Active Straw Sipping (puckered "O" + sucked-in cheeks), 2) Swallow / Lunok!
+  if (talkOpts && talkOpts.sipping) {
+    const pulse = Math.sin(Number(talkOpts.talkPhase || 0) * 1.4) * 1.6 * scale;
+    // Subtle sucked-in cheek dimple curves on both sides
+    ctx.beginPath();
+    ctx.arc(cx - 46 * scale, my + 2 * scale, 16 * scale, -0.55, 0.55);
+    ctx.strokeStyle = 'rgba(110, 62, 38, 0.42)';
+    ctx.lineWidth = Math.max(2.6, lw * 0.45);
+    ctx.stroke();
+    ctx.beginPath();
+    ctx.arc(cx + 46 * scale, my + 2 * scale, 16 * scale, Math.PI - 0.55, Math.PI + 0.55);
+    ctx.stroke();
+    // Puckered "O" mouth wrapping around the straw tip
+    ctx.beginPath();
+    ctx.ellipse(cx, my + 5 * scale, (11.5 - pulse * 0.4) * scale, (10.5 + pulse * 0.35) * scale, 0, 0, Math.PI * 2);
+    ctx.fillStyle = '#241410';
+    ctx.fill();
+    ctx.lineWidth = lw * 0.9;
+    ctx.strokeStyle = strokeCol;
+    ctx.stroke();
+    ctx.restore();
+    return;
+  }
+
+  const swU = talkOpts && Number(talkOpts.swallowU || 0) > 0 ? Math.max(0, Math.min(1, Number(talkOpts.swallowU))) : 0;
+  if (swU > 0) {
+    // LUNOK (Swallow): 0..0.48 puffed cheeks with liquid in mouth -> 0.48..1.0 gulp down throat!
+    const puff = swU < 0.48 ? Math.sin((swU / 0.48) * Math.PI) : 0;
+    const gulp = swU >= 0.42 ? Math.sin(((swU - 0.42) / 0.58) * Math.PI) : 0;
+    if (puff > 0.05) {
+      ctx.save();
+      ctx.strokeStyle = `rgba(110, 62, 38, ${(0.45 * puff).toFixed(2)})`;
+      ctx.lineWidth = Math.max(3.0, lw * 0.52);
+      ctx.beginPath();
+      ctx.arc(cx - 52 * scale, my + 4 * scale, (18 + 5 * puff) * scale, Math.PI * 0.72, Math.PI * 1.32);
+      ctx.stroke();
+      ctx.beginPath();
+      ctx.arc(cx + 52 * scale, my + 4 * scale, (18 + 5 * puff) * scale, -Math.PI * 0.32, Math.PI * 0.28);
+      ctx.stroke();
+      ctx.restore();
+    }
+    // Tight pursed closed mouth during swallow
+    ctx.beginPath();
+    ctx.moveTo(cx - 19 * scale, my + 7 * scale);
+    ctx.quadraticCurveTo(cx, my + (3 - 3 * gulp) * scale, cx + 19 * scale, my + 7 * scale);
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = strokeCol;
+    ctx.stroke();
+    // Visible descending throat swallow motion ("lunok") below chin
+    if (gulp > 0.05) {
+      const throatY = my + (48 + (swU - 0.42) * 52) * scale;
+      ctx.beginPath();
+      ctx.moveTo(cx - 14 * scale, throatY);
+      ctx.quadraticCurveTo(cx, throatY + 11 * gulp * scale, cx + 14 * scale, throatY);
+      ctx.lineWidth = Math.max(3.2, lw * 0.55);
+      ctx.strokeStyle = `rgba(88, 48, 28, ${(0.65 * gulp).toFixed(2)})`;
+      ctx.stroke();
+    }
+    ctx.restore();
+    return;
+  }
+
   // 6-Phoneme Lip-Sync Mouth Chart (only active when talking === true; ZERO pink tongues!)
   if (talkingFlag === true) {
     const PHONEMES = ['M', 'A', 'E', 'O', 'L', 'U'];
@@ -2071,8 +2133,9 @@ export function paintPHCutout(ctx, styleId, opts, state) {
       rT = [cx + bodyW * 0.66, bodyTopY + bodyH * 0.74];
       hL = 'relaxed'; hR = 'relaxed'; bendL = 1; bendR = -1;
     } else if (pName === 'SIP_AT_MOUTH') {
-      lT = [cx - bodyW * 0.66, bodyTopY + bodyH * 0.74];
-      rT = [cx + bodyW * 0.42, headCY + headRY * 0.74];
+      // Right hand grips cup sleeve at upper-chest height so straw tip reaches mouth cleanly (never covers eyes/glasses!)
+      lT = [cx - bodyW * 0.64, bodyTopY + bodyH * 0.80];
+      rT = [cx + bodyW * 0.44, bodyTopY + bodyH * 0.18];
       hL = 'relaxed'; hR = 'grip'; bendL = 1; bendR = 1;
     } else if (pName === 'HOLD_FORK_BITE') {
       lT = [cx - bodyW * 0.60, bodyTopY + bodyH * 0.72];
@@ -2971,11 +3034,13 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     ctx.restore();
   }
 
-  const mouthTalkOpts = state.talking !== undefined
+  const mouthTalkOpts = (state.talking !== undefined || state.sipping || (state.swallowU || 0) > 0)
     ? {
-        talking: Boolean(state.talking),
+        talking: state.talking !== undefined ? Boolean(state.talking) : undefined,
         talkPhase: state.talkPhase !== undefined ? Number(state.talkPhase) : (t * 8.5),
         phoneme: state.phoneme,
+        sipping: Boolean(state.sipping),
+        swallowU: Number(state.swallowU || 0),
       }
     : null;
   drawPHMouth(

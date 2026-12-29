@@ -1116,12 +1116,49 @@ export function buildHeroIcedLatte() {
   domeLid.position.set(0, 0.132, 0);
   grp.add(domeLid);
 
-  // Black straw
-  const strawMat = makeMatteDarkMetalMat('#16181c', '#2b2f36', { roughness: 0.32, metalness: 0.1 });
-  const straw = new THREE.Mesh(new THREE.CylinderGeometry(0.0036, 0.0036, 0.195, 10), strawMat);
-  straw.position.set(0.005, 0.125, 0);
-  straw.rotation.z = -0.11;
-  grp.add(straw);
+  // Translucent clear straw + animated inner coffee liquid column (rises into mouth on sip!)
+  const strawGrp = new THREE.Group();
+  strawGrp.position.set(0.004, 0.125, 0);
+  strawGrp.rotation.z = -0.10;
+  grp.add(strawGrp);
+
+  const strawGlassMat = new THREE.MeshStandardMaterial({
+    color: 0xffffff,
+    roughness: 0.08,
+    metalness: 0.05,
+    transparent: true,
+    opacity: 0.22,
+    depthWrite: false,
+  });
+  const strawOuter = new THREE.Mesh(new THREE.CylinderGeometry(0.0050, 0.0050, 0.205, 12, 1, true), strawGlassMat);
+  strawOuter.renderOrder = 3;
+  strawGrp.add(strawOuter);
+
+  // Subtle rim rings so the clear straw silhouette reads crisply against any background
+  const strawRimMat = new THREE.MeshStandardMaterial({ color: 0x262930, roughness: 0.4, metalness: 0.1 });
+  const strawTopRing = new THREE.Mesh(new THREE.TorusGeometry(0.0050, 0.0010, 6, 12), strawRimMat);
+  strawTopRing.rotation.x = Math.PI * 0.5;
+  strawTopRing.position.set(0, 0.102, 0);
+  strawGrp.add(strawTopRing);
+
+  const strawLiqMat = new THREE.MeshStandardMaterial({ color: 0x240f05, roughness: 0.18, metalness: 0.04 });
+  // Base length 0.198; anchored at bottom of straw (-0.096) and scaled vertically by fill01 (0.20 -> 1.0)
+  const strawLiqPivot = new THREE.Group();
+  strawLiqPivot.position.set(0, -0.096, 0);
+  strawGrp.add(strawLiqPivot);
+  const strawLiquid = new THREE.Mesh(new THREE.CylinderGeometry(0.0040, 0.0040, 0.198, 10), strawLiqMat);
+  strawLiquid.position.set(0, 0.099, 0);
+  strawLiquid.renderOrder = 2;
+  strawLiqPivot.add(strawLiquid);
+  strawLiqPivot.scale.y = 0.20;
+
+  const variantStrawHex = {
+    burnt: 0x160c07,
+    watery: 0xb89a78,
+    separated: 0x4a2612,
+    good: 0x7b4722,
+    perfect: 0x6c3a17,
+  };
 
   // Dark acrid wisps for 'burnt' variant
   const acridTex = makeWispTexture('42,36,34', 0.45);
@@ -1154,7 +1191,14 @@ export function buildHeroIcedLatte() {
     iceNormalGrp.visible = key !== 'watery' && key !== 'burnt';
     burntGrp.visible = key === 'burnt';
     sleeve.visible = key !== 'separated' && key !== 'watery'; // let stark liquid bands/ice read clearly on failed drinks!
+    strawLiqMat.color.setHex(variantStrawHex[key] || 0x2b160a);
     return key;
+  };
+
+  grp.userData.setSipFill = (fill01 = 0) => {
+    const f = Math.max(0, Math.min(1, Number(fill01) || 0));
+    // 0.22 = liquid resting inside cup below lid; 1.00 = rich coffee column drawn all the way to top of straw!
+    strawLiqPivot.scale.y = 0.22 + f * 0.78;
   };
 
   grp.userData.update = (t = 0) => {

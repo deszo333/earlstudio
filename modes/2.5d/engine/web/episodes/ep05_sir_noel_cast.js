@@ -142,25 +142,82 @@ export const EP05_ACTING = {
       noel.userData.patchPoseState({
         topHex: poloHex,
         talking: false,
+        sipping: false,
+        swallowU: 0,
         handTremor: 0,
       });
+      noel.userData._sipFill = 0;
+      noel.userData._isSipping = false;
     }
     if (nar?.visible) {
-      nar.userData.patchPoseState({ talking: false, handTremor: 0 });
+      nar.userData.patchPoseState({ talking: false, sipping: false, swallowU: 0, handTremor: 0 });
     }
     if (tapsi?.visible) {
-      tapsi.userData.patchPoseState({ talking: false, handTremor: 0 });
+      tapsi.userData.patchPoseState({ talking: false, sipping: false, swallowU: 0, handTremor: 0 });
     }
 
-    // Canvas2D +Y is DOWNWARD from shoulders (bodyTopY): +0.42 = chest, -0.26 = mouth, -0.58 = raised high toast!
-    const sipArcY = (uu) => (uu < 0.25 ? 0.38 - (uu / 0.25) * 0.64 : (uu < 0.65 ? -0.26 : -0.26 + ((uu - 0.65) / 0.35) * 0.56));
+    // Reusable hero coffee-sipping + LUNOK (swallow) choreography helper:
+    // Rest: [0.44, 0.54] (mid-chest, clear of face).
+    // Sip: [0.02, 0.00] (straw tip goes DEAD-CENTER INSIDE puckered "O" mouth, coffee rises up clear straw!).
+    // Lunok: 0.44s swallow beat immediately after sipEnd while lowering cup (puffed cheeks -> throat gulp + head nod).
+    const smoothstep = (a, b, x) => {
+      const k = clamp01((x - a) / Math.max(0.001, b - a));
+      return k * k * (3 - 2 * k);
+    };
+    const computeSipRig = (now, liftStart, sipStart, sipEnd, swallowDur = 0.46) => {
+      const restX = 0.44, restY = 0.54;
+      const sipX = 0.02, sipY = 0.00;
+      if (now < liftStart) {
+        return { x: restX, y: restY, isSipping: false, sipU: 0, fill01: 0, swallowU: 0, afterSwallow: false };
+      }
+      if (now < sipStart) {
+        const k = smoothstep(liftStart, sipStart, now);
+        return { x: restX + (sipX - restX) * k, y: restY + (sipY - restY) * k, isSipping: false, sipU: 0, fill01: 0, swallowU: 0, afterSwallow: false };
+      }
+      if (now <= sipEnd) {
+        const sipU = clamp01((now - sipStart) / Math.max(0.001, sipEnd - sipStart));
+        const bob = Math.sin(sipU * Math.PI * 3.0) * 0.012;
+        // Coffee liquid visibly shoots up the clear straw in the first 45% of the sip and stays full into his mouth!
+        const fill01 = smoothstep(0.0, 0.45, sipU);
+        return { x: sipX, y: sipY + bob, isSipping: true, sipU, fill01, swallowU: 0, afterSwallow: false };
+      }
+      const swU = clamp01((now - sipEnd) / Math.max(0.001, swallowDur));
+      const lowerK = smoothstep(sipEnd, sipEnd + swallowDur, now);
+      // Coffee drains back down the clear straw right as he pulls his lips off to swallow
+      const fill01 = 1.0 - smoothstep(0.0, 0.25, swU);
+      const isSwallowing = now < (sipEnd + swallowDur);
+      return {
+        x: sipX + (restX - sipX) * lowerK,
+        y: sipY + (restY - sipY) * lowerK,
+        isSipping: false,
+        sipU: 1,
+        fill01,
+        swallowU: isSwallowing ? swU : 0,
+        afterSwallow: !isSwallowing,
+      };
+    };
+    const relaxedLeft = [-0.56, 0.72, 'relaxed'];
+    const swallowHeadNod = (swU) => (swU > 0 ? Math.sin(swU * Math.PI * 2.0) * -0.055 : 0);
+
     if (sh.id === 'S01a' && noel?.visible) {
-      const scowl = u >= 0.52;
+      // HERO 1-SECOND HOOK: Fast lift (0.0-0.35s) -> STRAW-IN-MOUTH SIP w/ coffee rising (0.35-1.15s) -> LUNOK swallow (1.15-1.60s) -> HARD DISGUST SCOWL (1.60s+)!
+      const sip = computeSipRig(t, 0.02, 0.35, 1.15, 0.45);
+      noel.userData._sipFill = sip.fill01;
+      noel.userData._isSipping = sip.isSipping;
+      const afterDisgust = sip.afterSwallow;
+      const shake1 = afterDisgust ? Math.sin((t - 1.60) * 16.0) * Math.exp(-(t - 1.60) * 2.4) * 0.11 : 0;
+      const shake2 = (t >= 3.44 && t <= 4.15) ? Math.sin((t - 3.44) * 14.0) * 0.08 : 0;
       noel.userData.patchPoseState({
-        expr: scowl ? 'disgust' : 'neutral',
-        lookX: 0.22,
-        lookY: scowl ? -0.06 : -0.14,
-        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.16, sipArcY(u), 'grip'], inFront: true },
+        expr: afterDisgust ? 'disgust' : 'neutral',
+        blink: (sip.isSipping && sip.sipU > 0.12 && sip.sipU < 0.88) || (sip.swallowU > 0.45 && sip.swallowU < 0.85),
+        sipping: sip.isSipping,
+        swallowU: sip.swallowU,
+        lookX: afterDisgust ? 0.24 : 0.04,
+        lookY: sip.isSipping ? -0.18 : (afterDisgust ? -0.06 : -0.10),
+        headTilt: sip.isSipping ? -0.05 : (sip.swallowU > 0 ? swallowHeadNod(sip.swallowU) : (shake1 + shake2)),
+        talking: false,
+        talkPhase: t * 8.0,
+        armReachTarget: { l: relaxedLeft, r: [sip.x, sip.y, 'grip'], inFront: true },
       });
     } else if (sh.id === 'S01b') {
       if (noel?.visible) {
@@ -180,37 +237,63 @@ export const EP05_ACTING = {
     } else if (sh.id === 'S03b' && noel?.visible) {
       noel.userData.patchPoseState({ expr: 'neutral', lookX: -0.78, headTilt: -0.06, walkPhase: u * 15.0 });
     } else if (sh.id === 'S04a' && noel?.visible) {
-      const scowl = u >= 0.55;
+      // Monday Roast: Straw-in-mouth Sip on "Isang higop pa lang" (30.00-31.05s) -> LUNOK (31.05-31.50s) -> disgust scowl on "napakunot" (31.50s+) -> exact lip-sync on "'Sunog 'yung beans mo, iho,'" (33.54-34.86s)!
+      const sip = computeSipRig(t, 29.45, 30.00, 31.05, 0.44);
+      noel.userData._sipFill = sip.fill01;
+      noel.userData._isSipping = sip.isSipping;
+      const isSpeaking = t >= 33.54 && t <= 34.86;
+      const scowl = sip.afterSwallow;
+      const recoil = (scowl && t < 33.00) ? Math.sin((t - 31.50) * 14.0) * Math.exp(-(t - 31.50) * 2.6) * 0.09 : 0;
       noel.userData.patchPoseState({
-        expr: scowl ? 'angry' : 'neutral',
-        lookX: 0.22,
-        talking: u > 0.65,
-        talkPhase: t * 9.0,
-        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.16, sipArcY(u), 'grip'], inFront: true },
+        expr: isSpeaking ? 'angry' : (scowl ? 'disgust' : 'neutral'),
+        blink: (sip.isSipping && sip.sipU > 0.14 && sip.sipU < 0.86) || (sip.swallowU > 0.45 && sip.swallowU < 0.85),
+        sipping: sip.isSipping,
+        swallowU: sip.swallowU,
+        lookX: isSpeaking ? -0.18 : 0.18,
+        lookY: sip.isSipping ? -0.18 : -0.06,
+        headTilt: sip.isSipping ? -0.05 : (sip.swallowU > 0 ? swallowHeadNod(sip.swallowU) : recoil),
+        talking: isSpeaking,
+        talkPhase: t * 10.5,
+        armReachTarget: { l: relaxedLeft, r: [sip.x, sip.y, 'grip'], inFront: true },
       });
     } else if (sh.id === 'S04b' && noel?.visible) {
+      // Exact word-aligned lip-sync: mouth moves ONLY on "'Sunog 'yung beans mo, iho,'" (33.54-34.86s), locked shut on "sabi niya, sabay lakad palabas" (35.34s+)!
+      const isSpeaking = t >= 33.54 && t <= 34.86;
       noel.userData.patchPoseState({
         expr: 'angry',
-        lookX: 0.78,
+        lookX: isSpeaking ? -0.18 : 0.78,
         headTilt: 0.06,
-        talking: u < 0.35,
-        talkPhase: t * 9.0,
-        walkPhase: u * 14.0,
+        talking: isSpeaking,
+        talkPhase: t * 10.5,
+        walkPhase: isSpeaking ? 0 : u * 14.0,
       });
     } else if (sh.id === 'S05a' && noel?.visible) {
+      // Martes: Straw-in-mouth Sip (38.20-39.05s) -> LUNOK (39.05-39.48s) -> disgust + cup rattle + exact lip-sync on "'Matabang naman ngayon. Puro yelo.'" (39.84-41.86s)!
+      const sip = computeSipRig(t, 37.85, 38.20, 39.05, 0.42);
+      noel.userData._sipFill = sip.fill01;
+      noel.userData._isSipping = sip.isSipping;
+      const isSpeaking = t >= 39.84 && t <= 41.86;
+      const scowl = sip.afterSwallow;
       noel.userData.patchPoseState({
-        expr: 'disgust',
-        talking: u > 0.35,
-        talkPhase: t * 8.5,
-        handTremor: 0.28,
-        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.16, sipArcY(u), 'grip'], inFront: true },
+        expr: scowl ? 'disgust' : 'neutral',
+        blink: (sip.isSipping && sip.sipU > 0.16 && sip.sipU < 0.84) || (sip.swallowU > 0.45 && sip.swallowU < 0.85),
+        sipping: sip.isSipping,
+        swallowU: sip.swallowU,
+        lookX: isSpeaking ? -0.12 : 0.16,
+        headTilt: sip.isSipping ? -0.04 : (sip.swallowU > 0 ? swallowHeadNod(sip.swallowU) : (isSpeaking ? Math.sin(t * 7.0) * 0.04 : 0)),
+        talking: isSpeaking,
+        talkPhase: t * 10.5,
+        handTremor: (t >= 41.10 && t <= 41.90) ? 0.38 : 0,
+        armReachTarget: { l: relaxedLeft, r: [sip.x, sip.y, 'grip'], inFront: true },
       });
     } else if (sh.id === 'S05b' && noel?.visible) {
+      // Miyerkules: Inspects separated cup -> exact lip-sync on "'Hindi pantay 'yung halo.'" (44.96-46.16s)!
+      const isSpeaking = t >= 44.96 && t <= 46.16;
       noel.userData.patchPoseState({
-        expr: 'angry',
-        talking: u > 0.35,
-        talkPhase: t * 8.5,
-        armReachTarget: { l: [-0.38, 0.34, 'relaxed'], r: [0.46, 0.64, 'point'], inFront: true },
+        expr: isSpeaking ? 'angry' : 'disgust',
+        talking: isSpeaking,
+        talkPhase: t * 10.5,
+        armReachTarget: { l: relaxedLeft, r: [0.46, 0.64, 'point'], inFront: true },
       });
     } else if (sh.id === 'S06a' && noel?.visible) {
       // Rival Cafe fantasy synced directly to 00:46.45-00:51.20!
@@ -252,23 +335,36 @@ export const EP05_ACTING = {
         armReachTarget: { l: [-0.36, 0.48, 'grip'], r: [0.26, 0.66, 'grip'], inFront: true },
       });
     } else if (sh.id === 'S09a') {
+      // Kinabukasan: Straw-in-mouth Sip on "Humigop siya." (79.68-80.58s) -> LUNOK (80.58-81.05s) -> thoughtful pause on "Naghintay ako."
       if (noel?.visible) {
+        const sip = computeSipRig(t, 79.10, 79.68, 80.58, 0.48);
+        noel.userData._sipFill = sip.fill01;
+        noel.userData._isSipping = sip.isSipping;
         noel.userData.patchPoseState({
           expr: 'neutral',
-          lookX: 0.34,
-          armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.16, sipArcY(u), 'grip'], inFront: true },
+          blink: (sip.isSipping && sip.sipU > 0.14 && sip.sipU < 0.86) || (sip.swallowU > 0.45 && sip.swallowU < 0.85),
+          sipping: sip.isSipping,
+          swallowU: sip.swallowU,
+          lookX: sip.afterSwallow ? 0.12 : 0.24,
+          lookY: sip.isSipping ? -0.18 : -0.04,
+          headTilt: sip.isSipping ? -0.05 : (sip.swallowU > 0 ? swallowHeadNod(sip.swallowU) : (sip.afterSwallow ? 0.05 : 0)),
+          talking: false,
+          armReachTarget: { l: relaxedLeft, r: [sip.x, sip.y, 'grip'], inFront: true },
         });
       }
       if (nar?.visible) nar.userData.patchPoseState({ expr: 'worried', sweat: true, lookX: -0.38 });
     } else if (sh.id === 'S09b' && noel?.visible) {
-      const critique = u >= 0.48;
+      // Exact word-aligned lip-sync: "'Mas okay na,'" (82.40-83.12s) -> PAUSE on "sabi niya ng seryoso." -> "'Pero kulang pa sa tamis.'" (85.28-86.98s)!
+      const sayPart1 = t >= 82.40 && t <= 83.12;
+      const sayPart2 = t >= 85.28 && t <= 86.98;
+      const critique = t >= 85.10;
       noel.userData.patchPoseState({
         expr: critique ? 'worried' : 'neutral',
-        lookX: 0.30,
-        talking: u > 0.15,
-        talkPhase: t * 8.5,
-        headTilt: critique ? -0.06 : 0.08,
-        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.18, 0.12, 'grip'], inFront: true },
+        lookX: 0.26,
+        talking: sayPart1 || sayPart2,
+        talkPhase: t * 10.0,
+        headTilt: critique ? -0.06 : (sayPart1 ? 0.07 : 0.02),
+        armReachTarget: { l: relaxedLeft, r: [0.44, 0.54, 'grip'], inFront: true },
       });
     } else if (sh.id === 'S10a') {
       if (noel?.visible) {
@@ -289,17 +385,36 @@ export const EP05_ACTING = {
         if (actors[cid]?.visible) actors[cid].userData.patchPoseState({ expr: 'happy', lookX: 0.16 });
       }
     } else if (sh.id === 'S12a' && noel?.visible) {
+      // Biyernes Breakthrough: Straw-in-mouth Sip on "Humigop siya." (113.20-114.15s) -> LUNOK!
+      const sip = computeSipRig(t, 112.60, 113.20, 114.15, 0.48);
+      noel.userData._sipFill = sip.fill01;
+      noel.userData._isSipping = sip.isSipping;
       noel.userData.patchPoseState({
         expr: 'neutral',
-        lookX: 0.25,
-        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.16, sipArcY(u), 'grip'], inFront: true },
+        blink: (sip.isSipping && sip.sipU > 0.14 && sip.sipU < 0.86) || (sip.swallowU > 0.45 && sip.swallowU < 0.85),
+        sipping: sip.isSipping,
+        swallowU: sip.swallowU,
+        lookX: 0.20,
+        lookY: sip.isSipping ? -0.18 : -0.04,
+        headTilt: sip.isSipping ? -0.05 : (sip.swallowU > 0 ? swallowHeadNod(sip.swallowU) : 0),
+        talking: false,
+        armReachTarget: { l: relaxedLeft, r: [sip.x, sip.y, 'grip'], inFront: true },
       });
     } else if (sh.id === 'S12b' && noel?.visible) {
+      // Finishes LUNOK swallow while lowering cup, NO scowl, softens into subtle warm smile on "hindi siya sumimangot" (117.1s+)!
+      const swU = t < 114.85 ? clamp01((t - 114.35) / 0.50) : 0;
+      const lowerK = smoothstep(114.40, 115.05, t);
+      const rx = 0.02 + (0.44 - 0.02) * lowerK;
+      const ry = 0.00 + (0.54 - 0.00) * lowerK;
+      const warmSmile = t >= 117.10;
       noel.userData.patchPoseState({
-        expr: 'happy',
-        lookX: 0.25,
-        headTilt: 0.08,
-        armReachTarget: { l: [-0.38, 0.32, 'relaxed'], r: [0.20, 0.10, 'grip'], inFront: true },
+        expr: warmSmile ? 'happy' : 'neutral',
+        swallowU: swU,
+        blink: swU > 0.45 && swU < 0.85,
+        lookX: 0.22,
+        headTilt: swU > 0 ? swallowHeadNod(swU) : (warmSmile ? 0.08 : 0.02),
+        talking: false,
+        armReachTarget: { l: relaxedLeft, r: [rx, ry, 'grip'], inFront: true },
       });
     } else if (sh.id === 'S13a') {
       if (noel?.visible) noel.userData.patchPoseState({ expr: 'happy', talking: true, talkPhase: t * 8.0, lookX: -0.40 });
@@ -324,14 +439,22 @@ export const EP05_ACTING = {
       // Wistful bittersweet sadness — NEVER a cheerful grin while talking about his son's failure!
       noel.userData.patchPoseState({ expr: 'sad', talking: true, talkPhase: t * 7.5, lookX: 0.04, blink: false });
     } else if (sh.id === 'S15a') {
-      // Actual doorway cup-raise toast (Canvas2D -0.58 = raised HIGH above shoulder!)
+      // Actual doorway cup-raise toast: cup raised cleanly inside 9:16 frame (clear of eyes/glasses!) + exact word-aligned lip-sync!
       if (noel?.visible) {
+        const liftK = smoothstep(158.40, 159.35, t);
+        const rx = 0.44 + (0.28 - 0.44) * liftK;
+        const ry = 0.54 + (0.04 - 0.54) * liftK;
+        const isSpeaking =
+          (t >= 161.96 && t <= 162.68) ||
+          (t >= 163.20 && t <= 164.62) ||
+          (t >= 165.26 && t <= 166.44);
         noel.userData.patchPoseState({
           pose: 'toast_raise',
           expr: 'happy',
-          talking: true,
-          talkPhase: t * 8.0,
-          armReachTarget: { l: [-0.36, 0.34, 'relaxed'], r: [0.32, -0.58, 'grip'], inFront: true },
+          talking: isSpeaking,
+          talkPhase: t * 9.5,
+          headTilt: isSpeaking ? 0.05 : 0.02,
+          armReachTarget: { l: relaxedLeft, r: [rx, ry, 'grip'], inFront: true },
         });
       }
       if (nar?.visible) nar.userData.patchPoseState({ expr: 'happy', lookX: 0.32 });
