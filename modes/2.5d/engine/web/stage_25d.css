@@ -48,6 +48,7 @@ canvas#film-grain {
   text-transform: uppercase;
 }
 #part-pill span { color: #ffd83d; font-weight: 900; }
+#part-pill { display: none !important; }
 /* Locked earl_bold_gold_pop subtitle style (assets/subtitles/styles.json) */
 #caption-wrap {
   position: absolute;

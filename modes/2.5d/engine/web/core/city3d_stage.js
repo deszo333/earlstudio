@@ -520,6 +520,97 @@ export async function buildConnectedManilaBlock3D(scene, guard = null) {
   tapsiPlate.scale.setScalar(1.75);
   block.add(tapsiPlate);
 
+  // =========================================================================
+  // REAL 360° PAINTED 4-ACT SKY DOME + DRIFTING CLOUDS (ZERO PLAIN SOLID SKY!)
+  // =========================================================================
+  function makePaintedSkyDomeMat(stops, { stars = false, sunGlow = null, cloudTint = 'rgba(255,255,255,0.22)' } = {}) {
+    const tex = makeCanvasPBR((ctx, w, h) => {
+      const g = ctx.createLinearGradient(0, 0, 0, h);
+      for (const [pos, col] of stops) g.addColorStop(pos, col);
+      ctx.fillStyle = g;
+      ctx.fillRect(0, 0, w, h);
+      // Soft painterly atmospheric cloud strata across upper sky
+      for (let i = 0; i < 48; i++) {
+        const cx = ((i * 197 + 41) % w);
+        const cy = h * (0.14 + ((i * 73) % 34) / 100);
+        const rx = 55 + (i % 6) * 28;
+        const ry = 14 + (i % 4) * 8;
+        ctx.fillStyle = cloudTint;
+        ctx.beginPath(); ctx.ellipse(cx, cy, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+      }
+      if (sunGlow) {
+        const sg = ctx.createRadialGradient(w * sunGlow[0], h * sunGlow[1], 10, w * sunGlow[0], h * sunGlow[1], w * 0.26);
+        sg.addColorStop(0, sunGlow[2]);
+        sg.addColorStop(1, 'rgba(255,220,160,0)');
+        ctx.fillStyle = sg;
+        ctx.fillRect(0, 0, w, h);
+      }
+      if (stars) {
+        for (let i = 0; i < 160; i++) {
+          const sx = (i * 137 + 29) % w;
+          const sy = (i * 83 + 17) % Math.floor(h * 0.48);
+          ctx.fillStyle = i % 3 === 0 ? 'rgba(255,248,225,0.92)' : 'rgba(205,225,255,0.75)';
+          ctx.beginPath(); ctx.arc(sx, sy, 1.1 + (i % 3) * 0.7, 0, Math.PI * 2); ctx.fill();
+        }
+      }
+    }, { w: 1024, h: 512, roughness: 1.0, clamp: true });
+    return new THREE.MeshBasicMaterial({ map: tex.map, side: THREE.BackSide, fog: false, depthWrite: false });
+  }
+
+  const skyMats = {
+    ACT1_OVERCAST_EMPTY: makePaintedSkyDomeMat(
+      [[0, '#5a6f87'], [0.36, '#899eb3'], [0.56, '#c4ccd4'], [1, '#8c8880']],
+      { cloudTint: 'rgba(235,240,245,0.26)' }
+    ),
+    ACT2_MIDNIGHT_AMBER_INDIGO: makePaintedSkyDomeMat(
+      [[0, '#070c1a'], [0.38, '#14203b'], [0.55, '#2b314a'], [1, '#12151f']],
+      { stars: true, sunGlow: [0.5, 0.54, 'rgba(255,175,90,0.22)'], cloudTint: 'rgba(42,56,92,0.18)' }
+    ),
+    ACT3_GOLDEN_SUNBEAM: makePaintedSkyDomeMat(
+      [[0, '#4e78a8'], [0.32, '#c89b6e'], [0.52, '#f5c784'], [1, '#a8825a']],
+      { sunGlow: [0.62, 0.44, 'rgba(255,235,170,0.68)'], cloudTint: 'rgba(255,232,190,0.34)' }
+    ),
+    ACT4_BRIGHT_MORNING: makePaintedSkyDomeMat(
+      [[0, '#3e84c4'], [0.34, '#7bb8e6'], [0.54, '#d8ecf8'], [1, '#b5b8b6']],
+      { sunGlow: [0.28, 0.36, 'rgba(255,250,220,0.55)'], cloudTint: 'rgba(255,255,255,0.38)' }
+    ),
+  };
+
+  const skyDome = new THREE.Mesh(new THREE.SphereGeometry(46, 28, 18), skyMats.ACT1_OVERCAST_EMPTY);
+  skyDome.name = 'e3_painted_sky_dome';
+  skyDome.position.set(0, 2.0, 4.0);
+  block.add(skyDome);
+
+  // Soft 3D painterly drifting clouds (deterministic pure function of t!)
+  const cloudTex = makeCanvasPBR((ctx, w, h) => {
+    ctx.clearRect(0, 0, w, h);
+    const puffs = [[0.28, 0.58, 56, 32], [0.46, 0.44, 72, 42], [0.66, 0.54, 62, 34], [0.50, 0.64, 90, 28]];
+    for (const [px, py, rx, ry] of puffs) {
+      const g = ctx.createRadialGradient(w * px, h * py - 6, 6, w * px, h * py, rx);
+      g.addColorStop(0, 'rgba(255,252,246,0.92)');
+      g.addColorStop(0.7, 'rgba(240,244,248,0.62)');
+      g.addColorStop(1, 'rgba(240,244,248,0)');
+      ctx.fillStyle = g;
+      ctx.beginPath(); ctx.ellipse(w * px, h * py, rx, ry, 0, 0, Math.PI * 2); ctx.fill();
+    }
+  }, { w: 256, h: 128, roughness: 1.0, clamp: true });
+  const cloudMat = new THREE.MeshBasicMaterial({ map: cloudTex.map, transparent: true, opacity: 0.85, depthWrite: false, fog: false, side: THREE.DoubleSide });
+  const cloudSpecs = [
+    { x0: -14, y: 10.5, z: -16, s: 7.5, spd: 0.14 },
+    { x0: -2,  y: 12.2, z: -18, s: 9.2, spd: 0.10 },
+    { x0: 11,  y: 9.8,  z: -15, s: 6.8, spd: 0.16 },
+    { x0: -10, y: 11.4, z: 24,  s: 8.4, spd: 0.12 },
+    { x0: 4,   y: 10.2, z: 22,  s: 7.8, spd: 0.15 },
+    { x0: 14,  y: 12.6, z: 26,  s: 9.0, spd: 0.11 },
+  ];
+  const cloudMeshes = cloudSpecs.map((cs, i) => {
+    const m = new THREE.Mesh(new THREE.PlaneGeometry(cs.s, cs.s * 0.48), cloudMat);
+    m.position.set(cs.x0, cs.y, cs.z);
+    m.name = `sky_cloud_${i}`;
+    block.add(m);
+    return { mesh: m, ...cs };
+  });
+
   if (scene) scene.add(block);
 
   // Register Full Physical Contract onto spatialGuard (if provided)
@@ -591,6 +682,10 @@ export async function buildConnectedManilaBlock3D(scene, guard = null) {
     if (interiorLamp) interiorLamp.intensity = m.lampI;
     sunShaft1.visible = m.sunShafts;
     sunShaft2.visible = m.sunShafts;
+    skyDome.material = skyMats[actKey] || skyMats.ACT1_OVERCAST_EMPTY;
+    const isNight = actKey === 'ACT2_MIDNIGHT_AMBER_INDIGO';
+    cloudMat.opacity = isNight ? 0.22 : (actKey === 'ACT3_GOLDEN_SUNBEAM' ? 0.78 : 0.88);
+    cloudMat.color.setHex(actKey === 'ACT3_GOLDEN_SUNBEAM' ? 0xffe4b8 : (isNight ? 0x4c5e88 : 0xffffff));
   }
 
   return {
@@ -614,6 +709,9 @@ export async function buildConnectedManilaBlock3D(scene, guard = null) {
     },
     setActMood,
     updateAmbient: (t) => {
+      for (const c of cloudMeshes) {
+        c.mesh.position.x = ((c.x0 + t * c.spd + 22) % 44) - 22;
+      }
       if (tapsiStall.userData?.updateSmoke) tapsiStall.userData.updateSmoke(t);
       if (jeepney.visible && jeepney.userData?.update) jeepney.userData.update(t);
     },

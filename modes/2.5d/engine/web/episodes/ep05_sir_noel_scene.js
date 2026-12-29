@@ -64,7 +64,7 @@ builtEnv = prebuilt;
 
 const rt = createEpisodeRuntime25D({
   title: 'ANG KRITIKO NG ALAS-SIYETE',
-  partPillHtml: '<span>EP05</span> · Ang Kritiko ng Alas-Siyete',
+  partPillHtml: '',
   castSpecs: metricCast,
   sceneLedger,
   setLightPresets: EP05_SET_LIGHT_PRESETS,

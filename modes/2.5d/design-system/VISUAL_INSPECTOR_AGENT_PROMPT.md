@@ -61,7 +61,8 @@ Open `qa_action_strips.jpg` and read every multi-frame action strip in order (si
 
 ### 3. What was neglected?
 - Rank every visible element by how finished it looks. **Name the weakest five.**
-- Check walls, floor, ceiling, corners, windows, doors, shelves, and far background with the same care as the hero prop.
+- Check **sky, clouds, horizon, stars (at night)**, walls, floor, ceiling, corners, windows, doors, shelves, and far background with the same care as the hero prop.
+- **Plain Solid Sky = Automatic `P0`:** Any exterior shot or window view showing a flat single-color sky with zero painted gradient, clouds, or night stars is a **`P0`** defect!
 - Is any large wall/area empty or washed-out single-color with nothing to say where we are or who lives there?
 
 ### 4. Does the action actually happen?

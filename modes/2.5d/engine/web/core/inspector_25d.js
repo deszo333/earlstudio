@@ -33,6 +33,8 @@ export function attachStudioInspector({ audioUrl = '' } = {}) {
   const walkHud = document.getElementById('walk-hud');
   const colliderToast = document.getElementById('collider-toast');
   const captionWrap = document.getElementById('caption-wrap');
+  const touchControls = document.getElementById('touch-controls');
+  const vpWrap = document.getElementById('viewport-wrap');
 
   badge.textContent = `${shots.length} Shots · ${fmtTime(duration)}`;
   scrubber.max = duration.toFixed(2);
@@ -153,6 +155,8 @@ export function attachStudioInspector({ audioUrl = '' } = {}) {
     document.getElementById('mode-freewalk').classList.toggle('active', freeWalk);
     teleportRow.classList.toggle('visible', freeWalk);
     walkHud.classList.toggle('active', freeWalk);
+    if (touchControls) touchControls.classList.toggle('active', freeWalk);
+    if (vpWrap) vpWrap.classList.toggle('freewalk-touch', freeWalk);
     if (freeWalk) {
       setPlaying(false);
       const firstTp = teleports[0];
@@ -225,7 +229,7 @@ export function attachStudioInspector({ audioUrl = '' } = {}) {
 
   const vp = document.getElementById('viewport-wrap');
   vp.addEventListener('mousedown', (e) => {
-    if (!freeWalk) return;
+    if (!freeWalk || e.target.closest?.('.touch-controls')) return;
     dragging = true; lastMX = e.clientX; lastMY = e.clientY;
   });
   window.addEventListener('mouseup', () => { dragging = false; });
@@ -235,6 +239,51 @@ export function attachStudioInspector({ audioUrl = '' } = {}) {
     pitch = Math.max(-0.65, Math.min(0.55, pitch - (e.clientY - lastMY) * 0.004));
     lastMX = e.clientX; lastMY = e.clientY;
   });
+
+  // Mobile Touch-Drag Look + On-Screen D-Pad & Door Button
+  let touchLookId = null;
+  vp.addEventListener('touchstart', (e) => {
+    if (!freeWalk || e.target.closest?.('.touch-controls')) return;
+    const t = e.changedTouches[0];
+    if (!t) return;
+    touchLookId = t.identifier;
+    lastMX = t.clientX; lastMY = t.clientY;
+  }, { passive: true });
+  vp.addEventListener('touchmove', (e) => {
+    if (!freeWalk || touchLookId === null) return;
+    for (const t of e.changedTouches) {
+      if (t.identifier === touchLookId) {
+        yaw -= (t.clientX - lastMX) * 0.007;
+        pitch = Math.max(-0.65, Math.min(0.55, pitch - (t.clientY - lastMY) * 0.005));
+        lastMX = t.clientX; lastMY = t.clientY;
+        e.preventDefault();
+        break;
+      }
+    }
+  }, { passive: false });
+  const endTouchLook = (e) => {
+    for (const t of e.changedTouches) {
+      if (t.identifier === touchLookId) touchLookId = null;
+    }
+  };
+  vp.addEventListener('touchend', endTouchLook);
+  vp.addEventListener('touchcancel', endTouchLook);
+
+  document.querySelectorAll('.pad-btn[data-key]').forEach((btn) => {
+    const code = btn.dataset.key;
+    const press = (ev) => { ev.preventDefault(); keys[code] = true; btn.classList.add('pressed'); };
+    const release = (ev) => { ev.preventDefault(); keys[code] = false; btn.classList.remove('pressed'); };
+    btn.addEventListener('touchstart', press, { passive: false });
+    btn.addEventListener('touchend', release, { passive: false });
+    btn.addEventListener('touchcancel', release, { passive: false });
+    btn.addEventListener('mousedown', press);
+    btn.addEventListener('mouseup', release);
+    btn.addEventListener('mouseleave', () => { keys[code] = false; btn.classList.remove('pressed'); });
+  });
+  const btnTouchDoor = document.getElementById('btn-touch-door');
+  if (btnTouchDoor) {
+    btnTouchDoor.addEventListener('click', (e) => { e.preventDefault(); toggleDoor(); });
+  }
 
   const _euler = new THREE.Euler(0, 0, 0, 'YXZ');
   const _fwd = new THREE.Vector3();
