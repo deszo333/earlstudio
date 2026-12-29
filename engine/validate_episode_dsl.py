@@ -36,6 +36,11 @@ VALID_LIGHTING_PRESETS = {
     "moonlit_night",
     "warm_interior",
     "dark_attic",
+    "overcast_morning",
+    "midnight_amber_indigo",
+    "morning_warm_shift",
+    "golden_morning_boom",
+    "bright_morning_daylight",
 }
 
 FORBIDDEN_BEAT_PATTERNS = [

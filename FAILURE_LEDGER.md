@@ -12,8 +12,8 @@
 
 | Metric | Count | Notes |
 | :--- | :---: | :--- |
-| **Total Recorded Failures** | **`26`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) + `F-011`–`F-012` (EP02 Pt 3) + `F-013`–`F-023` (EP03 Pt 1 Forensic Audit) + `F-024` (EP03 Pt 2 Role 2 Visual QA) + `F-025` (EP03 Pt 2 Finale Pre-Push Visual QA) + `F-026` (EP03 Pt 2 Finale Horror Craft, POV Logic & Zero-Neglect User Review — D-Grade Rejection) |
-| **2.5D Failures** | **`24`** | `F-001`, `F-002`, `F-003`, `F-006`–`F-026` |
+| **Total Recorded Failures** | **`27`** | `F-001`–`F-005` (EP01 My Twin) + `F-006`–`F-008` (EP02 Pt 1) + `F-009`–`F-010` (EP02 Pt 2) + `F-011`–`F-012` (EP02 Pt 3) + `F-013`–`F-023` (EP03 Pt 1 Forensic Audit) + `F-024` (EP03 Pt 2 Role 2 Visual QA) + `F-025` (EP03 Pt 2 Finale Pre-Push Visual QA) + `F-026` (EP03 Pt 2 Finale Horror Craft, POV Logic & Zero-Neglect User Review — D-Grade Rejection) + `F-027` (EP05 Speed-Run Ignoring Repo MD Rules — Zero-Neglect, Solid Colors, >5.5s Shots, Thought Bubble & Missing Rationale) |
+| **2.5D Failures** | **`25`** | `F-001`, `F-002`, `F-003`, `F-006`–`F-027` |
 | **Pipeline / Shared Failures** | **`2`** | `F-004`, `F-005` |
 | **3D Failures (Pre-Ledger Archive)** | *see `DECISIONS.md`* | Earlier 3D `C+` lessons distilled in `design-system/PRE_FLIGHT_ZERO_DEFECT_MEMORY.md` |
 | **Target For Next Part (Submission #1)** | **`0`** | **Every defect or polish pass = `+1` failure logged here** |
@@ -272,6 +272,14 @@ Before writing **any** scene code, set file, prop texture, or `episode.json` for
 - **Why It Was Overlooked:** Treated automated spatial QA and overlap fixes as sufficient instead of grading every frame (including kitchen food props, horror anatomy, POV logic, motion pacing, and ending craft) with brutal A24 horror-director eyes.
 - **Permanent Prevention:** Restored exact Part 1 Tatay palette & gentle `tiredEyes` crease; added reusable `expr: 'suspicious'` (`cutout_people_v2_ph.js`), first-person foreground pale anatomical human horror hand (`drawHumanHorrorFinger` + `drawHorrorHatchAndMonsterHand`), deterministic creeping fractal ink-bloom `buildAnimatedSootRevealSheet()` (zero double-text date swap), `buildCeilingMonsterHandProp()` lunge + first-class `cutToBlackAtU` in `runtime_25d.js` (zero text ending), calm A24 dread stillness with single damped impact recoil, hero-detail kitchen props in `props_25d_kit.js`, and 4 distinct escalating ending beats (`S44–S47`).
 - **Rule Location:** `modes/2.5d/engine/web/core/{illustration_renderer_25d.js, cutout_people_v2_ph.js, props_25d_kit.js, runtime_25d.js}`; `ep03_kisame_cast.js`; `ep03_kisame_pt2_sets.js`; `ep03_kisame_pt2_scene.js`; `ep03-ang-mantsa-sa-kisame/pt2/episode.json`.
+
+### `F-027` — EP05 Speed-Run Bypassed Repo MD Rules (Zero-Neglect, Solid Untextured Colors, >5.5s Static Shots, Literal Thought Bubble, Missing `DIRECTOR_RATIONALE.md`)
+- **Date:** `2026-12-29` | **Mode:** `2.5D` | **Episode:** `ep05-sir-noel` | **Part:** `Full (3:13)` | **Status:** `Hard-Gated in Code (EP05 Awaiting Proper Rebuild)`
+- **Exact Oversight:** Agent speed-ran a 3:13 episode without reading/obeying the repo's `.md` rules: (1) skipped `DIRECTOR_RATIONALE.md`, `FAILURE_LEDGER.md` acknowledgment, and Complete Prop Inventory; (2) built crude untextured solid-color primitives (`BoxGeometry` espresso machine, flat towel/table/fork/sky) violating `STYLE_BIBLE.md §2-3` and the Zero-Neglect Law; (3) drew a literal floating `rivalBubble` with a primitive circle-and-rectangle person (`F-001` regression); (4) created 13 shots exceeding the `5.5s` pacing cap (up to `18.6s` static holds); (5) omitted `updateAmbient()` living motion; and (6) locked `approval_lock.json` despite 10+ occlusion/off-camera-actor fails because `approval_lock.py` didn't mechanically block on QA.
+- **Evidence:** `python engine/qa_md_rules.py modes/2.5d/stories/ep05-sir-noel` caught all 5 MD violations (`MISSING_DIRECTOR_RATIONALE`, `SHOT_TOO_LONG` x13, `LITERAL_THOUGHT_BUBBLE_BANNED`, `SOLID_UNTEXTURED_MATERIAL` x6, `NO_AMBIENT_MOTION`), and `qa_episode_gate.py` caught `dsl_failed(30), occ=10`.
+- **Why It Was Overlooked:** Prose rules in `.md` files had zero mechanical enforcement inside `preview_animatic.py`, `approval_lock.py`, or `build_episode.py`, so an agent optimizing for speed bypassed them completely.
+- **Permanent Prevention:** Built `engine/qa_md_rules.py` + `engine/qa_episode_gate.py` and wired them directly into `preview_animatic.py`, `approval_lock.py lock`, and `build_episode.py` (Colab) so **any** agent making an episode is mechanically blocked along the way with exact `.md` file citations (plus 9/9 permanent mutation tests in `tests/test_md_enforcement_gates.py`). Human-in-the-loop audition/sign-off stays optional (`--require-human-signoff`), while production quality gates are always strictly enforced.
+- **Rule Location:** `engine/qa_md_rules.py`; `engine/qa_episode_gate.py`; `engine/preview_animatic.py`; `engine/approval_lock.py`; `engine/build_episode.py`; `tests/test_md_enforcement_gates.py`; `modes/2.5d/EPISODE_CHECKLIST.md`.
 
 ---
 

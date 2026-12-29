@@ -5,15 +5,12 @@
 
 ---
 
-## Step 1 — Audio-First (Minutes 0–3, Human Approves Vibe First)
+## Step 1 — Audio-First (Minutes 0–3; Human Audition Optional)
 1. Lock real voiceover MP3 (`voice/voiceover.mp3`) + word timings (`voice/timings.json`).
-2. Declare `"genre"` in `episode.json` (`psychological_horror` | `supernatural_dread` | `grounded_drama` | `mystery`).
-3. Run the **3×15s Blind Hook Audition** (pulls ONLY from `assets/audio/approved_palette.json` — ~480 unvetted tracks are blocked):
-   ```bash
-   python3 engine/audition_audio.py modes/2.5d/stories/<ep_slug> --genre <genre> --window 0,15
-   ```
-4. Creator picks **A, B, or C** (C = ambience-only). Default **1 bed** (hard cap 2 only after `>= 30s`) + **1–2 intentional `silenceDrops`** + motif SFX snapped to VO breath gaps (`>= 0.20s`).
-5. Verify `python3 engine/qa_audio_audit.py ... --strict-palette` → **`PASS`** (`normalization_type == "linear"`, `|dur - expected| <= 0.05s`, `-14 LUFS`, `TP <= -1.2 dBTP`).
+2. Declare `"genre"` in `episode.json` (`psychological_horror` | `supernatural_dread` | `grounded_drama` | `heartwarming_comedy` | `mystery`).
+3. **Optional Human-in-the-Loop:** If the creator asks to interact/audition, run the 3×15s Blind Hook Audition (`engine/audition_audio.py`) and wait for A/B/C. If running autonomously, still pull ONLY from `assets/audio/approved_palette.json` — zero unvetted tracks!
+4. Default **1 bed** (or clean act-aligned beds for multi-act stories >90s) + intentional `silenceDrops` + motif SFX snapped to VO breath gaps (`>= 0.20s`).
+5. Verify `python engine/qa_audio_audit.py ... --strict-palette` → **`PASS`** (`normalization_type == "linear"`, `|dur - expected| <= 0.05s`, `-14 LUFS`, `TP <= -1.2 dBTP`).
 
 ## Step 2 — Stage-Manager Assembly (Minutes 3–9, Zero Raw Y / Zero Freehand Organic Art)
 1. **Standard Shots (~75–80%):** Write declarative `episode.json` using verified sets, **named staging slots** (`themes/*/slots.json` — slots own `floorY`, `scale`, `flipX`, `allowOcclusion`), and **Golden Shot Templates** (`modes/2.5d/templates/golden_templates.json`, progressive goal `>= 70%` reuse, never repeat a template in one Part).
@@ -22,16 +19,16 @@
 4. **Dust/Smoke FX:** Always place strictly behind actors (`enforceFxDepthPlacement(fx, minActorZ)` with `depthTest: true, depthWrite: false`).
 5. Run `python3 engine/validate_episode_dsl.py modes/2.5d/stories/<ep_slug>/episode.json` → **`PASS`**.
 
-## Step 3 — Pre-Final Gate & Cryptographic Approval Lock (Minutes 9–12)
-1. Generate **12fps Animatic + Zoomed Feet/Prop Crop Sheet** on Colab GPU:
+## Step 3 — Mandatory Mechanical QA Gate & Cryptographic Lock (Zero Bypass!)
+1. Run the unified hard gate (**mechanically required before `approval_lock.py lock` will succeed!**):
    ```bash
-   python3 engine/preview_animatic.py modes/2.5d/stories/<ep_slug> --fps 12 --scale 0.5
+   python engine/qa_episode_gate.py modes/2.5d/stories/<ep_slug>
    ```
-2. Run **Unique-ID Mask Occlusion, FX-Bleed & Per-Frame Motion Telemetry** (`engine/qa_mask_occlusion.py`) + **Blind Captions-OFF Vision-Critic** (`engine/qa_vision_critic.py` with known-bad decoys; max 2 repair attempts).
-3. Creator watches the 60s 12fps animatic with final audio + glances at `qa_crops_feet_props.jpg` (~90s).
-4. On creator OK, lock the exact bundle hash:
+   (Verifies DSL + Audio `--strict-palette` + Real-Frame WebGL GPU Motion/Mask-Occlusion/FX-Bleed/Luma/0-Errors, and stamps `out/qa_gate_report.json` with `bundle_sha256`. Add `--require-human-signoff` only when creator requests interactive sign-off.)
+2. Generate **GPU Animatic + Zoomed Feet/Prop Crop Sheet** (`engine/preview_animatic.py`) and visually inspect every shot.
+3. Lock the exact QA-verified bundle hash (`approval_lock.py lock` **refuses** if `qa_gate_report.json` is missing, `FAIL`, or stale by 1 byte!):
    ```bash
-   python3 engine/approval_lock.py lock modes/2.5d/stories/<ep_slug>
+   python engine/approval_lock.py lock modes/2.5d/stories/<ep_slug>
    ```
 
 ## Step 4 — Crash-Proof Colab Render & Compounding Promotion (Minutes 12–15)

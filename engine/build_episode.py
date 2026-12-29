@@ -1025,6 +1025,14 @@ def main() -> None:
     episode = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
     stage_html = episode.get("stage_html", "engine/web/ep01_pt1.html")
 
+    # Engine v6: Code-enforced repo MD rules gate (blocks unverified shortcuts automatically!)
+    if not (args.stills_only or args.qa_strict) and str(episode.get("mode", "")).lower() == "2.5d":
+        from qa_md_rules import check_md_rules, format_violation_banner
+        md_res = check_md_rules(ep_dir, repo_root=ROOT_DIR)
+        if not md_res["pass"]:
+            print(format_violation_banner(md_res), file=sys.stderr, flush=True)
+            sys.exit(2)
+
     # Engine v6 (M2): Cryptographic Approval Hash Lock verification (refuse to render on mismatch!)
     if not (args.stills_only or args.qa_strict) and (args.require_approval_lock or (ep_dir / "approval_lock.json").exists()):
         lock_res = verify_approval_lock(ep_dir, repo_root=ROOT_DIR)

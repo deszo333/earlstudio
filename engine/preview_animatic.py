@@ -79,7 +79,15 @@ def build_animatic_and_crops(
     fps: int = 12,
     scale: float = 0.5,
     gpu_req: str = "auto",
+    enforce_md_rules: bool = True,
 ) -> dict[str, Any]:
+    if enforce_md_rules:
+        from qa_md_rules import check_md_rules, format_violation_banner
+        md_res = check_md_rules(ep_dir, repo_root=ROOT_DIR)
+        if not md_res["pass"]:
+            banner = format_violation_banner(md_res)
+            print(banner, file=sys.stderr)
+            raise RuntimeError(f"MD_RULES_BLOCKED: {md_res['violation_count']} violation(s) — fix before rendering animatic.")
     episode = json.loads((ep_dir / "episode.json").read_text(encoding="utf-8"))
     stage_html = episode.get("stage_html", "modes/2.5d/engine/web/stage_25d.html")
     timings_p = ep_dir / "out" / "audio" / "timings.json"

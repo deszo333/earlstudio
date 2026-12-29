@@ -142,8 +142,31 @@ def compute_lock_manifest(ep_dir: Path, repo_root: Path = ROOT_DIR) -> dict[str,
     }
 
 
-def write_approval_lock(ep_dir: Path, repo_root: Path = ROOT_DIR) -> Path:
+def write_approval_lock(
+    ep_dir: Path,
+    repo_root: Path = ROOT_DIR,
+    enforce_gates: bool = False,
+) -> Path:
     manifest = compute_lock_manifest(ep_dir, repo_root=repo_root)
+    if enforce_gates:
+        gate_p = ep_dir / "out" / "qa_gate_report.json"
+        if not gate_p.exists():
+            raise RuntimeError(
+                f"LOCK_BLOCKED_BY_QA: missing {gate_p}. Run `python engine/qa_episode_gate.py {ep_dir}` first!"
+            )
+        gate_rep = json.loads(gate_p.read_text(encoding="utf-8"))
+        if gate_rep.get("verdict") != "PASS":
+            raise RuntimeError(
+                f"LOCK_BLOCKED_BY_QA: qa_gate_report verdict is {gate_rep.get('verdict')} "
+                f"(failures={gate_rep.get('failures')}). Fix all QA violations before locking!"
+            )
+        if gate_rep.get("bundle_sha256") != manifest["bundle_sha256"]:
+            raise RuntimeError(
+                "LOCK_BLOCKED_BY_QA: episode files changed AFTER qa_gate_report.json was generated! "
+                "Re-run `python engine/qa_episode_gate.py` before locking."
+            )
+        manifest["qa_gate_verified"] = True
+        manifest["qa_gate_checked_at"] = gate_rep.get("checked_at_unix")
     lock_p = ep_dir / "approval_lock.json"
     lock_p.write_text(json.dumps(manifest, indent=2) + "\n", encoding="utf-8")
     return lock_p
@@ -186,11 +209,20 @@ def main() -> None:
     ap = argparse.ArgumentParser(description="Engine v6 (M2) Approval Hash Lock CLI.")
     ap.add_argument("action", choices=["lock", "verify"])
     ap.add_argument("episode_dir")
+    ap.add_argument(
+        "--skip-qa-gate",
+        action="store_true",
+        help="Emergency/unit-test override only; standard production lock requires PASS qa_gate_report.json.",
+    )
     args = ap.parse_args()
     ep_dir = Path(args.episode_dir).resolve()
     if args.action == "lock":
-        lp = write_approval_lock(ep_dir)
-        print(f"[APPROVAL LOCK] Written -> {lp}")
+        try:
+            lp = write_approval_lock(ep_dir, enforce_gates=not args.skip_qa_gate)
+        except RuntimeError as exc:
+            print(f"[APPROVAL LOCK BLOCKED] {exc}", file=sys.stderr)
+            sys.exit(2)
+        print(f"[APPROVAL LOCK] Written (QA-VERIFIED={not args.skip_qa_gate}) -> {lp}")
     else:
         res = verify_approval_lock(ep_dir)
         print(json.dumps(res, indent=2))
