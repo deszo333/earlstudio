@@ -421,10 +421,11 @@ def _compute_optimal_plan(
 
     auto_workers = max(1, min(cpu_cap, ram_cap, vram_cap, 32))
     if hw_webgl:
-        # Engine v6 M1: Cap concurrent GPU Chromium tabs to 3 (prevents EGL contention & context loss on T4/L4)
-        auto_workers = min(auto_workers, 3)
+        # Scale concurrent GPU Chromium workers safely by free VRAM (L4 22GB -> 8, T4 15GB -> 5, small GPU -> 3)
+        gpu_cap = 8 if vram_free >= 18.0 else (5 if vram_free >= 10.0 else 3)
+        auto_workers = min(auto_workers, gpu_cap)
     elif encoder == "h264_nvenc":
-        auto_workers = min(auto_workers, 4)
+        auto_workers = min(auto_workers, 6)
 
     if req_workers in ("auto", "0"):
         workers = auto_workers
@@ -861,8 +862,9 @@ def _run_canary_pass(
     final_dir: Path,
     ref_dir: Path | None = None,
     save_ref: bool = False,
+    workers: int = 1,
 ) -> tuple[dict[str, Any], float]:
-    """Engine v6 (M1) Pre-Render Canary Pass using fresh-page-per-shot driver."""
+    """Engine v6 (M1) Parallel Pre-Render Canary Pass using fresh-page-per-shot driver."""
     t0 = time.time()
     chrome = _find_chrome()
     canary_dir = final_dir / "_canary_tmp"
@@ -870,56 +872,77 @@ def _run_canary_pass(
     if save_ref and ref_dir is not None:
         ref_dir.mkdir(parents=True, exist_ok=True)
 
-    frame_results: list[dict[str, Any]] = []
-    sheet_items: list[tuple[str, Path]] = []
-    canary_errors: list[str] = []
+    n_workers = max(1, min(int(workers or 1), len(shots)))
+    buckets: list[list[tuple[int, dict[str, Any]]]] = [[] for _ in range(n_workers)]
+    for idx, sh in enumerate(shots):
+        buckets[idx % n_workers].append((idx, sh))
 
-    with sync_playwright() as p:
-        kw = _build_launch_kwargs(gpu_backend, chrome)
-        try:
-            browser = p.chromium.launch(**kw)
-        except Exception:
-            if "channel" in kw:
-                kw.pop("channel", None)
+    def _run_bucket(bucket: list[tuple[int, dict[str, Any]]]) -> tuple[list[tuple[int, dict[str, Any], str, Path]], list[str]]:
+        local_results: list[tuple[int, dict[str, Any], str, Path]] = []
+        local_errs: list[str] = []
+        with sync_playwright() as p:
+            kw = _build_launch_kwargs(gpu_backend, chrome)
+            try:
                 browser = p.chromium.launch(**kw)
-            else:
-                raise
-        try:
-            for idx, sh in enumerate(shots):
-                sl, el = line_map[sh["start_line"]], line_map[sh["end_line"]]
-                s_sec = float(sh["start"]) if "start" in sh else sl["start"] + sh.get("start_offset", 0)
-                e_sec = float(sh["end"]) if "end" in sh else el["end"] + el.get("gap_after", 0) + sh.get("end_offset", 0)
-                dur = max(0.05, e_sec - s_sec)
-                t_mid = s_sec + dur * 0.5
-                page, _ = _open_fresh_shot_page(
-                    browser, port, stage_html, ep_url, tm_url, scale,
-                    warmup_t=t_mid, errors_out=canary_errors, tag=f"CANARY:{sh['id']}",
-                )
-                try:
-                    page.evaluate("(t) => window.setFrame(t)", t_mid)
-                    png_bytes = page.screenshot(type="png", animations="disabled", timeout=120000)
-                finally:
-                    _close_shot_page(page)
+            except Exception:
+                if "channel" in kw:
+                    kw.pop("channel", None)
+                    browser = p.chromium.launch(**kw)
+                else:
+                    raise
+            try:
+                for idx, sh in bucket:
+                    sl, el = line_map[sh["start_line"]], line_map[sh["end_line"]]
+                    s_sec = float(sh["start"]) if "start" in sh else sl["start"] + sh.get("start_offset", 0)
+                    e_sec = float(sh["end"]) if "end" in sh else el["end"] + el.get("gap_after", 0) + sh.get("end_offset", 0)
+                    dur = max(0.05, e_sec - s_sec)
+                    t_mid = s_sec + dur * 0.5
+                    page, _ = _open_fresh_shot_page(
+                        browser, port, stage_html, ep_url, tm_url, scale,
+                        warmup_t=t_mid, errors_out=local_errs, tag=f"CANARY:{sh['id']}",
+                    )
+                    try:
+                        page.evaluate("(t) => window.setFrame(t)", t_mid)
+                        png_bytes = page.screenshot(type="png", animations="disabled", timeout=120000)
+                    finally:
+                        _close_shot_page(page)
 
-                sp = canary_dir / f"C{idx + 1:02d}_{sh['id']}.png"
-                sp.write_bytes(png_bytes)
-                ref_img = None
-                if ref_dir is not None:
-                    ref_p = ref_dir / f"C{idx + 1:02d}_{sh['id']}.png"
-                    if save_ref:
-                        ref_p.write_bytes(png_bytes)
-                    elif ref_p.exists():
-                        ref_img = ref_p.read_bytes()
+                    sp = canary_dir / f"C{idx + 1:02d}_{sh['id']}.png"
+                    sp.write_bytes(png_bytes)
+                    ref_img = None
+                    if ref_dir is not None:
+                        ref_p = ref_dir / f"C{idx + 1:02d}_{sh['id']}.png"
+                        if save_ref:
+                            ref_p.write_bytes(png_bytes)
+                        elif ref_p.exists():
+                            ref_img = ref_p.read_bytes()
 
-                ev = evaluate_canary_frame(png_bytes, sh, sample_u=0.5, ref_img=ref_img)
-                frame_results.append(ev)
-                status_tag = "OK" if ev["pass"] else "FAIL"
-                sheet_items.append((f"{sh['id']} {status_tag} m={ev['stats']['mean']:.0f}", sp))
-        finally:
-            browser.close()
+                    ev = evaluate_canary_frame(png_bytes, sh, sample_u=0.5, ref_img=ref_img)
+                    status_tag = "OK" if ev["pass"] else "FAIL"
+                    local_results.append((idx, ev, f"{sh['id']} {status_tag} m={ev['stats']['mean']:.0f}", sp))
+            finally:
+                browser.close()
+        return local_results, local_errs
+
+    all_rows: list[tuple[int, dict[str, Any], str, Path]] = []
+    canary_errors: list[str] = []
+    if n_workers == 1:
+        rows, errs = _run_bucket(buckets[0])
+        all_rows.extend(rows)
+        canary_errors.extend(errs)
+    else:
+        with concurrent.futures.ThreadPoolExecutor(max_workers=n_workers) as pool:
+            for rows, errs in pool.map(_run_bucket, buckets):
+                all_rows.extend(rows)
+                canary_errors.extend(errs)
+
+    all_rows.sort(key=lambda r: r[0])
+    frame_results = [r[1] for r in all_rows]
+    sheet_items = [(r[2], r[3]) for r in all_rows]
 
     suite = evaluate_canary_suite(frame_results, expected_shot_count=len(shots))
     suite["canary_errors"] = canary_errors
+    suite["canary_workers"] = n_workers
     suite["elapsed_s"] = round(time.time() - t0, 2)
     (final_dir / "canary_report.json").write_text(json.dumps(suite, indent=2), encoding="utf-8")
     if sheet_items:
@@ -1270,6 +1293,7 @@ def main() -> None:
             final_dir=final_dir,
             ref_dir=canary_ref_dir,
             save_ref=args.save_canary_ref,
+            workers=workers,
         )
         print(
             f"[CANARY] pass={canary_report['pass']} | checked={canary_report['frames_checked']} "
