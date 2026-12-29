@@ -177,8 +177,8 @@ export const EP05_ACTING = {
       if (now <= sipEnd) {
         const sipU = clamp01((now - sipStart) / Math.max(0.001, sipEnd - sipStart));
         const bob = Math.sin(sipU * Math.PI * 3.0) * 0.012;
-        // Coffee liquid visibly shoots up the clear straw in the first 45% of the sip and stays full into his mouth!
-        const fill01 = smoothstep(0.0, 0.45, sipU);
+        // Coffee liquid visibly shoots up the clear straw quickly (first 22% of sip) so it's clearly visible in the first second!
+        const fill01 = smoothstep(0.0, 0.22, sipU);
         return { x: sipX, y: sipY + bob, isSipping: true, sipU, fill01, swallowU: 0, afterSwallow: false };
       }
       const swU = clamp01((now - sipEnd) / Math.max(0.001, swallowDur));

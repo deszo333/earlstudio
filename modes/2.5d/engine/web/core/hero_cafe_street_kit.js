@@ -1116,47 +1116,56 @@ export function buildHeroIcedLatte() {
   domeLid.position.set(0, 0.132, 0);
   grp.add(domeLid);
 
-  // Translucent clear straw + animated inner coffee liquid column (rises into mouth on sip!)
+  // Crisp translucent clear straw with bold dark side rails (matches H1 bold ink so it NEVER disappears against skin!)
+  // + animated inner coffee liquid column (visibly shoots up into mouth on sip!)
   const strawGrp = new THREE.Group();
   strawGrp.position.set(0.004, 0.125, 0);
   strawGrp.rotation.z = -0.10;
   grp.add(strawGrp);
 
   const strawGlassMat = new THREE.MeshStandardMaterial({
-    color: 0xffffff,
-    roughness: 0.08,
-    metalness: 0.05,
+    color: 0xeaf4fc,
+    roughness: 0.14,
+    metalness: 0.04,
     transparent: true,
-    opacity: 0.22,
+    opacity: 0.52,
     depthWrite: false,
   });
-  const strawOuter = new THREE.Mesh(new THREE.CylinderGeometry(0.0050, 0.0050, 0.205, 12, 1, true), strawGlassMat);
+  const strawOuter = new THREE.Mesh(new THREE.CylinderGeometry(0.0056, 0.0056, 0.208, 14, 1, true), strawGlassMat);
   strawOuter.renderOrder = 3;
   strawGrp.add(strawOuter);
 
-  // Subtle rim rings so the clear straw silhouette reads crisply against any background
-  const strawRimMat = new THREE.MeshStandardMaterial({ color: 0x262930, roughness: 0.4, metalness: 0.1 });
-  const strawTopRing = new THREE.Mesh(new THREE.TorusGeometry(0.0050, 0.0010, 6, 12), strawRimMat);
+  // Dark cartoon-matched straw edge outline rails (left + right) + crisp top rim so the clear straw reads 100% clearly even when empty!
+  const strawInkMat = new THREE.MeshStandardMaterial({ color: 0x1e1a18, roughness: 0.5, metalness: 0.05 });
+  const strawRailGeo = new THREE.CylinderGeometry(0.0011, 0.0011, 0.208, 6);
+  for (const sx of [-0.0054, 0.0054]) {
+    const rail = new THREE.Mesh(strawRailGeo, strawInkMat);
+    rail.position.set(sx, 0, 0);
+    rail.renderOrder = 4;
+    strawGrp.add(rail);
+  }
+  const strawTopRing = new THREE.Mesh(new THREE.TorusGeometry(0.0056, 0.0012, 6, 14), strawInkMat);
   strawTopRing.rotation.x = Math.PI * 0.5;
-  strawTopRing.position.set(0, 0.102, 0);
+  strawTopRing.position.set(0, 0.103, 0);
+  strawTopRing.renderOrder = 4;
   strawGrp.add(strawTopRing);
 
   const strawTipSocket = new THREE.Object3D();
   strawTipSocket.name = 'straw_tip_socket';
-  strawTipSocket.position.set(0, 0.102, 0);
+  strawTipSocket.position.set(0, 0.103, 0);
   strawGrp.add(strawTipSocket);
   grp.userData.strawTipSocket = strawTipSocket;
 
   const strawLiqMat = new THREE.MeshStandardMaterial({ color: 0x240f05, roughness: 0.18, metalness: 0.04 });
-  // Base length 0.198; anchored at bottom of straw (-0.096) and scaled vertically by fill01 (0.20 -> 1.0)
+  // Base length 0.200; anchored at bottom of straw (-0.097) and scaled vertically by fill01 (0.28 -> 1.0)
   const strawLiqPivot = new THREE.Group();
-  strawLiqPivot.position.set(0, -0.096, 0);
+  strawLiqPivot.position.set(0, -0.097, 0);
   strawGrp.add(strawLiqPivot);
-  const strawLiquid = new THREE.Mesh(new THREE.CylinderGeometry(0.0040, 0.0040, 0.198, 10), strawLiqMat);
-  strawLiquid.position.set(0, 0.099, 0);
+  const strawLiquid = new THREE.Mesh(new THREE.CylinderGeometry(0.0044, 0.0044, 0.200, 12), strawLiqMat);
+  strawLiquid.position.set(0, 0.100, 0);
   strawLiquid.renderOrder = 2;
   strawLiqPivot.add(strawLiquid);
-  strawLiqPivot.scale.y = 0.20;
+  strawLiqPivot.scale.y = 0.28;
 
   const variantStrawHex = {
     burnt: 0x160c07,
