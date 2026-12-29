@@ -723,7 +723,7 @@ export function createEpisodeRuntime25D(config = {}) {
     actors,
     getShotWindows: () => shotWindows,
     getDuration: () => (shotWindows.length ? shotWindows[shotWindows.length - 1].end : 60),
-    setFrame: (t, immediate = true) => window.setFrame(t, immediate),
+    setFrame: (t, skipRender = false) => window.setFrame(t, skipRender),
     renderOnly: () => renderer.render(scene, camera),
     inspectAt: (t) => (typeof window.__qaInspectScene === 'function' ? window.__qaInspectScene(t) : null),
     setDebugOverlayVisible: (v) => spatialGuard.setDebugOverlayVisible(scene, Boolean(v)),

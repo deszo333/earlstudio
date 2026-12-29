@@ -122,9 +122,11 @@ export function attachStudioInspector({ audioUrl = '' } = {}) {
   function renderDirectorAt(t) {
     timeNow.textContent = fmtTime(t);
     scrubber.value = t.toFixed(2);
-    bridge.setFrame(t, true);
-    if (debugOn) bridge.setDebugOverlayVisible(true);
-    bridge.renderOnly();
+    bridge.setFrame(t, false);
+    if (debugOn) {
+      bridge.setDebugOverlayVisible(true);
+      bridge.renderOnly();
+    }
     updateTelemetry(t);
   }
 

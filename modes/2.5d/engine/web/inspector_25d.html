@@ -131,6 +131,12 @@
     .tel-v { font-weight: 700; color: #efe7d8; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
     .tel-v.locked { color: #54d69c; }
     .tel-v.speaking { color: #ffd452; }
+    @media (max-width: 860px) {
+      html, body { overflow-y: auto; }
+      .workstation { flex-direction: column; height: auto; min-height: 100vh; padding: 10px; }
+      .viewport-wrap { height: 72vh; max-width: 94vw; }
+      .director-deck { width: min(94vw, 440px); height: auto; }
+    }
   </style>
 </head>
 <body>
@@ -228,11 +234,14 @@
 
     await import(modPath);
 
-    // Wait for window.__sceneReady (episode.json + timings loaded)
-    const t0 = performance.now();
-    while (!window.__sceneReady && performance.now() - t0 < 20000) {
-      await new Promise((r) => setTimeout(r, 60));
+    // Load episode.json + timings.json via runtime_25d.js's canonical loader
+    if (typeof window.loadEpisodeData === 'function') {
+      await window.loadEpisodeData(
+        `../../stories/${epSlug}/episode.json`,
+        `../../stories/${epSlug}/out/audio/timings.json`
+      );
     }
+    fitStage();
     attachStudioInspector({ audioUrl });
   </script>
 </body>
