@@ -66,15 +66,21 @@ function makeSmokeTendrilTexture(rgbStr = '212,208,196') {
   c.height = 256;
   const ctx = c.getContext('2d');
   ctx.clearRect(0, 0, 256, 256);
-  for (let k = 0; k < 5; k++) {
+  // Delicate, thin, softly-feathered curling candle-smoke tendrils (ZERO straight quad edge, ZERO harsh glare bars!)
+  for (let k = 0; k < 3; k++) {
     ctx.save();
-    ctx.filter = 'blur(8px)';
-    ctx.strokeStyle = `rgba(${rgbStr},${(0.42 - k * 0.05).toFixed(2)})`;
-    ctx.lineWidth = 22 - k * 2.5;
+    ctx.filter = 'blur(4px)';
+    const g = ctx.createLinearGradient(0, 215, 0, 40);
+    g.addColorStop(0.0, `rgba(${rgbStr},0.0)`);
+    g.addColorStop(0.22, `rgba(${rgbStr},${(0.28 - k * 0.04).toFixed(2)})`);
+    g.addColorStop(0.68, `rgba(${rgbStr},${(0.18 - k * 0.03).toFixed(2)})`);
+    g.addColorStop(1.0, `rgba(${rgbStr},0.0)`);
+    ctx.strokeStyle = g;
+    ctx.lineWidth = 7 - k * 1.4;
     ctx.lineCap = 'round';
     ctx.beginPath();
-    ctx.moveTo(28 + k * 14, 220 - k * 10);
-    ctx.bezierCurveTo(90 + k * 18, 165, 165 - k * 16, 110, 115 + k * 24, 34);
+    ctx.moveTo(96 + k * 24, 214);
+    ctx.bezierCurveTo(64 + k * 22, 162, 178 - k * 16, 114, 118 + k * 14, 46);
     ctx.stroke();
     ctx.restore();
   }
@@ -494,23 +500,19 @@ function buildPhTricycle3D() {
   sideBulb.position.set(-0.82, 0.62, 0.38);
   grp.add(sideBulb);
 
-  const coneGeo = new THREE.ConeGeometry(0.95, 3.8, 16, 1, true);
-  coneGeo.translate(0, -1.9, 0);
-  coneGeo.rotateZ(-Math.PI * 0.5);
-  const coneMat = makeMicroGrainPBR('#ffe4a8', {
-    roughness: 0.25,
-    emissive: 0xffe4a8,
-    emissiveIntensity: 0.92,
+  // D1 FIX: Realistic wet-asphalt headlight glow pool ON THE ROAD SURFACE (y=0.015) — ZERO floating air-cone triangle that can EVER cross foreground characters' faces!
+  const roadGlowMat = new THREE.MeshBasicMaterial({
+    map: makeSoftGlowTexture('255,232,168', 0.52, true),
     transparent: true,
-    opacity: 0.16,
+    opacity: 0.42,
     blending: THREE.AdditiveBlending,
     depthWrite: false,
-    side: THREE.DoubleSide,
   });
-  const hlCone = new THREE.Mesh(coneGeo, coneMat);
-  hlCone.position.set(-1.02, 0.88, -0.22);
-  hlCone.rotation.z = 0.09;
-  grp.add(hlCone);
+  const hlRoadPool = new THREE.Mesh(new THREE.PlaneGeometry(2.4, 1.15), roadGlowMat);
+  hlRoadPool.rotation.x = -Math.PI * 0.5;
+  hlRoadPool.position.set(-2.15, 0.015, -0.15);
+  hlRoadPool.renderOrder = -10;
+  grp.add(hlRoadPool);
 
   const ao = makeContactAOShadow(1.35, 0.95, 0.62);
   ao.position.set(-0.08, 0.008, 0.10);
@@ -763,36 +765,175 @@ function buildLotA_WakeExt(guard) {
   curb.position.set(0, -0.05, -1.62);
   grp.add(curb);
 
-  // Across-the-street Barrio Houses (set further back at z=-11.6 & lower roofline so stormy sky + moon + clouds shine prominently above!)
-  const farHouseMat1 = makeSmoothMattePlasterMat(0x2d3748, 2, 2);
-  const farHouseMat2 = makeSmoothMattePlasterMat(0x3a3430, 2, 2);
-  const yeroRoofMat = makeCanvasPBR((ctx, w, h) => {
-    ctx.fillStyle = '#252c38';
-    ctx.fillRect(0, 0, w, h);
-    for (let x = 0; x < w; x += 12) {
-      ctx.fillStyle = x % 24 === 0 ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.16)';
-      ctx.fillRect(x, 0, 6, h);
+  // Richly Textured Across-the-Street Philippine Barrio Houses (hollow-block lower + wood clapboard upper + eaves/gutters + doors + fences + bushes — ZERO flat solid boxes!)
+  const makeBarrioFacadeMat = (upperHex, lowerHex, trimHex) => makeCanvasPBR((ctx, w, h) => {
+    // Upper painted wood clapboard siding (top 54%)
+    ctx.fillStyle = upperHex;
+    ctx.fillRect(0, 0, w, h * 0.54);
+    for (let y = 0; y < h * 0.54; y += 18) {
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.fillRect(0, y + 15, w, 3);
+      ctx.fillStyle = 'rgba(255,255,255,0.08)';
+      ctx.fillRect(0, y, w, 2);
     }
-  }, { w: 256, h: 256, roughness: 0.78 });
+    // Concrete horizontal belt course / trim band
+    ctx.fillStyle = trimHex;
+    ctx.fillRect(0, h * 0.52, w, 14);
+    // Lower concrete hollow-block / painted stucco masonry (bottom 46%)
+    ctx.fillStyle = lowerHex;
+    ctx.fillRect(0, h * 0.54, w, h * 0.46);
+    for (let row = 0; row < 8; row++) {
+      const y = h * 0.54 + row * 28;
+      ctx.fillStyle = 'rgba(0,0,0,0.20)';
+      ctx.fillRect(0, y, w, 3);
+      const off = (row % 2) * 32;
+      for (let x = off; x < w; x += 64) {
+        ctx.fillRect(x, y, 3, 28);
+      }
+    }
+    // Weathered rain streaks & corner plaster pilasters for crisp depth!
+    for (let i = 0; i < 24; i++) {
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(0,0,0,0.11)' : 'rgba(255,255,255,0.05)';
+      ctx.fillRect((i * 47 + 19) % w, (i * 31) % h, 10, 44);
+    }
+    ctx.fillStyle = trimHex;
+    ctx.fillRect(0, 0, 18, h);
+    ctx.fillRect(w - 18, 0, 18, h);
+  }, { w: 512, h: 512, roughness: 0.86, bumpScale: 0.022, clamp: true });
+
+  const farHouseMats = [
+    makeBarrioFacadeMat('#586578', '#464d59', '#778394'),
+    makeBarrioFacadeMat('#6e5c4e', '#4d443c', '#8a7868'),
+    makeBarrioFacadeMat('#52635d', '#3f4946', '#72827c'),
+  ];
+  const yeroRoofMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#3a4658';
+    ctx.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 10) {
+      ctx.fillStyle = x % 20 === 0 ? 'rgba(255,255,255,0.16)' : 'rgba(0,0,0,0.24)';
+      ctx.fillRect(x, 0, 5, h);
+    }
+    // Subtle rust patina streaks on corrugated roof
+    for (let r = 0; r < 14; r++) {
+      ctx.fillStyle = 'rgba(130,78,52,0.18)';
+      ctx.fillRect((r * 41) % w, (r * 23) % h, 18, 48);
+    }
+  }, { w: 256, h: 256, roughness: 0.72, bumpScale: 0.018 });
+  const houseTrimWoodMat = makeWoodPlankMat('#4d3b2c', '#2a1f16', 0.82, [1, 1]);
+  const fenceConcreteMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#5c636e';
+    ctx.fillRect(0, 0, w, h);
+    for (let y = 0; y < h; y += 32) {
+      ctx.fillStyle = 'rgba(0,0,0,0.22)';
+      ctx.fillRect(0, y, w, 3);
+      for (let x = ((y / 32) % 2) * 32; x < w; x += 64) ctx.fillRect(x, y, 3, 32);
+    }
+  }, { w: 256, h: 128, roughness: 0.88, repeat: [2, 1] });
+  const bushMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#253c2e';
+    ctx.fillRect(0, 0, w, h);
+    for (let i = 0; i < 120; i++) {
+      ctx.fillStyle = i % 5 === 0 ? '#3d6348' : (i % 9 === 0 ? '#8c3d59' : '#1a2d22');
+      ctx.beginPath();
+      ctx.arc((i * 37) % w, (i * 53) % h, 8 + (i % 6), 0, Math.PI * 2);
+      ctx.fill();
+    }
+  }, { w: 128, h: 128, roughness: 0.90 });
+
   const litWinMat = buildBarrioHouseWindowMat(true);
   const dimWinMat = buildBarrioHouseWindowMat(false);
+  const houseDoorMat = makeWoodPlankMat('#593f2d', '#2e1f15', 0.84, [1, 2]);
 
   for (let i = 0; i < 5; i++) {
     const hx = -10.5 + i * 5.2;
-    const hh = 2.25 + (i % 2) * 0.45;
-    const hw = 4.0;
-    const hb = new THREE.Mesh(new THREE.BoxGeometry(hw, hh, 2.0), i % 2 === 0 ? farHouseMat1 : farHouseMat2);
-    hb.position.set(hx, hh * 0.5 - 0.08, -11.6);
-    grp.add(hb);
-    const hr = new THREE.Mesh(new THREE.ConeGeometry(hw * 0.68, 0.78, 4), yeroRoofMat);
+    const hh = 2.45 + (i % 2) * 0.42;
+    const hw = 4.2;
+    const houseGrp = new THREE.Group();
+    houseGrp.position.set(hx, 0, -11.4);
+
+    // Main richly textured house facade
+    const hb = new THREE.Mesh(new THREE.BoxGeometry(hw, hh, 2.1), farHouseMats[i % farHouseMats.length]);
+    hb.position.set(0, hh * 0.5 - 0.08, 0);
+    houseGrp.add(hb);
+
+    // Overhanging wooden roof fascia / eaves + gutter + pitched corrugated yero roof
+    const eave = new THREE.Mesh(new THREE.BoxGeometry(hw + 0.55, 0.12, 2.55), houseTrimWoodMat);
+    eave.position.set(0, hh - 0.06, 0.05);
+    houseGrp.add(eave);
+    const hr = new THREE.Mesh(new THREE.ConeGeometry(hw * 0.72, 0.86, 4), yeroRoofMat);
     hr.rotation.y = Math.PI * 0.25;
-    hr.position.set(hx, hh + 0.30, -11.6);
-    grp.add(hr);
-    for (const wx of [-0.95, 0.95]) {
-      const win = new THREE.Mesh(new THREE.PlaneGeometry(0.66, 0.72), (i === 1 && wx > 0) || (i === 3 && wx < 0) ? litWinMat : dimWinMat);
-      win.position.set(hx + wx, 1.32, -10.58);
-      grp.add(win);
+    hr.position.set(0, hh + 0.36, 0);
+    houseGrp.add(hr);
+
+    // Wooden front door + concrete porch step + doorway awning
+    const door = new THREE.Mesh(new THREE.BoxGeometry(0.76, 1.56, 0.06), houseDoorMat);
+    door.position.set(i % 2 === 0 ? 0.0 : -0.95, 0.72, 1.07);
+    houseGrp.add(door);
+    const doorAwning = new THREE.Mesh(new THREE.BoxGeometry(1.06, 0.06, 0.42), yeroRoofMat);
+    doorAwning.position.set(door.position.x, 1.62, 1.24);
+    doorAwning.rotation.x = 0.22;
+    houseGrp.add(doorAwning);
+
+    // Framed curtained windows with concrete sills & exterior wooden shutters
+    const winXs = i % 2 === 0 ? [-1.25, 1.25] : [0.20, 1.35];
+    for (const wx of winXs) {
+      const isLit = (i === 1 && wx > 0) || (i === 2 && wx < 0) || (i === 3 && wx > 0.5);
+      const winFrame = new THREE.Mesh(new THREE.BoxGeometry(0.84, 0.86, 0.08), houseTrimWoodMat);
+      winFrame.position.set(wx, 1.44, 1.05);
+      houseGrp.add(winFrame);
+      const win = new THREE.Mesh(new THREE.PlaneGeometry(0.68, 0.72), isLit ? litWinMat : dimWinMat);
+      win.position.set(wx, 1.44, 1.10);
+      houseGrp.add(win);
+      const sill = new THREE.Mesh(new THREE.BoxGeometry(0.96, 0.08, 0.16), fenceConcreteMat);
+      sill.position.set(wx, 0.99, 1.11);
+      houseGrp.add(sill);
     }
+
+    // Low neighborhood hollow-block front fence + street plants/bougainvillea bushes!
+    const fence = new THREE.Mesh(new THREE.BoxGeometry(hw + 0.6, 0.68, 0.14), fenceConcreteMat);
+    fence.position.set(0, 0.26, 2.25);
+    houseGrp.add(fence);
+    for (const bx of [-1.75, 1.65]) {
+      const bush = new THREE.Mesh(new THREE.DodecahedronGeometry(0.42, 1), bushMat);
+      bush.scale.set(1.15, 0.82, 0.95);
+      bush.position.set(bx, 0.36, 2.52);
+      houseGrp.add(bush);
+    }
+
+    grp.add(houseGrp);
+  }
+
+  // Porch Lived-In Lamay Dressing: Blue/White Striped Vigil Canopy Valance + Stacked White Monoblock Chairs!
+  const canopyMat = makeCanvasPBR((ctx, w, h) => {
+    for (let x = 0; x < w; x += 32) {
+      ctx.fillStyle = (x / 32) % 2 === 0 ? '#2f4e78' : '#b8c4d4';
+      ctx.fillRect(x, 0, 32, h);
+    }
+    ctx.fillStyle = 'rgba(0,0,0,0.22)';
+    ctx.fillRect(0, h - 10, w, 10);
+  }, { w: 256, h: 64, roughness: 0.85, repeat: [3, 1] });
+  const canopyValance = new THREE.Mesh(new THREE.BoxGeometry(7.8, 0.26, 0.06), canopyMat);
+  canopyValance.position.set(0, 2.56, -1.56);
+  grp.add(canopyValance);
+
+  // Stacked white monoblock plastic chairs on right side of lamay porch
+  const monoMat = makeMicroGrainPBR('#c7ccd4', { roughness: 0.52 });
+  for (let c = 0; c < 3; c++) {
+    const ch = new THREE.Group();
+    const seat = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.04, 0.42), monoMat);
+    seat.position.set(0, 0.44, 0);
+    ch.add(seat);
+    const back = new THREE.Mesh(new THREE.BoxGeometry(0.42, 0.42, 0.04), monoMat);
+    back.position.set(0, 0.66, -0.19);
+    ch.add(back);
+    for (const [lx, lz] of [[-0.18, -0.17], [0.18, -0.17], [-0.18, 0.17], [0.18, 0.17]]) {
+      const leg = new THREE.Mesh(new THREE.CylinderGeometry(0.018, 0.015, 0.44, 6), monoMat);
+      leg.position.set(lx, 0.22, lz);
+      ch.add(leg);
+    }
+    ch.position.set(1.78, c * 0.075, -0.58);
+    ch.rotation.y = -0.35;
+    grp.add(ch);
   }
 
   // Meralco concrete pole + warm amber streetlamp
@@ -1147,11 +1288,41 @@ function buildLotB_HomeInt(guard) {
   const grp = new THREE.Group();
   grp.name = 'set_HOME_INT';
 
-  const hallWallMat = makeSmoothMattePlasterMat(0x3a4356, 3, 2);
-  const bedWallMat = makeSmoothMattePlasterMat(0x4b5972, 3, 2);
-  const floorMat = makeWoodPlankMat('#2d251f', '#1a1410', 0.85, [4, 5]);
-  const trimMat = makeWoodPlankMat('#2e221b', '#1b140f', 0.84, [1, 1]);
-  const ceilingMat = makePlywoodListonCeilingMat({ baseHex: '#3c4352', battenHex: '#252a34' });
+  // Richly Textured Lived-In Everyday Filipino Walls (visible matte stucco grain + wood dado wainscoting + crown trim — ZERO flat solid walls!)
+  const makeWainscotWallMat = (upperHex, wainscotHex, railHex) => makeCanvasPBR((ctx, w, h) => {
+    // Upper painted stucco plaster with visible warm/cool trowel variation (top 64%)
+    ctx.fillStyle = upperHex;
+    ctx.fillRect(0, 0, w, h * 0.64);
+    for (let i = 0; i < 420; i++) {
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.055)' : 'rgba(0,0,0,0.075)';
+      ctx.fillRect((i * 73) % w, (i * 41) % (h * 0.64), 18 + (i % 24), 6 + (i % 10));
+    }
+    // Top ceiling crown molding strip
+    ctx.fillStyle = railHex;
+    ctx.fillRect(0, 0, w, 18);
+    ctx.fillStyle = 'rgba(0,0,0,0.28)';
+    ctx.fillRect(0, 18, w, 5);
+    // Horizontal wooden dado chair rail
+    ctx.fillStyle = railHex;
+    ctx.fillRect(0, h * 0.62, w, 16);
+    ctx.fillStyle = 'rgba(0,0,0,0.32)';
+    ctx.fillRect(0, h * 0.65, w, 5);
+    // Lower vertical wooden beadboard wainscoting (bottom 36%)
+    ctx.fillStyle = wainscotHex;
+    ctx.fillRect(0, h * 0.66, w, h * 0.34);
+    for (let x = 0; x < w; x += 28) {
+      ctx.fillStyle = 'rgba(0,0,0,0.28)';
+      ctx.fillRect(x, h * 0.66, 3, h * 0.34);
+      ctx.fillStyle = 'rgba(255,235,210,0.06)';
+      ctx.fillRect(x + 4, h * 0.66, 4, h * 0.34);
+    }
+  }, { w: 512, h: 512, roughness: 0.88, bumpScale: 0.020, repeat: [2, 1] });
+
+  const hallWallMat = makeWainscotWallMat('#5a5147', '#382a20', '#4d3a2c');
+  const bedWallMat = makeWainscotWallMat('#607089', '#3b3029', '#524135');
+  const floorMat = makeWoodPlankMat('#3a2e25', '#1d1611', 0.84, [4, 5]);
+  const trimMat = makeWoodPlankMat('#38291f', '#1c140f', 0.84, [1, 1]);
+  const ceilingMat = makePlywoodListonCeilingMat({ baseHex: '#464e60', battenHex: '#282e3a' });
 
   const floor = new THREE.Mesh(new THREE.PlaneGeometry(4.6, 8.2), floorMat);
   floor.rotation.x = -Math.PI * 0.5;
@@ -1216,9 +1387,9 @@ function buildLotB_HomeInt(guard) {
   hallNightlight.castShadow = false;
   grp.add(hallNightlight);
 
-  // Hallway Laundry Basket (x: -0.78, z: -1.10)
+  // D3 FIX: Hallway Laundry Basket positioned cleanly inside the visible open-doorway hallway sightline (x: -0.34, z: -1.55)!
   const laundryBasket = buildLaundryBasketAndBundle();
-  laundryBasket.position.set(-0.78, 0.0, -1.10);
+  laundryBasket.position.set(-0.34, 0.0, -1.55);
   grp.add(laundryBasket);
   if (guard?.registerSolid) {
     guard.registerSolid(laundryBasket, 'laundry_basket_slot', { setId: 'HOME_INT', passable: false });
@@ -1364,21 +1535,134 @@ function buildLotB_HomeInt(guard) {
   moonShaft.rotation.set(0, Math.PI * 0.5, -0.58);
   grp.add(moonShaft);
 
-  // Bedroom wall decor
+  // Bedroom wall decor — rich lived-in everyday Filipino bedroom details (curtains, framed wall art, calendar, electric fan, light switch, bookshelf + mug!)
   const baseR = new THREE.Mesh(new THREE.BoxGeometry(0.03, 0.12, 4.3), trimMat);
   baseR.position.set(2.06, 0.06, 2.18);
   grp.add(baseR);
-  const wallShelf = new THREE.Mesh(new THREE.BoxGeometry(0.86, 0.04, 0.20), trimMat);
-  wallShelf.position.set(1.38, 1.65, 0.16);
+
+  // Patterned curtains flanking the left moonlit jalousie window + wooden curtain rod
+  const curtainMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#475773';
+    ctx.fillRect(0, 0, w, h);
+    for (let x = 0; x < w; x += 24) {
+      ctx.fillStyle = x % 48 === 0 ? 'rgba(255,255,255,0.09)' : 'rgba(0,0,0,0.18)';
+      ctx.fillRect(x, 0, 12, h);
+    }
+  }, { w: 128, h: 256, roughness: 0.92 });
+  const rod = new THREE.Mesh(new THREE.CylinderGeometry(0.016, 0.016, 2.05, 8), trimMat);
+  rod.rotation.x = Math.PI * 0.5;
+  rod.position.set(-2.02, 2.24, 2.10);
+  grp.add(rod);
+  for (const cz of [1.24, 2.96]) {
+    const curt = new THREE.Mesh(new THREE.BoxGeometry(0.08, 1.48, 0.34), curtainMat);
+    curt.position.set(-2.03, 1.50, cz);
+    grp.add(curt);
+  }
+
+  // Two Framed Wall Art Pictures + Tear-Off Filipino Wall Calendar on Back Bedroom Wall (above headboard!)
+  const makeFramedArt = (bgHex, accentHex, label) => {
+    const fg = new THREE.Group();
+    fg.add(new THREE.Mesh(new THREE.BoxGeometry(0.56, 0.44, 0.035), trimMat));
+    const artMat = makeCanvasPBR((ctx, w, h) => {
+      ctx.fillStyle = '#d6cfc2';
+      ctx.fillRect(0, 0, w, h);
+      ctx.fillStyle = bgHex;
+      ctx.fillRect(14, 14, w - 28, h - 28);
+      ctx.fillStyle = accentHex;
+      ctx.beginPath();
+      ctx.moveTo(14, h - 14);
+      ctx.lineTo(w * 0.42, h * 0.46);
+      ctx.lineTo(w * 0.72, h * 0.64);
+      ctx.lineTo(w - 14, h * 0.42);
+      ctx.lineTo(w - 14, h - 14);
+      ctx.closePath();
+      ctx.fill();
+      if (label) {
+        ctx.fillStyle = '#f2ece1';
+        ctx.font = 'bold 20px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(label, w * 0.5, 42);
+      }
+    }, { w: 192, h: 144, roughness: 0.72, clamp: true });
+    const art = new THREE.Mesh(new THREE.PlaneGeometry(0.48, 0.36), artMat);
+    art.position.set(0, 0, -0.02);
+    art.rotation.y = Math.PI;
+    fg.add(art);
+    return fg;
+  };
+  const pic1 = makeFramedArt('#425673', '#27354a', '');
+  pic1.position.set(0.35, 1.78, 4.24);
+  grp.add(pic1);
+  const pic2 = makeFramedArt('#685648', '#3c3028', '');
+  pic2.position.set(1.12, 1.78, 4.24);
+  grp.add(pic2);
+
+  // Filipino wall calendar on right bedroom wall (clearly visible behind/beside bed!)
+  const calMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#e5ded0';
+    ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#8c2d2d';
+    ctx.fillRect(0, 0, w, 42);
+    ctx.fillStyle = '#ffffff';
+    ctx.font = 'bold 20px sans-serif';
+    ctx.textAlign = 'center';
+    ctx.fillText('NOV', w * 0.5, 29);
+    ctx.fillStyle = '#222630';
+    ctx.font = 'bold 48px sans-serif';
+    ctx.fillText('02', w * 0.5, 108);
+    ctx.fillStyle = '#6b7280';
+    for (let r = 0; r < 3; r++) ctx.fillRect(16, 134 + r * 14, w - 32, 6);
+  }, { w: 128, h: 192, roughness: 0.85, clamp: true });
+  const calMesh = new THREE.Mesh(new THREE.BoxGeometry(0.02, 0.44, 0.30), calMat);
+  calMesh.position.set(2.05, 1.66, 2.55);
+  grp.add(calMesh);
+
+  // Wall light switch plate beside doorway (x = -0.68, z = 0.09)
+  const swPlate = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.13, 0.015), makeMicroGrainPBR('#d2cec4', { roughness: 0.6 }));
+  swPlate.position.set(-0.68, 1.24, 0.09);
+  grp.add(swPlate);
+
+  // Classic Filipino Stand Electric Fan in Bedroom Corner (x = -1.58, z = 3.55)
+  const fanGrp = new THREE.Group();
+  fanGrp.name = 'electric_fan';
+  const fanPlastic = makeMicroGrainPBR('#aeb8c6', { roughness: 0.55 });
+  const fanCageMat = makeMicroGrainPBR('#586375', { roughness: 0.45, metalness: 0.5 });
+  fanGrp.add(new THREE.Mesh(new THREE.CylinderGeometry(0.20, 0.23, 0.05, 16), fanPlastic));
+  const fPole = new THREE.Mesh(new THREE.CylinderGeometry(0.022, 0.026, 1.05, 10), fanCageMat);
+  fPole.position.set(0, 0.54, 0);
+  fanGrp.add(fPole);
+  const fMotor = new THREE.Mesh(new THREE.CylinderGeometry(0.075, 0.075, 0.16, 12), fanPlastic);
+  fMotor.rotation.x = Math.PI * 0.5;
+  fMotor.position.set(0, 1.12, 0);
+  fanGrp.add(fMotor);
+  const fRim = new THREE.Mesh(new THREE.TorusGeometry(0.24, 0.014, 8, 22), fanCageMat);
+  fRim.position.set(0, 1.12, -0.06);
+  fanGrp.add(fRim);
+  for (let b = 0; b < 3; b++) {
+    const blade = new THREE.Mesh(new THREE.BoxGeometry(0.08, 0.20, 0.012), makeMicroGrainPBR('#4c74a8', { roughness: 0.45 }));
+    const a = (b / 3) * Math.PI * 2;
+    blade.position.set(Math.cos(a) * 0.10, 1.12 + Math.sin(a) * 0.10, -0.05);
+    blade.rotation.z = a;
+    fanGrp.add(blade);
+  }
+  fanGrp.position.set(-1.55, 0.025, 3.55);
+  fanGrp.rotation.y = 0.55;
+  grp.add(fanGrp);
+
+  const wallShelf = new THREE.Mesh(new THREE.BoxGeometry(0.92, 0.045, 0.22), trimMat);
+  wallShelf.position.set(1.36, 1.65, 0.16);
   grp.add(wallShelf);
-  for (let b = 0; b < 4; b++) {
+  for (let b = 0; b < 5; b++) {
     const bk = new THREE.Mesh(
       new THREE.BoxGeometry(0.06, 0.20 + (b % 2) * 0.04, 0.14),
-      makeMicroGrainPBR(['#583c36', '#354759', '#4c543e', '#62503a'][b], { roughness: 0.88 }),
+      makeMicroGrainPBR(['#724840', '#3f5973', '#566848', '#7d6346', '#4a4568'][b], { roughness: 0.85 }),
     );
-    bk.position.set(1.12 + b * 0.08, 1.78, 0.16);
+    bk.position.set(1.04 + b * 0.08, 1.78, 0.16);
     grp.add(bk);
   }
+  const shelfMug = new THREE.Mesh(new THREE.CylinderGeometry(0.045, 0.04, 0.10, 12), makeMicroGrainPBR('#c9b89c', { roughness: 0.55 }));
+  shelfMug.position.set(1.62, 1.72, 0.16);
+  grp.add(shelfMug);
 
   // D1 FIX: NormalBlending Under-Door Amber Floor Spill (renderOrder=1) + Opaque-Core Dark Slipper Shadow (renderOrder=6) ON TOP!
   const underDoorSpillMat = new THREE.MeshBasicMaterial({
@@ -1439,6 +1723,24 @@ function buildLotB_HomeInt(guard) {
   const lampShade = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.15, 0.20, 14), lampShadeMat);
   lampShade.position.set(0, 0.78, 0);
   nightstand.add(lampShade);
+  // Everyday nightstand clutter: water glass + digital alarm clock (11:46)
+  const glassMesh = new THREE.Mesh(
+    new THREE.CylinderGeometry(0.034, 0.028, 0.09, 12),
+    makeMicroGrainPBR('#a9cbe8', { roughness: 0.18, transparent: true, opacity: 0.65 }),
+  );
+  glassMesh.position.set(-0.14, 0.585, -0.10);
+  nightstand.add(glassMesh);
+  const clkBody = new THREE.Mesh(new THREE.BoxGeometry(0.12, 0.06, 0.05), makeMicroGrainPBR('#1d2028', { roughness: 0.6 }));
+  clkBody.position.set(-0.11, 0.57, 0.12);
+  clkBody.rotation.y = -0.35;
+  nightstand.add(clkBody);
+  const clkFace = new THREE.Mesh(
+    new THREE.PlaneGeometry(0.09, 0.036),
+    makeMicroGrainPBR('#e8564a', { roughness: 0.2, emissive: 0xe8564a, emissiveIntensity: 0.88 }),
+  );
+  clkFace.position.set(-0.11, 0.57, 0.092);
+  clkFace.rotation.y = Math.PI - 0.35;
+  nightstand.add(clkFace);
   grp.add(nightstand);
 
   const bedsideLampLight = new THREE.PointLight(0xffd08a, 0.0, 5.4, 1.4);
@@ -1468,24 +1770,32 @@ function buildLotB_HomeInt(guard) {
   grp.add(floorWetBundle);
 
   // ---- HERO HORROR FX LAYERS ----
-  // D8 FIX: Clearly visible curling pale-wax candle & funeral-flower smoke tendrils (S5!)
-  const wispTex = makeSmokeTendrilTexture('216,210,198');
+  // D5 FIX: Graceful, clearly visible curling candle-wax smoke tendrils placed in open air beside bed & doorway (readable in #13/#14/#17/#18, NEVER covering face!)
+  const wispTex = makeSmokeTendrilTexture('226,222,212');
   const smellWisps = [];
   const smellGrp = new THREE.Group();
   smellGrp.name = 'smell_wisps';
   smellGrp.visible = false;
-  for (let i = 0; i < 6; i++) {
+  const wispCoords = [
+    [-0.18, 1.18, 2.02],
+    [ 0.08, 1.28, 2.28],
+    [-0.52, 1.12, 1.35],
+    [ 1.12, 1.24, 2.15],
+    [-0.28, 1.05, 0.82],
+  ];
+  for (let i = 0; i < wispCoords.length; i++) {
+    const [wx, wy, wz] = wispCoords[i];
     const sp = new THREE.Sprite(new THREE.SpriteMaterial({
       map: wispTex,
       transparent: true,
       opacity: 0.0,
       depthWrite: false,
     }));
-    sp.position.set(-0.55 + (i % 3) * 0.65, 0.95 + Math.floor(i / 3) * 0.48, 1.35 + (i % 3) * 0.55);
-    sp.scale.set(1.15, 1.15, 1);
+    sp.position.set(wx, wy, wz);
+    sp.scale.set(0.72, 1.18, 1);
     sp.renderOrder = 4;
     smellGrp.add(sp);
-    smellWisps.push({ sp, bx: sp.position.x, by: sp.position.y, phase: i * 1.3 });
+    smellWisps.push({ sp, bx: wx, by: wy, phase: i * 1.3 });
   }
   grp.add(smellGrp);
 
@@ -1515,14 +1825,14 @@ function buildLotB_HomeInt(guard) {
   phoneFloorPool.renderOrder = 1;
   grp.add(phoneFloorPool);
 
-  // D5 FIX: 5 Realistic Dark Glossy Wet Barefoot Prints (#0d121a, roughness 0.12, ZERO neon outline!)
+  // D4 FIX: 5 Realistic Dark Glossy Wet Barefoot Prints strictly along the OPEN walkable doorway path (LEFT of the +54deg open door leaf — ZERO straddling/clipping!)
   const footTex = buildWetFootprintTexture();
   const footCoords = [
-    [-0.08, 0.35, -1, 0.08],
-    [0.10, 0.72, 1, -0.06],
-    [0.02, 1.10, -1, 0.10],
-    [0.20, 1.48, 1, -0.08],
-    [0.18, 1.85, -1, 0.12],
+    [-0.32, 0.36, -1, 0.14],
+    [-0.20, 0.78,  1, 0.18],
+    [-0.12, 1.18, -1, 0.22],
+    [ 0.04, 1.54,  1, 0.22],
+    [ 0.16, 1.88, -1, 0.18],
   ];
   const wetFootprints = [];
   for (let i = 0; i < footCoords.length; i++) {

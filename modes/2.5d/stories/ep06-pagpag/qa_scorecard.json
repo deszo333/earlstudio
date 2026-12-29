@@ -1,113 +1,72 @@
 {
   "schema": "earl_role2_qa_scorecard_v1",
   "episode_id": "ep06-pagpag",
-  "round": 2,
   "reviewer_role": "visual-inspector",
-  "inspector_role": "visual-inspector-role2",
-  "verdict": "PASS",
   "grade": "A-",
-  "score": 92,
   "score_100": 92,
+  "verdict": "PASS",
   "p0_count": 0,
   "p1_count": 1,
-  "p2_count": 3,
-  "sheets_inspected": 5,
-  "panels_inspected": 40,
+  "p2_count": 4,
   "shots_inspected": 40,
-  "action_strips_inspected": 8,
   "report_md": "qa/ep06-pagpag/report.md",
   "pillar_scores": {
-    "visual_craft_e3_matte": 91,
-    "character_acting_framing": 92,
-    "hero_props_zero_neglect": 94,
+    "visual_craft_e3_matte": 92,
+    "character_acting_framing": 90,
+    "hero_props_zero_neglect": 91,
     "pacing_and_camera_grammar": 93,
-    "subtitles_and_readability": 91
-  },
-  "pillars": {
-    "visual_craft_e3_matte": 91,
-    "character_acting_framing": 92,
-    "hero_props_zero_neglect": 94,
-    "pacing_and_camera_grammar": 93,
-    "subtitles_and_readability": 91
+    "subtitles_and_readability": 95
   },
   "weakest_five": [
-    "Foreground smell_wisps mist quad in #14 S05c: slightly dense across narrator's face with a faint straight diagonal sprite edge near top-right of his hair.",
-    "Subtitle bottom-edge contact on held smartphone in #25-#27 S07a-c (lower ~25% of phone touched by captions while upper ~75% and hand stay clearly readable).",
-    "Cousin's sleeve-grab hand in #04 S02a stops a small visible gap short of directly touching Narrator's sleeve.",
-    "Static shocked expression uses an open-mouth 'O' gasp in #18, #24, #30 during NARRATOR_VO (clearly a silent gasp, not flapping, but slightly departs from strict closed-mouth VO rule).",
-    "Folded jacket caption overlap in #15 S05d and shoes not separately prominent alongside the folded jacket bundle in #15-#16."
+    "#05 S02b cousin midpoint still shows closed mouth over active COUSIN_DIALOGUE word 'SEVEN-ELEVEN' and stern brows instead of worried brows, with no action strip for S02b",
+    "#15-#16 S05d-S05e rolled jacket prop renders as a stiff blue-striped cylinder resembling blanket fabric rather than the solid dark-navy jacket worn in S01-S05c",
+    "#37 S10b mattress sink reads slightly like a smooth dark oval shadow decal rather than creased 3D folded bedding",
+    "#25-#27 S07a-S07c right hand hovers slightly beside the phone bezel instead of resting directly on the glowing screen while typing",
+    "#02 S01b two street bushes with pink blossoms align symmetrically behind the upper corners of the narrator's head"
   ],
   "defects_found": [
     {
-      "id": "R2-D1",
+      "id": "D1",
       "severity": "P1",
-      "panel": "#14",
-      "shot_id": "S05c",
-      "detail": "Foreground smell_wisps alpha plane passes over narrator's face with slightly heavy opacity and a faint straight diagonal quad edge near top-right of hair, mildly hazing facial contrast."
+      "panel": "#05",
+      "shot_id": "S02b",
+      "detail": "At the midpoint still (18.9s) during active COUSIN_DIALOGUE ('SEVEN-ELEVEN'), Cousin's mouth appears closed/tight rather than visibly open and uses stern/angry brows instead of earnest worried brows; S02b is not covered by qa_action_strips.jpg to confirm live lip-sync."
     },
     {
-      "id": "R2-D2",
+      "id": "D2",
       "severity": "P2",
-      "panel": "#25, #26, #27",
-      "shot_id": "S07a, S07b, S07c",
-      "detail": "earl_bold_gold_pop captions slightly overlap the bottom ~25% of the glowing smartphone bezel (top ~75% and holding hand remain clearly readable)."
+      "panel": "#15-#16",
+      "shot_id": "S05d-S05e",
+      "detail": "Carried jacket bundle renders as a stiff blue-striped cylinder resembling the bed blanket rather than the solid dark-navy jacket worn in #01-#14, and Narrator's right arm in #15 bends slightly rigidly behind captions."
     },
     {
-      "id": "R2-D3",
+      "id": "D3",
       "severity": "P2",
-      "panel": "#04",
-      "shot_id": "S02a",
-      "detail": "Cousin's outstretched hand stops a small visible gap (~10-15cm) short of physically contacting Narrator's jacket sleeve."
+      "panel": "#02",
+      "shot_id": "S01b",
+      "detail": "Two small dark pink-flowered bushes in the background street align symmetrically behind the top corners of the narrator's head, creating a mild silhouette tangency."
     },
     {
-      "id": "R2-D4",
+      "id": "D4",
       "severity": "P2",
-      "panel": "#18, #24, #30",
-      "shot_id": "S05g, S06f, S08c",
-      "detail": "Static expr=shocked sprite renders a small open 'O' silent gasp mouth during NARRATOR_VO (not lip-sync flapping, verified by #24 without captions, but strict spec prefers closed mouths on NARRATOR_VO)."
+      "panel": "#25-#27",
+      "shot_id": "S07a-S07c",
+      "detail": "Narrator's right hand reaches toward the smartphone with slightly small curled fingers hovering beside the left bezel rather than resting directly on the screen."
+    },
+    {
+      "id": "D5",
+      "severity": "P2",
+      "panel": "#37",
+      "shot_id": "S10b",
+      "detail": "Empty-side mattress depression reads cleanly as a sinking beat across Strip #37, but its shading appears slightly like a smooth dark oval shadow decal rather than creased 3D fabric."
     }
-  ],
-  "defects": [
-    {
-      "id": "R2-D1",
-      "severity": "P1",
-      "panel": "#14",
-      "shot_id": "S05c",
-      "detail": "Foreground smell_wisps alpha plane passes over narrator's face with slightly heavy opacity and a faint straight diagonal quad edge near top-right of hair, mildly hazing facial contrast."
-    },
-    {
-      "id": "R2-D2",
-      "severity": "P2",
-      "panel": "#25, #26, #27",
-      "shot_id": "S07a, S07b, S07c",
-      "detail": "earl_bold_gold_pop captions slightly overlap the bottom ~25% of the glowing smartphone bezel (top ~75% and holding hand remain clearly readable)."
-    },
-    {
-      "id": "R2-D3",
-      "severity": "P2",
-      "panel": "#04",
-      "shot_id": "S02a",
-      "detail": "Cousin's outstretched hand stops a small visible gap (~10-15cm) short of physically contacting Narrator's jacket sleeve."
-    },
-    {
-      "id": "R2-D4",
-      "severity": "P2",
-      "panel": "#18, #24, #30",
-      "shot_id": "S05g, S06f, S08c",
-      "detail": "Static expr=shocked sprite renders a small open 'O' silent gasp mouth during NARRATOR_VO (not lip-sync flapping, verified by #24 without captions, but strict spec prefers closed mouths on NARRATOR_VO)."
-    }
-  ],
-  "round1_defects_resolved": [
-    "D1", "D2", "D3", "D4", "D5", "D6", "D7", "D8",
-    "D9", "D10", "D11", "D12", "D13", "D14", "D15", "D16"
   ],
   "unverified": [
-    "Live 24/30fps motion smoothness and absence of camera shake",
-    "Audio playback, VO timing alignment, SFX sync, and -14 LUFS loudness mix",
-    "2-frame lightning_controller exposure flashes in S03 and S08",
-    "Post-whisper 0.8s hold and hard cut to #000000 black at end of S10e",
-    "GTX 1050 VRAM budget (<2GB) and Lot A .dispose() cleanup between S03 and S04",
-    "Freesound SFX commercial license clearance"
+    "Live 30fps motion smoothness and S10 shoulder micro-tremble cadence",
+    "Audio playback, SFX transient alignment, rain LPF transition, and LUFS mix balance",
+    "Sub-second 2-frame lightning flashes in S03 and S08 and final hard cut to pure black",
+    "Per-frame lip-sync animation between sampled stills (especially S02b #05)",
+    "GTX 1050 VRAM lot-disposal telemetry and Freesound commercial license badges"
   ],
-  "summary": "PASS (Grade A-, 92/100; 0 P0, 1 minor P1, 3 P2). All 16 Round-1 defects (D1-D16) were independently verified as resolved across all 40 panels and 8 action strips: stormy painted night sky + covered lamay porch + departing TODA 04 tricycle with narrator aboard, zero door/doorknob clipping in #10/#16, Cousin & Narrator dialogue lip-sync active on spoken lines, all 7 S05 beats with narrator + smell_wisps, gliding/stopping under-door feet shadows in S06, glowing smartphone + crisp 'Bahay GC / Delivered' in S07, smooth half-open empty hallway swing in S08, 2->3->5 dark glossy wet footprints in S09, sculpted draped blanket + visible concave sinking mattress in S10b, and subtle cold breath wisp behind ear in S10d-e. Only 1 minor P1 polish issue remains (slightly dense/hard-edged mist quad over face in #14 S05c) plus 3 minor P2s."
+  "summary": "Grade A- (92/100) PASS with 0 P0s, 1 P1, and 4 P2s across all 40 inspected panels and 8 action strips. Both WAKE_EXT and HOME_INT clear the hardened E3 matte richness bar with zero flat monochrome walls, painted clouded night sky, clean physical contact in #04-#05 and #15-#16, zero baked #part-pill, zero mouth flapping during NARRATOR_VO/GHOST_WHISPER, and crisp captions-off storytelling through the dragging shadows, Bahay GC Delivered UI, swinging door, wet barefoot prints, sinking mattress, and cold breath whisper."
 }

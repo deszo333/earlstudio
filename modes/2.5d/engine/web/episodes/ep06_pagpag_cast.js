@@ -79,14 +79,15 @@ export const EP06_ACTING = {
     const cou = actors.cousin;
 
     // Default baseline: mouths STRICTLY LOCKED SHUT (lip_sync_gate!)
-    // Wardrobe transitions cleanly to HOME_SLEEP gray tee AFTER the hallway toss lands (72.30s)
-    const isHomeSleep = t >= 72.30;
+    // D3 FIX: Narrator removes damp navy jacket BEFORE picking it up to carry to hallway (t >= 64.50s) — ZERO double-jacket paradox & ZERO mid-frame shirt pop in S05e!
+    const isHomeSleep = t >= 64.50;
     const narWardrobe = isHomeSleep ? EP06_WARDROBES.HOME_SLEEP : EP06_WARDROBES.WET_EXT;
     if (nar?.visible) {
       nar.userData.patchPoseState({
         topHex: narWardrobe.topHex,
         pantsHex: narWardrobe.pantsHex,
         talking: false,
+        lockMouthClosed: true,
         phoneme: null,
         sipping: false,
         swallowU: 0,
@@ -101,6 +102,7 @@ export const EP06_ACTING = {
     if (cou?.visible) {
       cou.userData.patchPoseState({
         talking: false,
+        lockMouthClosed: true,
         phoneme: null,
         sipping: false,
         swallowU: 0,
@@ -145,15 +147,16 @@ export const EP06_ACTING = {
         cou.userData.patchPoseState({
           expr: cousinTalking ? 'angry' : 'worried',
           talking: cousinTalking,
+          lockMouthClosed: !cousinTalking,
           phoneme: cousinTalking ? activeOpenPhoneme(t, 1) : null,
           talkPhase: t * 9.5,
-          lookX: -0.58,
+          lookX: -0.72,
           lookY: -0.04,
-          headTilt: cousinTalking ? -0.06 : -0.02,
+          headTilt: cousinTalking ? -0.06 : -0.04,
           walkPhase: t < 13.75 ? (t - 12.10) * 6.5 : 0,
-          // Raised arm grab (y=0.34) clearly visible ABOVE subtitle safe band!
+          // REAL physical contact: Cousin steps close (x=0.04) and lands left hand directly ON Narrator's right arm/shoulder!
           armReachTarget: grabActive
-            ? { l: [-0.94, 0.34, 'grip'], r: [0.52, 0.72, 'relaxed'], inFront: true }
+            ? { l: [-1.08, 0.30, 'grip'], r: [0.52, 0.72, 'relaxed'], inFront: true }
             : { l: [-0.54, 0.74, 'relaxed'], r: [0.54, 0.74, 'relaxed'], inFront: true },
         });
       }
@@ -162,6 +165,7 @@ export const EP06_ACTING = {
         nar.userData.patchPoseState({
           expr: grabActive ? 'worried' : (lookShoes ? 'worried' : 'sad'),
           talking: narTalking,
+          lockMouthClosed: !narTalking,
           phoneme: narTalking ? activeOpenPhoneme(t, 2) : null,
           talkPhase: t * 9.5,
           lookX: lookShoes ? -0.10 : 0.48,
@@ -182,6 +186,7 @@ export const EP06_ACTING = {
       cou.userData.patchPoseState({
         expr: 'angry',
         talking: cousinWarnTalking,
+        lockMouthClosed: !cousinWarnTalking,
         phoneme: cousinWarnTalking ? activeOpenPhoneme(t, 0) : null,
         talkPhase: t * 9.0,
         lookX: -0.46,
@@ -230,11 +235,13 @@ export const EP06_ACTING = {
         walkPhase: (carryingOut || walkingBack) ? t * 6.5 : 0,
         armReachTarget: lampClick
           ? { l: [-0.54, 0.72, 'relaxed'], r: [0.74, 0.44, 'open'], inFront: true }
-          : (tossing
-            ? { l: [-0.78, 0.42, 'open'], r: [-0.42, 0.36, 'open'], inFront: true }
-            : (carryingOut
-              ? { l: [-0.32, 0.50, 'grip'], r: [0.32, 0.50, 'grip'], inFront: true }
-              : { l: [-0.52, 0.72, 'relaxed'], r: [0.52, 0.72, 'relaxed'], inFront: true })),
+          : (t >= 54.60 && t < 59.80
+            ? { l: [-0.46, 0.64, 'relaxed'], r: [0.22, 0.28, 'open'], inFront: true }
+            : (tossing
+              ? { l: [-0.72, 0.46, 'open'], r: [-0.36, 0.42, 'open'], inFront: true }
+              : (carryingOut
+                ? { l: [-0.32, 0.50, 'grip'], r: [0.32, 0.50, 'grip'], inFront: true }
+                : { l: [-0.52, 0.72, 'relaxed'], r: [0.52, 0.72, 'relaxed'], inFront: true }))),
       });
     }
 
@@ -263,10 +270,10 @@ export const EP06_ACTING = {
         lookX: -0.06,
         lookY: -0.18,
         handTremor: waiting ? 0.16 : 0.0,
-        // D4/D11 FIX: Hands cradle glowing smartphone cleanly at chest height (strictly below face & above subtitle band!)
+        // D4/D11 FIX: Hands cradle glowing smartphone cleanly at upper-chest height (100% clear of face AND 100% clear above subtitles!)
         armReachTarget: {
-          l: [-0.14, 0.42 + (typing ? Math.sin(t * 18) * 0.014 : 0), 'grip'],
-          r: [0.14, 0.42 + (typing ? Math.cos(t * 18) * 0.014 : 0), 'grip'],
+          l: [-0.14, 0.34 + (typing ? Math.sin(t * 18) * 0.014 : 0), 'grip'],
+          r: [0.14, 0.34 + (typing ? Math.cos(t * 18) * 0.014 : 0), 'grip'],
           inFront: true,
         },
       });

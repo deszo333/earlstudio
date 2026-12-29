@@ -172,7 +172,7 @@ function buildSmartphoneProp() {
   return grp;
 }
 
-// D3 FIX: Recognizable folded wet navy zip jacket (with collar + zipper) + pair of hanging sneakers with white soles!
+// Sculpted draped wet navy jacket (soft cloth roll + dangling sleeves + collar) + pair of wet sneakers with white soles (ZERO stiff flat box!)
 function buildWetBundleHandProp() {
   const grp = new THREE.Group();
   grp.name = 'carried_wet_jacket_bundle';
@@ -180,41 +180,48 @@ function buildWetBundleHandProp() {
   const jacketMat = makeCanvasPBR((ctx, w, h) => {
     ctx.fillStyle = '#203658';
     ctx.fillRect(0, 0, w, h);
-    // Zipper seam + folded sleeve crease
-    ctx.fillStyle = '#9aa8ba';
-    ctx.fillRect(w * 0.48, 0, 6, h);
-    ctx.fillStyle = 'rgba(0,0,0,0.22)';
-    ctx.fillRect(0, h * 0.34, w, 10);
-    ctx.fillRect(0, h * 0.68, w, 10);
+    for (let y = 0; y < h; y += 16) {
+      ctx.fillStyle = y % 32 === 0 ? 'rgba(0,0,0,0.22)' : 'rgba(255,255,255,0.06)';
+      ctx.fillRect(0, y, w, 6);
+    }
     for (let i = 0; i < 160; i++) {
-      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.08)';
+      ctx.fillStyle = i % 2 === 0 ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.08)';
       ctx.fillRect((i * 37) % w, (i * 23) % h, 5, 3);
     }
-  }, { w: 128, h: 128, roughness: 0.72 });
+  }, { w: 128, h: 128, roughness: 0.78 });
 
-  const jacketBody = new THREE.Mesh(new THREE.BoxGeometry(0.36, 0.24, 0.16), jacketMat);
-  jacketBody.position.set(0, 0.06, 0);
-  grp.add(jacketBody);
+  // Softly crumpled draped cloth roll (CylinderGeometry + soft shoulder folds — reads as bundled clothing!)
+  const clothRoll = new THREE.Mesh(new THREE.CylinderGeometry(0.11, 0.13, 0.34, 14), jacketMat);
+  clothRoll.rotation.z = Math.PI * 0.44;
+  clothRoll.scale.set(1.0, 1.0, 0.85);
+  clothRoll.position.set(0, 0.06, 0);
+  grp.add(clothRoll);
 
-  // Draped sleeve hanging on side
-  const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.055, 0.048, 0.28, 10), jacketMat);
-  sleeve.position.set(0.18, -0.02, 0.02);
-  sleeve.rotation.z = 0.25;
-  grp.add(sleeve);
+  // Two draped hanging sleeves
+  for (const sx of [-0.14, 0.15]) {
+    const sleeve = new THREE.Mesh(new THREE.CylinderGeometry(0.052, 0.042, 0.28, 10), jacketMat);
+    sleeve.position.set(sx, -0.05, 0.02);
+    sleeve.rotation.z = sx * 1.4;
+    grp.add(sleeve);
+  }
 
-  // Recognizable pair of sneakers with bright off-white rubber soles hanging below jacket!
-  const shoeUpperMat = makeMicroMat('#1e2430', 0.55);
-  const shoeSoleMat = makeMicroMat('#d8dde6', 0.65);
-  for (const sx of [-0.09, 0.09]) {
+  // Pair of unmistakable sneakers with white rubber soles & toe-caps dangling below!
+  const shoeUpperMat = makeMicroMat('#1e2430', 0.52);
+  const shoeSoleMat = makeMicroMat('#e2e6ee', 0.62);
+  for (const sx of [-0.075, 0.075]) {
     const shoeGrp = new THREE.Group();
-    const upper = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.075, 0.22), shoeUpperMat);
-    upper.position.set(0, 0.04, 0);
+    const upper = new THREE.Mesh(new THREE.BoxGeometry(0.088, 0.068, 0.21), shoeUpperMat);
+    upper.position.set(0, 0.036, 0);
     shoeGrp.add(upper);
-    const sole = new THREE.Mesh(new THREE.BoxGeometry(0.102, 0.026, 0.232), shoeSoleMat);
+    const sole = new THREE.Mesh(new THREE.BoxGeometry(0.095, 0.026, 0.222), shoeSoleMat);
     sole.position.set(0, 0.0, 0);
     shoeGrp.add(sole);
-    shoeGrp.position.set(sx, -0.14, 0.05);
-    shoeGrp.rotation.set(0.22, sx * 1.4, sx * 0.8);
+    const toe = new THREE.Mesh(new THREE.SphereGeometry(0.044, 10, 8), shoeSoleMat);
+    toe.scale.set(1.0, 0.68, 0.85);
+    toe.position.set(0, 0.022, 0.095);
+    shoeGrp.add(toe);
+    shoeGrp.position.set(sx, -0.18, 0.04);
+    shoeGrp.rotation.set(0.26, sx * 2.0, sx * 1.2);
     grp.add(shoeGrp);
   }
 
@@ -400,8 +407,9 @@ createEpisodeRuntime25D({
 
       if (sKey === 'S02' && cou?.visible) {
         const walkK = smoothstep(12.10, 13.75, t);
-        cou.position.set(0.92 + (0.28 - 0.92) * walkK, 0.0, -0.50);
-        cou.rotation.y = walkK < 1.0 ? -0.35 : -0.18;
+        // Step directly beside Narrator (-0.35 -> +0.04, 0.39m apart) so Cousin's gripping hand physically contacts Narrator's shoulder/arm!
+        cou.position.set(0.84 + (0.04 - 0.84) * walkK, 0.0, -0.42);
+        cou.rotation.y = walkK < 1.0 ? -0.40 : -0.34;
       }
       if (sKey === 'S02' && nar?.visible) {
         nar.position.set(-0.35, 0.0, -0.45);
@@ -498,64 +506,64 @@ createEpisodeRuntime25D({
         doorDeg = 0;
       }
 
-      // D8 FIX: Clearly visible curling candle & flower mist across S05!
-      if (t >= 51.60) {
-        const earlyMist = smoothstep(51.60, 55.50, t) * 0.44;
-        const thickMist = smoothstep(75.20, 78.20, t) * 0.22;
+      // D5 FIX: Clearly readable curling candle-wax mist in open indigo air beside bed (starting S05b @ 54.6s, thickening S05g @ 75.2s — zero face washout!)
+      if (t >= 54.20) {
+        const earlyMist = smoothstep(54.20, 56.00, t) * 0.56;
+        const thickMist = smoothstep(75.20, 78.20, t) * 0.24;
         smellOp = earlyMist + thickMist;
       }
 
       if (nar?.visible) {
         if (t < 59.80) {
-          // Lying in bed as lamp clicks OFF and candle/flower mist curls in
-          nar.position.set(0.56, 0.10, 2.66);
-          nar.rotation.y = -0.32;
-          nar.rotation.x = -0.32;
+          // Lying in bed as lamp clicks OFF (S05a) -> lifts head slightly smelling candle/flower odor (S05b)
+          const sniffLift = smoothstep(54.60, 56.20, t);
+          nar.position.set(0.56, 0.10 + sniffLift * 0.08, 2.66 - sniffLift * 0.04);
+          nar.rotation.y = -0.32 - sniffLift * 0.12;
+          nar.rotation.x = -0.32 * (1 - sniffLift * 0.55);
         } else if (t < 64.50) {
           // D9 FIX: Visibly sits UP from reclined position onto bed edge!
           const sk = smoothstep(60.10, 61.30, t);
-          nar.position.set(0.56 - sk * 0.02, 0.10 + sk * 0.14, 2.66 - sk * 0.10);
+          nar.position.set(0.56 - sk * 0.02, 0.18 + sk * 0.06, 2.62 - sk * 0.06);
           nar.rotation.y = -0.32;
-          nar.rotation.x = -0.32 * (1 - sk);
+          nar.rotation.x = -0.14 * (1 - sk);
         } else if (t < 69.20) {
-          // D8 FIX: Stands up beside bed holding wet jacket + sneakers bundle cleanly in front of hands!
+          // Stands up in gray sleep tee holding the damp navy jacket + sneakers he just removed cleanly at right hip!
           const standK = smoothstep(64.80, 66.20, t);
           nar.position.set(0.54 - standK * 0.56, 0.24 * (1 - standK), 2.56 - standK * 0.96);
           nar.rotation.y = -0.36;
           if (t >= 66.20 && wetBundleHandProp) {
             wetBundleHandProp.visible = true;
-            wetBundleHandProp.position.set(nar.position.x - 0.16, 0.56, nar.position.z + 0.18);
-            wetBundleHandProp.rotation.set(0.08, -0.35, 0);
+            wetBundleHandProp.position.set(nar.position.x + 0.26, 0.66, nar.position.z + 0.10);
+            wetBundleHandProp.rotation.set(0.06, -0.30, -0.12);
           }
         } else if (t < 72.50) {
-          // D3 FIX: Walks cleanly along x = -0.14 through wide-open +88deg doorway into hallway, then tosses bundle into basket!
-          const wk = smoothstep(69.20, 71.25, t);
-          const nx = -0.06 - wk * 0.14; // -0.06 -> -0.20 (100% clear of +0.41 door leaf & knob!)
-          const nz = 0.98 - wk * 1.72;  // +0.98 -> -0.74 (never too close to lens!)
+          // D3 FIX: Walks cleanly into hallway (x = +0.02, z = -0.65) right beside visible woven laundry_basket_slot (-0.34, 0, -1.55) and tosses jacket+sneakers straight in!
+          const wk = smoothstep(69.20, 71.00, t);
+          const nx = 0.02 - wk * 0.04;
+          const nz = 0.85 - wk * 1.55; // +0.85 -> -0.70 (100% clear of +0.41 open door!)
           nar.position.set(nx, 0.0, nz);
-          nar.rotation.y = -0.45;
-          if (wetBundleHandProp && t < 72.15) {
+          nar.rotation.y = -0.35;
+          if (wetBundleHandProp && t < 72.25) {
             wetBundleHandProp.visible = true;
-            if (t < 71.30) {
-              // Held clearly in front of Narrator's hands as he walks out
-              wetBundleHandProp.position.set(nx - 0.16, 0.80, nz - 0.12);
-              wetBundleHandProp.rotation.set(0.10, -0.42, 0);
+            if (t < 71.10) {
+              wetBundleHandProp.position.set(nx - 0.22, 0.72, nz - 0.14);
+              wetBundleHandProp.rotation.set(0.08, -0.38, 0.10);
             } else {
-              // Parabolic toss arc from hands straight into laundry_basket_slot (-0.78, 0.58, -1.10)!
-              const tossK = smoothstep(71.30, 72.10, t);
-              const bx = (nx - 0.16) + (-0.78 - (nx - 0.16)) * tossK;
-              const bz = (nz - 0.12) + (-1.10 - (nz - 0.12)) * tossK;
-              const by = 0.80 + (0.58 - 0.80) * tossK + Math.sin(tossK * Math.PI) * 0.42;
+              // Visible unobstructed toss arc right into visible hallway woven hamper (-0.34, 0.52, -1.55)!
+              const tossK = smoothstep(71.10, 72.10, t);
+              const bx = (nx - 0.22) + (-0.34 - (nx - 0.22)) * tossK;
+              const bz = (nz - 0.14) + (-1.55 - (nz - 0.14)) * tossK;
+              const by = 0.72 + (0.52 - 0.72) * tossK + Math.sin(tossK * Math.PI) * 0.20;
               wetBundleHandProp.position.set(bx, by, bz);
-              wetBundleHandProp.rotation.set(tossK * 2.2, -0.45, tossK * 1.4);
+              wetBundleHandProp.rotation.set(tossK * 1.2, -0.35, tossK * 0.8);
             }
           }
         } else if (t < 77.50) {
-          // Walks back along x = -0.14 clear of doorway before door closes at 74.45s, then returns toward bed!
+          // Walks back inside bedroom clear of doorway before door closes at 74.45s, then returns toward bed!
           const rk = smoothstep(72.55, 74.35, t);
           const backToBed = smoothstep(74.40, 76.80, t);
-          const nx = -0.20 + rk * 0.08 + backToBed * 0.68;
-          const nz = -0.74 + rk * 2.02 + backToBed * 1.28;
+          const nx = -0.02 - rk * 0.10 + backToBed * 0.68;
+          const nz = -0.70 + rk * 1.98 + backToBed * 1.28;
           const ny = backToBed * 0.22;
           nar.position.set(nx, ny, nz);
           nar.rotation.y = rk < 1.0 ? 0.22 : -0.32;
@@ -600,11 +608,11 @@ createEpisodeRuntime25D({
         phoneFaceLight.intensity = 1.95;
         phoneFaceLight.position.set(0.32, 1.24, 2.18);
         if (phoneProp && nar?.visible) {
-          // D4 FIX: Position glowing smartphone cleanly between Narrator's chest-level hands (ZERO face occlusion, ABOVE subtitles!)
+          // Glowing smartphone cleanly held between raised chest-level hands (100% below face AND 100% clear ABOVE subtitles!)
           phoneProp.visible = true;
-          phoneProp.scale.set(0.84, 0.84, 0.84);
-          phoneProp.position.set(0.45, 0.90, 2.30);
-          phoneProp.rotation.set(-0.26, -0.32, 0.02);
+          phoneProp.scale.set(0.80, 0.80, 0.80);
+          phoneProp.position.set(0.45, 0.98, 2.30);
+          phoneProp.rotation.set(-0.24, -0.32, 0.02);
         }
       }
       if (chatOverlayEl && t >= 111.20) {

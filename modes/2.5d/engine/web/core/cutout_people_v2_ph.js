@@ -559,6 +559,17 @@ function drawPHMouth(ctx, cx, my, scale, expr, talk, strokeCol, lw, softLips = f
     return;
   }
 
+  // Strict Closed-Mouth Override (e.g., silent wide-eyed terror during NARRATOR_VO — zero accidental "O" gasp!)
+  if (talkOpts && talkOpts.lockMouthClosed && !talkOpts.talking && !talkOpts.sipping && !((talkOpts.swallowU || 0) > 0)) {
+    ctx.beginPath();
+    ctx.moveTo(cx - 21 * scale, my + 11 * scale);
+    ctx.quadraticCurveTo(cx, my + 4 * scale, cx + 21 * scale, my + 11 * scale);
+    ctx.lineWidth = lw;
+    ctx.strokeStyle = strokeCol;
+    ctx.stroke();
+    return;
+  }
+
   // 6-Phoneme Lip-Sync Mouth Chart (only active when talking === true; ZERO pink tongues!)
   if (talkingFlag === true) {
     const PHONEMES = ['M', 'A', 'E', 'O', 'L', 'U'];
@@ -3035,13 +3046,14 @@ export function paintPHCutout(ctx, styleId, opts, state) {
     ctx.restore();
   }
 
-  const mouthTalkOpts = (state.talking !== undefined || state.sipping || (state.swallowU || 0) > 0)
+  const mouthTalkOpts = (state.talking !== undefined || state.sipping || (state.swallowU || 0) > 0 || state.lockMouthClosed)
     ? {
         talking: state.talking !== undefined ? Boolean(state.talking) : undefined,
         talkPhase: state.talkPhase !== undefined ? Number(state.talkPhase) : (t * 8.5),
         phoneme: state.phoneme,
         sipping: Boolean(state.sipping),
         swallowU: Number(state.swallowU || 0),
+        lockMouthClosed: Boolean(state.lockMouthClosed),
       }
     : null;
   const mouthScale = cfg.tag === 'P3' ? 0.80 : 0.96;

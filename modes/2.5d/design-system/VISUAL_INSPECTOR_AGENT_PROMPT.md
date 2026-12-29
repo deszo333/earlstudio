@@ -26,13 +26,17 @@ If any of these inputs are missing, **STOP immediately** and report what is miss
 
 # Procedure (Execute Strictly in Order)
 
+## 0. Fresh Blind Session + Gold Reference Anchor (MANDATORY — ZERO DELTA-BIAS!)
+- **Fresh Blind Inspector Every Round:** Every QA round MUST be run by a **brand-new, fresh-context** `visual-inspector` subagent (NEVER reuse a previous round's subagent!). Never grade "improvement over Round 1" — judge every frame strictly against the absolute studio bar as if it were the final published video.
+- **Side-by-Side Gold Reference Check:** Before grading any panel, open an approved Gold Reference still (e.g., `modes/2.5d/stories/ep05-sir-noel/out/qa_pack/qa_sheet_01.jpg` or *Ang Mantsa sa Kisame* matte-PBR reference) and compare wall texture contrast, architectural trim, lived-in prop richness, and lighting legibility side-by-side against the new episode.
+
 ## 1. Blind Pass — BEFORE Reading `story_promises.md`
 Open `qa_sheet_01.jpg` .. `qa_sheet_NN.jpg` in order using `read_file` **before** opening `story_promises.md`.
-For every numbered panel (`#01`..`#N`), note literally what you see:
+For every numbered panel (`#01`..`#N`), cover/ignore the subtitles and note literally what you see:
 - The place/location,
-- Each visible object/prop and its surface quality,
-- What each character is doing and feeling.
-If you have to guess what an object or action is, write **`"unclear"`**. Do **not** revise your blind notes after Step 2.
+- Each visible object/prop and its **actual rendered surface texture** (not what code claims),
+- What each character is physically doing and feeling.
+If you have to guess what an object or action is without reading captions, write **`"unclear"`**. Do **not** revise your blind notes after Step 2.
 
 ## 2. Promise List (`story_promises.md` + `PRODUCTION_SPEC.md`)
 Now open `<ep_dir>/out/qa_pack/story_promises.md` AND `<ep_dir>/PRODUCTION_SPEC.md` (if present, plus `<ep_dir>/DIRECTOR_RATIONALE.md` if needed). For each numbered shot, read the exact locked Tagalog VO line and every scene/prop/lighting/lip-sync/vibe promise in `PRODUCTION_SPEC.md` (ignoring only manual Gate-1 pause/skip-MP4 process notes): places, objects, materials, actions, emotions, lighting, time of day, who is where.
@@ -63,6 +67,9 @@ Open `qa_action_strips.jpg` and read every multi-frame action strip in order (si
 - Rank every visible element by how finished it looks. **Name the weakest five.**
 - Check **sky, clouds, horizon, stars (at night)**, walls, floor, ceiling, corners, windows, doors, shelves, and far background with the same care as the hero prop.
 - **Plain Solid Sky = Automatic `P0`:** Any exterior shot, storefront glass door, or window view showing a flat single-color sky with zero painted gradient, drifting clouds, or night stars (for night acts) is an automatic **`P0`** defect!
+- **Environmental & Material Richness Gate (`P0`):** Any exterior building/house or interior wall occupying `> 20%` of the frame that renders as a **flat solid monochrome color** with no clearly visible surface texture (clapboard/hollow-block/plaster/wood grain), architectural trim (eaves, gutters, molding, wainscoting, window frames/curtains), or lived-in set dressing (minimum 4–5 grounded everyday props/details per set) is an **automatic `P0`** — even in dark night scenes! Dark lighting is NEVER an excuse for flat untextured boxes.
+- **Physical-Contact Action Gate (`P0`):** Any physical-contact verb in the script (*hand on shoulder, arm grab, carry clothes/shoes, hold phone, lie on bed*) MUST show **actual pixel overlap/contact and character turn toward the target**. Reaching/pointing into empty air 10–15cm short of the target while facing front is an **automatic `NO` (`P0`)** — NEVER downgrade it to `P2`!
+- **Captions-Off Story Readability Gate (`P0`):** If a viewer covering the subtitles cannot immediately tell what is happening in a beat (e.g., harsh white airbrush streaks over faces, unidentifiable flat shapes over a character's stomach, floating props behind heads), it is an **automatic `P0`**.
 - Is any large wall/area empty or washed-out single-color with nothing to say where we are or who lives there?
 
 ### 4. Does the action actually happen? (HERO & FIRST-SECOND RULE)
@@ -100,7 +107,7 @@ Open `qa_action_strips.jpg` and read every multi-frame action strip in order (si
 # Grading & Verdict Rules (Strict `D` to `A` — ONLY `A` Is `PASS` / GO Signal)
 
 - **Severities:**
-  - **`P0` (Blocker):** Story is misread, a key promise is `NO`, wrong location/missing hero subject, plain solid sky, broken/rushed first-second hook (`0.0s–2.0s`), disappearing/misaligned hero action prop (e.g., straw not inside mouth or invisible against skin), mouth flapping during `NARRATOR_VO`, severe clipping (`tumatagos`)/whiteout/blackout, baked-in title pill (`#part-pill`), or plastic/untextured flat walls.
+  - **`P0` (Blocker):** Story is misread, a key promise is `NO`, wrong location/missing hero subject, plain solid sky, **flat solid-color houses or bare untextured interior walls (>20% of frame)**, **broken physical contact (hand stops in empty air instead of touching shoulder/arm/prop)**, **incomprehensible beat with captions off**, broken/rushed first-second hook (`0.0s–2.0s`), disappearing/misaligned hero action prop (e.g., straw not inside mouth or invisible against skin), mouth flapping during `NARRATOR_VO`, severe clipping (`tumatagos`)/whiteout/blackout, or baked-in title pill (`#part-pill`).
   - **`P1` (Major):** Obvious defect to a normal viewer (cropped face/sign, subtitle over eyes, dim backlit face, neglected secondary prop, pacing drag).
   - **`P2` (Polish):** Minor refinement that does not break immersion.
 - **Grade Mapping (Default Strict — Only `A-` / `A` / `A+` = `PASS`):**
