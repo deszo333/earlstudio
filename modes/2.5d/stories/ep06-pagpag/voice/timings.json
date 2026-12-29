@@ -1,0 +1,5143 @@
+{
+  "episode_id": "ep06-pagpag",
+  "duration": 181.708,
+  "voice_duration": 181.708,
+  "voice_provider": "elevenlabs_user_uploaded",
+  "word_count": 421,
+  "lines": [
+    {
+      "id": "L01",
+      "text": "Alas-onse na ng gabi nang umalis kami ng pinsan ko sa lamay ng lolo niya sa kabilang baryo. Malakas 'yung ambon, pagod na pagod na ako, at maaga pa 'yung pasok ko kinabukasan.",
+      "start": 0.1,
+      "end": 11.54,
+      "words": [
+        {
+          "word": "Alas-onse",
+          "start": 0.1,
+          "end": 0.671,
+          "line_id": "L01"
+        },
+        {
+          "word": "na",
+          "start": 0.671,
+          "end": 0.814,
+          "line_id": "L01"
+        },
+        {
+          "word": "ng",
+          "start": 0.814,
+          "end": 0.957,
+          "line_id": "L01"
+        },
+        {
+          "word": "gabi",
+          "start": 0.957,
+          "end": 1.242,
+          "line_id": "L01"
+        },
+        {
+          "word": "nang",
+          "start": 1.242,
+          "end": 1.528,
+          "line_id": "L01"
+        },
+        {
+          "word": "umalis",
+          "start": 1.528,
+          "end": 1.956,
+          "line_id": "L01"
+        },
+        {
+          "word": "kami",
+          "start": 1.956,
+          "end": 2.242,
+          "line_id": "L01"
+        },
+        {
+          "word": "ng",
+          "start": 2.242,
+          "end": 2.384,
+          "line_id": "L01"
+        },
+        {
+          "word": "pinsan",
+          "start": 2.384,
+          "end": 2.813,
+          "line_id": "L01"
+        },
+        {
+          "word": "ko",
+          "start": 2.813,
+          "end": 2.956,
+          "line_id": "L01"
+        },
+        {
+          "word": "sa",
+          "start": 2.956,
+          "end": 3.098,
+          "line_id": "L01"
+        },
+        {
+          "word": "lamay",
+          "start": 3.098,
+          "end": 3.455,
+          "line_id": "L01"
+        },
+        {
+          "word": "ng",
+          "start": 3.455,
+          "end": 3.598,
+          "line_id": "L01"
+        },
+        {
+          "word": "lolo",
+          "start": 3.598,
+          "end": 3.884,
+          "line_id": "L01"
+        },
+        {
+          "word": "niya",
+          "start": 3.884,
+          "end": 4.169,
+          "line_id": "L01"
+        },
+        {
+          "word": "sa",
+          "start": 4.169,
+          "end": 4.312,
+          "line_id": "L01"
+        },
+        {
+          "word": "kabilang",
+          "start": 4.312,
+          "end": 4.883,
+          "line_id": "L01"
+        },
+        {
+          "word": "baryo.",
+          "start": 4.883,
+          "end": 5.24,
+          "line_id": "L01"
+        },
+        {
+          "word": "Malakas",
+          "start": 6.12,
+          "end": 6.575,
+          "line_id": "L01"
+        },
+        {
+          "word": "'yung",
+          "start": 6.575,
+          "end": 6.835,
+          "line_id": "L01"
+        },
+        {
+          "word": "ambon,",
+          "start": 6.835,
+          "end": 7.16,
+          "line_id": "L01"
+        },
+        {
+          "word": "pagod",
+          "start": 7.72,
+          "end": 8.079,
+          "line_id": "L01"
+        },
+        {
+          "word": "na",
+          "start": 8.079,
+          "end": 8.222,
+          "line_id": "L01"
+        },
+        {
+          "word": "pagod",
+          "start": 8.222,
+          "end": 8.581,
+          "line_id": "L01"
+        },
+        {
+          "word": "na",
+          "start": 8.581,
+          "end": 8.725,
+          "line_id": "L01"
+        },
+        {
+          "word": "ako,",
+          "start": 8.725,
+          "end": 8.94,
+          "line_id": "L01"
+        },
+        {
+          "word": "at",
+          "start": 9.46,
+          "end": 9.594,
+          "line_id": "L01"
+        },
+        {
+          "word": "maaga",
+          "start": 9.594,
+          "end": 9.93,
+          "line_id": "L01"
+        },
+        {
+          "word": "pa",
+          "start": 9.93,
+          "end": 10.064,
+          "line_id": "L01"
+        },
+        {
+          "word": "'yung",
+          "start": 10.064,
+          "end": 10.332,
+          "line_id": "L01"
+        },
+        {
+          "word": "pasok",
+          "start": 10.332,
+          "end": 10.668,
+          "line_id": "L01"
+        },
+        {
+          "word": "ko",
+          "start": 10.668,
+          "end": 10.802,
+          "line_id": "L01"
+        },
+        {
+          "word": "kinabukasan.",
+          "start": 10.802,
+          "end": 11.54,
+          "line_id": "L01"
+        }
+      ]
+    },
+    {
+      "id": "L02",
+      "text": "Paglabas namin ng gate, hinawakan ako ng pinsan ko sa braso. \"Pre, daan muna tayo sa Seven-Eleven sa bayan. Mag-pagpag muna tayo.\" Umiling ako. \"Ikaw na lang, pre. Basa na sapatos ko, malapit lang naman bahay namin. Diretso uwi na ako.\"",
+      "start": 12.56,
+      "end": 28.92,
+      "words": [
+        {
+          "word": "Paglabas",
+          "start": 12.56,
+          "end": 13.023,
+          "line_id": "L02"
+        },
+        {
+          "word": "namin",
+          "start": 13.023,
+          "end": 13.313,
+          "line_id": "L02"
+        },
+        {
+          "word": "ng",
+          "start": 13.313,
+          "end": 13.428,
+          "line_id": "L02"
+        },
+        {
+          "word": "gate,",
+          "start": 13.428,
+          "end": 13.66,
+          "line_id": "L02"
+        },
+        {
+          "word": "hinawakan",
+          "start": 14.18,
+          "end": 14.77,
+          "line_id": "L02"
+        },
+        {
+          "word": "ako",
+          "start": 14.77,
+          "end": 14.966,
+          "line_id": "L02"
+        },
+        {
+          "word": "ng",
+          "start": 14.966,
+          "end": 15.097,
+          "line_id": "L02"
+        },
+        {
+          "word": "pinsan",
+          "start": 15.097,
+          "end": 15.49,
+          "line_id": "L02"
+        },
+        {
+          "word": "ko",
+          "start": 15.49,
+          "end": 15.621,
+          "line_id": "L02"
+        },
+        {
+          "word": "sa",
+          "start": 15.621,
+          "end": 15.752,
+          "line_id": "L02"
+        },
+        {
+          "word": "braso.",
+          "start": 15.752,
+          "end": 16.08,
+          "line_id": "L02"
+        },
+        {
+          "word": "\"Pre,",
+          "start": 16.82,
+          "end": 17.04,
+          "line_id": "L02"
+        },
+        {
+          "word": "daan",
+          "start": 17.54,
+          "end": 17.795,
+          "line_id": "L02"
+        },
+        {
+          "word": "muna",
+          "start": 17.795,
+          "end": 18.05,
+          "line_id": "L02"
+        },
+        {
+          "word": "tayo",
+          "start": 18.05,
+          "end": 18.305,
+          "line_id": "L02"
+        },
+        {
+          "word": "sa",
+          "start": 18.305,
+          "end": 18.432,
+          "line_id": "L02"
+        },
+        {
+          "word": "Seven-Eleven",
+          "start": 18.432,
+          "end": 19.134,
+          "line_id": "L02"
+        },
+        {
+          "word": "sa",
+          "start": 19.134,
+          "end": 19.261,
+          "line_id": "L02"
+        },
+        {
+          "word": "bayan.",
+          "start": 19.261,
+          "end": 19.58,
+          "line_id": "L02"
+        },
+        {
+          "word": "Mag-pagpag",
+          "start": 19.94,
+          "end": 20.544,
+          "line_id": "L02"
+        },
+        {
+          "word": "muna",
+          "start": 20.544,
+          "end": 20.812,
+          "line_id": "L02"
+        },
+        {
+          "word": "tayo.\"",
+          "start": 20.812,
+          "end": 21.08,
+          "line_id": "L02"
+        },
+        {
+          "word": "Umiling",
+          "start": 21.86,
+          "end": 22.294,
+          "line_id": "L02"
+        },
+        {
+          "word": "ako.",
+          "start": 22.294,
+          "end": 22.48,
+          "line_id": "L02"
+        },
+        {
+          "word": "\"Ikaw",
+          "start": 23.2,
+          "end": 23.44,
+          "line_id": "L02"
+        },
+        {
+          "word": "na",
+          "start": 23.44,
+          "end": 23.56,
+          "line_id": "L02"
+        },
+        {
+          "word": "lang,",
+          "start": 23.56,
+          "end": 23.8,
+          "line_id": "L02"
+        },
+        {
+          "word": "pre.",
+          "start": 23.8,
+          "end": 23.98,
+          "line_id": "L02"
+        },
+        {
+          "word": "Basa",
+          "start": 24.42,
+          "end": 24.735,
+          "line_id": "L02"
+        },
+        {
+          "word": "na",
+          "start": 24.735,
+          "end": 24.892,
+          "line_id": "L02"
+        },
+        {
+          "word": "sapatos",
+          "start": 24.892,
+          "end": 25.443,
+          "line_id": "L02"
+        },
+        {
+          "word": "ko,",
+          "start": 25.443,
+          "end": 25.6,
+          "line_id": "L02"
+        },
+        {
+          "word": "malapit",
+          "start": 26.02,
+          "end": 26.418,
+          "line_id": "L02"
+        },
+        {
+          "word": "lang",
+          "start": 26.418,
+          "end": 26.646,
+          "line_id": "L02"
+        },
+        {
+          "word": "naman",
+          "start": 26.646,
+          "end": 26.931,
+          "line_id": "L02"
+        },
+        {
+          "word": "bahay",
+          "start": 26.931,
+          "end": 27.215,
+          "line_id": "L02"
+        },
+        {
+          "word": "namin.",
+          "start": 27.215,
+          "end": 27.5,
+          "line_id": "L02"
+        },
+        {
+          "word": "Diretso",
+          "start": 27.86,
+          "end": 28.355,
+          "line_id": "L02"
+        },
+        {
+          "word": "uwi",
+          "start": 28.355,
+          "end": 28.567,
+          "line_id": "L02"
+        },
+        {
+          "word": "na",
+          "start": 28.567,
+          "end": 28.708,
+          "line_id": "L02"
+        },
+        {
+          "word": "ako.\"",
+          "start": 28.708,
+          "end": 28.92,
+          "line_id": "L02"
+        }
+      ]
+    },
+    {
+      "id": "L03",
+      "text": "Hindi na siya nakipagtalo, pero seryoso 'yung tingin niya bago ako sumakay ng tricycle. \"Bahala ka. Huwag kang lilingon 'pag pumasok ka ng gate niyo.\"",
+      "start": 29.88,
+      "end": 39.0,
+      "words": [
+        {
+          "word": "Hindi",
+          "start": 29.88,
+          "end": 30.18,
+          "line_id": "L03"
+        },
+        {
+          "word": "na",
+          "start": 30.18,
+          "end": 30.3,
+          "line_id": "L03"
+        },
+        {
+          "word": "siya",
+          "start": 30.3,
+          "end": 30.54,
+          "line_id": "L03"
+        },
+        {
+          "word": "nakipagtalo,",
+          "start": 30.54,
+          "end": 31.2,
+          "line_id": "L03"
+        },
+        {
+          "word": "pero",
+          "start": 31.68,
+          "end": 31.928,
+          "line_id": "L03"
+        },
+        {
+          "word": "seryoso",
+          "start": 31.928,
+          "end": 32.362,
+          "line_id": "L03"
+        },
+        {
+          "word": "'yung",
+          "start": 32.362,
+          "end": 32.611,
+          "line_id": "L03"
+        },
+        {
+          "word": "tingin",
+          "start": 32.611,
+          "end": 32.983,
+          "line_id": "L03"
+        },
+        {
+          "word": "niya",
+          "start": 32.983,
+          "end": 33.231,
+          "line_id": "L03"
+        },
+        {
+          "word": "bago",
+          "start": 33.231,
+          "end": 33.479,
+          "line_id": "L03"
+        },
+        {
+          "word": "ako",
+          "start": 33.479,
+          "end": 33.665,
+          "line_id": "L03"
+        },
+        {
+          "word": "sumakay",
+          "start": 33.665,
+          "end": 34.1,
+          "line_id": "L03"
+        },
+        {
+          "word": "ng",
+          "start": 34.1,
+          "end": 34.224,
+          "line_id": "L03"
+        },
+        {
+          "word": "tricycle.",
+          "start": 34.224,
+          "end": 34.72,
+          "line_id": "L03"
+        },
+        {
+          "word": "\"Bahala",
+          "start": 35.52,
+          "end": 36.105,
+          "line_id": "L03"
+        },
+        {
+          "word": "ka.",
+          "start": 36.105,
+          "end": 36.3,
+          "line_id": "L03"
+        },
+        {
+          "word": "Huwag",
+          "start": 36.8,
+          "end": 37.082,
+          "line_id": "L03"
+        },
+        {
+          "word": "kang",
+          "start": 37.082,
+          "end": 37.308,
+          "line_id": "L03"
+        },
+        {
+          "word": "lilingon",
+          "start": 37.308,
+          "end": 37.759,
+          "line_id": "L03"
+        },
+        {
+          "word": "'pag",
+          "start": 37.759,
+          "end": 37.928,
+          "line_id": "L03"
+        },
+        {
+          "word": "pumasok",
+          "start": 37.928,
+          "end": 38.323,
+          "line_id": "L03"
+        },
+        {
+          "word": "ka",
+          "start": 38.323,
+          "end": 38.436,
+          "line_id": "L03"
+        },
+        {
+          "word": "ng",
+          "start": 38.436,
+          "end": 38.549,
+          "line_id": "L03"
+        },
+        {
+          "word": "gate",
+          "start": 38.549,
+          "end": 38.774,
+          "line_id": "L03"
+        },
+        {
+          "word": "niyo.\"",
+          "start": 38.774,
+          "end": 39.0,
+          "line_id": "L03"
+        }
+      ]
+    },
+    {
+      "id": "L04",
+      "text": "Pagdating ko sa bahay, patay na lahat ng ilaw. Tulog na sina Nanay. Dumiretso agad ako sa kwarto, naghilamos, at nahiga sa kama.",
+      "start": 39.92,
+      "end": 49.28,
+      "words": [
+        {
+          "word": "Pagdating",
+          "start": 39.92,
+          "end": 40.51,
+          "line_id": "L04"
+        },
+        {
+          "word": "ko",
+          "start": 40.51,
+          "end": 40.641,
+          "line_id": "L04"
+        },
+        {
+          "word": "sa",
+          "start": 40.641,
+          "end": 40.772,
+          "line_id": "L04"
+        },
+        {
+          "word": "bahay,",
+          "start": 40.772,
+          "end": 41.1,
+          "line_id": "L04"
+        },
+        {
+          "word": "patay",
+          "start": 41.42,
+          "end": 41.77,
+          "line_id": "L04"
+        },
+        {
+          "word": "na",
+          "start": 41.77,
+          "end": 41.91,
+          "line_id": "L04"
+        },
+        {
+          "word": "lahat",
+          "start": 41.91,
+          "end": 42.26,
+          "line_id": "L04"
+        },
+        {
+          "word": "ng",
+          "start": 42.26,
+          "end": 42.4,
+          "line_id": "L04"
+        },
+        {
+          "word": "ilaw.",
+          "start": 42.4,
+          "end": 42.68,
+          "line_id": "L04"
+        },
+        {
+          "word": "Tulog",
+          "start": 43.3,
+          "end": 43.637,
+          "line_id": "L04"
+        },
+        {
+          "word": "na",
+          "start": 43.637,
+          "end": 43.772,
+          "line_id": "L04"
+        },
+        {
+          "word": "sina",
+          "start": 43.772,
+          "end": 44.042,
+          "line_id": "L04"
+        },
+        {
+          "word": "Nanay.",
+          "start": 44.042,
+          "end": 44.38,
+          "line_id": "L04"
+        },
+        {
+          "word": "Dumiretso",
+          "start": 45.14,
+          "end": 45.74,
+          "line_id": "L04"
+        },
+        {
+          "word": "agad",
+          "start": 45.74,
+          "end": 46.007,
+          "line_id": "L04"
+        },
+        {
+          "word": "ako",
+          "start": 46.007,
+          "end": 46.207,
+          "line_id": "L04"
+        },
+        {
+          "word": "sa",
+          "start": 46.207,
+          "end": 46.34,
+          "line_id": "L04"
+        },
+        {
+          "word": "kwarto,",
+          "start": 46.34,
+          "end": 46.74,
+          "line_id": "L04"
+        },
+        {
+          "word": "naghilamos,",
+          "start": 47.16,
+          "end": 48.043,
+          "line_id": "L04"
+        },
+        {
+          "word": "at",
+          "start": 48.043,
+          "end": 48.22,
+          "line_id": "L04"
+        },
+        {
+          "word": "nahiga",
+          "start": 48.22,
+          "end": 48.75,
+          "line_id": "L04"
+        },
+        {
+          "word": "sa",
+          "start": 48.75,
+          "end": 48.927,
+          "line_id": "L04"
+        },
+        {
+          "word": "kama.",
+          "start": 48.927,
+          "end": 49.28,
+          "line_id": "L04"
+        }
+      ]
+    },
+    {
+      "id": "L05",
+      "text": "Pero pagpatay ko ng ilaw... biglang may naamoy akong matapang. Amoy tunaw na kandila. May kasamang amoy ng lumang bulaklak. Napaupo ako sa kama. Baka kumapit lang sa jacket ko galing sa lamay, sabi ko sa sarili ko. Tumayo ako, binitbit ko 'yung jacket at sapatos ko, at itinapon ko sa labahan sa labas ng kwarto. Pagbalik ko sa higaan, mas lumakas pa 'yung amoy. Parang nasa loob mismo ng kwarto ko 'yung kabaong.",
+      "start": 50.12,
+      "end": 81.32,
+      "words": [
+        {
+          "word": "Pero",
+          "start": 50.12,
+          "end": 50.432,
+          "line_id": "L05"
+        },
+        {
+          "word": "pagpatay",
+          "start": 50.432,
+          "end": 51.056,
+          "line_id": "L05"
+        },
+        {
+          "word": "ko",
+          "start": 51.056,
+          "end": 51.212,
+          "line_id": "L05"
+        },
+        {
+          "word": "ng",
+          "start": 51.212,
+          "end": 51.368,
+          "line_id": "L05"
+        },
+        {
+          "word": "ilaw...",
+          "start": 51.368,
+          "end": 51.68,
+          "line_id": "L05"
+        },
+        {
+          "word": "biglang",
+          "start": 52.6,
+          "end": 53.049,
+          "line_id": "L05"
+        },
+        {
+          "word": "may",
+          "start": 53.049,
+          "end": 53.241,
+          "line_id": "L05"
+        },
+        {
+          "word": "naamoy",
+          "start": 53.241,
+          "end": 53.626,
+          "line_id": "L05"
+        },
+        {
+          "word": "akong",
+          "start": 53.626,
+          "end": 53.947,
+          "line_id": "L05"
+        },
+        {
+          "word": "matapang.",
+          "start": 53.947,
+          "end": 54.46,
+          "line_id": "L05"
+        },
+        {
+          "word": "Amoy",
+          "start": 55.36,
+          "end": 55.671,
+          "line_id": "L05"
+        },
+        {
+          "word": "tunaw",
+          "start": 55.671,
+          "end": 56.06,
+          "line_id": "L05"
+        },
+        {
+          "word": "na",
+          "start": 56.06,
+          "end": 56.216,
+          "line_id": "L05"
+        },
+        {
+          "word": "kandila.",
+          "start": 56.216,
+          "end": 56.76,
+          "line_id": "L05"
+        },
+        {
+          "word": "May",
+          "start": 57.44,
+          "end": 57.645,
+          "line_id": "L05"
+        },
+        {
+          "word": "kasamang",
+          "start": 57.645,
+          "end": 58.192,
+          "line_id": "L05"
+        },
+        {
+          "word": "amoy",
+          "start": 58.192,
+          "end": 58.466,
+          "line_id": "L05"
+        },
+        {
+          "word": "ng",
+          "start": 58.466,
+          "end": 58.603,
+          "line_id": "L05"
+        },
+        {
+          "word": "lumang",
+          "start": 58.603,
+          "end": 59.013,
+          "line_id": "L05"
+        },
+        {
+          "word": "bulaklak.",
+          "start": 59.013,
+          "end": 59.56,
+          "line_id": "L05"
+        },
+        {
+          "word": "Napaupo",
+          "start": 60.66,
+          "end": 61.194,
+          "line_id": "L05"
+        },
+        {
+          "word": "ako",
+          "start": 61.194,
+          "end": 61.422,
+          "line_id": "L05"
+        },
+        {
+          "word": "sa",
+          "start": 61.422,
+          "end": 61.575,
+          "line_id": "L05"
+        },
+        {
+          "word": "kama.",
+          "start": 61.575,
+          "end": 61.88,
+          "line_id": "L05"
+        },
+        {
+          "word": "Baka",
+          "start": 62.82,
+          "end": 63.081,
+          "line_id": "L05"
+        },
+        {
+          "word": "kumapit",
+          "start": 63.081,
+          "end": 63.538,
+          "line_id": "L05"
+        },
+        {
+          "word": "lang",
+          "start": 63.538,
+          "end": 63.799,
+          "line_id": "L05"
+        },
+        {
+          "word": "sa",
+          "start": 63.799,
+          "end": 63.929,
+          "line_id": "L05"
+        },
+        {
+          "word": "jacket",
+          "start": 63.929,
+          "end": 64.321,
+          "line_id": "L05"
+        },
+        {
+          "word": "ko",
+          "start": 64.321,
+          "end": 64.452,
+          "line_id": "L05"
+        },
+        {
+          "word": "galing",
+          "start": 64.452,
+          "end": 64.843,
+          "line_id": "L05"
+        },
+        {
+          "word": "sa",
+          "start": 64.843,
+          "end": 64.974,
+          "line_id": "L05"
+        },
+        {
+          "word": "lamay,",
+          "start": 64.974,
+          "end": 65.3,
+          "line_id": "L05"
+        },
+        {
+          "word": "sabi",
+          "start": 65.8,
+          "end": 66.09,
+          "line_id": "L05"
+        },
+        {
+          "word": "ko",
+          "start": 66.09,
+          "end": 66.235,
+          "line_id": "L05"
+        },
+        {
+          "word": "sa",
+          "start": 66.235,
+          "end": 66.38,
+          "line_id": "L05"
+        },
+        {
+          "word": "sarili",
+          "start": 66.38,
+          "end": 66.815,
+          "line_id": "L05"
+        },
+        {
+          "word": "ko.",
+          "start": 66.815,
+          "end": 66.96,
+          "line_id": "L05"
+        },
+        {
+          "word": "Tumayo",
+          "start": 67.8,
+          "end": 68.32,
+          "line_id": "L05"
+        },
+        {
+          "word": "ako,",
+          "start": 68.32,
+          "end": 68.58,
+          "line_id": "L05"
+        },
+        {
+          "word": "binitbit",
+          "start": 68.98,
+          "end": 69.522,
+          "line_id": "L05"
+        },
+        {
+          "word": "ko",
+          "start": 69.522,
+          "end": 69.657,
+          "line_id": "L05"
+        },
+        {
+          "word": "'yung",
+          "start": 69.657,
+          "end": 69.928,
+          "line_id": "L05"
+        },
+        {
+          "word": "jacket",
+          "start": 69.928,
+          "end": 70.335,
+          "line_id": "L05"
+        },
+        {
+          "word": "at",
+          "start": 70.335,
+          "end": 70.47,
+          "line_id": "L05"
+        },
+        {
+          "word": "sapatos",
+          "start": 70.47,
+          "end": 70.945,
+          "line_id": "L05"
+        },
+        {
+          "word": "ko,",
+          "start": 70.945,
+          "end": 71.08,
+          "line_id": "L05"
+        },
+        {
+          "word": "at",
+          "start": 71.48,
+          "end": 71.622,
+          "line_id": "L05"
+        },
+        {
+          "word": "itinapon",
+          "start": 71.622,
+          "end": 72.191,
+          "line_id": "L05"
+        },
+        {
+          "word": "ko",
+          "start": 72.191,
+          "end": 72.333,
+          "line_id": "L05"
+        },
+        {
+          "word": "sa",
+          "start": 72.333,
+          "end": 72.476,
+          "line_id": "L05"
+        },
+        {
+          "word": "labahan",
+          "start": 72.476,
+          "end": 72.973,
+          "line_id": "L05"
+        },
+        {
+          "word": "sa",
+          "start": 72.973,
+          "end": 73.116,
+          "line_id": "L05"
+        },
+        {
+          "word": "labas",
+          "start": 73.116,
+          "end": 73.471,
+          "line_id": "L05"
+        },
+        {
+          "word": "ng",
+          "start": 73.471,
+          "end": 73.613,
+          "line_id": "L05"
+        },
+        {
+          "word": "kwarto.",
+          "start": 73.613,
+          "end": 74.04,
+          "line_id": "L05"
+        },
+        {
+          "word": "Pagbalik",
+          "start": 74.84,
+          "end": 75.4,
+          "line_id": "L05"
+        },
+        {
+          "word": "ko",
+          "start": 75.4,
+          "end": 75.54,
+          "line_id": "L05"
+        },
+        {
+          "word": "sa",
+          "start": 75.54,
+          "end": 75.68,
+          "line_id": "L05"
+        },
+        {
+          "word": "higaan,",
+          "start": 75.68,
+          "end": 76.1,
+          "line_id": "L05"
+        },
+        {
+          "word": "mas",
+          "start": 76.5,
+          "end": 76.701,
+          "line_id": "L05"
+        },
+        {
+          "word": "lumakas",
+          "start": 76.701,
+          "end": 77.17,
+          "line_id": "L05"
+        },
+        {
+          "word": "pa",
+          "start": 77.17,
+          "end": 77.304,
+          "line_id": "L05"
+        },
+        {
+          "word": "'yung",
+          "start": 77.304,
+          "end": 77.572,
+          "line_id": "L05"
+        },
+        {
+          "word": "amoy.",
+          "start": 77.572,
+          "end": 77.84,
+          "line_id": "L05"
+        },
+        {
+          "word": "Parang",
+          "start": 78.56,
+          "end": 78.974,
+          "line_id": "L05"
+        },
+        {
+          "word": "nasa",
+          "start": 78.974,
+          "end": 79.25,
+          "line_id": "L05"
+        },
+        {
+          "word": "loob",
+          "start": 79.25,
+          "end": 79.526,
+          "line_id": "L05"
+        },
+        {
+          "word": "mismo",
+          "start": 79.526,
+          "end": 79.871,
+          "line_id": "L05"
+        },
+        {
+          "word": "ng",
+          "start": 79.871,
+          "end": 80.009,
+          "line_id": "L05"
+        },
+        {
+          "word": "kwarto",
+          "start": 80.009,
+          "end": 80.423,
+          "line_id": "L05"
+        },
+        {
+          "word": "ko",
+          "start": 80.423,
+          "end": 80.561,
+          "line_id": "L05"
+        },
+        {
+          "word": "'yung",
+          "start": 80.561,
+          "end": 80.837,
+          "line_id": "L05"
+        },
+        {
+          "word": "kabaong.",
+          "start": 80.837,
+          "end": 81.32,
+          "line_id": "L05"
+        }
+      ]
+    },
+    {
+      "id": "L06",
+      "text": "Tapos, mula sa madilim na sala sa labas... may narinig akong naglalakad. Mabagal. Parang hinihila 'yung tsinelas sa sahig. Akala ko si Tatay lang na nagising para uminom ng tubig. Pero dahan-dahang lumapit 'yung tunog papunta sa pasilyo... at huminto sa tapat mismo ng pinto ng kwarto ko. Biglang nanlamig 'yung kamay ko. Hindi ako gumalaw.",
+      "start": 82.1,
+      "end": 107.52,
+      "words": [
+        {
+          "word": "Tapos,",
+          "start": 82.1,
+          "end": 82.7,
+          "line_id": "L06"
+        },
+        {
+          "word": "mula",
+          "start": 83.18,
+          "end": 83.491,
+          "line_id": "L06"
+        },
+        {
+          "word": "sa",
+          "start": 83.491,
+          "end": 83.646,
+          "line_id": "L06"
+        },
+        {
+          "word": "madilim",
+          "start": 83.646,
+          "end": 84.19,
+          "line_id": "L06"
+        },
+        {
+          "word": "na",
+          "start": 84.19,
+          "end": 84.345,
+          "line_id": "L06"
+        },
+        {
+          "word": "sala",
+          "start": 84.345,
+          "end": 84.656,
+          "line_id": "L06"
+        },
+        {
+          "word": "sa",
+          "start": 84.656,
+          "end": 84.812,
+          "line_id": "L06"
+        },
+        {
+          "word": "labas...",
+          "start": 84.812,
+          "end": 85.2,
+          "line_id": "L06"
+        },
+        {
+          "word": "may",
+          "start": 85.88,
+          "end": 86.07,
+          "line_id": "L06"
+        },
+        {
+          "word": "narinig",
+          "start": 86.07,
+          "end": 86.512,
+          "line_id": "L06"
+        },
+        {
+          "word": "akong",
+          "start": 86.512,
+          "end": 86.828,
+          "line_id": "L06"
+        },
+        {
+          "word": "naglalakad.",
+          "start": 86.828,
+          "end": 87.46,
+          "line_id": "L06"
+        },
+        {
+          "word": "Mabagal.",
+          "start": 88.22,
+          "end": 88.86,
+          "line_id": "L06"
+        },
+        {
+          "word": "Parang",
+          "start": 89.56,
+          "end": 89.96,
+          "line_id": "L06"
+        },
+        {
+          "word": "hinihila",
+          "start": 89.96,
+          "end": 90.493,
+          "line_id": "L06"
+        },
+        {
+          "word": "'yung",
+          "start": 90.493,
+          "end": 90.76,
+          "line_id": "L06"
+        },
+        {
+          "word": "tsinelas",
+          "start": 90.76,
+          "end": 91.293,
+          "line_id": "L06"
+        },
+        {
+          "word": "sa",
+          "start": 91.293,
+          "end": 91.427,
+          "line_id": "L06"
+        },
+        {
+          "word": "sahig.",
+          "start": 91.427,
+          "end": 91.76,
+          "line_id": "L06"
+        },
+        {
+          "word": "Akala",
+          "start": 92.68,
+          "end": 93.02,
+          "line_id": "L06"
+        },
+        {
+          "word": "ko",
+          "start": 93.02,
+          "end": 93.156,
+          "line_id": "L06"
+        },
+        {
+          "word": "si",
+          "start": 93.156,
+          "end": 93.292,
+          "line_id": "L06"
+        },
+        {
+          "word": "Tatay",
+          "start": 93.292,
+          "end": 93.632,
+          "line_id": "L06"
+        },
+        {
+          "word": "lang",
+          "start": 93.632,
+          "end": 93.904,
+          "line_id": "L06"
+        },
+        {
+          "word": "na",
+          "start": 93.904,
+          "end": 94.04,
+          "line_id": "L06"
+        },
+        {
+          "word": "nagising",
+          "start": 94.04,
+          "end": 94.584,
+          "line_id": "L06"
+        },
+        {
+          "word": "para",
+          "start": 94.584,
+          "end": 94.856,
+          "line_id": "L06"
+        },
+        {
+          "word": "uminom",
+          "start": 94.856,
+          "end": 95.264,
+          "line_id": "L06"
+        },
+        {
+          "word": "ng",
+          "start": 95.264,
+          "end": 95.4,
+          "line_id": "L06"
+        },
+        {
+          "word": "tubig.",
+          "start": 95.4,
+          "end": 95.74,
+          "line_id": "L06"
+        },
+        {
+          "word": "Pero",
+          "start": 96.44,
+          "end": 96.734,
+          "line_id": "L06"
+        },
+        {
+          "word": "dahan-dahang",
+          "start": 96.734,
+          "end": 97.544,
+          "line_id": "L06"
+        },
+        {
+          "word": "lumapit",
+          "start": 97.544,
+          "end": 98.06,
+          "line_id": "L06"
+        },
+        {
+          "word": "'yung",
+          "start": 98.06,
+          "end": 98.354,
+          "line_id": "L06"
+        },
+        {
+          "word": "tunog",
+          "start": 98.354,
+          "end": 98.722,
+          "line_id": "L06"
+        },
+        {
+          "word": "papunta",
+          "start": 98.722,
+          "end": 99.237,
+          "line_id": "L06"
+        },
+        {
+          "word": "sa",
+          "start": 99.237,
+          "end": 99.385,
+          "line_id": "L06"
+        },
+        {
+          "word": "pasilyo...",
+          "start": 99.385,
+          "end": 99.9,
+          "line_id": "L06"
+        },
+        {
+          "word": "at",
+          "start": 100.42,
+          "end": 100.579,
+          "line_id": "L06"
+        },
+        {
+          "word": "huminto",
+          "start": 100.579,
+          "end": 101.135,
+          "line_id": "L06"
+        },
+        {
+          "word": "sa",
+          "start": 101.135,
+          "end": 101.294,
+          "line_id": "L06"
+        },
+        {
+          "word": "tapat",
+          "start": 101.294,
+          "end": 101.692,
+          "line_id": "L06"
+        },
+        {
+          "word": "mismo",
+          "start": 101.692,
+          "end": 102.089,
+          "line_id": "L06"
+        },
+        {
+          "word": "ng",
+          "start": 102.089,
+          "end": 102.248,
+          "line_id": "L06"
+        },
+        {
+          "word": "pinto",
+          "start": 102.248,
+          "end": 102.645,
+          "line_id": "L06"
+        },
+        {
+          "word": "ng",
+          "start": 102.645,
+          "end": 102.804,
+          "line_id": "L06"
+        },
+        {
+          "word": "kwarto",
+          "start": 102.804,
+          "end": 103.281,
+          "line_id": "L06"
+        },
+        {
+          "word": "ko.",
+          "start": 103.281,
+          "end": 103.44,
+          "line_id": "L06"
+        },
+        {
+          "word": "Biglang",
+          "start": 104.32,
+          "end": 104.751,
+          "line_id": "L06"
+        },
+        {
+          "word": "nanlamig",
+          "start": 104.751,
+          "end": 105.243,
+          "line_id": "L06"
+        },
+        {
+          "word": "'yung",
+          "start": 105.243,
+          "end": 105.489,
+          "line_id": "L06"
+        },
+        {
+          "word": "kamay",
+          "start": 105.489,
+          "end": 105.797,
+          "line_id": "L06"
+        },
+        {
+          "word": "ko.",
+          "start": 105.797,
+          "end": 105.92,
+          "line_id": "L06"
+        },
+        {
+          "word": "Hindi",
+          "start": 106.62,
+          "end": 106.92,
+          "line_id": "L06"
+        },
+        {
+          "word": "ako",
+          "start": 106.92,
+          "end": 107.1,
+          "line_id": "L06"
+        },
+        {
+          "word": "gumalaw.",
+          "start": 107.1,
+          "end": 107.52,
+          "line_id": "L06"
+        }
+      ]
+    },
+    {
+      "id": "L07",
+      "text": "Kinuha ko 'yung phone ko sa ilalim ng unan at nag-message ako sa group chat ng bahay: \"Tay, gising ka pa? Ikaw ba 'yang nasa labas ng kwarto ko?\" Sampung segundo. Walang nag-seen.",
+      "start": 108.24,
+      "end": 120.9,
+      "words": [
+        {
+          "word": "Kinuha",
+          "start": 108.24,
+          "end": 108.655,
+          "line_id": "L07"
+        },
+        {
+          "word": "ko",
+          "start": 108.655,
+          "end": 108.793,
+          "line_id": "L07"
+        },
+        {
+          "word": "'yung",
+          "start": 108.793,
+          "end": 109.069,
+          "line_id": "L07"
+        },
+        {
+          "word": "phone",
+          "start": 109.069,
+          "end": 109.415,
+          "line_id": "L07"
+        },
+        {
+          "word": "ko",
+          "start": 109.415,
+          "end": 109.553,
+          "line_id": "L07"
+        },
+        {
+          "word": "sa",
+          "start": 109.553,
+          "end": 109.691,
+          "line_id": "L07"
+        },
+        {
+          "word": "ilalim",
+          "start": 109.691,
+          "end": 110.105,
+          "line_id": "L07"
+        },
+        {
+          "word": "ng",
+          "start": 110.105,
+          "end": 110.244,
+          "line_id": "L07"
+        },
+        {
+          "word": "unan",
+          "start": 110.244,
+          "end": 110.52,
+          "line_id": "L07"
+        },
+        {
+          "word": "at",
+          "start": 110.8,
+          "end": 110.937,
+          "line_id": "L07"
+        },
+        {
+          "word": "nag-message",
+          "start": 110.937,
+          "end": 111.622,
+          "line_id": "L07"
+        },
+        {
+          "word": "ako",
+          "start": 111.622,
+          "end": 111.827,
+          "line_id": "L07"
+        },
+        {
+          "word": "sa",
+          "start": 111.827,
+          "end": 111.964,
+          "line_id": "L07"
+        },
+        {
+          "word": "group",
+          "start": 111.964,
+          "end": 112.307,
+          "line_id": "L07"
+        },
+        {
+          "word": "chat",
+          "start": 112.307,
+          "end": 112.581,
+          "line_id": "L07"
+        },
+        {
+          "word": "ng",
+          "start": 112.581,
+          "end": 112.718,
+          "line_id": "L07"
+        },
+        {
+          "word": "bahay:",
+          "start": 112.718,
+          "end": 113.06,
+          "line_id": "L07"
+        },
+        {
+          "word": "\"Tay,",
+          "start": 113.84,
+          "end": 114.12,
+          "line_id": "L07"
+        },
+        {
+          "word": "gising",
+          "start": 114.6,
+          "end": 114.972,
+          "line_id": "L07"
+        },
+        {
+          "word": "ka",
+          "start": 114.972,
+          "end": 115.096,
+          "line_id": "L07"
+        },
+        {
+          "word": "pa?",
+          "start": 115.096,
+          "end": 115.22,
+          "line_id": "L07"
+        },
+        {
+          "word": "Ikaw",
+          "start": 115.84,
+          "end": 116.077,
+          "line_id": "L07"
+        },
+        {
+          "word": "ba",
+          "start": 116.077,
+          "end": 116.196,
+          "line_id": "L07"
+        },
+        {
+          "word": "'yang",
+          "start": 116.196,
+          "end": 116.433,
+          "line_id": "L07"
+        },
+        {
+          "word": "nasa",
+          "start": 116.433,
+          "end": 116.67,
+          "line_id": "L07"
+        },
+        {
+          "word": "labas",
+          "start": 116.67,
+          "end": 116.967,
+          "line_id": "L07"
+        },
+        {
+          "word": "ng",
+          "start": 116.967,
+          "end": 117.086,
+          "line_id": "L07"
+        },
+        {
+          "word": "kwarto",
+          "start": 117.086,
+          "end": 117.441,
+          "line_id": "L07"
+        },
+        {
+          "word": "ko?\"",
+          "start": 117.441,
+          "end": 117.56,
+          "line_id": "L07"
+        },
+        {
+          "word": "Sampung",
+          "start": 118.4,
+          "end": 118.91,
+          "line_id": "L07"
+        },
+        {
+          "word": "segundo.",
+          "start": 118.91,
+          "end": 119.42,
+          "line_id": "L07"
+        },
+        {
+          "word": "Walang",
+          "start": 120.04,
+          "end": 120.437,
+          "line_id": "L07"
+        },
+        {
+          "word": "nag-seen.",
+          "start": 120.437,
+          "end": 120.9,
+          "line_id": "L07"
+        }
+      ]
+    },
+    {
+      "id": "L08",
+      "text": "Tapos biglang umikot nang dahan-dahan 'yung doorknob ng pinto ko. Bumukas ito nang kalahati. Nakatitig lang ako sa madilim na siwang ng pinto, halos hindi na humihinga. Walang nakatayo doon. Walang tao sa pasilyo.",
+      "start": 121.64,
+      "end": 137.74,
+      "words": [
+        {
+          "word": "Tapos",
+          "start": 121.64,
+          "end": 122.2,
+          "line_id": "L08"
+        },
+        {
+          "word": "biglang",
+          "start": 122.56,
+          "end": 123.056,
+          "line_id": "L08"
+        },
+        {
+          "word": "umikot",
+          "start": 123.056,
+          "end": 123.481,
+          "line_id": "L08"
+        },
+        {
+          "word": "nang",
+          "start": 123.481,
+          "end": 123.764,
+          "line_id": "L08"
+        },
+        {
+          "word": "dahan-dahan",
+          "start": 123.764,
+          "end": 124.472,
+          "line_id": "L08"
+        },
+        {
+          "word": "'yung",
+          "start": 124.472,
+          "end": 124.756,
+          "line_id": "L08"
+        },
+        {
+          "word": "doorknob",
+          "start": 124.756,
+          "end": 125.322,
+          "line_id": "L08"
+        },
+        {
+          "word": "ng",
+          "start": 125.322,
+          "end": 125.464,
+          "line_id": "L08"
+        },
+        {
+          "word": "pinto",
+          "start": 125.464,
+          "end": 125.818,
+          "line_id": "L08"
+        },
+        {
+          "word": "ko.",
+          "start": 125.818,
+          "end": 125.96,
+          "line_id": "L08"
+        },
+        {
+          "word": "Bumukas",
+          "start": 126.64,
+          "end": 127.073,
+          "line_id": "L08"
+        },
+        {
+          "word": "ito",
+          "start": 127.073,
+          "end": 127.258,
+          "line_id": "L08"
+        },
+        {
+          "word": "nang",
+          "start": 127.258,
+          "end": 127.505,
+          "line_id": "L08"
+        },
+        {
+          "word": "kalahati.",
+          "start": 127.505,
+          "end": 128.0,
+          "line_id": "L08"
+        },
+        {
+          "word": "Nakatitig",
+          "start": 128.8,
+          "end": 129.407,
+          "line_id": "L08"
+        },
+        {
+          "word": "lang",
+          "start": 129.407,
+          "end": 129.678,
+          "line_id": "L08"
+        },
+        {
+          "word": "ako",
+          "start": 129.678,
+          "end": 129.88,
+          "line_id": "L08"
+        },
+        {
+          "word": "sa",
+          "start": 129.88,
+          "end": 130.015,
+          "line_id": "L08"
+        },
+        {
+          "word": "madilim",
+          "start": 130.015,
+          "end": 130.487,
+          "line_id": "L08"
+        },
+        {
+          "word": "na",
+          "start": 130.487,
+          "end": 130.622,
+          "line_id": "L08"
+        },
+        {
+          "word": "siwang",
+          "start": 130.622,
+          "end": 131.027,
+          "line_id": "L08"
+        },
+        {
+          "word": "ng",
+          "start": 131.027,
+          "end": 131.162,
+          "line_id": "L08"
+        },
+        {
+          "word": "pinto,",
+          "start": 131.162,
+          "end": 131.5,
+          "line_id": "L08"
+        },
+        {
+          "word": "halos",
+          "start": 132.1,
+          "end": 132.433,
+          "line_id": "L08"
+        },
+        {
+          "word": "hindi",
+          "start": 132.433,
+          "end": 132.767,
+          "line_id": "L08"
+        },
+        {
+          "word": "na",
+          "start": 132.767,
+          "end": 132.9,
+          "line_id": "L08"
+        },
+        {
+          "word": "humihinga.",
+          "start": 132.9,
+          "end": 133.5,
+          "line_id": "L08"
+        },
+        {
+          "word": "Walang",
+          "start": 134.48,
+          "end": 134.887,
+          "line_id": "L08"
+        },
+        {
+          "word": "nakatayo",
+          "start": 134.887,
+          "end": 135.429,
+          "line_id": "L08"
+        },
+        {
+          "word": "doon.",
+          "start": 135.429,
+          "end": 135.7,
+          "line_id": "L08"
+        },
+        {
+          "word": "Walang",
+          "start": 136.34,
+          "end": 136.807,
+          "line_id": "L08"
+        },
+        {
+          "word": "tao",
+          "start": 136.807,
+          "end": 137.04,
+          "line_id": "L08"
+        },
+        {
+          "word": "sa",
+          "start": 137.04,
+          "end": 137.196,
+          "line_id": "L08"
+        },
+        {
+          "word": "pasilyo.",
+          "start": 137.196,
+          "end": 137.74,
+          "line_id": "L08"
+        }
+      ]
+    },
+    {
+      "id": "L09",
+      "text": "Pero pagtutok ko ng liwanag ng screen ng phone ko sa sahig... nanlaki 'yung mata ko. May dalawang basang bakas ng paa na nakaharap papasok sa kwarto ko— at unti-unting nadadagdagan ng isa pang hakbang, papalapit sa kama ko, kahit wala akong nakikitang naglalakad.",
+      "start": 138.44,
+      "end": 156.38,
+      "words": [
+        {
+          "word": "Pero",
+          "start": 138.44,
+          "end": 138.723,
+          "line_id": "L09"
+        },
+        {
+          "word": "pagtutok",
+          "start": 138.723,
+          "end": 139.288,
+          "line_id": "L09"
+        },
+        {
+          "word": "ko",
+          "start": 139.288,
+          "end": 139.429,
+          "line_id": "L09"
+        },
+        {
+          "word": "ng",
+          "start": 139.429,
+          "end": 139.57,
+          "line_id": "L09"
+        },
+        {
+          "word": "liwanag",
+          "start": 139.57,
+          "end": 140.065,
+          "line_id": "L09"
+        },
+        {
+          "word": "ng",
+          "start": 140.065,
+          "end": 140.206,
+          "line_id": "L09"
+        },
+        {
+          "word": "screen",
+          "start": 140.206,
+          "end": 140.63,
+          "line_id": "L09"
+        },
+        {
+          "word": "ng",
+          "start": 140.63,
+          "end": 140.771,
+          "line_id": "L09"
+        },
+        {
+          "word": "phone",
+          "start": 140.771,
+          "end": 141.124,
+          "line_id": "L09"
+        },
+        {
+          "word": "ko",
+          "start": 141.124,
+          "end": 141.266,
+          "line_id": "L09"
+        },
+        {
+          "word": "sa",
+          "start": 141.266,
+          "end": 141.407,
+          "line_id": "L09"
+        },
+        {
+          "word": "sahig...",
+          "start": 141.407,
+          "end": 141.76,
+          "line_id": "L09"
+        },
+        {
+          "word": "nanlaki",
+          "start": 142.36,
+          "end": 142.829,
+          "line_id": "L09"
+        },
+        {
+          "word": "'yung",
+          "start": 142.829,
+          "end": 143.098,
+          "line_id": "L09"
+        },
+        {
+          "word": "mata",
+          "start": 143.098,
+          "end": 143.366,
+          "line_id": "L09"
+        },
+        {
+          "word": "ko.",
+          "start": 143.366,
+          "end": 143.5,
+          "line_id": "L09"
+        },
+        {
+          "word": "May",
+          "start": 144.24,
+          "end": 144.464,
+          "line_id": "L09"
+        },
+        {
+          "word": "dalawang",
+          "start": 144.464,
+          "end": 145.06,
+          "line_id": "L09"
+        },
+        {
+          "word": "basang",
+          "start": 145.06,
+          "end": 145.507,
+          "line_id": "L09"
+        },
+        {
+          "word": "bakas",
+          "start": 145.507,
+          "end": 145.88,
+          "line_id": "L09"
+        },
+        {
+          "word": "ng",
+          "start": 145.88,
+          "end": 146.029,
+          "line_id": "L09"
+        },
+        {
+          "word": "paa",
+          "start": 146.029,
+          "end": 146.253,
+          "line_id": "L09"
+        },
+        {
+          "word": "na",
+          "start": 146.253,
+          "end": 146.402,
+          "line_id": "L09"
+        },
+        {
+          "word": "nakaharap",
+          "start": 146.402,
+          "end": 147.073,
+          "line_id": "L09"
+        },
+        {
+          "word": "papasok",
+          "start": 147.073,
+          "end": 147.595,
+          "line_id": "L09"
+        },
+        {
+          "word": "sa",
+          "start": 147.595,
+          "end": 147.744,
+          "line_id": "L09"
+        },
+        {
+          "word": "kwarto",
+          "start": 147.744,
+          "end": 148.191,
+          "line_id": "L09"
+        },
+        {
+          "word": "ko—",
+          "start": 148.191,
+          "end": 148.34,
+          "line_id": "L09"
+        },
+        {
+          "word": "at",
+          "start": 148.8,
+          "end": 148.956,
+          "line_id": "L09"
+        },
+        {
+          "word": "unti-unting",
+          "start": 148.956,
+          "end": 149.736,
+          "line_id": "L09"
+        },
+        {
+          "word": "nadadagdagan",
+          "start": 149.736,
+          "end": 150.672,
+          "line_id": "L09"
+        },
+        {
+          "word": "ng",
+          "start": 150.672,
+          "end": 150.828,
+          "line_id": "L09"
+        },
+        {
+          "word": "isa",
+          "start": 150.828,
+          "end": 151.062,
+          "line_id": "L09"
+        },
+        {
+          "word": "pang",
+          "start": 151.062,
+          "end": 151.374,
+          "line_id": "L09"
+        },
+        {
+          "word": "hakbang,",
+          "start": 151.374,
+          "end": 151.92,
+          "line_id": "L09"
+        },
+        {
+          "word": "papalapit",
+          "start": 152.32,
+          "end": 152.998,
+          "line_id": "L09"
+        },
+        {
+          "word": "sa",
+          "start": 152.998,
+          "end": 153.148,
+          "line_id": "L09"
+        },
+        {
+          "word": "kama",
+          "start": 153.148,
+          "end": 153.449,
+          "line_id": "L09"
+        },
+        {
+          "word": "ko,",
+          "start": 153.449,
+          "end": 153.6,
+          "line_id": "L09"
+        },
+        {
+          "word": "kahit",
+          "start": 154.1,
+          "end": 154.435,
+          "line_id": "L09"
+        },
+        {
+          "word": "wala",
+          "start": 154.435,
+          "end": 154.704,
+          "line_id": "L09"
+        },
+        {
+          "word": "akong",
+          "start": 154.704,
+          "end": 155.039,
+          "line_id": "L09"
+        },
+        {
+          "word": "nakikitang",
+          "start": 155.039,
+          "end": 155.709,
+          "line_id": "L09"
+        },
+        {
+          "word": "naglalakad.",
+          "start": 155.709,
+          "end": 156.38,
+          "line_id": "L09"
+        }
+      ]
+    },
+    {
+      "id": "L10",
+      "text": "Mabilis kong hinila 'yung kumot hanggang mata ko, nanginginig nang sobra. Dalawang segundo lang... biglang lumubog 'yung bakanteng side ng kama sa likuran ko. Nanigas 'yung buong katawan ko. Sobrang lamig ng hangin sa loob ng kumot. At doon sa likod ng tenga ko, may bumulong nang mahina at paos: \"Sabi ko naman sa'yo... sabay na tayong umuwi.\"",
+      "start": 157.2,
+      "end": 181.52,
+      "words": [
+        {
+          "word": "Mabilis",
+          "start": 157.2,
+          "end": 157.637,
+          "line_id": "L10"
+        },
+        {
+          "word": "kong",
+          "start": 157.637,
+          "end": 157.887,
+          "line_id": "L10"
+        },
+        {
+          "word": "hinila",
+          "start": 157.887,
+          "end": 158.262,
+          "line_id": "L10"
+        },
+        {
+          "word": "'yung",
+          "start": 158.262,
+          "end": 158.512,
+          "line_id": "L10"
+        },
+        {
+          "word": "kumot",
+          "start": 158.512,
+          "end": 158.825,
+          "line_id": "L10"
+        },
+        {
+          "word": "hanggang",
+          "start": 158.825,
+          "end": 159.325,
+          "line_id": "L10"
+        },
+        {
+          "word": "mata",
+          "start": 159.325,
+          "end": 159.575,
+          "line_id": "L10"
+        },
+        {
+          "word": "ko,",
+          "start": 159.575,
+          "end": 159.7,
+          "line_id": "L10"
+        },
+        {
+          "word": "nanginginig",
+          "start": 160.1,
+          "end": 160.859,
+          "line_id": "L10"
+        },
+        {
+          "word": "nang",
+          "start": 160.859,
+          "end": 161.135,
+          "line_id": "L10"
+        },
+        {
+          "word": "sobra.",
+          "start": 161.135,
+          "end": 161.48,
+          "line_id": "L10"
+        },
+        {
+          "word": "Dalawang",
+          "start": 162.22,
+          "end": 162.692,
+          "line_id": "L10"
+        },
+        {
+          "word": "segundo",
+          "start": 162.692,
+          "end": 163.104,
+          "line_id": "L10"
+        },
+        {
+          "word": "lang...",
+          "start": 163.104,
+          "end": 163.34,
+          "line_id": "L10"
+        },
+        {
+          "word": "biglang",
+          "start": 163.84,
+          "end": 164.315,
+          "line_id": "L10"
+        },
+        {
+          "word": "lumubog",
+          "start": 164.315,
+          "end": 164.791,
+          "line_id": "L10"
+        },
+        {
+          "word": "'yung",
+          "start": 164.791,
+          "end": 165.062,
+          "line_id": "L10"
+        },
+        {
+          "word": "bakanteng",
+          "start": 165.062,
+          "end": 165.674,
+          "line_id": "L10"
+        },
+        {
+          "word": "side",
+          "start": 165.674,
+          "end": 165.945,
+          "line_id": "L10"
+        },
+        {
+          "word": "ng",
+          "start": 165.945,
+          "end": 166.081,
+          "line_id": "L10"
+        },
+        {
+          "word": "kama",
+          "start": 166.081,
+          "end": 166.353,
+          "line_id": "L10"
+        },
+        {
+          "word": "sa",
+          "start": 166.353,
+          "end": 166.489,
+          "line_id": "L10"
+        },
+        {
+          "word": "likuran",
+          "start": 166.489,
+          "end": 166.964,
+          "line_id": "L10"
+        },
+        {
+          "word": "ko.",
+          "start": 166.964,
+          "end": 167.1,
+          "line_id": "L10"
+        },
+        {
+          "word": "Nanigas",
+          "start": 167.78,
+          "end": 168.234,
+          "line_id": "L10"
+        },
+        {
+          "word": "'yung",
+          "start": 168.234,
+          "end": 168.493,
+          "line_id": "L10"
+        },
+        {
+          "word": "buong",
+          "start": 168.493,
+          "end": 168.817,
+          "line_id": "L10"
+        },
+        {
+          "word": "katawan",
+          "start": 168.817,
+          "end": 169.27,
+          "line_id": "L10"
+        },
+        {
+          "word": "ko.",
+          "start": 169.27,
+          "end": 169.4,
+          "line_id": "L10"
+        },
+        {
+          "word": "Sobrang",
+          "start": 169.86,
+          "end": 170.369,
+          "line_id": "L10"
+        },
+        {
+          "word": "lamig",
+          "start": 170.369,
+          "end": 170.733,
+          "line_id": "L10"
+        },
+        {
+          "word": "ng",
+          "start": 170.733,
+          "end": 170.878,
+          "line_id": "L10"
+        },
+        {
+          "word": "hangin",
+          "start": 170.878,
+          "end": 171.315,
+          "line_id": "L10"
+        },
+        {
+          "word": "sa",
+          "start": 171.315,
+          "end": 171.46,
+          "line_id": "L10"
+        },
+        {
+          "word": "loob",
+          "start": 171.46,
+          "end": 171.751,
+          "line_id": "L10"
+        },
+        {
+          "word": "ng",
+          "start": 171.751,
+          "end": 171.896,
+          "line_id": "L10"
+        },
+        {
+          "word": "kumot.",
+          "start": 171.896,
+          "end": 172.26,
+          "line_id": "L10"
+        },
+        {
+          "word": "At",
+          "start": 172.94,
+          "end": 173.093,
+          "line_id": "L10"
+        },
+        {
+          "word": "doon",
+          "start": 173.093,
+          "end": 173.398,
+          "line_id": "L10"
+        },
+        {
+          "word": "sa",
+          "start": 173.398,
+          "end": 173.551,
+          "line_id": "L10"
+        },
+        {
+          "word": "likod",
+          "start": 173.551,
+          "end": 173.933,
+          "line_id": "L10"
+        },
+        {
+          "word": "ng",
+          "start": 173.933,
+          "end": 174.085,
+          "line_id": "L10"
+        },
+        {
+          "word": "tenga",
+          "start": 174.085,
+          "end": 174.467,
+          "line_id": "L10"
+        },
+        {
+          "word": "ko,",
+          "start": 174.467,
+          "end": 174.62,
+          "line_id": "L10"
+        },
+        {
+          "word": "may",
+          "start": 175.06,
+          "end": 175.309,
+          "line_id": "L10"
+        },
+        {
+          "word": "bumulong",
+          "start": 175.309,
+          "end": 175.973,
+          "line_id": "L10"
+        },
+        {
+          "word": "nang",
+          "start": 175.973,
+          "end": 176.304,
+          "line_id": "L10"
+        },
+        {
+          "word": "mahina",
+          "start": 176.304,
+          "end": 176.802,
+          "line_id": "L10"
+        },
+        {
+          "word": "at",
+          "start": 176.802,
+          "end": 176.968,
+          "line_id": "L10"
+        },
+        {
+          "word": "paos:",
+          "start": 176.968,
+          "end": 177.3,
+          "line_id": "L10"
+        },
+        {
+          "word": "\"Sabi",
+          "start": 178.04,
+          "end": 178.381,
+          "line_id": "L10"
+        },
+        {
+          "word": "ko",
+          "start": 178.381,
+          "end": 178.552,
+          "line_id": "L10"
+        },
+        {
+          "word": "naman",
+          "start": 178.552,
+          "end": 178.979,
+          "line_id": "L10"
+        },
+        {
+          "word": "sa'yo...",
+          "start": 178.979,
+          "end": 179.32,
+          "line_id": "L10"
+        },
+        {
+          "word": "sabay",
+          "start": 179.96,
+          "end": 180.393,
+          "line_id": "L10"
+        },
+        {
+          "word": "na",
+          "start": 180.393,
+          "end": 180.567,
+          "line_id": "L10"
+        },
+        {
+          "word": "tayong",
+          "start": 180.567,
+          "end": 181.087,
+          "line_id": "L10"
+        },
+        {
+          "word": "umuwi.\"",
+          "start": 181.087,
+          "end": 181.52,
+          "line_id": "L10"
+        }
+      ]
+    }
+  ],
+  "words": [
+    {
+      "word": "Alas-onse",
+      "start": 0.1,
+      "end": 0.671,
+      "line_id": "L01"
+    },
+    {
+      "word": "na",
+      "start": 0.671,
+      "end": 0.814,
+      "line_id": "L01"
+    },
+    {
+      "word": "ng",
+      "start": 0.814,
+      "end": 0.957,
+      "line_id": "L01"
+    },
+    {
+      "word": "gabi",
+      "start": 0.957,
+      "end": 1.242,
+      "line_id": "L01"
+    },
+    {
+      "word": "nang",
+      "start": 1.242,
+      "end": 1.528,
+      "line_id": "L01"
+    },
+    {
+      "word": "umalis",
+      "start": 1.528,
+      "end": 1.956,
+      "line_id": "L01"
+    },
+    {
+      "word": "kami",
+      "start": 1.956,
+      "end": 2.242,
+      "line_id": "L01"
+    },
+    {
+      "word": "ng",
+      "start": 2.242,
+      "end": 2.384,
+      "line_id": "L01"
+    },
+    {
+      "word": "pinsan",
+      "start": 2.384,
+      "end": 2.813,
+      "line_id": "L01"
+    },
+    {
+      "word": "ko",
+      "start": 2.813,
+      "end": 2.956,
+      "line_id": "L01"
+    },
+    {
+      "word": "sa",
+      "start": 2.956,
+      "end": 3.098,
+      "line_id": "L01"
+    },
+    {
+      "word": "lamay",
+      "start": 3.098,
+      "end": 3.455,
+      "line_id": "L01"
+    },
+    {
+      "word": "ng",
+      "start": 3.455,
+      "end": 3.598,
+      "line_id": "L01"
+    },
+    {
+      "word": "lolo",
+      "start": 3.598,
+      "end": 3.884,
+      "line_id": "L01"
+    },
+    {
+      "word": "niya",
+      "start": 3.884,
+      "end": 4.169,
+      "line_id": "L01"
+    },
+    {
+      "word": "sa",
+      "start": 4.169,
+      "end": 4.312,
+      "line_id": "L01"
+    },
+    {
+      "word": "kabilang",
+      "start": 4.312,
+      "end": 4.883,
+      "line_id": "L01"
+    },
+    {
+      "word": "baryo.",
+      "start": 4.883,
+      "end": 5.24,
+      "line_id": "L01"
+    },
+    {
+      "word": "Malakas",
+      "start": 6.12,
+      "end": 6.575,
+      "line_id": "L01"
+    },
+    {
+      "word": "'yung",
+      "start": 6.575,
+      "end": 6.835,
+      "line_id": "L01"
+    },
+    {
+      "word": "ambon,",
+      "start": 6.835,
+      "end": 7.16,
+      "line_id": "L01"
+    },
+    {
+      "word": "pagod",
+      "start": 7.72,
+      "end": 8.079,
+      "line_id": "L01"
+    },
+    {
+      "word": "na",
+      "start": 8.079,
+      "end": 8.222,
+      "line_id": "L01"
+    },
+    {
+      "word": "pagod",
+      "start": 8.222,
+      "end": 8.581,
+      "line_id": "L01"
+    },
+    {
+      "word": "na",
+      "start": 8.581,
+      "end": 8.725,
+      "line_id": "L01"
+    },
+    {
+      "word": "ako,",
+      "start": 8.725,
+      "end": 8.94,
+      "line_id": "L01"
+    },
+    {
+      "word": "at",
+      "start": 9.46,
+      "end": 9.594,
+      "line_id": "L01"
+    },
+    {
+      "word": "maaga",
+      "start": 9.594,
+      "end": 9.93,
+      "line_id": "L01"
+    },
+    {
+      "word": "pa",
+      "start": 9.93,
+      "end": 10.064,
+      "line_id": "L01"
+    },
+    {
+      "word": "'yung",
+      "start": 10.064,
+      "end": 10.332,
+      "line_id": "L01"
+    },
+    {
+      "word": "pasok",
+      "start": 10.332,
+      "end": 10.668,
+      "line_id": "L01"
+    },
+    {
+      "word": "ko",
+      "start": 10.668,
+      "end": 10.802,
+      "line_id": "L01"
+    },
+    {
+      "word": "kinabukasan.",
+      "start": 10.802,
+      "end": 11.54,
+      "line_id": "L01"
+    },
+    {
+      "word": "Paglabas",
+      "start": 12.56,
+      "end": 13.023,
+      "line_id": "L02"
+    },
+    {
+      "word": "namin",
+      "start": 13.023,
+      "end": 13.313,
+      "line_id": "L02"
+    },
+    {
+      "word": "ng",
+      "start": 13.313,
+      "end": 13.428,
+      "line_id": "L02"
+    },
+    {
+      "word": "gate,",
+      "start": 13.428,
+      "end": 13.66,
+      "line_id": "L02"
+    },
+    {
+      "word": "hinawakan",
+      "start": 14.18,
+      "end": 14.77,
+      "line_id": "L02"
+    },
+    {
+      "word": "ako",
+      "start": 14.77,
+      "end": 14.966,
+      "line_id": "L02"
+    },
+    {
+      "word": "ng",
+      "start": 14.966,
+      "end": 15.097,
+      "line_id": "L02"
+    },
+    {
+      "word": "pinsan",
+      "start": 15.097,
+      "end": 15.49,
+      "line_id": "L02"
+    },
+    {
+      "word": "ko",
+      "start": 15.49,
+      "end": 15.621,
+      "line_id": "L02"
+    },
+    {
+      "word": "sa",
+      "start": 15.621,
+      "end": 15.752,
+      "line_id": "L02"
+    },
+    {
+      "word": "braso.",
+      "start": 15.752,
+      "end": 16.08,
+      "line_id": "L02"
+    },
+    {
+      "word": "\"Pre,",
+      "start": 16.82,
+      "end": 17.04,
+      "line_id": "L02"
+    },
+    {
+      "word": "daan",
+      "start": 17.54,
+      "end": 17.795,
+      "line_id": "L02"
+    },
+    {
+      "word": "muna",
+      "start": 17.795,
+      "end": 18.05,
+      "line_id": "L02"
+    },
+    {
+      "word": "tayo",
+      "start": 18.05,
+      "end": 18.305,
+      "line_id": "L02"
+    },
+    {
+      "word": "sa",
+      "start": 18.305,
+      "end": 18.432,
+      "line_id": "L02"
+    },
+    {
+      "word": "Seven-Eleven",
+      "start": 18.432,
+      "end": 19.134,
+      "line_id": "L02"
+    },
+    {
+      "word": "sa",
+      "start": 19.134,
+      "end": 19.261,
+      "line_id": "L02"
+    },
+    {
+      "word": "bayan.",
+      "start": 19.261,
+      "end": 19.58,
+      "line_id": "L02"
+    },
+    {
+      "word": "Mag-pagpag",
+      "start": 19.94,
+      "end": 20.544,
+      "line_id": "L02"
+    },
+    {
+      "word": "muna",
+      "start": 20.544,
+      "end": 20.812,
+      "line_id": "L02"
+    },
+    {
+      "word": "tayo.\"",
+      "start": 20.812,
+      "end": 21.08,
+      "line_id": "L02"
+    },
+    {
+      "word": "Umiling",
+      "start": 21.86,
+      "end": 22.294,
+      "line_id": "L02"
+    },
+    {
+      "word": "ako.",
+      "start": 22.294,
+      "end": 22.48,
+      "line_id": "L02"
+    },
+    {
+      "word": "\"Ikaw",
+      "start": 23.2,
+      "end": 23.44,
+      "line_id": "L02"
+    },
+    {
+      "word": "na",
+      "start": 23.44,
+      "end": 23.56,
+      "line_id": "L02"
+    },
+    {
+      "word": "lang,",
+      "start": 23.56,
+      "end": 23.8,
+      "line_id": "L02"
+    },
+    {
+      "word": "pre.",
+      "start": 23.8,
+      "end": 23.98,
+      "line_id": "L02"
+    },
+    {
+      "word": "Basa",
+      "start": 24.42,
+      "end": 24.735,
+      "line_id": "L02"
+    },
+    {
+      "word": "na",
+      "start": 24.735,
+      "end": 24.892,
+      "line_id": "L02"
+    },
+    {
+      "word": "sapatos",
+      "start": 24.892,
+      "end": 25.443,
+      "line_id": "L02"
+    },
+    {
+      "word": "ko,",
+      "start": 25.443,
+      "end": 25.6,
+      "line_id": "L02"
+    },
+    {
+      "word": "malapit",
+      "start": 26.02,
+      "end": 26.418,
+      "line_id": "L02"
+    },
+    {
+      "word": "lang",
+      "start": 26.418,
+      "end": 26.646,
+      "line_id": "L02"
+    },
+    {
+      "word": "naman",
+      "start": 26.646,
+      "end": 26.931,
+      "line_id": "L02"
+    },
+    {
+      "word": "bahay",
+      "start": 26.931,
+      "end": 27.215,
+      "line_id": "L02"
+    },
+    {
+      "word": "namin.",
+      "start": 27.215,
+      "end": 27.5,
+      "line_id": "L02"
+    },
+    {
+      "word": "Diretso",
+      "start": 27.86,
+      "end": 28.355,
+      "line_id": "L02"
+    },
+    {
+      "word": "uwi",
+      "start": 28.355,
+      "end": 28.567,
+      "line_id": "L02"
+    },
+    {
+      "word": "na",
+      "start": 28.567,
+      "end": 28.708,
+      "line_id": "L02"
+    },
+    {
+      "word": "ako.\"",
+      "start": 28.708,
+      "end": 28.92,
+      "line_id": "L02"
+    },
+    {
+      "word": "Hindi",
+      "start": 29.88,
+      "end": 30.18,
+      "line_id": "L03"
+    },
+    {
+      "word": "na",
+      "start": 30.18,
+      "end": 30.3,
+      "line_id": "L03"
+    },
+    {
+      "word": "siya",
+      "start": 30.3,
+      "end": 30.54,
+      "line_id": "L03"
+    },
+    {
+      "word": "nakipagtalo,",
+      "start": 30.54,
+      "end": 31.2,
+      "line_id": "L03"
+    },
+    {
+      "word": "pero",
+      "start": 31.68,
+      "end": 31.928,
+      "line_id": "L03"
+    },
+    {
+      "word": "seryoso",
+      "start": 31.928,
+      "end": 32.362,
+      "line_id": "L03"
+    },
+    {
+      "word": "'yung",
+      "start": 32.362,
+      "end": 32.611,
+      "line_id": "L03"
+    },
+    {
+      "word": "tingin",
+      "start": 32.611,
+      "end": 32.983,
+      "line_id": "L03"
+    },
+    {
+      "word": "niya",
+      "start": 32.983,
+      "end": 33.231,
+      "line_id": "L03"
+    },
+    {
+      "word": "bago",
+      "start": 33.231,
+      "end": 33.479,
+      "line_id": "L03"
+    },
+    {
+      "word": "ako",
+      "start": 33.479,
+      "end": 33.665,
+      "line_id": "L03"
+    },
+    {
+      "word": "sumakay",
+      "start": 33.665,
+      "end": 34.1,
+      "line_id": "L03"
+    },
+    {
+      "word": "ng",
+      "start": 34.1,
+      "end": 34.224,
+      "line_id": "L03"
+    },
+    {
+      "word": "tricycle.",
+      "start": 34.224,
+      "end": 34.72,
+      "line_id": "L03"
+    },
+    {
+      "word": "\"Bahala",
+      "start": 35.52,
+      "end": 36.105,
+      "line_id": "L03"
+    },
+    {
+      "word": "ka.",
+      "start": 36.105,
+      "end": 36.3,
+      "line_id": "L03"
+    },
+    {
+      "word": "Huwag",
+      "start": 36.8,
+      "end": 37.082,
+      "line_id": "L03"
+    },
+    {
+      "word": "kang",
+      "start": 37.082,
+      "end": 37.308,
+      "line_id": "L03"
+    },
+    {
+      "word": "lilingon",
+      "start": 37.308,
+      "end": 37.759,
+      "line_id": "L03"
+    },
+    {
+      "word": "'pag",
+      "start": 37.759,
+      "end": 37.928,
+      "line_id": "L03"
+    },
+    {
+      "word": "pumasok",
+      "start": 37.928,
+      "end": 38.323,
+      "line_id": "L03"
+    },
+    {
+      "word": "ka",
+      "start": 38.323,
+      "end": 38.436,
+      "line_id": "L03"
+    },
+    {
+      "word": "ng",
+      "start": 38.436,
+      "end": 38.549,
+      "line_id": "L03"
+    },
+    {
+      "word": "gate",
+      "start": 38.549,
+      "end": 38.774,
+      "line_id": "L03"
+    },
+    {
+      "word": "niyo.\"",
+      "start": 38.774,
+      "end": 39.0,
+      "line_id": "L03"
+    },
+    {
+      "word": "Pagdating",
+      "start": 39.92,
+      "end": 40.51,
+      "line_id": "L04"
+    },
+    {
+      "word": "ko",
+      "start": 40.51,
+      "end": 40.641,
+      "line_id": "L04"
+    },
+    {
+      "word": "sa",
+      "start": 40.641,
+      "end": 40.772,
+      "line_id": "L04"
+    },
+    {
+      "word": "bahay,",
+      "start": 40.772,
+      "end": 41.1,
+      "line_id": "L04"
+    },
+    {
+      "word": "patay",
+      "start": 41.42,
+      "end": 41.77,
+      "line_id": "L04"
+    },
+    {
+      "word": "na",
+      "start": 41.77,
+      "end": 41.91,
+      "line_id": "L04"
+    },
+    {
+      "word": "lahat",
+      "start": 41.91,
+      "end": 42.26,
+      "line_id": "L04"
+    },
+    {
+      "word": "ng",
+      "start": 42.26,
+      "end": 42.4,
+      "line_id": "L04"
+    },
+    {
+      "word": "ilaw.",
+      "start": 42.4,
+      "end": 42.68,
+      "line_id": "L04"
+    },
+    {
+      "word": "Tulog",
+      "start": 43.3,
+      "end": 43.637,
+      "line_id": "L04"
+    },
+    {
+      "word": "na",
+      "start": 43.637,
+      "end": 43.772,
+      "line_id": "L04"
+    },
+    {
+      "word": "sina",
+      "start": 43.772,
+      "end": 44.042,
+      "line_id": "L04"
+    },
+    {
+      "word": "Nanay.",
+      "start": 44.042,
+      "end": 44.38,
+      "line_id": "L04"
+    },
+    {
+      "word": "Dumiretso",
+      "start": 45.14,
+      "end": 45.74,
+      "line_id": "L04"
+    },
+    {
+      "word": "agad",
+      "start": 45.74,
+      "end": 46.007,
+      "line_id": "L04"
+    },
+    {
+      "word": "ako",
+      "start": 46.007,
+      "end": 46.207,
+      "line_id": "L04"
+    },
+    {
+      "word": "sa",
+      "start": 46.207,
+      "end": 46.34,
+      "line_id": "L04"
+    },
+    {
+      "word": "kwarto,",
+      "start": 46.34,
+      "end": 46.74,
+      "line_id": "L04"
+    },
+    {
+      "word": "naghilamos,",
+      "start": 47.16,
+      "end": 48.043,
+      "line_id": "L04"
+    },
+    {
+      "word": "at",
+      "start": 48.043,
+      "end": 48.22,
+      "line_id": "L04"
+    },
+    {
+      "word": "nahiga",
+      "start": 48.22,
+      "end": 48.75,
+      "line_id": "L04"
+    },
+    {
+      "word": "sa",
+      "start": 48.75,
+      "end": 48.927,
+      "line_id": "L04"
+    },
+    {
+      "word": "kama.",
+      "start": 48.927,
+      "end": 49.28,
+      "line_id": "L04"
+    },
+    {
+      "word": "Pero",
+      "start": 50.12,
+      "end": 50.432,
+      "line_id": "L05"
+    },
+    {
+      "word": "pagpatay",
+      "start": 50.432,
+      "end": 51.056,
+      "line_id": "L05"
+    },
+    {
+      "word": "ko",
+      "start": 51.056,
+      "end": 51.212,
+      "line_id": "L05"
+    },
+    {
+      "word": "ng",
+      "start": 51.212,
+      "end": 51.368,
+      "line_id": "L05"
+    },
+    {
+      "word": "ilaw...",
+      "start": 51.368,
+      "end": 51.68,
+      "line_id": "L05"
+    },
+    {
+      "word": "biglang",
+      "start": 52.6,
+      "end": 53.049,
+      "line_id": "L05"
+    },
+    {
+      "word": "may",
+      "start": 53.049,
+      "end": 53.241,
+      "line_id": "L05"
+    },
+    {
+      "word": "naamoy",
+      "start": 53.241,
+      "end": 53.626,
+      "line_id": "L05"
+    },
+    {
+      "word": "akong",
+      "start": 53.626,
+      "end": 53.947,
+      "line_id": "L05"
+    },
+    {
+      "word": "matapang.",
+      "start": 53.947,
+      "end": 54.46,
+      "line_id": "L05"
+    },
+    {
+      "word": "Amoy",
+      "start": 55.36,
+      "end": 55.671,
+      "line_id": "L05"
+    },
+    {
+      "word": "tunaw",
+      "start": 55.671,
+      "end": 56.06,
+      "line_id": "L05"
+    },
+    {
+      "word": "na",
+      "start": 56.06,
+      "end": 56.216,
+      "line_id": "L05"
+    },
+    {
+      "word": "kandila.",
+      "start": 56.216,
+      "end": 56.76,
+      "line_id": "L05"
+    },
+    {
+      "word": "May",
+      "start": 57.44,
+      "end": 57.645,
+      "line_id": "L05"
+    },
+    {
+      "word": "kasamang",
+      "start": 57.645,
+      "end": 58.192,
+      "line_id": "L05"
+    },
+    {
+      "word": "amoy",
+      "start": 58.192,
+      "end": 58.466,
+      "line_id": "L05"
+    },
+    {
+      "word": "ng",
+      "start": 58.466,
+      "end": 58.603,
+      "line_id": "L05"
+    },
+    {
+      "word": "lumang",
+      "start": 58.603,
+      "end": 59.013,
+      "line_id": "L05"
+    },
+    {
+      "word": "bulaklak.",
+      "start": 59.013,
+      "end": 59.56,
+      "line_id": "L05"
+    },
+    {
+      "word": "Napaupo",
+      "start": 60.66,
+      "end": 61.194,
+      "line_id": "L05"
+    },
+    {
+      "word": "ako",
+      "start": 61.194,
+      "end": 61.422,
+      "line_id": "L05"
+    },
+    {
+      "word": "sa",
+      "start": 61.422,
+      "end": 61.575,
+      "line_id": "L05"
+    },
+    {
+      "word": "kama.",
+      "start": 61.575,
+      "end": 61.88,
+      "line_id": "L05"
+    },
+    {
+      "word": "Baka",
+      "start": 62.82,
+      "end": 63.081,
+      "line_id": "L05"
+    },
+    {
+      "word": "kumapit",
+      "start": 63.081,
+      "end": 63.538,
+      "line_id": "L05"
+    },
+    {
+      "word": "lang",
+      "start": 63.538,
+      "end": 63.799,
+      "line_id": "L05"
+    },
+    {
+      "word": "sa",
+      "start": 63.799,
+      "end": 63.929,
+      "line_id": "L05"
+    },
+    {
+      "word": "jacket",
+      "start": 63.929,
+      "end": 64.321,
+      "line_id": "L05"
+    },
+    {
+      "word": "ko",
+      "start": 64.321,
+      "end": 64.452,
+      "line_id": "L05"
+    },
+    {
+      "word": "galing",
+      "start": 64.452,
+      "end": 64.843,
+      "line_id": "L05"
+    },
+    {
+      "word": "sa",
+      "start": 64.843,
+      "end": 64.974,
+      "line_id": "L05"
+    },
+    {
+      "word": "lamay,",
+      "start": 64.974,
+      "end": 65.3,
+      "line_id": "L05"
+    },
+    {
+      "word": "sabi",
+      "start": 65.8,
+      "end": 66.09,
+      "line_id": "L05"
+    },
+    {
+      "word": "ko",
+      "start": 66.09,
+      "end": 66.235,
+      "line_id": "L05"
+    },
+    {
+      "word": "sa",
+      "start": 66.235,
+      "end": 66.38,
+      "line_id": "L05"
+    },
+    {
+      "word": "sarili",
+      "start": 66.38,
+      "end": 66.815,
+      "line_id": "L05"
+    },
+    {
+      "word": "ko.",
+      "start": 66.815,
+      "end": 66.96,
+      "line_id": "L05"
+    },
+    {
+      "word": "Tumayo",
+      "start": 67.8,
+      "end": 68.32,
+      "line_id": "L05"
+    },
+    {
+      "word": "ako,",
+      "start": 68.32,
+      "end": 68.58,
+      "line_id": "L05"
+    },
+    {
+      "word": "binitbit",
+      "start": 68.98,
+      "end": 69.522,
+      "line_id": "L05"
+    },
+    {
+      "word": "ko",
+      "start": 69.522,
+      "end": 69.657,
+      "line_id": "L05"
+    },
+    {
+      "word": "'yung",
+      "start": 69.657,
+      "end": 69.928,
+      "line_id": "L05"
+    },
+    {
+      "word": "jacket",
+      "start": 69.928,
+      "end": 70.335,
+      "line_id": "L05"
+    },
+    {
+      "word": "at",
+      "start": 70.335,
+      "end": 70.47,
+      "line_id": "L05"
+    },
+    {
+      "word": "sapatos",
+      "start": 70.47,
+      "end": 70.945,
+      "line_id": "L05"
+    },
+    {
+      "word": "ko,",
+      "start": 70.945,
+      "end": 71.08,
+      "line_id": "L05"
+    },
+    {
+      "word": "at",
+      "start": 71.48,
+      "end": 71.622,
+      "line_id": "L05"
+    },
+    {
+      "word": "itinapon",
+      "start": 71.622,
+      "end": 72.191,
+      "line_id": "L05"
+    },
+    {
+      "word": "ko",
+      "start": 72.191,
+      "end": 72.333,
+      "line_id": "L05"
+    },
+    {
+      "word": "sa",
+      "start": 72.333,
+      "end": 72.476,
+      "line_id": "L05"
+    },
+    {
+      "word": "labahan",
+      "start": 72.476,
+      "end": 72.973,
+      "line_id": "L05"
+    },
+    {
+      "word": "sa",
+      "start": 72.973,
+      "end": 73.116,
+      "line_id": "L05"
+    },
+    {
+      "word": "labas",
+      "start": 73.116,
+      "end": 73.471,
+      "line_id": "L05"
+    },
+    {
+      "word": "ng",
+      "start": 73.471,
+      "end": 73.613,
+      "line_id": "L05"
+    },
+    {
+      "word": "kwarto.",
+      "start": 73.613,
+      "end": 74.04,
+      "line_id": "L05"
+    },
+    {
+      "word": "Pagbalik",
+      "start": 74.84,
+      "end": 75.4,
+      "line_id": "L05"
+    },
+    {
+      "word": "ko",
+      "start": 75.4,
+      "end": 75.54,
+      "line_id": "L05"
+    },
+    {
+      "word": "sa",
+      "start": 75.54,
+      "end": 75.68,
+      "line_id": "L05"
+    },
+    {
+      "word": "higaan,",
+      "start": 75.68,
+      "end": 76.1,
+      "line_id": "L05"
+    },
+    {
+      "word": "mas",
+      "start": 76.5,
+      "end": 76.701,
+      "line_id": "L05"
+    },
+    {
+      "word": "lumakas",
+      "start": 76.701,
+      "end": 77.17,
+      "line_id": "L05"
+    },
+    {
+      "word": "pa",
+      "start": 77.17,
+      "end": 77.304,
+      "line_id": "L05"
+    },
+    {
+      "word": "'yung",
+      "start": 77.304,
+      "end": 77.572,
+      "line_id": "L05"
+    },
+    {
+      "word": "amoy.",
+      "start": 77.572,
+      "end": 77.84,
+      "line_id": "L05"
+    },
+    {
+      "word": "Parang",
+      "start": 78.56,
+      "end": 78.974,
+      "line_id": "L05"
+    },
+    {
+      "word": "nasa",
+      "start": 78.974,
+      "end": 79.25,
+      "line_id": "L05"
+    },
+    {
+      "word": "loob",
+      "start": 79.25,
+      "end": 79.526,
+      "line_id": "L05"
+    },
+    {
+      "word": "mismo",
+      "start": 79.526,
+      "end": 79.871,
+      "line_id": "L05"
+    },
+    {
+      "word": "ng",
+      "start": 79.871,
+      "end": 80.009,
+      "line_id": "L05"
+    },
+    {
+      "word": "kwarto",
+      "start": 80.009,
+      "end": 80.423,
+      "line_id": "L05"
+    },
+    {
+      "word": "ko",
+      "start": 80.423,
+      "end": 80.561,
+      "line_id": "L05"
+    },
+    {
+      "word": "'yung",
+      "start": 80.561,
+      "end": 80.837,
+      "line_id": "L05"
+    },
+    {
+      "word": "kabaong.",
+      "start": 80.837,
+      "end": 81.32,
+      "line_id": "L05"
+    },
+    {
+      "word": "Tapos,",
+      "start": 82.1,
+      "end": 82.7,
+      "line_id": "L06"
+    },
+    {
+      "word": "mula",
+      "start": 83.18,
+      "end": 83.491,
+      "line_id": "L06"
+    },
+    {
+      "word": "sa",
+      "start": 83.491,
+      "end": 83.646,
+      "line_id": "L06"
+    },
+    {
+      "word": "madilim",
+      "start": 83.646,
+      "end": 84.19,
+      "line_id": "L06"
+    },
+    {
+      "word": "na",
+      "start": 84.19,
+      "end": 84.345,
+      "line_id": "L06"
+    },
+    {
+      "word": "sala",
+      "start": 84.345,
+      "end": 84.656,
+      "line_id": "L06"
+    },
+    {
+      "word": "sa",
+      "start": 84.656,
+      "end": 84.812,
+      "line_id": "L06"
+    },
+    {
+      "word": "labas...",
+      "start": 84.812,
+      "end": 85.2,
+      "line_id": "L06"
+    },
+    {
+      "word": "may",
+      "start": 85.88,
+      "end": 86.07,
+      "line_id": "L06"
+    },
+    {
+      "word": "narinig",
+      "start": 86.07,
+      "end": 86.512,
+      "line_id": "L06"
+    },
+    {
+      "word": "akong",
+      "start": 86.512,
+      "end": 86.828,
+      "line_id": "L06"
+    },
+    {
+      "word": "naglalakad.",
+      "start": 86.828,
+      "end": 87.46,
+      "line_id": "L06"
+    },
+    {
+      "word": "Mabagal.",
+      "start": 88.22,
+      "end": 88.86,
+      "line_id": "L06"
+    },
+    {
+      "word": "Parang",
+      "start": 89.56,
+      "end": 89.96,
+      "line_id": "L06"
+    },
+    {
+      "word": "hinihila",
+      "start": 89.96,
+      "end": 90.493,
+      "line_id": "L06"
+    },
+    {
+      "word": "'yung",
+      "start": 90.493,
+      "end": 90.76,
+      "line_id": "L06"
+    },
+    {
+      "word": "tsinelas",
+      "start": 90.76,
+      "end": 91.293,
+      "line_id": "L06"
+    },
+    {
+      "word": "sa",
+      "start": 91.293,
+      "end": 91.427,
+      "line_id": "L06"
+    },
+    {
+      "word": "sahig.",
+      "start": 91.427,
+      "end": 91.76,
+      "line_id": "L06"
+    },
+    {
+      "word": "Akala",
+      "start": 92.68,
+      "end": 93.02,
+      "line_id": "L06"
+    },
+    {
+      "word": "ko",
+      "start": 93.02,
+      "end": 93.156,
+      "line_id": "L06"
+    },
+    {
+      "word": "si",
+      "start": 93.156,
+      "end": 93.292,
+      "line_id": "L06"
+    },
+    {
+      "word": "Tatay",
+      "start": 93.292,
+      "end": 93.632,
+      "line_id": "L06"
+    },
+    {
+      "word": "lang",
+      "start": 93.632,
+      "end": 93.904,
+      "line_id": "L06"
+    },
+    {
+      "word": "na",
+      "start": 93.904,
+      "end": 94.04,
+      "line_id": "L06"
+    },
+    {
+      "word": "nagising",
+      "start": 94.04,
+      "end": 94.584,
+      "line_id": "L06"
+    },
+    {
+      "word": "para",
+      "start": 94.584,
+      "end": 94.856,
+      "line_id": "L06"
+    },
+    {
+      "word": "uminom",
+      "start": 94.856,
+      "end": 95.264,
+      "line_id": "L06"
+    },
+    {
+      "word": "ng",
+      "start": 95.264,
+      "end": 95.4,
+      "line_id": "L06"
+    },
+    {
+      "word": "tubig.",
+      "start": 95.4,
+      "end": 95.74,
+      "line_id": "L06"
+    },
+    {
+      "word": "Pero",
+      "start": 96.44,
+      "end": 96.734,
+      "line_id": "L06"
+    },
+    {
+      "word": "dahan-dahang",
+      "start": 96.734,
+      "end": 97.544,
+      "line_id": "L06"
+    },
+    {
+      "word": "lumapit",
+      "start": 97.544,
+      "end": 98.06,
+      "line_id": "L06"
+    },
+    {
+      "word": "'yung",
+      "start": 98.06,
+      "end": 98.354,
+      "line_id": "L06"
+    },
+    {
+      "word": "tunog",
+      "start": 98.354,
+      "end": 98.722,
+      "line_id": "L06"
+    },
+    {
+      "word": "papunta",
+      "start": 98.722,
+      "end": 99.237,
+      "line_id": "L06"
+    },
+    {
+      "word": "sa",
+      "start": 99.237,
+      "end": 99.385,
+      "line_id": "L06"
+    },
+    {
+      "word": "pasilyo...",
+      "start": 99.385,
+      "end": 99.9,
+      "line_id": "L06"
+    },
+    {
+      "word": "at",
+      "start": 100.42,
+      "end": 100.579,
+      "line_id": "L06"
+    },
+    {
+      "word": "huminto",
+      "start": 100.579,
+      "end": 101.135,
+      "line_id": "L06"
+    },
+    {
+      "word": "sa",
+      "start": 101.135,
+      "end": 101.294,
+      "line_id": "L06"
+    },
+    {
+      "word": "tapat",
+      "start": 101.294,
+      "end": 101.692,
+      "line_id": "L06"
+    },
+    {
+      "word": "mismo",
+      "start": 101.692,
+      "end": 102.089,
+      "line_id": "L06"
+    },
+    {
+      "word": "ng",
+      "start": 102.089,
+      "end": 102.248,
+      "line_id": "L06"
+    },
+    {
+      "word": "pinto",
+      "start": 102.248,
+      "end": 102.645,
+      "line_id": "L06"
+    },
+    {
+      "word": "ng",
+      "start": 102.645,
+      "end": 102.804,
+      "line_id": "L06"
+    },
+    {
+      "word": "kwarto",
+      "start": 102.804,
+      "end": 103.281,
+      "line_id": "L06"
+    },
+    {
+      "word": "ko.",
+      "start": 103.281,
+      "end": 103.44,
+      "line_id": "L06"
+    },
+    {
+      "word": "Biglang",
+      "start": 104.32,
+      "end": 104.751,
+      "line_id": "L06"
+    },
+    {
+      "word": "nanlamig",
+      "start": 104.751,
+      "end": 105.243,
+      "line_id": "L06"
+    },
+    {
+      "word": "'yung",
+      "start": 105.243,
+      "end": 105.489,
+      "line_id": "L06"
+    },
+    {
+      "word": "kamay",
+      "start": 105.489,
+      "end": 105.797,
+      "line_id": "L06"
+    },
+    {
+      "word": "ko.",
+      "start": 105.797,
+      "end": 105.92,
+      "line_id": "L06"
+    },
+    {
+      "word": "Hindi",
+      "start": 106.62,
+      "end": 106.92,
+      "line_id": "L06"
+    },
+    {
+      "word": "ako",
+      "start": 106.92,
+      "end": 107.1,
+      "line_id": "L06"
+    },
+    {
+      "word": "gumalaw.",
+      "start": 107.1,
+      "end": 107.52,
+      "line_id": "L06"
+    },
+    {
+      "word": "Kinuha",
+      "start": 108.24,
+      "end": 108.655,
+      "line_id": "L07"
+    },
+    {
+      "word": "ko",
+      "start": 108.655,
+      "end": 108.793,
+      "line_id": "L07"
+    },
+    {
+      "word": "'yung",
+      "start": 108.793,
+      "end": 109.069,
+      "line_id": "L07"
+    },
+    {
+      "word": "phone",
+      "start": 109.069,
+      "end": 109.415,
+      "line_id": "L07"
+    },
+    {
+      "word": "ko",
+      "start": 109.415,
+      "end": 109.553,
+      "line_id": "L07"
+    },
+    {
+      "word": "sa",
+      "start": 109.553,
+      "end": 109.691,
+      "line_id": "L07"
+    },
+    {
+      "word": "ilalim",
+      "start": 109.691,
+      "end": 110.105,
+      "line_id": "L07"
+    },
+    {
+      "word": "ng",
+      "start": 110.105,
+      "end": 110.244,
+      "line_id": "L07"
+    },
+    {
+      "word": "unan",
+      "start": 110.244,
+      "end": 110.52,
+      "line_id": "L07"
+    },
+    {
+      "word": "at",
+      "start": 110.8,
+      "end": 110.937,
+      "line_id": "L07"
+    },
+    {
+      "word": "nag-message",
+      "start": 110.937,
+      "end": 111.622,
+      "line_id": "L07"
+    },
+    {
+      "word": "ako",
+      "start": 111.622,
+      "end": 111.827,
+      "line_id": "L07"
+    },
+    {
+      "word": "sa",
+      "start": 111.827,
+      "end": 111.964,
+      "line_id": "L07"
+    },
+    {
+      "word": "group",
+      "start": 111.964,
+      "end": 112.307,
+      "line_id": "L07"
+    },
+    {
+      "word": "chat",
+      "start": 112.307,
+      "end": 112.581,
+      "line_id": "L07"
+    },
+    {
+      "word": "ng",
+      "start": 112.581,
+      "end": 112.718,
+      "line_id": "L07"
+    },
+    {
+      "word": "bahay:",
+      "start": 112.718,
+      "end": 113.06,
+      "line_id": "L07"
+    },
+    {
+      "word": "\"Tay,",
+      "start": 113.84,
+      "end": 114.12,
+      "line_id": "L07"
+    },
+    {
+      "word": "gising",
+      "start": 114.6,
+      "end": 114.972,
+      "line_id": "L07"
+    },
+    {
+      "word": "ka",
+      "start": 114.972,
+      "end": 115.096,
+      "line_id": "L07"
+    },
+    {
+      "word": "pa?",
+      "start": 115.096,
+      "end": 115.22,
+      "line_id": "L07"
+    },
+    {
+      "word": "Ikaw",
+      "start": 115.84,
+      "end": 116.077,
+      "line_id": "L07"
+    },
+    {
+      "word": "ba",
+      "start": 116.077,
+      "end": 116.196,
+      "line_id": "L07"
+    },
+    {
+      "word": "'yang",
+      "start": 116.196,
+      "end": 116.433,
+      "line_id": "L07"
+    },
+    {
+      "word": "nasa",
+      "start": 116.433,
+      "end": 116.67,
+      "line_id": "L07"
+    },
+    {
+      "word": "labas",
+      "start": 116.67,
+      "end": 116.967,
+      "line_id": "L07"
+    },
+    {
+      "word": "ng",
+      "start": 116.967,
+      "end": 117.086,
+      "line_id": "L07"
+    },
+    {
+      "word": "kwarto",
+      "start": 117.086,
+      "end": 117.441,
+      "line_id": "L07"
+    },
+    {
+      "word": "ko?\"",
+      "start": 117.441,
+      "end": 117.56,
+      "line_id": "L07"
+    },
+    {
+      "word": "Sampung",
+      "start": 118.4,
+      "end": 118.91,
+      "line_id": "L07"
+    },
+    {
+      "word": "segundo.",
+      "start": 118.91,
+      "end": 119.42,
+      "line_id": "L07"
+    },
+    {
+      "word": "Walang",
+      "start": 120.04,
+      "end": 120.437,
+      "line_id": "L07"
+    },
+    {
+      "word": "nag-seen.",
+      "start": 120.437,
+      "end": 120.9,
+      "line_id": "L07"
+    },
+    {
+      "word": "Tapos",
+      "start": 121.64,
+      "end": 122.2,
+      "line_id": "L08"
+    },
+    {
+      "word": "biglang",
+      "start": 122.56,
+      "end": 123.056,
+      "line_id": "L08"
+    },
+    {
+      "word": "umikot",
+      "start": 123.056,
+      "end": 123.481,
+      "line_id": "L08"
+    },
+    {
+      "word": "nang",
+      "start": 123.481,
+      "end": 123.764,
+      "line_id": "L08"
+    },
+    {
+      "word": "dahan-dahan",
+      "start": 123.764,
+      "end": 124.472,
+      "line_id": "L08"
+    },
+    {
+      "word": "'yung",
+      "start": 124.472,
+      "end": 124.756,
+      "line_id": "L08"
+    },
+    {
+      "word": "doorknob",
+      "start": 124.756,
+      "end": 125.322,
+      "line_id": "L08"
+    },
+    {
+      "word": "ng",
+      "start": 125.322,
+      "end": 125.464,
+      "line_id": "L08"
+    },
+    {
+      "word": "pinto",
+      "start": 125.464,
+      "end": 125.818,
+      "line_id": "L08"
+    },
+    {
+      "word": "ko.",
+      "start": 125.818,
+      "end": 125.96,
+      "line_id": "L08"
+    },
+    {
+      "word": "Bumukas",
+      "start": 126.64,
+      "end": 127.073,
+      "line_id": "L08"
+    },
+    {
+      "word": "ito",
+      "start": 127.073,
+      "end": 127.258,
+      "line_id": "L08"
+    },
+    {
+      "word": "nang",
+      "start": 127.258,
+      "end": 127.505,
+      "line_id": "L08"
+    },
+    {
+      "word": "kalahati.",
+      "start": 127.505,
+      "end": 128.0,
+      "line_id": "L08"
+    },
+    {
+      "word": "Nakatitig",
+      "start": 128.8,
+      "end": 129.407,
+      "line_id": "L08"
+    },
+    {
+      "word": "lang",
+      "start": 129.407,
+      "end": 129.678,
+      "line_id": "L08"
+    },
+    {
+      "word": "ako",
+      "start": 129.678,
+      "end": 129.88,
+      "line_id": "L08"
+    },
+    {
+      "word": "sa",
+      "start": 129.88,
+      "end": 130.015,
+      "line_id": "L08"
+    },
+    {
+      "word": "madilim",
+      "start": 130.015,
+      "end": 130.487,
+      "line_id": "L08"
+    },
+    {
+      "word": "na",
+      "start": 130.487,
+      "end": 130.622,
+      "line_id": "L08"
+    },
+    {
+      "word": "siwang",
+      "start": 130.622,
+      "end": 131.027,
+      "line_id": "L08"
+    },
+    {
+      "word": "ng",
+      "start": 131.027,
+      "end": 131.162,
+      "line_id": "L08"
+    },
+    {
+      "word": "pinto,",
+      "start": 131.162,
+      "end": 131.5,
+      "line_id": "L08"
+    },
+    {
+      "word": "halos",
+      "start": 132.1,
+      "end": 132.433,
+      "line_id": "L08"
+    },
+    {
+      "word": "hindi",
+      "start": 132.433,
+      "end": 132.767,
+      "line_id": "L08"
+    },
+    {
+      "word": "na",
+      "start": 132.767,
+      "end": 132.9,
+      "line_id": "L08"
+    },
+    {
+      "word": "humihinga.",
+      "start": 132.9,
+      "end": 133.5,
+      "line_id": "L08"
+    },
+    {
+      "word": "Walang",
+      "start": 134.48,
+      "end": 134.887,
+      "line_id": "L08"
+    },
+    {
+      "word": "nakatayo",
+      "start": 134.887,
+      "end": 135.429,
+      "line_id": "L08"
+    },
+    {
+      "word": "doon.",
+      "start": 135.429,
+      "end": 135.7,
+      "line_id": "L08"
+    },
+    {
+      "word": "Walang",
+      "start": 136.34,
+      "end": 136.807,
+      "line_id": "L08"
+    },
+    {
+      "word": "tao",
+      "start": 136.807,
+      "end": 137.04,
+      "line_id": "L08"
+    },
+    {
+      "word": "sa",
+      "start": 137.04,
+      "end": 137.196,
+      "line_id": "L08"
+    },
+    {
+      "word": "pasilyo.",
+      "start": 137.196,
+      "end": 137.74,
+      "line_id": "L08"
+    },
+    {
+      "word": "Pero",
+      "start": 138.44,
+      "end": 138.723,
+      "line_id": "L09"
+    },
+    {
+      "word": "pagtutok",
+      "start": 138.723,
+      "end": 139.288,
+      "line_id": "L09"
+    },
+    {
+      "word": "ko",
+      "start": 139.288,
+      "end": 139.429,
+      "line_id": "L09"
+    },
+    {
+      "word": "ng",
+      "start": 139.429,
+      "end": 139.57,
+      "line_id": "L09"
+    },
+    {
+      "word": "liwanag",
+      "start": 139.57,
+      "end": 140.065,
+      "line_id": "L09"
+    },
+    {
+      "word": "ng",
+      "start": 140.065,
+      "end": 140.206,
+      "line_id": "L09"
+    },
+    {
+      "word": "screen",
+      "start": 140.206,
+      "end": 140.63,
+      "line_id": "L09"
+    },
+    {
+      "word": "ng",
+      "start": 140.63,
+      "end": 140.771,
+      "line_id": "L09"
+    },
+    {
+      "word": "phone",
+      "start": 140.771,
+      "end": 141.124,
+      "line_id": "L09"
+    },
+    {
+      "word": "ko",
+      "start": 141.124,
+      "end": 141.266,
+      "line_id": "L09"
+    },
+    {
+      "word": "sa",
+      "start": 141.266,
+      "end": 141.407,
+      "line_id": "L09"
+    },
+    {
+      "word": "sahig...",
+      "start": 141.407,
+      "end": 141.76,
+      "line_id": "L09"
+    },
+    {
+      "word": "nanlaki",
+      "start": 142.36,
+      "end": 142.829,
+      "line_id": "L09"
+    },
+    {
+      "word": "'yung",
+      "start": 142.829,
+      "end": 143.098,
+      "line_id": "L09"
+    },
+    {
+      "word": "mata",
+      "start": 143.098,
+      "end": 143.366,
+      "line_id": "L09"
+    },
+    {
+      "word": "ko.",
+      "start": 143.366,
+      "end": 143.5,
+      "line_id": "L09"
+    },
+    {
+      "word": "May",
+      "start": 144.24,
+      "end": 144.464,
+      "line_id": "L09"
+    },
+    {
+      "word": "dalawang",
+      "start": 144.464,
+      "end": 145.06,
+      "line_id": "L09"
+    },
+    {
+      "word": "basang",
+      "start": 145.06,
+      "end": 145.507,
+      "line_id": "L09"
+    },
+    {
+      "word": "bakas",
+      "start": 145.507,
+      "end": 145.88,
+      "line_id": "L09"
+    },
+    {
+      "word": "ng",
+      "start": 145.88,
+      "end": 146.029,
+      "line_id": "L09"
+    },
+    {
+      "word": "paa",
+      "start": 146.029,
+      "end": 146.253,
+      "line_id": "L09"
+    },
+    {
+      "word": "na",
+      "start": 146.253,
+      "end": 146.402,
+      "line_id": "L09"
+    },
+    {
+      "word": "nakaharap",
+      "start": 146.402,
+      "end": 147.073,
+      "line_id": "L09"
+    },
+    {
+      "word": "papasok",
+      "start": 147.073,
+      "end": 147.595,
+      "line_id": "L09"
+    },
+    {
+      "word": "sa",
+      "start": 147.595,
+      "end": 147.744,
+      "line_id": "L09"
+    },
+    {
+      "word": "kwarto",
+      "start": 147.744,
+      "end": 148.191,
+      "line_id": "L09"
+    },
+    {
+      "word": "ko—",
+      "start": 148.191,
+      "end": 148.34,
+      "line_id": "L09"
+    },
+    {
+      "word": "at",
+      "start": 148.8,
+      "end": 148.956,
+      "line_id": "L09"
+    },
+    {
+      "word": "unti-unting",
+      "start": 148.956,
+      "end": 149.736,
+      "line_id": "L09"
+    },
+    {
+      "word": "nadadagdagan",
+      "start": 149.736,
+      "end": 150.672,
+      "line_id": "L09"
+    },
+    {
+      "word": "ng",
+      "start": 150.672,
+      "end": 150.828,
+      "line_id": "L09"
+    },
+    {
+      "word": "isa",
+      "start": 150.828,
+      "end": 151.062,
+      "line_id": "L09"
+    },
+    {
+      "word": "pang",
+      "start": 151.062,
+      "end": 151.374,
+      "line_id": "L09"
+    },
+    {
+      "word": "hakbang,",
+      "start": 151.374,
+      "end": 151.92,
+      "line_id": "L09"
+    },
+    {
+      "word": "papalapit",
+      "start": 152.32,
+      "end": 152.998,
+      "line_id": "L09"
+    },
+    {
+      "word": "sa",
+      "start": 152.998,
+      "end": 153.148,
+      "line_id": "L09"
+    },
+    {
+      "word": "kama",
+      "start": 153.148,
+      "end": 153.449,
+      "line_id": "L09"
+    },
+    {
+      "word": "ko,",
+      "start": 153.449,
+      "end": 153.6,
+      "line_id": "L09"
+    },
+    {
+      "word": "kahit",
+      "start": 154.1,
+      "end": 154.435,
+      "line_id": "L09"
+    },
+    {
+      "word": "wala",
+      "start": 154.435,
+      "end": 154.704,
+      "line_id": "L09"
+    },
+    {
+      "word": "akong",
+      "start": 154.704,
+      "end": 155.039,
+      "line_id": "L09"
+    },
+    {
+      "word": "nakikitang",
+      "start": 155.039,
+      "end": 155.709,
+      "line_id": "L09"
+    },
+    {
+      "word": "naglalakad.",
+      "start": 155.709,
+      "end": 156.38,
+      "line_id": "L09"
+    },
+    {
+      "word": "Mabilis",
+      "start": 157.2,
+      "end": 157.637,
+      "line_id": "L10"
+    },
+    {
+      "word": "kong",
+      "start": 157.637,
+      "end": 157.887,
+      "line_id": "L10"
+    },
+    {
+      "word": "hinila",
+      "start": 157.887,
+      "end": 158.262,
+      "line_id": "L10"
+    },
+    {
+      "word": "'yung",
+      "start": 158.262,
+      "end": 158.512,
+      "line_id": "L10"
+    },
+    {
+      "word": "kumot",
+      "start": 158.512,
+      "end": 158.825,
+      "line_id": "L10"
+    },
+    {
+      "word": "hanggang",
+      "start": 158.825,
+      "end": 159.325,
+      "line_id": "L10"
+    },
+    {
+      "word": "mata",
+      "start": 159.325,
+      "end": 159.575,
+      "line_id": "L10"
+    },
+    {
+      "word": "ko,",
+      "start": 159.575,
+      "end": 159.7,
+      "line_id": "L10"
+    },
+    {
+      "word": "nanginginig",
+      "start": 160.1,
+      "end": 160.859,
+      "line_id": "L10"
+    },
+    {
+      "word": "nang",
+      "start": 160.859,
+      "end": 161.135,
+      "line_id": "L10"
+    },
+    {
+      "word": "sobra.",
+      "start": 161.135,
+      "end": 161.48,
+      "line_id": "L10"
+    },
+    {
+      "word": "Dalawang",
+      "start": 162.22,
+      "end": 162.692,
+      "line_id": "L10"
+    },
+    {
+      "word": "segundo",
+      "start": 162.692,
+      "end": 163.104,
+      "line_id": "L10"
+    },
+    {
+      "word": "lang...",
+      "start": 163.104,
+      "end": 163.34,
+      "line_id": "L10"
+    },
+    {
+      "word": "biglang",
+      "start": 163.84,
+      "end": 164.315,
+      "line_id": "L10"
+    },
+    {
+      "word": "lumubog",
+      "start": 164.315,
+      "end": 164.791,
+      "line_id": "L10"
+    },
+    {
+      "word": "'yung",
+      "start": 164.791,
+      "end": 165.062,
+      "line_id": "L10"
+    },
+    {
+      "word": "bakanteng",
+      "start": 165.062,
+      "end": 165.674,
+      "line_id": "L10"
+    },
+    {
+      "word": "side",
+      "start": 165.674,
+      "end": 165.945,
+      "line_id": "L10"
+    },
+    {
+      "word": "ng",
+      "start": 165.945,
+      "end": 166.081,
+      "line_id": "L10"
+    },
+    {
+      "word": "kama",
+      "start": 166.081,
+      "end": 166.353,
+      "line_id": "L10"
+    },
+    {
+      "word": "sa",
+      "start": 166.353,
+      "end": 166.489,
+      "line_id": "L10"
+    },
+    {
+      "word": "likuran",
+      "start": 166.489,
+      "end": 166.964,
+      "line_id": "L10"
+    },
+    {
+      "word": "ko.",
+      "start": 166.964,
+      "end": 167.1,
+      "line_id": "L10"
+    },
+    {
+      "word": "Nanigas",
+      "start": 167.78,
+      "end": 168.234,
+      "line_id": "L10"
+    },
+    {
+      "word": "'yung",
+      "start": 168.234,
+      "end": 168.493,
+      "line_id": "L10"
+    },
+    {
+      "word": "buong",
+      "start": 168.493,
+      "end": 168.817,
+      "line_id": "L10"
+    },
+    {
+      "word": "katawan",
+      "start": 168.817,
+      "end": 169.27,
+      "line_id": "L10"
+    },
+    {
+      "word": "ko.",
+      "start": 169.27,
+      "end": 169.4,
+      "line_id": "L10"
+    },
+    {
+      "word": "Sobrang",
+      "start": 169.86,
+      "end": 170.369,
+      "line_id": "L10"
+    },
+    {
+      "word": "lamig",
+      "start": 170.369,
+      "end": 170.733,
+      "line_id": "L10"
+    },
+    {
+      "word": "ng",
+      "start": 170.733,
+      "end": 170.878,
+      "line_id": "L10"
+    },
+    {
+      "word": "hangin",
+      "start": 170.878,
+      "end": 171.315,
+      "line_id": "L10"
+    },
+    {
+      "word": "sa",
+      "start": 171.315,
+      "end": 171.46,
+      "line_id": "L10"
+    },
+    {
+      "word": "loob",
+      "start": 171.46,
+      "end": 171.751,
+      "line_id": "L10"
+    },
+    {
+      "word": "ng",
+      "start": 171.751,
+      "end": 171.896,
+      "line_id": "L10"
+    },
+    {
+      "word": "kumot.",
+      "start": 171.896,
+      "end": 172.26,
+      "line_id": "L10"
+    },
+    {
+      "word": "At",
+      "start": 172.94,
+      "end": 173.093,
+      "line_id": "L10"
+    },
+    {
+      "word": "doon",
+      "start": 173.093,
+      "end": 173.398,
+      "line_id": "L10"
+    },
+    {
+      "word": "sa",
+      "start": 173.398,
+      "end": 173.551,
+      "line_id": "L10"
+    },
+    {
+      "word": "likod",
+      "start": 173.551,
+      "end": 173.933,
+      "line_id": "L10"
+    },
+    {
+      "word": "ng",
+      "start": 173.933,
+      "end": 174.085,
+      "line_id": "L10"
+    },
+    {
+      "word": "tenga",
+      "start": 174.085,
+      "end": 174.467,
+      "line_id": "L10"
+    },
+    {
+      "word": "ko,",
+      "start": 174.467,
+      "end": 174.62,
+      "line_id": "L10"
+    },
+    {
+      "word": "may",
+      "start": 175.06,
+      "end": 175.309,
+      "line_id": "L10"
+    },
+    {
+      "word": "bumulong",
+      "start": 175.309,
+      "end": 175.973,
+      "line_id": "L10"
+    },
+    {
+      "word": "nang",
+      "start": 175.973,
+      "end": 176.304,
+      "line_id": "L10"
+    },
+    {
+      "word": "mahina",
+      "start": 176.304,
+      "end": 176.802,
+      "line_id": "L10"
+    },
+    {
+      "word": "at",
+      "start": 176.802,
+      "end": 176.968,
+      "line_id": "L10"
+    },
+    {
+      "word": "paos:",
+      "start": 176.968,
+      "end": 177.3,
+      "line_id": "L10"
+    },
+    {
+      "word": "\"Sabi",
+      "start": 178.04,
+      "end": 178.381,
+      "line_id": "L10"
+    },
+    {
+      "word": "ko",
+      "start": 178.381,
+      "end": 178.552,
+      "line_id": "L10"
+    },
+    {
+      "word": "naman",
+      "start": 178.552,
+      "end": 178.979,
+      "line_id": "L10"
+    },
+    {
+      "word": "sa'yo...",
+      "start": 178.979,
+      "end": 179.32,
+      "line_id": "L10"
+    },
+    {
+      "word": "sabay",
+      "start": 179.96,
+      "end": 180.393,
+      "line_id": "L10"
+    },
+    {
+      "word": "na",
+      "start": 180.393,
+      "end": 180.567,
+      "line_id": "L10"
+    },
+    {
+      "word": "tayong",
+      "start": 180.567,
+      "end": 181.087,
+      "line_id": "L10"
+    },
+    {
+      "word": "umuwi.\"",
+      "start": 181.087,
+      "end": 181.52,
+      "line_id": "L10"
+    }
+  ]
+}

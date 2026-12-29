@@ -160,3 +160,10 @@ New costumes/poses/monster_split in locked cutout builder, 9 E3 sets, 82 shots, 
   - `cutout_people_v2_ph.js`: Added subtle hair-crown highlight ribbon & eyeglass lens glints while keeping locked `H1_p1p4_bold` silhouettes intact.
   - `engine/qa_md_rules.py`: Enforces ALL repo MDs + Role-2 `qa_scorecard.json` (`Grade A-/A/A+`) by default (`PLASTER_MAT_OBJECT_ARG_BUG`, `INSERT_SHOT_TOO_LONG`, `MISSING_E3_DIORAMA_STANDARD_ACK`, `STALE_HANDOVER_MD`, `MISSING_DECISIONS_25D_ENTRY`, `MISSING_ROLE2_SCORECARD`).
   - `engine/build_episode.py`: Made `approval_lock.json` opt-in (`--require-approval-lock`) so Colab renders straight from `production` without lock friction.
+
+## DP25-019 — EP06 `'Yung Hindi Nag-Pagpag` Two-Lot Pinoy Horror Diorama (`WAKE_EXT` + `HOME_INT`) & Production Spec QA Binding (`2026-12-29`)
+- **Decision:** Build `ep06-pagpag` as a Two-Lot Connected 3D Matte-PBR Diorama (`WAKE_EXT` covered *lamay* porch + rainy barrio street + PH tricycle → `HOME_INT` connected dark hallway/sala + hinged bedroom door + moonlit indigo bedroom) strictly following `PRODUCTION_SPEC.md` and `E3_CONNECTED_DIORAMA_STANDARD.md` (`0` untextured solid materials, painted 360° stormy night sky dome, calm locked-tripod camera grammar subdivided seamlessly into `<= 4.8s` continuous sub-beats for QA coverage & 8-worker Colab load balancing).
+- **Key Upgrades:**
+  - `ep06_pagpag_sets.js`: Real-time vertex-deforming sinking mattress (`setMattressSink`), yankable foreground blanket (`setBlanketYank`), articulated Z-spin brass doorknob + inward `+Z` Y-hinge wooden door, 5 glossy (`roughness: 0.12`) anatomical wet barefoot decals, exterior-only rain (`z <= -1.75`), and painted 360° stormy night sky dome.
+  - `engine/generate_qa_pack.py` & `VISUAL_INSPECTOR_AGENT_PROMPT.md`: Automatically wire `<ep_dir>/PRODUCTION_SPEC.md` into `story_promises.md` so Role-2 `visual-inspector` verifies every episode-specific prop, lighting, lip-sync, and horror beat directly against its production spec.
+

@@ -97,6 +97,8 @@ def _describe_promises(sh: dict[str, Any]) -> str:
 
 
 def _is_action_shot(sh: dict[str, Any]) -> bool:
+    if sh.get("actionStrip"):
+        return True
     door = sh.get("doorOpenDeg")
     if isinstance(door, list) and abs(float(door[1]) - float(door[0])) >= 20:
         return True
@@ -230,11 +232,19 @@ def main() -> int:
             le = float(line.get("end", ls))
             full_script_lines.append(f"- `[{ls:05.1f}s–{le:05.1f}s]` {txt}")
 
+    prod_spec_path = ep_dir / "PRODUCTION_SPEC.md"
+    prod_spec_section: list[str] = []
+    if prod_spec_path.exists():
+        prod_spec_section = [
+            f"- **Episode Production Spec (MANDATORY READ AFTER BLIND PASS):** `{prod_spec_path}` — Inspect EVERY shot, prop, lighting state, lip-sync rule, camera framing, and horror/story beat against this spec (ignoring only Gate-1 pause/MP4-skip directives).",
+        ]
+
     md_lines = [
         f"# Story Promises & Visual Alignment Spec — `{ep_dir.name}`",
         "",
         f"- **Total Shots:** `{len(shots)}` across `{len(sheet_paths)}` labeled QA sheets (`{', '.join(sheet_paths)}`)",
         f"- **Action Progression Sheet:** `qa_action_strips.jpg` (`{len(action_rows)}` key action shots)",
+        *prod_spec_section,
         "- **Rule for `visual-inspector`:** Complete your **Blind Pass** on all `qa_sheet_XX.jpg` files BEFORE reading this document!",
         "",
         "## Full Continuous Locked Tagalog Script (With Transcript Timestamps)",

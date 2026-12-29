@@ -1,0 +1,122 @@
+{
+  "episode_id": "ep06-pagpag",
+  "audio_duration_s": 181.708,
+  "video_duration_s": 182.5,
+  "shots": [
+    {
+      "id": "S01",
+      "lot": "WAKE_EXT",
+      "start": 0.0,
+      "end": 12.1,
+      "line": "L01"
+    },
+    {
+      "id": "S02",
+      "lot": "WAKE_EXT",
+      "start": 12.1,
+      "end": 29.4,
+      "line": "L02"
+    },
+    {
+      "id": "S03",
+      "lot": "WAKE_EXT",
+      "start": 29.4,
+      "end": 39.45,
+      "line": "L03"
+    },
+    {
+      "id": "S04",
+      "lot": "HOME_INT",
+      "start": 39.45,
+      "end": 49.7,
+      "line": "L04"
+    },
+    {
+      "id": "S05",
+      "lot": "HOME_INT",
+      "start": 49.7,
+      "end": 81.7,
+      "line": "L05"
+    },
+    {
+      "id": "S06",
+      "lot": "HOME_INT",
+      "start": 81.7,
+      "end": 107.88,
+      "line": "L06"
+    },
+    {
+      "id": "S07",
+      "lot": "HOME_INT",
+      "start": 107.88,
+      "end": 121.25,
+      "line": "L07"
+    },
+    {
+      "id": "S08",
+      "lot": "HOME_INT",
+      "start": 121.25,
+      "end": 138.08,
+      "line": "L08"
+    },
+    {
+      "id": "S09",
+      "lot": "HOME_INT",
+      "start": 138.08,
+      "end": 156.8,
+      "line": "L09"
+    },
+    {
+      "id": "S10",
+      "lot": "HOME_INT",
+      "start": 156.8,
+      "end": 182.5,
+      "line": "L10"
+    }
+  ],
+  "anchors": {
+    "s2_sleeve_grab": 14.18,
+    "s2_cousin_talk_start": 16.82,
+    "s2_cousin_talk_end": 21.08,
+    "s2_shake_head": 21.86,
+    "s2_narrator_talk_start": 23.2,
+    "s2_narrator_talk_end": 28.92,
+    "s2_wet_shoes_squeak": 24.42,
+    "s3_lightning_flash": 35.52,
+    "s3_cousin_warn_start": 35.52,
+    "s3_cousin_warn_end": 39.0,
+    "s3_tricycle_depart": 34.5,
+    "s4_lamp_on": 45.4,
+    "s4_lie_down": 47.4,
+    "s5_lamp_off": 50.8,
+    "s5_smell_enter": 55.36,
+    "s5_sit_up": 60.66,
+    "s5_stand_up": 67.8,
+    "s5_door_open_toss": 69.8,
+    "s5_toss_basket": 72.1,
+    "s5_door_latch_shut": 75.2,
+    "s5_smell_thicken": 76.5,
+    "s6_shadow_start": 88.22,
+    "s6_shadow_stop": 101.8,
+    "s6_freeze_stare": 104.32,
+    "s7_phone_on": 108.6,
+    "s7_typing_start": 110.8,
+    "s7_msg_sent": 117.56,
+    "s8_knob_turn": 122.8,
+    "s8_door_creak_open": 126.64,
+    "s8_lightning_flash": 126.75,
+    "s9_phone_spot_on": 138.8,
+    "s9_foot_01": 144.24,
+    "s9_foot_02": 145.6,
+    "s9_foot_03": 149.2,
+    "s9_foot_04": 151.1,
+    "s9_foot_05": 152.9,
+    "s10_yank_blanket": 157.2,
+    "s10_mattress_sink_start": 163.84,
+    "s10_mattress_sink_end": 166.24,
+    "s10_cold_breath_start": 169.86,
+    "s10_whisper_start": 178.04,
+    "s10_whisper_end": 181.52,
+    "s10_blackout": 182.32
+  }
+}

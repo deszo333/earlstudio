@@ -1,0 +1,3126 @@
+{
+  "id": "ep06-pagpag",
+  "title": "'Yung Hindi Nag-Pagpag",
+  "mode": "2.5d",
+  "genre": "psychological_horror",
+  "style_people": "H1_p1p4_bold",
+  "style_environment": "E3_cinematic_mood_25d",
+  "stage_html": "modes/2.5d/engine/web/stage_25d.html?scene=ep06_pagpag_scene",
+  "scene_js": "modes/2.5d/engine/web/episodes/ep06_pagpag_scene.js",
+  "sets_js": "modes/2.5d/engine/web/episodes/ep06_pagpag_sets.js",
+  "render_architecture": "connected_3d_diorama_two_lot_v6",
+  "voice_provider": "elevenlabs_user_uploaded",
+  "subtitle_style": "earl_bold_gold_pop",
+  "enforceCastContinuity": true,
+  "audio": {
+    "music_gap_gain": 0.36,
+    "music_vo_gain": 0.18,
+    "ambience_gap_gain": 0.34,
+    "ambience_vo_gain": 0.18,
+    "sfx_bus_gain": 0.56,
+    "silenceDrops": [
+      {
+        "startSec": 49.7,
+        "endSec": 55.3
+      },
+      {
+        "startSec": 157.2,
+        "endSec": 181.71
+      }
+    ]
+  },
+  "lines": [
+    {
+      "id": "L01",
+      "text": "Alas-onse na ng gabi nang umalis kami ng pinsan ko sa lamay ng lolo niya sa kabilang baryo. Malakas 'yung ambon, pagod na pagod na ako, at maaga pa 'yung pasok ko kinabukasan.",
+      "display_text": "Alas-onse na ng gabi nang umalis kami ng pinsan ko sa lamay ng lolo niya sa kabilang baryo. Malakas 'yung ambon, pagod na pagod na ako, at maaga pa 'yung pasok ko kinabukasan."
+    },
+    {
+      "id": "L02",
+      "text": "Paglabas namin ng gate, hinawakan ako ng pinsan ko sa braso. \"Pre, daan muna tayo sa Seven-Eleven sa bayan. Mag-pagpag muna tayo.\" Umiling ako. \"Ikaw na lang, pre. Basa na sapatos ko, malapit lang naman bahay namin. Diretso uwi na ako.\"",
+      "display_text": "Paglabas namin ng gate, hinawakan ako ng pinsan ko sa braso. \"Pre, daan muna tayo sa Seven-Eleven sa bayan. Mag-pagpag muna tayo.\" Umiling ako. \"Ikaw na lang, pre. Basa na sapatos ko, malapit lang naman bahay namin. Diretso uwi na ako.\""
+    },
+    {
+      "id": "L03",
+      "text": "Hindi na siya nakipagtalo, pero seryoso 'yung tingin niya bago ako sumakay ng tricycle. \"Bahala ka. Huwag kang lilingon 'pag pumasok ka ng gate niyo.\"",
+      "display_text": "Hindi na siya nakipagtalo, pero seryoso 'yung tingin niya bago ako sumakay ng tricycle. \"Bahala ka. Huwag kang lilingon 'pag pumasok ka ng gate niyo.\""
+    },
+    {
+      "id": "L04",
+      "text": "Pagdating ko sa bahay, patay na lahat ng ilaw. Tulog na sina Nanay. Dumiretso agad ako sa kwarto, naghilamos, at nahiga sa kama.",
+      "display_text": "Pagdating ko sa bahay, patay na lahat ng ilaw. Tulog na sina Nanay. Dumiretso agad ako sa kwarto, naghilamos, at nahiga sa kama."
+    },
+    {
+      "id": "L05",
+      "text": "Pero pagpatay ko ng ilaw... biglang may naamoy akong matapang. Amoy tunaw na kandila. May kasamang amoy ng lumang bulaklak. Napaupo ako sa kama. Baka kumapit lang sa jacket ko galing sa lamay, sabi ko sa sarili ko. Tumayo ako, binitbit ko 'yung jacket at sapatos ko, at itinapon ko sa labahan sa labas ng kwarto. Pagbalik ko sa higaan, mas lumakas pa 'yung amoy. Parang nasa loob mismo ng kwarto ko 'yung kabaong.",
+      "display_text": "Pero pagpatay ko ng ilaw... biglang may naamoy akong matapang. Amoy tunaw na kandila. May kasamang amoy ng lumang bulaklak. Napaupo ako sa kama. Baka kumapit lang sa jacket ko galing sa lamay, sabi ko sa sarili ko. Tumayo ako, binitbit ko 'yung jacket at sapatos ko, at itinapon ko sa labahan sa labas ng kwarto. Pagbalik ko sa higaan, mas lumakas pa 'yung amoy. Parang nasa loob mismo ng kwarto ko 'yung kabaong."
+    },
+    {
+      "id": "L06",
+      "text": "Tapos, mula sa madilim na sala sa labas... may narinig akong naglalakad. Mabagal. Parang hinihila 'yung tsinelas sa sahig. Akala ko si Tatay lang na nagising para uminom ng tubig. Pero dahan-dahang lumapit 'yung tunog papunta sa pasilyo... at huminto sa tapat mismo ng pinto ng kwarto ko. Biglang nanlamig 'yung kamay ko. Hindi ako gumalaw.",
+      "display_text": "Tapos, mula sa madilim na sala sa labas... may narinig akong naglalakad. Mabagal. Parang hinihila 'yung tsinelas sa sahig. Akala ko si Tatay lang na nagising para uminom ng tubig. Pero dahan-dahang lumapit 'yung tunog papunta sa pasilyo... at huminto sa tapat mismo ng pinto ng kwarto ko. Biglang nanlamig 'yung kamay ko. Hindi ako gumalaw."
+    },
+    {
+      "id": "L07",
+      "text": "Kinuha ko 'yung phone ko sa ilalim ng unan at nag-message ako sa group chat ng bahay: \"Tay, gising ka pa? Ikaw ba 'yang nasa labas ng kwarto ko?\" Sampung segundo. Walang nag-seen.",
+      "display_text": "Kinuha ko 'yung phone ko sa ilalim ng unan at nag-message ako sa group chat ng bahay: \"Tay, gising ka pa? Ikaw ba 'yang nasa labas ng kwarto ko?\" Sampung segundo. Walang nag-seen."
+    },
+    {
+      "id": "L08",
+      "text": "Tapos biglang umikot nang dahan-dahan 'yung doorknob ng pinto ko. Bumukas ito nang kalahati. Nakatitig lang ako sa madilim na siwang ng pinto, halos hindi na humihinga. Walang nakatayo doon. Walang tao sa pasilyo.",
+      "display_text": "Tapos biglang umikot nang dahan-dahan 'yung doorknob ng pinto ko. Bumukas ito nang kalahati. Nakatitig lang ako sa madilim na siwang ng pinto, halos hindi na humihinga. Walang nakatayo doon. Walang tao sa pasilyo."
+    },
+    {
+      "id": "L09",
+      "text": "Pero pagtutok ko ng liwanag ng screen ng phone ko sa sahig... nanlaki 'yung mata ko. May dalawang basang bakas ng paa na nakaharap papasok sa kwarto ko— at unti-unting nadadagdagan ng isa pang hakbang, papalapit sa kama ko, kahit wala akong nakikitang naglalakad.",
+      "display_text": "Pero pagtutok ko ng liwanag ng screen ng phone ko sa sahig... nanlaki 'yung mata ko. May dalawang basang bakas ng paa na nakaharap papasok sa kwarto ko— at unti-unting nadadagdagan ng isa pang hakbang, papalapit sa kama ko, kahit wala akong nakikitang naglalakad."
+    },
+    {
+      "id": "L10",
+      "text": "Mabilis kong hinila 'yung kumot hanggang mata ko, nanginginig nang sobra. Dalawang segundo lang... biglang lumubog 'yung bakanteng side ng kama sa likuran ko. Nanigas 'yung buong katawan ko. Sobrang lamig ng hangin sa loob ng kumot. At doon sa likod ng tenga ko, may bumulong nang mahina at paos: \"Sabi ko naman sa'yo... sabay na tayong umuwi.\"",
+      "display_text": "Mabilis kong hinila 'yung kumot hanggang mata ko, nanginginig nang sobra. Dalawang segundo lang... biglang lumubog 'yung bakanteng side ng kama sa likuran ko. Nanigas 'yung buong katawan ko. Sobrang lamig ng hangin sa loob ng kumot. At doon sa likod ng tenga ko, may bumulong nang mahina at paos: \"Sabi ko naman sa'yo... sabay na tayong umuwi.\""
+    }
+  ],
+  "sfx_cues": [
+    {
+      "time": 3.1,
+      "type": "fluorescent_flicker",
+      "gain": 0.42
+    },
+    {
+      "time": 14.18,
+      "type": "cloth_rustle",
+      "gain": 0.65
+    },
+    {
+      "time": 24.42,
+      "type": "footstep_tile",
+      "gain": 0.5
+    },
+    {
+      "time": 25.05,
+      "type": "footstep_tile",
+      "gain": 0.48
+    },
+    {
+      "time": 34.4,
+      "type": "jeepney_engine",
+      "gain": 0.62
+    },
+    {
+      "time": 35.52,
+      "type": "sub_boom",
+      "gain": 0.88
+    },
+    {
+      "time": 35.55,
+      "type": "horror_hit",
+      "gain": 0.58
+    },
+    {
+      "time": 45.0,
+      "type": "flashlight_click",
+      "gain": 0.72
+    },
+    {
+      "time": 50.6,
+      "type": "flashlight_click",
+      "gain": 0.75
+    },
+    {
+      "time": 68.7,
+      "type": "door_open",
+      "gain": 0.65
+    },
+    {
+      "time": 72.1,
+      "type": "cloth_rustle",
+      "gain": 0.72
+    },
+    {
+      "time": 72.25,
+      "type": "duffel_thump",
+      "gain": 0.55
+    },
+    {
+      "time": 75.2,
+      "type": "door_latch_close",
+      "gain": 0.78
+    },
+    {
+      "time": 87.3,
+      "type": "slippers_shuffle",
+      "gain": 0.56
+    },
+    {
+      "time": 90.6,
+      "type": "slippers_shuffle",
+      "gain": 0.62
+    },
+    {
+      "time": 93.8,
+      "type": "slippers_shuffle",
+      "gain": 0.68
+    },
+    {
+      "time": 97.1,
+      "type": "slippers_shuffle",
+      "gain": 0.74
+    },
+    {
+      "time": 100.2,
+      "type": "slippers_shuffle",
+      "gain": 0.78
+    },
+    {
+      "time": 111.1,
+      "type": "lighter_click",
+      "gain": 0.35
+    },
+    {
+      "time": 112.0,
+      "type": "lighter_click",
+      "gain": 0.35
+    },
+    {
+      "time": 117.56,
+      "type": "phone_chime",
+      "gain": 0.58
+    },
+    {
+      "time": 122.2,
+      "type": "door_latch",
+      "gain": 0.78
+    },
+    {
+      "time": 125.4,
+      "type": "door_creak",
+      "gain": 0.82
+    },
+    {
+      "time": 126.75,
+      "type": "sub_boom",
+      "gain": 0.72
+    },
+    {
+      "time": 143.0,
+      "type": "footstep_tile",
+      "gain": 0.56
+    },
+    {
+      "time": 143.02,
+      "type": "water_drop",
+      "gain": 0.42
+    },
+    {
+      "time": 143.6,
+      "type": "footstep_tile",
+      "gain": 0.62
+    },
+    {
+      "time": 143.62,
+      "type": "water_drop",
+      "gain": 0.46
+    },
+    {
+      "time": 148.2,
+      "type": "footstep_tile",
+      "gain": 0.68
+    },
+    {
+      "time": 148.22,
+      "type": "water_drop",
+      "gain": 0.52
+    },
+    {
+      "time": 150.0,
+      "type": "footstep_tile",
+      "gain": 0.76
+    },
+    {
+      "time": 150.02,
+      "type": "water_drop",
+      "gain": 0.56
+    },
+    {
+      "time": 152.3,
+      "type": "footstep_tile",
+      "gain": 0.84
+    },
+    {
+      "time": 152.32,
+      "type": "water_drop",
+      "gain": 0.62
+    },
+    {
+      "time": 157.2,
+      "type": "cloth_rustle",
+      "gain": 0.82
+    },
+    {
+      "time": 162.8,
+      "type": "floorboard_creak",
+      "gain": 0.86
+    },
+    {
+      "time": 170.5,
+      "type": "horror_breathing",
+      "gain": 0.42
+    },
+    {
+      "time": 176.2,
+      "type": "horror_breathing",
+      "gain": 0.4
+    }
+  ],
+  "shots": [
+    {
+      "id": "S01a",
+      "start_line": "L01",
+      "end_line": "L01",
+      "start": 0.0,
+      "end": 4.4,
+      "set": "WAKE_EXT",
+      "location_id": "WAKE_EXT",
+      "lightingPreset": "stormy_wake_night",
+      "act": 1,
+      "actMood": "ACT1_RAINY_WAKE",
+      "music_mood": "none",
+      "ambience": "rain_thunder",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "IDLE_RAIN_WATCH",
+      "actionProp": "lamay_funeral_wreath",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          0.22,
+          1.42,
+          2.85
+        ],
+        "look": [
+          -0.3,
+          1.18,
+          -1.5
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          0.22,
+          1.42,
+          2.85
+        ],
+        "look": [
+          -0.3,
+          1.18,
+          -1.5
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.35,
+            0.0,
+            -0.45
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": true,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S01b",
+      "start_line": "L01",
+      "end_line": "L01",
+      "start": 4.4,
+      "end": 8.3,
+      "set": "WAKE_EXT",
+      "location_id": "WAKE_EXT",
+      "lightingPreset": "stormy_wake_night",
+      "act": 1,
+      "actMood": "ACT1_RAINY_WAKE",
+      "music_mood": "none",
+      "ambience": "rain_thunder",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "IDLE_RAIN_WATCH",
+      "actionProp": "lamay_funeral_wreath",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          0.16,
+          1.38,
+          1.32
+        ],
+        "look": [
+          -0.34,
+          1.18,
+          -0.45
+        ],
+        "fov": 40
+      },
+      "cam_to": {
+        "pos": [
+          0.16,
+          1.38,
+          1.32
+        ],
+        "look": [
+          -0.34,
+          1.18,
+          -0.45
+        ],
+        "fov": 40
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.35,
+            0.0,
+            -0.45
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S01c",
+      "start_line": "L01",
+      "end_line": "L01",
+      "start": 8.3,
+      "end": 12.1,
+      "set": "WAKE_EXT",
+      "location_id": "WAKE_EXT",
+      "lightingPreset": "stormy_wake_night",
+      "act": 1,
+      "actMood": "ACT1_RAINY_WAKE",
+      "music_mood": "none",
+      "ambience": "rain_thunder",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "IDLE_RAIN_WATCH",
+      "actionProp": "tricycle_ph",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          0.46,
+          1.38,
+          2.32
+        ],
+        "look": [
+          -0.22,
+          1.14,
+          -2.0
+        ],
+        "fov": 46
+      },
+      "cam_to": {
+        "pos": [
+          0.46,
+          1.38,
+          2.32
+        ],
+        "look": [
+          -0.22,
+          1.14,
+          -2.0
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.35,
+            0.0,
+            -0.45
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S02a",
+      "start_line": "L02",
+      "end_line": "L02",
+      "start": 12.1,
+      "end": 16.5,
+      "set": "WAKE_EXT",
+      "location_id": "WAKE_EXT",
+      "lightingPreset": "stormy_wake_night",
+      "act": 1,
+      "actMood": "ACT1_PAGPAG_WARN",
+      "music_mood": "none",
+      "ambience": "rain_thunder",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "SLEEVE_GRAB_DIALOGUE",
+      "actionProp": "porch_gate",
+      "actionStrip": true,
+      "cam_from": {
+        "pos": [
+          0.85,
+          1.24,
+          2.05
+        ],
+        "look": [
+          -0.04,
+          0.88,
+          -0.5
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          0.85,
+          1.24,
+          2.05
+        ],
+        "look": [
+          -0.04,
+          0.88,
+          -0.5
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.35,
+            0.0,
+            -0.45
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        },
+        "cousin": {
+          "pos": [
+            0.28,
+            0.0,
+            -0.5
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S02b",
+      "start_line": "L02",
+      "end_line": "L02",
+      "start": 16.5,
+      "end": 21.4,
+      "set": "WAKE_EXT",
+      "location_id": "WAKE_EXT",
+      "lightingPreset": "stormy_wake_night",
+      "act": 1,
+      "actMood": "ACT1_PAGPAG_WARN",
+      "music_mood": "none",
+      "ambience": "rain_thunder",
+      "speaker_id": "COUSIN_DIALOGUE",
+      "actionTag": "SLEEVE_GRAB_DIALOGUE",
+      "actionProp": "porch_gate",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -0.28,
+          1.32,
+          1.35
+        ],
+        "look": [
+          0.2,
+          1.12,
+          -0.5
+        ],
+        "fov": 38
+      },
+      "cam_to": {
+        "pos": [
+          -0.28,
+          1.32,
+          1.35
+        ],
+        "look": [
+          0.2,
+          1.12,
+          -0.5
+        ],
+        "fov": 38
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.35,
+            0.0,
+            -0.45
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        },
+        "cousin": {
+          "pos": [
+            0.28,
+            0.0,
+            -0.5
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S02c",
+      "start_line": "L02",
+      "end_line": "L02",
+      "start": 21.4,
+      "end": 25.8,
+      "set": "WAKE_EXT",
+      "location_id": "WAKE_EXT",
+      "lightingPreset": "stormy_wake_night",
+      "act": 1,
+      "actMood": "ACT1_PAGPAG_WARN",
+      "music_mood": "none",
+      "ambience": "rain_thunder",
+      "speaker_id": "NARRATOR_DIALOGUE",
+      "actionTag": "LOOK_DOWN_SHOES",
+      "actionProp": "porch_gate",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          0.58,
+          1.18,
+          1.78
+        ],
+        "look": [
+          -0.3,
+          0.78,
+          -0.45
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          0.58,
+          1.18,
+          1.78
+        ],
+        "look": [
+          -0.3,
+          0.78,
+          -0.45
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.35,
+            0.0,
+            -0.45
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        },
+        "cousin": {
+          "pos": [
+            0.28,
+            0.0,
+            -0.5
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S02d",
+      "start_line": "L02",
+      "end_line": "L02",
+      "start": 25.8,
+      "end": 29.4,
+      "set": "WAKE_EXT",
+      "location_id": "WAKE_EXT",
+      "lightingPreset": "stormy_wake_night",
+      "act": 1,
+      "actMood": "ACT1_PAGPAG_WARN",
+      "music_mood": "none",
+      "ambience": "rain_thunder",
+      "speaker_id": "NARRATOR_DIALOGUE",
+      "actionTag": "SHAKE_HEAD_DISMISS",
+      "actionProp": "porch_gate",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          1.32,
+          1.32,
+          2.28
+        ],
+        "look": [
+          -0.08,
+          0.98,
+          -0.55
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          1.32,
+          1.32,
+          2.28
+        ],
+        "look": [
+          -0.08,
+          0.98,
+          -0.55
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.35,
+            0.0,
+            -0.45
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        },
+        "cousin": {
+          "pos": [
+            0.28,
+            0.0,
+            -0.5
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S03a",
+      "start_line": "L03",
+      "end_line": "L03",
+      "start": 29.4,
+      "end": 34.4,
+      "set": "WAKE_EXT",
+      "location_id": "WAKE_EXT",
+      "lightingPreset": "stormy_wake_night",
+      "act": 1,
+      "actMood": "ACT1_TRICYCLE_DEPART",
+      "music_mood": "none",
+      "ambience": "rain_thunder",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "WARN_AND_DEPART",
+      "actionProp": "tricycle_ph",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          1.45,
+          1.36,
+          1.15
+        ],
+        "look": [
+          0.05,
+          1.04,
+          -2.8
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          1.45,
+          1.36,
+          1.15
+        ],
+        "look": [
+          0.05,
+          1.04,
+          -2.8
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "cousin": {
+          "pos": [
+            0.85,
+            0.0,
+            -1.35
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "angry",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S03b",
+      "start_line": "L03",
+      "end_line": "L03",
+      "start": 34.4,
+      "end": 39.45,
+      "set": "WAKE_EXT",
+      "location_id": "WAKE_EXT",
+      "lightingPreset": "stormy_wake_night",
+      "act": 1,
+      "actMood": "ACT1_TRICYCLE_DEPART",
+      "music_mood": "none",
+      "ambience": "rain_thunder",
+      "speaker_id": "COUSIN_DIALOGUE",
+      "actionTag": "WARN_AND_DEPART",
+      "actionProp": "tricycle_ph",
+      "actionStrip": true,
+      "cam_from": {
+        "pos": [
+          1.55,
+          1.36,
+          0.72
+        ],
+        "look": [
+          -0.45,
+          1.04,
+          -3.1
+        ],
+        "fov": 46
+      },
+      "cam_to": {
+        "pos": [
+          1.55,
+          1.36,
+          0.72
+        ],
+        "look": [
+          -0.45,
+          1.04,
+          -3.1
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "cousin": {
+          "pos": [
+            0.85,
+            0.0,
+            -1.35
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "angry",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S04a",
+      "start_line": "L04",
+      "end_line": "L04",
+      "start": 39.45,
+      "end": 44.5,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 2,
+      "actMood": "ACT2_ENTER_DARK_HOME",
+      "music_mood": "none",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "ENTER_DARK_HOUSE",
+      "actionProp": "bedroom_door_pivot",
+      "actionStrip": true,
+      "cam_from": {
+        "pos": [
+          -0.52,
+          1.44,
+          3.65
+        ],
+        "look": [
+          -0.08,
+          1.02,
+          -0.8
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          -0.52,
+          1.44,
+          3.65
+        ],
+        "look": [
+          -0.08,
+          1.02,
+          -0.8
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.14,
+            0.0,
+            -1.6
+          ],
+          "pose": "WALK_3Q",
+          "expr": "sad",
+          "orientation": "FRONT",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S04b",
+      "start_line": "L04",
+      "end_line": "L04",
+      "start": 44.5,
+      "end": 49.7,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 2,
+      "actMood": "ACT2_ENTER_DARK_HOME",
+      "music_mood": "none",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "LAMP_ON_LIE_DOWN",
+      "actionProp": "bedside_lamp",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -1.25,
+          1.56,
+          0.92
+        ],
+        "look": [
+          0.72,
+          0.88,
+          2.7
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          -1.25,
+          1.56,
+          0.92
+        ],
+        "look": [
+          0.72,
+          0.88,
+          2.7
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.18,
+            2.58
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S05a",
+      "start_line": "L05",
+      "end_line": "L05",
+      "start": 49.7,
+      "end": 54.6,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 2,
+      "actMood": "ACT2_SMELL_AND_LAUNDRY",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "LAMP_OFF_INDIGO",
+      "actionProp": "bedside_lamp",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -0.45,
+          1.56,
+          0.65
+        ],
+        "look": [
+          0.46,
+          0.96,
+          2.65
+        ],
+        "fov": 46
+      },
+      "cam_to": {
+        "pos": [
+          -0.45,
+          1.56,
+          0.65
+        ],
+        "look": [
+          0.46,
+          0.96,
+          2.65
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.18,
+            2.58
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S05b",
+      "start_line": "L05",
+      "end_line": "L05",
+      "start": 54.6,
+      "end": 59.6,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 2,
+      "actMood": "ACT2_SMELL_AND_LAUNDRY",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "SMELL_WISPS_ENTER",
+      "actionProp": "smell_wisps",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -1.45,
+          1.46,
+          1.05
+        ],
+        "look": [
+          0.48,
+          1.04,
+          2.6
+        ],
+        "fov": 46
+      },
+      "cam_to": {
+        "pos": [
+          -1.45,
+          1.46,
+          1.05
+        ],
+        "look": [
+          0.48,
+          1.04,
+          2.6
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.18,
+            2.58
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S05c",
+      "start_line": "L05",
+      "end_line": "L05",
+      "start": 59.6,
+      "end": 64.5,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 2,
+      "actMood": "ACT2_SMELL_AND_LAUNDRY",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "BED_SIT_UNEASY",
+      "actionProp": "bed_root",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -0.55,
+          1.42,
+          1.18
+        ],
+        "look": [
+          0.58,
+          1.12,
+          2.58
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          -0.55,
+          1.42,
+          1.18
+        ],
+        "look": [
+          0.58,
+          1.12,
+          2.58
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.18,
+            2.58
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S05d",
+      "start_line": "L05",
+      "end_line": "L05",
+      "start": 64.5,
+      "end": 69.2,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 2,
+      "actMood": "ACT2_SMELL_AND_LAUNDRY",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "CARRY_TOSS_JACKET",
+      "actionProp": "carried_wet_jacket_bundle",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -1.42,
+          1.48,
+          3.25
+        ],
+        "look": [
+          0.05,
+          0.96,
+          1.45
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          -1.42,
+          1.48,
+          3.25
+        ],
+        "look": [
+          0.05,
+          0.96,
+          1.45
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.18,
+            2.58
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S05e",
+      "start_line": "L05",
+      "end_line": "L05",
+      "start": 69.2,
+      "end": 74.1,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 2,
+      "actMood": "ACT2_SMELL_AND_LAUNDRY",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "HALLWAY_LAUNDRY_TOSS",
+      "actionProp": "laundry_basket_slot",
+      "actionStrip": true,
+      "cam_from": {
+        "pos": [
+          -0.15,
+          1.44,
+          2.75
+        ],
+        "look": [
+          -0.45,
+          0.88,
+          -1.05
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          -0.15,
+          1.44,
+          2.75
+        ],
+        "look": [
+          -0.45,
+          0.88,
+          -1.05
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            -0.18,
+            0.0,
+            -0.62
+          ],
+          "pose": "WALK_3Q",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S05f",
+      "start_line": "L05",
+      "end_line": "L05",
+      "start": 74.1,
+      "end": 77.8,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 2,
+      "actMood": "ACT2_SMELL_AND_LAUNDRY",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "LATCH_DOOR",
+      "actionProp": "bedroom_door_pivot",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -1.25,
+          1.48,
+          3.65
+        ],
+        "look": [
+          0.46,
+          0.96,
+          1.78
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          -1.25,
+          1.48,
+          3.65
+        ],
+        "look": [
+          0.46,
+          0.96,
+          1.78
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.18,
+            2.58
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S05g",
+      "start_line": "L05",
+      "end_line": "L05",
+      "start": 77.8,
+      "end": 81.7,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 2,
+      "actMood": "ACT2_SMELL_AND_LAUNDRY",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "SMELL_THICKENS",
+      "actionProp": "smell_wisps",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -1.22,
+          1.46,
+          0.82
+        ],
+        "look": [
+          0.54,
+          1.04,
+          2.56
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          -1.22,
+          1.46,
+          0.82
+        ],
+        "look": [
+          0.54,
+          1.04,
+          2.56
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.2,
+            2.56
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "shocked",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S06a",
+      "start_line": "L06",
+      "end_line": "L06",
+      "start": 81.7,
+      "end": 86.4,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 3,
+      "actMood": "ACT3_DRAGGING_SLIPPERS",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "HEAR_FOOTSTEPS",
+      "actionProp": "under_door_spill",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          0.95,
+          1.24,
+          3.85
+        ],
+        "look": [
+          0.02,
+          0.68,
+          0.4
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          0.95,
+          1.24,
+          3.85
+        ],
+        "look": [
+          0.02,
+          0.68,
+          0.4
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.18,
+            2.58
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S06b",
+      "start_line": "L06",
+      "end_line": "L06",
+      "start": 86.4,
+      "end": 91.2,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 3,
+      "actMood": "ACT3_DRAGGING_SLIPPERS",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "DOOR_SHADOW_SLIDE",
+      "actionProp": "under_door_spill",
+      "actionStrip": true,
+      "cam_from": {
+        "pos": [
+          0.12,
+          0.78,
+          2.45
+        ],
+        "look": [
+          -0.04,
+          0.02,
+          0.36
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          0.12,
+          0.78,
+          2.45
+        ],
+        "look": [
+          -0.04,
+          0.02,
+          0.36
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.18,
+            2.58
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S06c",
+      "start_line": "L06",
+      "end_line": "L06",
+      "start": 91.2,
+      "end": 95.8,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 3,
+      "actMood": "ACT3_DRAGGING_SLIPPERS",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "LISTEN_UNEASY",
+      "actionProp": "bed_root",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -0.62,
+          1.38,
+          1.42
+        ],
+        "look": [
+          0.56,
+          1.12,
+          2.56
+        ],
+        "fov": 40
+      },
+      "cam_to": {
+        "pos": [
+          -0.62,
+          1.38,
+          1.42
+        ],
+        "look": [
+          0.56,
+          1.12,
+          2.56
+        ],
+        "fov": 40
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.18,
+            2.58
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S06d",
+      "start_line": "L06",
+      "end_line": "L06",
+      "start": 95.8,
+      "end": 100.3,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 3,
+      "actMood": "ACT3_DRAGGING_SLIPPERS",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "DOOR_SHADOW_APPROACH",
+      "actionProp": "under_door_spill",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          0.92,
+          1.22,
+          3.68
+        ],
+        "look": [
+          -0.02,
+          0.62,
+          0.38
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          0.92,
+          1.22,
+          3.68
+        ],
+        "look": [
+          -0.02,
+          0.62,
+          0.38
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.18,
+            2.58
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S06e",
+      "start_line": "L06",
+      "end_line": "L06",
+      "start": 100.3,
+      "end": 104.2,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 3,
+      "actMood": "ACT3_DRAGGING_SLIPPERS",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "DOOR_SHADOW_STOP",
+      "actionProp": "under_door_spill",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          0.06,
+          0.74,
+          2.28
+        ],
+        "look": [
+          0.0,
+          -0.02,
+          0.36
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          0.06,
+          0.74,
+          2.28
+        ],
+        "look": [
+          0.0,
+          -0.02,
+          0.36
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.2,
+            2.56
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "shocked",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S06f",
+      "start_line": "L06",
+      "end_line": "L06",
+      "start": 104.2,
+      "end": 107.88,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 3,
+      "actMood": "ACT3_DRAGGING_SLIPPERS",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "BED_FREEZE_STARE",
+      "actionProp": "bed_root",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -0.58,
+          1.38,
+          1.36
+        ],
+        "look": [
+          0.56,
+          1.12,
+          2.56
+        ],
+        "fov": 40
+      },
+      "cam_to": {
+        "pos": [
+          -0.58,
+          1.38,
+          1.36
+        ],
+        "look": [
+          0.56,
+          1.12,
+          2.56
+        ],
+        "fov": 40
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.2,
+            2.56
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "shocked",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S07a",
+      "start_line": "L07",
+      "end_line": "L07",
+      "start": 107.88,
+      "end": 112.4,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 3,
+      "actMood": "ACT3_GROUP_CHAT",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "CHECK_PHONE_GRAB",
+      "actionProp": "hero_smartphone",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -1.05,
+          1.46,
+          0.88
+        ],
+        "look": [
+          0.52,
+          1.06,
+          2.48
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          -1.05,
+          1.46,
+          0.88
+        ],
+        "look": [
+          0.52,
+          1.06,
+          2.48
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.18,
+            2.58
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S07b",
+      "start_line": "L07",
+      "end_line": "L07",
+      "start": 112.4,
+      "end": 116.9,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 3,
+      "actMood": "ACT3_GROUP_CHAT",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "CHECK_PHONE_CHAT",
+      "actionProp": "hero_smartphone",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -0.28,
+          1.42,
+          0.86
+        ],
+        "look": [
+          0.54,
+          1.1,
+          2.48
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          -0.28,
+          1.42,
+          0.86
+        ],
+        "look": [
+          0.54,
+          1.1,
+          2.48
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.18,
+            2.58
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "worried",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S07c",
+      "start_line": "L07",
+      "end_line": "L07",
+      "start": 116.9,
+      "end": 121.25,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 3,
+      "actMood": "ACT3_GROUP_CHAT",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "CHECK_PHONE_DELIVERED",
+      "actionProp": "hero_smartphone",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -1.05,
+          1.42,
+          1.04
+        ],
+        "look": [
+          0.54,
+          1.1,
+          2.48
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          -1.05,
+          1.42,
+          1.04
+        ],
+        "look": [
+          0.54,
+          1.1,
+          2.48
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.2,
+            2.56
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "shocked",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S08a",
+      "start_line": "L08",
+      "end_line": "L08",
+      "start": 121.25,
+      "end": 125.1,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 3,
+      "actMood": "ACT3_DOORKNOB_OPEN",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "KNOB_TURN",
+      "actionProp": "door_knob",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -0.25,
+          1.04,
+          1.45
+        ],
+        "look": [
+          -0.3,
+          0.96,
+          0.02
+        ],
+        "fov": 36
+      },
+      "cam_to": {
+        "pos": [
+          -0.25,
+          1.04,
+          1.45
+        ],
+        "look": [
+          -0.3,
+          0.96,
+          0.02
+        ],
+        "fov": 36
+      },
+      "actors": {},
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S08b",
+      "start_line": "L08",
+      "end_line": "L08",
+      "start": 125.1,
+      "end": 129.0,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 3,
+      "actMood": "ACT3_DOORKNOB_OPEN",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "DOOR_CREAK_OPEN",
+      "actionProp": "bedroom_door_pivot",
+      "actionStrip": true,
+      "cam_from": {
+        "pos": [
+          -0.42,
+          1.24,
+          2.38
+        ],
+        "look": [
+          -0.08,
+          1.0,
+          -1.2
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          -0.42,
+          1.24,
+          2.38
+        ],
+        "look": [
+          -0.08,
+          1.0,
+          -1.2
+        ],
+        "fov": 42
+      },
+      "actors": {},
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S08c",
+      "start_line": "L08",
+      "end_line": "L08",
+      "start": 129.0,
+      "end": 134.1,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 3,
+      "actMood": "ACT3_DOORKNOB_OPEN",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "STARE_BREATHLESS",
+      "actionProp": "bed_root",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -0.58,
+          1.38,
+          1.28
+        ],
+        "look": [
+          0.56,
+          1.14,
+          2.56
+        ],
+        "fov": 40
+      },
+      "cam_to": {
+        "pos": [
+          -0.58,
+          1.38,
+          1.28
+        ],
+        "look": [
+          0.56,
+          1.14,
+          2.56
+        ],
+        "fov": 40
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.2,
+            2.56
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "shocked",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S08d",
+      "start_line": "L08",
+      "end_line": "L08",
+      "start": 134.1,
+      "end": 138.08,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 3,
+      "actMood": "ACT3_DOORKNOB_OPEN",
+      "music_mood": "horror_drone_01",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "EMPTY_HALLWAY_HOLD",
+      "actionProp": "bedroom_door_pivot",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -0.28,
+          1.22,
+          1.92
+        ],
+        "look": [
+          -0.18,
+          0.96,
+          -1.8
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          -0.28,
+          1.22,
+          1.92
+        ],
+        "look": [
+          -0.18,
+          0.96,
+          -1.8
+        ],
+        "fov": 42
+      },
+      "actors": {},
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S09a",
+      "start_line": "L09",
+      "end_line": "L09",
+      "start": 138.08,
+      "end": 142.8,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 4,
+      "actMood": "ACT4_WET_FOOTPRINTS",
+      "music_mood": "dungeon_03",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "POINT_PHONE_FLOOR",
+      "actionProp": "hero_smartphone",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -1.18,
+          1.54,
+          0.98
+        ],
+        "look": [
+          0.46,
+          0.96,
+          2.4
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          -1.18,
+          1.54,
+          0.98
+        ],
+        "look": [
+          0.46,
+          0.96,
+          2.4
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.2,
+            2.56
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "shocked",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S09b",
+      "start_line": "L09",
+      "end_line": "L09",
+      "start": 142.8,
+      "end": 147.6,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 4,
+      "actMood": "ACT4_WET_FOOTPRINTS",
+      "music_mood": "dungeon_03",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "WET_FOOTPRINTS_1_2",
+      "actionProp": "foot_01",
+      "actionStrip": true,
+      "cam_from": {
+        "pos": [
+          -1.22,
+          1.94,
+          3.25
+        ],
+        "look": [
+          0.08,
+          0.28,
+          0.95
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          -1.22,
+          1.94,
+          3.25
+        ],
+        "look": [
+          0.08,
+          0.28,
+          0.95
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.2,
+            2.56
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "shocked",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S09c",
+      "start_line": "L09",
+      "end_line": "L09",
+      "start": 147.6,
+      "end": 152.2,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 4,
+      "actMood": "ACT4_WET_FOOTPRINTS",
+      "music_mood": "dungeon_03",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "WET_FOOTPRINTS_3_4",
+      "actionProp": "foot_03",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -0.62,
+          1.76,
+          2.62
+        ],
+        "look": [
+          0.14,
+          0.22,
+          1.24
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          -0.62,
+          1.76,
+          2.62
+        ],
+        "look": [
+          0.14,
+          0.22,
+          1.24
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.2,
+            2.56
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "shocked",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S09d",
+      "start_line": "L09",
+      "end_line": "L09",
+      "start": 152.2,
+      "end": 156.8,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 4,
+      "actMood": "ACT4_WET_FOOTPRINTS",
+      "music_mood": "dungeon_03",
+      "ambience": "rain_window",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "WET_FOOTPRINTS_5_BED",
+      "actionProp": "foot_05",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -1.28,
+          1.92,
+          3.45
+        ],
+        "look": [
+          0.16,
+          0.3,
+          1.4
+        ],
+        "fov": 45
+      },
+      "cam_to": {
+        "pos": [
+          -1.28,
+          1.92,
+          3.45
+        ],
+        "look": [
+          0.16,
+          0.3,
+          1.4
+        ],
+        "fov": 45
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.2,
+            2.56
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "shocked",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S10a",
+      "start_line": "L10",
+      "end_line": "L10",
+      "start": 156.8,
+      "end": 161.8,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 4,
+      "actMood": "ACT4_SINKING_MATTRESS_WHISPER",
+      "music_mood": "none",
+      "ambience": "quiet_office",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "YANK_BLANKET",
+      "actionProp": "foreground_blanket",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -0.98,
+          1.44,
+          1.18
+        ],
+        "look": [
+          0.64,
+          0.98,
+          2.6
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          -0.98,
+          1.44,
+          1.18
+        ],
+        "look": [
+          0.64,
+          0.98,
+          2.6
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.2,
+            2.56
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "shocked",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S10b",
+      "start_line": "L10",
+      "end_line": "L10",
+      "start": 161.8,
+      "end": 167.0,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 4,
+      "actMood": "ACT4_SINKING_MATTRESS_WHISPER",
+      "music_mood": "none",
+      "ambience": "quiet_office",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "MATTRESS_SINK",
+      "actionProp": "deformable_mattress",
+      "actionStrip": true,
+      "cam_from": {
+        "pos": [
+          1.55,
+          1.94,
+          0.88
+        ],
+        "look": [
+          0.8,
+          0.54,
+          2.76
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          1.55,
+          1.94,
+          0.88
+        ],
+        "look": [
+          0.8,
+          0.54,
+          2.76
+        ],
+        "fov": 48
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.2,
+            2.56
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "shocked",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S10c",
+      "start_line": "L10",
+      "end_line": "L10",
+      "start": 167.0,
+      "end": 172.0,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 4,
+      "actMood": "ACT4_SINKING_MATTRESS_WHISPER",
+      "music_mood": "none",
+      "ambience": "quiet_office",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "COLD_BREATH_ENTER",
+      "actionProp": "cold_breath_sprites",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -1.08,
+          1.44,
+          1.24
+        ],
+        "look": [
+          0.64,
+          1.0,
+          2.6
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          -1.08,
+          1.44,
+          1.24
+        ],
+        "look": [
+          0.64,
+          1.0,
+          2.6
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.2,
+            2.56
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "shocked",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S10d",
+      "start_line": "L10",
+      "end_line": "L10",
+      "start": 172.0,
+      "end": 176.9,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 4,
+      "actMood": "ACT4_SINKING_MATTRESS_WHISPER",
+      "music_mood": "none",
+      "ambience": "quiet_office",
+      "speaker_id": "NARRATOR_VO",
+      "actionTag": "WHISPER_BUILD",
+      "actionProp": "cold_breath_sprites",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -0.36,
+          1.56,
+          1.05
+        ],
+        "look": [
+          0.7,
+          0.96,
+          2.64
+        ],
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          -0.36,
+          1.56,
+          1.05
+        ],
+        "look": [
+          0.7,
+          0.96,
+          2.64
+        ],
+        "fov": 44
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.2,
+            2.56
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "shocked",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    },
+    {
+      "id": "S10e",
+      "start_line": "L10",
+      "end_line": "L10",
+      "start": 176.9,
+      "end": 181.71,
+      "set": "HOME_INT",
+      "location_id": "HOME_INT",
+      "lightingPreset": "moonlit_indigo_bedroom",
+      "act": 4,
+      "actMood": "ACT4_SINKING_MATTRESS_WHISPER",
+      "music_mood": "none",
+      "ambience": "quiet_office",
+      "speaker_id": "GHOST_WHISPER",
+      "actionTag": "FINAL_WHISPER_BLACKOUT",
+      "actionProp": "cold_breath_sprites",
+      "actionStrip": false,
+      "cam_from": {
+        "pos": [
+          -1.04,
+          1.44,
+          1.22
+        ],
+        "look": [
+          0.64,
+          1.0,
+          2.6
+        ],
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          -1.04,
+          1.44,
+          1.22
+        ],
+        "look": [
+          0.64,
+          1.0,
+          2.6
+        ],
+        "fov": 42
+      },
+      "actors": {
+        "narrator": {
+          "pos": [
+            0.56,
+            0.2,
+            2.56
+          ],
+          "pose": "IDLE_COUNTER",
+          "expr": "shocked",
+          "orientation": "THREE_QUARTER_L",
+          "talking": false
+        }
+      },
+      "allowCastChange": true,
+      "enforceFrame1Margin": false,
+      "allowOcclusion": {
+        "lamay_funeral_wreath": 0.45,
+        "tricycle_ph": 0.55,
+        "bed_root": 0.85,
+        "deformable_mattress": 0.85,
+        "foreground_blanket": 0.85,
+        "door_leaf": 0.72,
+        "bedroom_door_pivot": 0.72,
+        "laundry_basket_slot": 0.55,
+        "hero_smartphone": 0.45,
+        "carried_wet_jacket_bundle": 0.5
+      }
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
-  "job_id": "ep05-sir-noel-25d-v6-e3diorama",
+  "job_id": "ep06-pagpag-25d-v6-e3diorama",
   "branch": "production",
   "mode": "episode",
-  "target": "modes/2.5d/stories/ep05-sir-noel",
+  "target": "modes/2.5d/stories/ep06-pagpag",
   "quality": {
     "width": 1080,
     "height": 1920,
@@ -12,8 +12,8 @@
   },
   "voice_provider": "elevenlabs_user_uploaded",
   "subtitle_style": "earl_bold_gold_pop",
-  "output_drive_dir": "EarlStudio/outputs/ep05-sir-noel-25d-v6",
+  "output_drive_dir": "EarlStudio/outputs/ep06-pagpag-25d-v6",
   "push_back_to_github": true,
-  "release_tag": "run-ep05-sir-noel-25d-v6",
-  "notes": "EP05 v6 Upgraded Ang Mantsa E3 Matte-PBR Diorama + Connected 3-Lot 3D World (no plastic Blender look) + Interactive Free-Walk Inspector & Director Deck + H1 rim/hair highlights + calm diorama framing."
+  "release_tag": "run-ep06-pagpag-25d-v6",
+  "notes": "EP06 ('Yung Hindi Nag-Pagpag) Pinoy Psychological Horror Short — Upgraded Ang Mantsa E3 Matte-PBR Connected Two-Lot 3D Diorama (WAKE_EXT -> HOME_INT), strict PRODUCTION_SPEC.md alignment, Role-2 Visual Inspector Grade A- (92/100, 0 P0), strict-palette psychological_horror audio PASS (-14.0 LUFS, -1.5 dBTP, 38 CC0 SFX)."
 }

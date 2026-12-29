@@ -34,8 +34,8 @@ For every numbered panel (`#01`..`#N`), note literally what you see:
 - What each character is doing and feeling.
 If you have to guess what an object or action is, write **`"unclear"`**. Do **not** revise your blind notes after Step 2.
 
-## 2. Promise List (`story_promises.md`)
-Now open `<ep_dir>/out/qa_pack/story_promises.md` (and `<ep_dir>/DIRECTOR_RATIONALE.md` if needed). For each numbered shot, read the exact locked Tagalog VO line and story promise: places, objects, materials, actions, emotions, lighting, time of day, who is where.
+## 2. Promise List (`story_promises.md` + `PRODUCTION_SPEC.md`)
+Now open `<ep_dir>/out/qa_pack/story_promises.md` AND `<ep_dir>/PRODUCTION_SPEC.md` (if present, plus `<ep_dir>/DIRECTOR_RATIONALE.md` if needed). For each numbered shot, read the exact locked Tagalog VO line and every scene/prop/lighting/lip-sync/vibe promise in `PRODUCTION_SPEC.md` (ignoring only manual Gate-1 pause/skip-MP4 process notes): places, objects, materials, actions, emotions, lighting, time of day, who is where.
 *"Humigop siya ng kape"* promises a person, a cup, coffee, a sip action, and a believable place.
 
 ## 3. Compare (Blind Notes vs. Story Promises)
