@@ -1313,8 +1313,15 @@ def main() -> None:
             print(f"[DONE] Canary-only pass complete in {canary_s}s", flush=True)
             return
 
-    # Hash-keyed persistent resume directory so completed whole-shot segments survive interruptions
-    ep_hash = hashlib.sha256((ep_dir / "episode.json").read_bytes()).hexdigest()[:8]
+    # Hash-keyed persistent resume directory: include episode.json + web engine/scene JS/CSS so code fixes NEVER reuse stale chunks!
+    _h = hashlib.sha256((ep_dir / "episode.json").read_bytes())
+    _web_root = ep_dir.parent.parent / "engine" / "web"
+    if _web_root.exists():
+        for _wf in sorted(_web_root.rglob("*")):
+            if _wf.is_file() and _wf.suffix in (".js", ".css", ".html"):
+                _h.update(str(_wf.relative_to(_web_root)).encode("utf-8"))
+                _h.update(_wf.read_bytes())
+    ep_hash = _h.hexdigest()[:8]
     chunk_dir = ep_dir / "out" / "chunks" / f"{episode['id']}_{ep_hash}"
     chunk_dir.mkdir(parents=True, exist_ok=True)
 
