@@ -1,10 +1,11 @@
 # Earl Studio (2.5D Mode) — Live Agent Handover State
 
-> **Last Updated:** `2026-12-27` (**EP03 Part 2 COMPLETE FINALE — Horror Craft Overhaul (`DP25-017`, `F-026`)** — Full rebuild after honest `D`-grade review: Part 1 canon Tatay + new `expr: 'suspicious'` (`S12–S34`), unmistakable ash-pale human-like horror hand in pure first-person ceiling POV (zero floating hatch box, zero claw-machine prongs), smooth deterministic creeping soot-ink droplet bloom (`buildAnimatedSootRevealSheet`), calm A24 dread stillness (no frantic jitter), hero-detail kitchen props (`litsong manok`, `TASTY` loaf bag, hollow `BISKWIT` tin, layered sandwich), 4 distinct escalating ending beats (`S44–S47`), and **full-animation hard cut to pitch black (`cutToBlackAtU`, ZERO text ending)**)
-> **Current Gate:** **`EP03 PART 2 COMPLETE FINALE READY FOR COLAB 24FPS RENDER (production/manifest.json -> ep03-ang-mantsa-sa-kisame-pt2-finale-25d-v2)`**
+> **Last Updated:** `2026-12-29` (**EP05 v6 "Ang Kritiko ng Alas-Siyete" — Upgraded *Ang Mantsa* `E3` Matte-PBR Connected 3-Lot Diorama + Interactive Free-Walk Inspector** — Retired plastic Blender look; rebuilt Connected 3-Lot 3D Manila Street Block (`city3d_stage.js`: `CAFE_INT` → `STREET_EXT` → `TAPSILOG_EXT` across the road) with warm tactile matte plaster (`makeSmoothMattePlasterMat(0x9c8b73, 3, 2)`), walnut wainscoting/chair rail/crown molding, Filipino plywood *liston* ceiling, floating barista shelves with roast jars & mugs, contact AO, practical Edison bulbs, volumetric Act 3 sunbeams, `H1_p1p4_bold` hair-crown highlights & eyeglass glints, calm diorama framing (`fov 44–48`), tight `1.74s` clock insert (`S03a`), and reusable **Interactive Free-Walk 3D Inspector + Director Deck** (`inspector_25d.html`, `inspector_25d.js`, `engine/serve_inspector.py`).)
+> **Current Gate:** **`EP05 v6 READY ON PRODUCTION FOR COLAB 24FPS RENDER (production/manifest.json -> ep05-sir-noel-25d-v6-e3diorama; auto approval-lock disabled)`**
+> **Canonical Craft Standard:** **[`modes/2.5d/design-system/E3_CONNECTED_DIORAMA_STANDARD.md`](./design-system/E3_CONNECTED_DIORAMA_STANDARD.md)**
 > **Turn-1 Resource Map:** **[`modes/2.5d/RESOURCE_CATALOG.md`](./RESOURCE_CATALOG.md)** (`catalog.json` + `engine/query_catalog.py`)
-> **Locked Visual Stack:** **`H1_p1p4_bold`** (People + `drawLocked25DPortrait`) + **`E3_cinematic_mood_25d`** (Environment)
-> **Live Failure Ledger Count:** **`26`** (`FAILURE_LEDGER.md` — `F-001`–`F-026`)
+> **Locked Visual Stack:** **`H1_p1p4_bold`** (People + `drawLocked25DPortrait`) + **Upgraded *Ang Mantsa* `E3_cinematic_mood_25d`** (Connected Matte-PBR Diorama)
+> **Live Failure Ledger Count:** **`27`** (`FAILURE_LEDGER.md` — `F-001`–`F-027`)
 
 ## Reusable 2.5D Engine v5 Core Modules & Self-Growing Library
 | Module / Tool | Purpose |

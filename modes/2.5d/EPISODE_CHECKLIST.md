@@ -1,6 +1,6 @@
 # Earl Studio (2.5D) — 1-Page Episode Assembly Checklist (Engine v6)
 
-> **Replaces bloated 45 KB prose homework.** Every rule below is enforced by code gates (M1–M3).
+> **VISUAL & ARCHITECTURE BENCHMARK (READ FIRST):** [`design-system/E3_CONNECTED_DIORAMA_STANDARD.md`](./design-system/E3_CONNECTED_DIORAMA_STANDARD.md) — Upgraded *Ang Mantsa sa Kisame* `E3` Matte-PBR Diorama (`makeSmoothMattePlasterMat(hexNum, rx, ry)`, wainscoting, *liston* ceiling, contact AO, practical bulbs, lived-in shelves/props, NO plastic Blender look), Connected Multi-Lot 3D Worlds, Calm Diorama Framing (`fov 44–48`, tight `1.5–2.5s` inserts), and Interactive Free-Walk Inspector (`python engine/serve_inspector.py`).
 > **Target:** 10–15 minutes hands-on per 60–75s Part. **One single agent builds end-to-end — NEVER `/teamwork`.**
 
 ---

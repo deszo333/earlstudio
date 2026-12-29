@@ -292,8 +292,8 @@ export async function buildConnectedManilaBlock3D(scene, guard = null) {
   const block = new THREE.Group();
   block.name = 'manila_3lot_block';
 
-  // Shared E3 Ang Mantsa tactile materials
-  const plasterMat = makeSmoothMattePlasterMat({ baseHex: '#b8a890', shadeHex: '#96846c', emissiveLift: 0.08 });
+  // Shared E3 Ang Mantsa tactile materials (exact hex args — NEVER pass object as hex!)
+  const plasterMat = makeSmoothMattePlasterMat(0x9c8b73, 3, 2, { emissiveLift: 0.05, agedSpeckles: true });
   const trimWood = makeWoodMat(0x3a2415, { roughness: 0.82 });
   const wainscotWood = makeWoodMat(0x4d3321, { roughness: 0.80 });
   const ceilingMat = makePlywoodListonCeilingMat('#c0aa8b', '#3b2516');
@@ -301,8 +301,8 @@ export async function buildConnectedManilaBlock3D(scene, guard = null) {
   const sidewalkMat = makeConcreteMat(0xb6b0a4, { roughness: 0.88, repeat: [5, 2] });
   const curbMat = makeConcreteMat(0x9a9488, { roughness: 0.90 });
   const asphaltMat = makeSubtleAsphaltMat();
-  const facadeLeftMat = makeSmoothMattePlasterMat({ baseHex: '#9f8b73', shadeHex: '#7d6b56', emissiveLift: 0.06 });
-  const facadeRightMat = makeSmoothMattePlasterMat({ baseHex: '#8d9699', shadeHex: '#6e787b', emissiveLift: 0.06 });
+  const facadeLeftMat = makeSmoothMattePlasterMat(0x8f7c66, 2, 2, { emissiveLift: 0.04, agedSpeckles: true });
+  const facadeRightMat = makeSmoothMattePlasterMat(0x7c868a, 2, 2, { emissiveLift: 0.04, agedSpeckles: true });
 
   // =========================================================================
   // LOT 1: CAFE_INT (z = -5.5 to -0.5, width 8m, height 3.55m)
@@ -341,12 +341,40 @@ export async function buildConnectedManilaBlock3D(scene, guard = null) {
   rightWainscot.position.set(3.93, 0.53, -3.0);
   block.add(leftWall, leftWainscot, rightWall, rightWainscot);
 
-  // Chalkboard Menu & Vintage Wall Clock
+  // Chalkboard Menu, Vintage Wall Clock & Floating Barista Wall Shelf (Ang Mantsa lived-in depth!)
   const chalk = new THREE.Mesh(new THREE.PlaneGeometry(1.78, 1.38), makeChalkboardMat('KAPE SA KANTO'));
   chalk.position.set(-0.95, 2.15, -5.45); chalk.name = 'chalkboard_menu';
   const clock = new THREE.Mesh(new THREE.CircleGeometry(0.36, 28), makeWallClockMat());
   clock.position.set(-2.55, 2.42, -5.45); clock.name = 'wall_clock';
   block.add(chalk, clock);
+
+  // Floating walnut barista shelf on right back wall with bean jars & ceramic cups
+  const wallShelf = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.07, 0.28), wainscotWood);
+  wallShelf.position.set(1.45, 2.12, -5.36); wallShelf.castShadow = true; wallShelf.receiveShadow = true;
+  const wallShelf2 = new THREE.Mesh(new THREE.BoxGeometry(1.95, 0.07, 0.28), wainscotWood);
+  wallShelf2.position.set(1.45, 2.66, -5.36); wallShelf2.castShadow = true; wallShelf2.receiveShadow = true;
+  block.add(wallShelf, wallShelf2);
+  const jarMat = makeCanvasPBR((ctx, w, h) => {
+    ctx.fillStyle = '#5a3a22'; ctx.fillRect(0, 0, w, h);
+    ctx.fillStyle = '#f0e4cc'; ctx.fillRect(10, h * 0.32, w - 20, h * 0.36);
+    ctx.fillStyle = '#2d1c10'; ctx.font = 'bold 14px sans-serif'; ctx.textAlign = 'center';
+    ctx.fillText('ROAST', w * 0.5, h * 0.56);
+  }, { w: 128, h: 128, roughness: 0.55 });
+  const lidMat = makeWoodMat(0x8c623d, { roughness: 0.72 });
+  for (let i = 0; i < 4; i++) {
+    const jx = 0.78 + i * 0.44;
+    const jar = new THREE.Mesh(new THREE.CylinderGeometry(0.085, 0.085, 0.24, 12), jarMat);
+    jar.position.set(jx, 2.275, -5.36);
+    const lid = new THREE.Mesh(new THREE.CylinderGeometry(0.09, 0.09, 0.04, 12), lidMat);
+    lid.position.set(jx, 2.41, -5.36);
+    block.add(jar, lid);
+  }
+  for (let i = 0; i < 4; i++) {
+    const cx = 0.80 + i * 0.42;
+    const cup = buildSteamingMug({ hex: i % 2 === 0 ? 0xf2e7d5 : 0x5c7d78 });
+    cup.position.set(cx, 2.695, -5.36);
+    block.add(cup);
+  }
 
   // Practical Edison Pendant Bulbs + Warm Floor/Counter Light Pools
   const pend1 = buildPracticalBulb({ cordLen: 0.72, bulbHex: 0xffdf9e, lightIntensity: 0.0 });
@@ -465,7 +493,7 @@ export async function buildConnectedManilaBlock3D(scene, guard = null) {
   // Hero E3 Matte-PBR Filipino Jeepney (from hero_cafe_street_kit.js)
   const jeepney = buildHeroJeepney();
   jeepney.name = 'ph_jeepney';
-  jeepney.position.set(0.35, -0.14, 3.65);
+  jeepney.position.set(0.35, -0.14, 4.45);
   jeepney.scale.setScalar(0.95);
   jeepney.visible = false;
   block.add(jeepney);

@@ -364,14 +364,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -425,14 +425,14 @@
         }
       },
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -494,14 +494,14 @@
         }
       },
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -565,14 +565,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -582,7 +582,7 @@
       "start_line": "L03",
       "end_line": "L03",
       "start": 17.66,
-      "end": 22.65,
+      "end": 19.4,
       "set": "MANILA_BLOCK",
       "lightingPreset": "overcast_morning",
       "act": 1,
@@ -626,14 +626,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -642,8 +642,8 @@
       "id": "S03b",
       "start_line": "L03",
       "end_line": "L03",
-      "start": 22.65,
-      "end": 27.2,
+      "start": 19.4,
+      "end": 23.4,
       "set": "MANILA_BLOCK",
       "lightingPreset": "overcast_morning",
       "act": 1,
@@ -692,14 +692,14 @@
         0.85
       ],
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -714,6 +714,91 @@
       "doorOpenDeg": [
         0,
         75
+      ]
+    },
+    {
+      "id": "S03c",
+      "start_line": "L03",
+      "end_line": "L03",
+      "start": 23.4,
+      "end": 27.2,
+      "set": "MANILA_BLOCK",
+      "lightingPreset": "overcast_morning",
+      "act": 1,
+      "noelPolo": "mon",
+      "music_mood": "contemplation",
+      "ambience": "city_street",
+      "cam_from": {
+        "pos": [
+          -0.15,
+          1.64,
+          0.72
+        ],
+        "look": [
+          -0.1,
+          1.46,
+          -3.5
+        ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          0.05,
+          1.64,
+          0.5
+        ],
+        "look": [
+          -0.1,
+          1.46,
+          -3.5
+        ],
+        "fov": 46
+      },
+      "actors": {
+        "sir_noel": {
+          "slot": "customer_counter_right",
+          "pose": "IDLE_COUNTER",
+          "expr": "neutral",
+          "actingCut": "S03b",
+          "orientation": "THREE_QUARTER",
+          "talking": false
+        },
+        "narrator": {
+          "slot": "barista_left",
+          "pose": "IDLE_COUNTER",
+          "expr": "neutral",
+          "actingCut": "S03b",
+          "orientation": "FRONT",
+          "talking": false
+        }
+      },
+      "glassDoorOpen": [
+        0.0,
+        0.85
+      ],
+      "allowOcclusion": {
+        "cafe_counter": 0.78,
+        "ph_tapsilogan_stall": 0.78,
+        "ph_jeepney": 0.55,
+        "hinged_glass_door": 0.62,
+        "flashback_counter": 0.72,
+        "hero_iced_latte": 0.35,
+        "ph_tapsilog_plate": 0.35,
+        "hero_laptop": 0.58,
+        "tapsi_dining_table": 0.55,
+        "manila_3lot_block": 0.35
+      },
+      "allowCastChange": true,
+      "bgVariant": "overcast",
+      "location_id": "MANILA_BLOCK",
+      "speaker_id": "NARRATOR_VO",
+      "actMood": "ACT1_OVERCAST_EMPTY",
+      "showJeepney": false,
+      "showClosedSign": false,
+      "showAcrossQueue": false,
+      "doorOpenDeg": [
+        75,
+        0
       ]
     },
     {
@@ -778,14 +863,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -850,14 +935,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -924,14 +1009,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -989,14 +1074,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -1061,14 +1146,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -1130,14 +1215,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -1199,14 +1284,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -1225,29 +1310,29 @@
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          -3.0,
+          -2.35,
           1.7,
-          8.2
+          3.15
         ],
         "look": [
-          0.4,
+          0.45,
           1.38,
-          2.2
+          2.35
         ],
-        "fov": 48
+        "fov": 50
       },
       "cam_to": {
         "pos": [
-          -2.35,
+          -1.85,
           1.7,
-          7.7
+          2.95
         ],
         "look": [
           0.55,
           1.38,
-          2.2
+          2.35
         ],
-        "fov": 46
+        "fov": 48
       },
       "actors": {
         "sir_noel": {
@@ -1262,14 +1347,14 @@
       },
       "showJeepney": true,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -1329,14 +1414,14 @@
         }
       },
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -1399,14 +1484,14 @@
       },
       "showLaptop": true,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -1470,14 +1555,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -1532,14 +1617,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -1594,14 +1679,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -1655,14 +1740,14 @@
       },
       "showTestCups": true,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -1734,14 +1819,14 @@
       },
       "latteVariant": "good",
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -1820,14 +1905,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -1890,14 +1975,14 @@
       },
       "latteVariant": "good",
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -1962,14 +2047,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -2023,14 +2108,14 @@
       },
       "latteVariant": "perfect",
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -2093,14 +2178,14 @@
       },
       "showFairyLights": true,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -2164,14 +2249,14 @@
       "showBusyLine": true,
       "showFairyLights": true,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -2236,14 +2321,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -2312,14 +2397,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -2386,14 +2471,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -2452,14 +2537,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -2524,14 +2609,14 @@
       "showPhp500": true,
       "showFairyLights": true,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -2595,14 +2680,14 @@
       "showPhp500": true,
       "showFairyLights": true,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -2676,14 +2761,14 @@
       "showPhp500": true,
       "showFairyLights": true,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -2756,14 +2841,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -2825,14 +2910,14 @@
         }
       },
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -2895,14 +2980,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -2966,14 +3051,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -3041,16 +3126,17 @@
       ],
       "showFairyLights": true,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
-        "manila_3lot_block": 0.35
+        "manila_3lot_block": 0.35,
+        "sir_noel": 0.2
       },
       "allowCastChange": true,
       "bgVariant": "golden",
@@ -3122,14 +3208,14 @@
       "sunFlareWipe": true,
       "showFairyLights": true,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -3142,8 +3228,8 @@
       "showClosedSign": false,
       "showAcrossQueue": false,
       "doorOpenDeg": [
-        65,
-        90
+        75,
+        95
       ]
     },
     {
@@ -3194,14 +3280,14 @@
         }
       },
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -3264,14 +3350,14 @@
         }
       },
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -3339,14 +3425,14 @@
       "showAcrossQueue": false,
       "doorOpenDeg": 0,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       }
@@ -3399,14 +3485,14 @@
         }
       },
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -3469,14 +3555,14 @@
         }
       },
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
@@ -3538,14 +3624,14 @@
       },
       "cutToBlackAtU": 0.95,
       "allowOcclusion": {
-        "cafe_counter": 0.72,
+        "cafe_counter": 0.78,
         "ph_tapsilogan_stall": 0.78,
         "ph_jeepney": 0.55,
-        "hinged_glass_door": 0.45,
+        "hinged_glass_door": 0.62,
         "flashback_counter": 0.72,
         "hero_iced_latte": 0.35,
         "ph_tapsilog_plate": 0.35,
-        "hero_laptop": 0.45,
+        "hero_laptop": 0.58,
         "tapsi_dining_table": 0.55,
         "manila_3lot_block": 0.35
       },
