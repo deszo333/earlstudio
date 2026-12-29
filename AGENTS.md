@@ -1,5 +1,7 @@
 # Earl Studio — Mandatory Agent Entry Point & Mode Router (Read First)
 
+> **HARD CODE GATE (AUTO-ENFORCED ON EVERY EPISODE):** No 2.5D episode is done — and `preview_animatic.py`, `approval_lock.py lock`, and Colab `build_episode.py` will **mechanically refuse to run** — until `python engine/qa_md_rules.py <ep_dir>`, `python engine/qa_episode_gate.py <ep_dir>`, and `python engine/approval_lock.py lock <ep_dir>` all exit `0`. Human-in-the-loop audition/sign-off is optional (`--require-human-signoff`), but full studio craft & QA gates are NEVER optional.
+
 ## STOP — MANDATORY READ-FIRST & ANTI-SKIM GATE (DO NOT SKIP)
 Before writing **ANY** episode code, set, prop, or `episode.json`:
 1. **Read [`FAILURE_LEDGER.md`](./FAILURE_LEDGER.md) IN FULL first.** Never skim.

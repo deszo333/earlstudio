@@ -193,6 +193,20 @@
       "swellSec": 32.0,
       "relativeTrimDb": -1.5,
       "notes": "Warm emotional piano for heartfelt reveals and reconciliation."
+    },
+    {
+      "id": "creator_explainer_03",
+      "file": "assets/audio/kaino/music/creator-explainer-03.mp3",
+      "allowedGenres": ["grounded_drama", "heartwarming_comedy"],
+      "energy": "warm_storytelling",
+      "hasPercussion": false,
+      "hasMelody": true,
+      "phoneAudible": true,
+      "startOffsetSec": 0.0,
+      "loopRangeSec": [0.0, 52.0],
+      "swellSec": 26.0,
+      "relativeTrimDb": -2.0,
+      "notes": "Safe warm non-guitar storytelling background bed for upbeat slice-of-life stories."
     }
   ],
   "ambience": [
