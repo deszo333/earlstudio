@@ -62,29 +62,36 @@ Open `qa_action_strips.jpg` and read every multi-frame action strip in order (si
 ### 3. What was neglected?
 - Rank every visible element by how finished it looks. **Name the weakest five.**
 - Check **sky, clouds, horizon, stars (at night)**, walls, floor, ceiling, corners, windows, doors, shelves, and far background with the same care as the hero prop.
-- **Plain Solid Sky = Automatic `P0`:** Any exterior shot or window view showing a flat single-color sky with zero painted gradient, clouds, or night stars is a **`P0`** defect!
+- **Plain Solid Sky = Automatic `P0`:** Any exterior shot, storefront glass door, or window view showing a flat single-color sky with zero painted gradient, drifting clouds, or night stars (for night acts) is an automatic **`P0`** defect!
 - Is any large wall/area empty or washed-out single-color with nothing to say where we are or who lives there?
 
-### 4. Does the action actually happen?
-- Break each verb into real steps across `qa_action_strips.jpg`:
-  - **Sip:** hand takes cup → cup rises → rim near mouth → reaction/expression shift.
-  - **Open/Enter/Exit:** door actually swings open (`>45°`) → character walks through doorway, not through closed glass or counters.
-  - **Walk:** body faces direction of travel (`THREE_QUARTER` / `BACK_OTS`), grounded step bob, no crab-walking or sliding.
+### 4. Does the action actually happen? (HERO & FIRST-SECOND RULE)
+- Break each verb into real steps across `qa_action_strips.jpg` — holding a prop is **not** doing an action:
+  - **Sip / Drink (Hero Action):** Hand visibly grips cup sleeve → cup lifts smoothly → **straw tip sits dead-center inside a puckered `"O"` mouth** (never floating beside the mouth, never blocking eyes/glasses) → **clear straw stays 100% visible** with dark outline rails (never disappears/blends into skin) → **liquid visibly rises inside the straw** → **extended readable hold** (never dropped in a split second) → **reaction/expression happens *while* sipping** when the beat calls for it (e.g., bad/disgust face mid-sip) → **swallow/`lunok` beat** (puffed cheek / throat motion / subtle head nod) as the cup lowers.
+  - **Eat / Bite:** Hand holds fork/spoon with visible food → rises to mouth → mouth reacts → lowers.
+  - **Open/Enter/Exit:** Door actually swings open (`>45°`) *before* the character crosses → character walks through the open doorway, never through closed glass or counters.
+  - **Walk:** Body faces direction of travel (`THREE_QUARTER` / `BACK_OTS`), grounded step bob, no crab-walking, jumping-jack arms, or sliding.
+- **First-Second Hook = Extra Strict (`P0` if weak/broken):** Inspect `0.0s–2.0s` closely. It must immediately show the hero action, expression, and key prop cleanly and attractively — any disappearing prop, misaligned straw/hand, blank face, or rushed drop in the first second is an automatic **`P0`**.
+- **Hand & Grip Check (`P0`/`P1`):** Hands must visibly hold props cleanly (no claw-machine/T-Rex curled arms, no detached floating props, no prop clipping across eyes or glasses).
 - Any missing crucial beat is **`NO`**.
 
-### 5. Is anyone alive?
+### 5. Is anyone alive? (Exact Script-Matched Lip-Sync & Expression)
 - With captions off, can you name the emotion from the face and posture?
-- Do eyes, head, and expression fit the mood? No happy eyes in grief/anger/fear.
-- Does lip-sync obey `speaker_id` (mouths shut during `NARRATOR_VO`, speaking only when that character has dialogue)?
+- Do eyes, brows, head tilt, and expression fit the exact emotional beat? No happy eyes in grief/anger/disgust/fear.
+- **Strict Word-Aligned Lip-Sync (`P0`/`P1`):** Mouth movement MUST match the locked script and exact word timestamps:
+  - Mouths stay **locked shut** during third-person `NARRATOR_VO`, pauses between quotes, and silent reactions.
+  - Mouths open/animate **only** on that exact character's quoted dialogue lines (never lip-syncing the narrator describing them, never talking while sipping).
+- Is anyone frozen for more than 2 seconds while they should be reacting?
 
 ### 6. Does the world hold together?
-- Is anything floating, sinking, clipping through tables/counters/walls, covering a face, or held without a hand?
+- Is anything floating, sinking, clipping (`tumatagos`) through tables/counters/walls/espresso machines, covering a face/eyes/glasses, or held without a hand?
 - Do light sources light things, and do shadows/contact AO ground objects?
 - Do rooms, props, clothes, and doors stay consistent across connected cuts and 180° reverse shots?
-- Is anything revealed before the script reveals it?
+- Is anything revealed before the script reveals it (e.g., Act 4 signage visible in Act 1)?
 
 ### 7. Can the viewer read it?
-- Are faces and key hero objects clear of `earl_bold_gold_pop` captions, frame edges, and top pills?
+- Are faces, mouths, eyes, and key hero objects clear of `earl_bold_gold_pop` captions, frame edges, and platform UI?
+- **Clean Plain Video (No Title Pill / Overlay):** Verify there is **NO** floating episode title banner/pill (`#part-pill`) or debug HUD baked into the video frames.
 - Are inanimate insert shots (`clock`, `bill`, `notice`, `plate`) crisp (`1.5–3.5s`) rather than dragging `> 4.2s` while the narrator describes a character?
 - Does the eye immediately go to what the line is about?
 
@@ -93,7 +100,7 @@ Open `qa_action_strips.jpg` and read every multi-frame action strip in order (si
 # Grading & Verdict Rules (Strict `D` to `A` — ONLY `A` Is `PASS` / GO Signal)
 
 - **Severities:**
-  - **`P0` (Blocker):** Story is misread, a key promise is `NO`, wrong location/missing hero subject, severe clipping/whiteout/blackout, or plastic/untextured flat walls.
+  - **`P0` (Blocker):** Story is misread, a key promise is `NO`, wrong location/missing hero subject, plain solid sky, broken/rushed first-second hook (`0.0s–2.0s`), disappearing/misaligned hero action prop (e.g., straw not inside mouth or invisible against skin), mouth flapping during `NARRATOR_VO`, severe clipping (`tumatagos`)/whiteout/blackout, baked-in title pill (`#part-pill`), or plastic/untextured flat walls.
   - **`P1` (Major):** Obvious defect to a normal viewer (cropped face/sign, subtitle over eyes, dim backlit face, neglected secondary prop, pacing drag).
   - **`P2` (Polish):** Minor refinement that does not break immersion.
 - **Grade Mapping (Default Strict — Only `A-` / `A` / `A+` = `PASS`):**
