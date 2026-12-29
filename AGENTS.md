@@ -2,6 +2,7 @@
 
 > **HARD CODE GATE (AUTO-ENFORCED ON EVERY EPISODE):** Run `python engine/qa_md_rules.py <ep_dir>` and `python engine/qa_episode_gate.py <ep_dir> --gpu d3d11` before shipping to production (`approval_lock.json` is opt-in via `--require-approval-lock` so Colab never blocks). Human-in-the-loop audition/sign-off is optional (`--require-human-signoff`), but full studio craft & QA gates are NEVER optional.
 > **PERMANENT 2.5D CRAFT BENCHMARK:** Always follow **[`modes/2.5d/design-system/E3_CONNECTED_DIORAMA_STANDARD.md`](./modes/2.5d/design-system/E3_CONNECTED_DIORAMA_STANDARD.md)** (Upgraded *Ang Mantsa sa Kisame* `E3` matte-PBR diorama + Connected Multi-Lot 3D World + Interactive Free-Walk Inspector `engine/serve_inspector.py` + calm diorama camera grammar).
+> **DETERMINISTIC VISUAL INSPECTOR (GO SIGNAL):** Before pushing any episode, run `python engine/generate_qa_pack.py <ep_dir>` and spawn a fresh `visual-inspector` subagent injected with **[`modes/2.5d/design-system/VISUAL_INSPECTOR_AGENT_PROMPT.md`](./modes/2.5d/design-system/VISUAL_INSPECTOR_AGENT_PROMPT.md)**. Only **Grade `A` (`A-`/`A`/`A+`, `0` P0s)** in `qa_scorecard.json` passes `qa_md_rules.py`!
 
 ## STOP — MANDATORY READ-FIRST & ANTI-SKIM GATE (DO NOT SKIP)
 Before writing **ANY** episode code, set, prop, or `episode.json`:

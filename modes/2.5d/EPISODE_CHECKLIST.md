@@ -19,16 +19,16 @@
 4. **Dust/Smoke FX:** Always place strictly behind actors (`enforceFxDepthPlacement(fx, minActorZ)` with `depthTest: true, depthWrite: false`).
 5. Run `python3 engine/validate_episode_dsl.py modes/2.5d/stories/<ep_slug>/episode.json` → **`PASS`**.
 
-## Step 3 — Mandatory Mechanical QA Gate & Cryptographic Lock (Zero Bypass!)
-1. Run the unified hard gate (**mechanically required before `approval_lock.py lock` will succeed!**):
+## Step 3 — Deterministic Visual Inspector (`visual-inspector`) & Mechanical QA Gate (Zero Bypass!)
+1. Generate the labeled QA Sheets (`qa_sheet_01..06.jpg`), `qa_action_strips.jpg`, and shot-by-shot `story_promises.md`:
    ```bash
-   python engine/qa_episode_gate.py modes/2.5d/stories/<ep_slug>
+   python engine/generate_qa_pack.py modes/2.5d/stories/<ep_slug> --gpu d3d11
    ```
-   (Verifies DSL + Audio `--strict-palette` + Real-Frame WebGL GPU Motion/Mask-Occlusion/FX-Bleed/Luma/0-Errors, and stamps `out/qa_gate_report.json` with `bundle_sha256`. Add `--require-human-signoff` only when creator requests interactive sign-off.)
-2. Generate **GPU Animatic + Zoomed Feet/Prop Crop Sheet** (`engine/preview_animatic.py`) and visually inspect every shot.
-3. Lock the exact QA-verified bundle hash (`approval_lock.py lock` **refuses** if `qa_gate_report.json` is missing, `FAIL`, or stale by 1 byte!):
+2. Spawn a **fresh independent `visual-inspector` subagent** injected with [`design-system/VISUAL_INSPECTOR_AGENT_PROMPT.md`](./design-system/VISUAL_INSPECTOR_AGENT_PROMPT.md) (blind pass → `story_promises.md` alignment → action strips → writes `qa/<ep_slug>/report.md` + `qa_scorecard.json`). **ONLY Grade `A-`/`A`/`A+` (`0` P0s) is the GO signal!**
+3. Run BOTH strict code gates:
    ```bash
-   python engine/approval_lock.py lock modes/2.5d/stories/<ep_slug>
+   python engine/qa_md_rules.py modes/2.5d/stories/<ep_slug>
+   python engine/qa_episode_gate.py modes/2.5d/stories/<ep_slug> --gpu d3d11
    ```
 
 ## Step 4 — Crash-Proof Colab Render & Compounding Promotion (Minutes 12–15)

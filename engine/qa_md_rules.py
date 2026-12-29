@@ -403,7 +403,7 @@ def format_violation_banner(res: dict[str, Any]) -> str:
     lines.append(" Mandatory MD Backtrack Checklist (GO BACK & READ BEFORE RE-RUNNING):")
     lines.append("   [ ] FAILURE_LEDGER.md (check live count & log new F-XXX on any defect)")
     lines.append("   [ ] modes/2.5d/design-system/E3_CONNECTED_DIORAMA_STANDARD.md (Ang Mantsa matte-PBR recipe)")
-    lines.append("   [ ] modes/2.5d/design-system/ORCHESTRATOR_QA_PROTOCOL.md (Role-2 independent QA scorecard)")
+    lines.append("   [ ] modes/2.5d/design-system/VISUAL_INSPECTOR_AGENT_PROMPT.md (run generate_qa_pack.py -> visual-inspector!)")
     lines.append("   [ ] modes/2.5d/DECISIONS_25D.md & modes/2.5d/RESOURCE_CATALOG.md")
     lines.append("======================================================================")
     return "\n".join(lines)
@@ -414,23 +414,27 @@ def check_role2_scorecard(ep_dir: Path) -> dict[str, Any] | None:
     if not sc_path.exists():
         return {
             "code": "MISSING_ROLE2_SCORECARD",
-            "rule_md": "modes/2.5d/design-system/ORCHESTRATOR_QA_PROTOCOL.md",
-            "detail": f"Missing {sc_path.name}. Spawn an independent Role-2 Adversarial QA subagent to grade real frames before shipping!",
+            "rule_md": "modes/2.5d/design-system/VISUAL_INSPECTOR_AGENT_PROMPT.md",
+            "detail": (
+                f"Missing {sc_path.name}. Run `python engine/generate_qa_pack.py <ep_dir>` and spawn a fresh "
+                "`visual-inspector` subagent using `modes/2.5d/design-system/VISUAL_INSPECTOR_AGENT_PROMPT.md`!"
+            ),
         }
     try:
         sc = json.loads(sc_path.read_text(encoding="utf-8"))
     except Exception as exc:
         return {
             "code": "INVALID_ROLE2_SCORECARD",
-            "rule_md": "modes/2.5d/design-system/ORCHESTRATOR_QA_PROTOCOL.md",
+            "rule_md": "modes/2.5d/design-system/VISUAL_INSPECTOR_AGENT_PROMPT.md",
             "detail": f"Corrupt qa_scorecard.json: {exc}",
         }
     grade = str(sc.get("grade") or "").strip().upper()
-    if not grade.startswith("A"):
+    p0 = int(sc.get("p0_count") or 0)
+    if p0 > 0 or not grade.startswith("A"):
         return {
             "code": "ROLE2_GRADE_BELOW_A",
-            "rule_md": "modes/2.5d/design-system/ORCHESTRATOR_QA_PROTOCOL.md",
-            "detail": f"Role-2 Adversarial QA graded this episode '{grade or 'MISSING'}' (must be A-/A/A+ before shipping!).",
+            "rule_md": "modes/2.5d/design-system/VISUAL_INSPECTOR_AGENT_PROMPT.md",
+            "detail": f"visual-inspector graded this episode '{grade or 'MISSING'}' (p0={p0}). ONLY Grade A-/A/A+ with 0 P0s is PASS (GO signal)!",
         }
     return None
 
