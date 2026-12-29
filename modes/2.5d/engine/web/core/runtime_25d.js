@@ -560,8 +560,8 @@ export function createEpisodeRuntime25D(config = {}) {
     scene.updateMatrixWorld(true);
     camera.updateMatrixWorld(true);
 
-    const targetActor = actors[actorId];
-    if (!targetActor || !targetActor.visible) {
+    const targetActor = actorId ? actors[actorId] : null;
+    if (mode !== 'scene_id' && (!targetActor || !targetActor.visible)) {
       return { ok: false, reason: `actor '${actorId}' not visible at t=${t}` };
     }
 
@@ -596,7 +596,7 @@ export function createEpisodeRuntime25D(config = {}) {
     let nextIdx = 1;
 
     scene.background = new THREE.Color(0x000000);
-    const actorCard = targetActor.userData?.card;
+    const actorCard = targetActor?.userData?.card || null;
 
     scene.traverse((obj) => {
       if (obj === scene || obj === camera) return;
@@ -629,14 +629,24 @@ export function createEpisodeRuntime25D(config = {}) {
         }
         return;
       }
-      // mode === 'scene_id': assign every visible solid/prop a unique flat RGB ID color
+      // mode === 'scene_id': assign every visible opaque solid/prop a unique flat RGB ID color
       if (isVisibleInTree(obj)) {
+        const origMat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
+        // Skip transparent glass panes (windows/storefront doors) so actors visible through glass aren't flagged as occluded!
+        if (origMat?.transparent && origMat.opacity < 0.45 && !(origMat.alphaTest > 0)) {
+          savedVis.push([obj, true]);
+          obj.visible = false;
+          return;
+        }
         const [r, g, b] = _encodeIdRgb(nextIdx++);
         const key = `${r},${g},${b}`;
-        const label = obj.name || obj.parent?.name || `mesh_${nextIdx}`;
+        const chain = [];
+        for (let p = obj; p && p !== scene; p = p.parent) {
+          if (p.name) chain.push(p.name);
+        }
+        const label = chain.length ? chain.join('/') : `mesh_${nextIdx}`;
         idToName[key] = label;
         savedMats.push([obj, obj.material]);
-        const origMat = Array.isArray(obj.material) ? obj.material[0] : obj.material;
         const idMat = new THREE.MeshBasicMaterial({
           color: new THREE.Color(r / 255, g / 255, b / 255),
           depthWrite: true,

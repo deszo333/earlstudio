@@ -1,20 +1,25 @@
 {
-  "_comment": "Engine v6 — Verified Named Staging Slots for ph_coffee_shop (Coffee Shop, Rival Cafe, and Sidewalk Tapsilogan).",
+  "_comment": "Engine v6.2 — Verified Named Staging Slots for ph_coffee_shop (Coffee Shop, Rival Cafe, Son Flashback, Tapsilogan, and 180-deg Reverse Street).",
   "theme": "ph_coffee_shop",
-  "version": "1.0",
+  "version": "2.0",
   "slots": {
     "barista_center": { "surface": "shop_floor", "floorY": 0.0, "x": 0.0, "z": -1.25, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "barista_counter": 0.62 } },
     "barista_right": { "surface": "shop_floor", "floorY": 0.0, "x": 0.48, "z": -1.25, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "barista_counter": 0.62 } },
     "barista_left": { "surface": "shop_floor", "floorY": 0.0, "x": -0.45, "z": -1.25, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "barista_counter": 0.62 } },
-    "customer_counter_left": { "surface": "shop_floor", "floorY": 0.0, "x": -0.32, "z": 0.42, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "iced_latte_cup": 0.28 } },
+    "customer_counter_left": { "surface": "shop_floor", "floorY": 0.0, "x": -0.30, "z": 0.42, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "iced_latte_cup": 0.28 } },
     "customer_counter_wide_left": { "surface": "shop_floor", "floorY": 0.0, "x": -0.52, "z": 0.38, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "iced_latte_cup": 0.28 } },
-    "customer_counter_right": { "surface": "shop_floor", "floorY": 0.0, "x": 0.35, "z": 0.35, "scale": 1.0, "flipX": true, "clearRadius": 0.55, "allowOcclusion": { "iced_latte_cup": 0.28 } },
-    "customer_center_door": { "surface": "shop_floor", "floorY": 0.0, "x": 0.20, "z": 0.22, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "iced_latte_cup": 0.28 } },
-    "customer_door_start": { "surface": "shop_floor", "floorY": 0.0, "x": 1.05, "z": -1.85, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "barista_counter": 0.62 } },
-    "customer_door_exit": { "surface": "shop_floor", "floorY": 0.0, "x": 0.62, "z": -1.45, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "barista_counter": 0.62 } },
+    "customer_counter_right": { "surface": "shop_floor", "floorY": 0.0, "x": 0.38, "z": 0.38, "scale": 1.0, "flipX": true, "clearRadius": 0.55, "allowOcclusion": { "iced_latte_cup": 0.28 } },
+    "customer_center_door": { "surface": "shop_floor", "floorY": 0.0, "x": 0.20, "z": 0.25, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "iced_latte_cup": 0.28 } },
+    "customer_door_threshold": { "surface": "shop_floor", "floorY": 0.0, "x": 0.68, "z": -1.75, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "barista_counter": 0.62, "iced_latte_cup": 0.28 } },
+    "customer_door_outside": { "surface": "shop_floor", "floorY": 0.0, "x": 0.85, "z": -3.15, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "barista_counter": 0.62, "iced_latte_cup": 0.28 } },
+    "customer_exit_left": { "surface": "shop_floor", "floorY": 0.0, "x": -1.35, "z": 0.45, "scale": 1.0, "flipX": true, "clearRadius": 0.55, "allowOcclusion": { "iced_latte_cup": 0.28 } },
+    "customer_exit_right": { "surface": "shop_floor", "floorY": 0.0, "x": 1.25, "z": 0.45, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "iced_latte_cup": 0.28 } },
     "peek_window_left": { "surface": "shop_floor", "floorY": 0.0, "x": -0.46, "z": 0.35, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": {} },
+    "jeepney_sidewalk": { "surface": "shop_floor", "floorY": 0.0, "x": 0.45, "z": -3.75, "scale": 0.92, "flipX": true, "clearRadius": 0.55, "allowOcclusion": { "pinoy_jeepney": 0.55 } },
     "rival_center": { "surface": "rival_floor", "floorY": 0.0, "x": 0.0, "z": 0.20, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": {} },
+    "son_barista_center": { "surface": "son_floor", "floorY": 0.0, "x": -0.45, "z": -0.85, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "son_counter": 0.62 } },
+    "son_friend_right": { "surface": "son_floor", "floorY": 0.0, "x": 0.45, "z": 0.35, "scale": 1.0, "flipX": true, "clearRadius": 0.55, "allowOcclusion": {} },
     "tapsi_cook_center": { "surface": "tapsi_floor", "floorY": 0.0, "x": 0.0, "z": -1.35, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "tapsi_counter": 0.62 } },
-    "tapsi_diner_center": { "surface": "tapsi_floor", "floorY": 0.0, "x": 0.0, "z": 0.35, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "monoblock_table": 0.62 } }
+    "tapsi_diner_reverse": { "surface": "tapsi_rev_floor", "floorY": 0.0, "x": 0.0, "z": -0.15, "scale": 1.0, "flipX": false, "clearRadius": 0.55, "allowOcclusion": { "monoblock_table": 0.62, "tapsilog_plate": 0.25 } }
   }
 }

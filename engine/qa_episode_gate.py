@@ -285,6 +285,15 @@ def run_webgl_qa(ep_dir: Path, episode: dict[str, Any], gpu: str = "auto") -> di
                     r_id = page.evaluate("([t,a]) => window.__qaRenderMaskPass(t, a, 'scene_id')", [mid, aid])
                     r_nofx = page.evaluate("([t,a]) => window.__qaRenderMaskPass(t, a, 'no_fx')", [mid, aid])
                     r_fx = page.evaluate("([t,a]) => window.__qaRenderMaskPass(t, a, 'with_fx')", [mid, aid])
+                    if not (r_solo.get("ok") and r_id.get("ok") and r_nofx.get("ok") and r_fx.get("ok")):
+                        occ_fails.append({
+                            "shot_id": sid,
+                            "actor": aid,
+                            "t": mid,
+                            "floor_feet": 0.0,
+                            "violations": [f"ACTOR_NOT_VISIBLE: {r_solo.get('reason') or r_id.get('reason')}"],
+                        })
+                        continue
                     solo = _decode_data_url(r_solo["dataUrl"])
                     id_arr = _decode_data_url(r_id["dataUrl"])
                     if shot_scene_id_arr is None:
@@ -317,12 +326,14 @@ def run_webgl_qa(ep_dir: Path, episode: dict[str, Any], gpu: str = "auto") -> di
                             "(t) => window.__qaRenderMaskPass(t, '', 'scene_id')",
                             mid,
                         )
-                        shot_scene_id_arr = _decode_data_url(r_id_prop["dataUrl"])
-                        shot_id_to_name = r_id_prop.get("idToName") or {}
-                    for hp_v in evaluate_hero_props_visibility(
-                        shot_scene_id_arr, shot_id_to_name or {}, hero_props
-                    ):
-                        hero_prop_fails.append({"shot_id": sid, "t": mid, **hp_v})
+                        if r_id_prop.get("ok") and r_id_prop.get("dataUrl"):
+                            shot_scene_id_arr = _decode_data_url(r_id_prop["dataUrl"])
+                            shot_id_to_name = r_id_prop.get("idToName") or {}
+                    if shot_scene_id_arr is not None:
+                        for hp_v in evaluate_hero_props_visibility(
+                            shot_scene_id_arr, shot_id_to_name or {}, hero_props
+                        ):
+                            hero_prop_fails.append({"shot_id": sid, "t": mid, **hp_v})
 
                 signage_names = s.get("signage")
                 if isinstance(signage_names, list) and signage_names:

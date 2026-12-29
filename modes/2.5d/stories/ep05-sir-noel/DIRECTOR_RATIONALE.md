@@ -17,11 +17,13 @@
 
 ## Audio & Timing Verification Plan
 - **Real Voiceover:** `voice/voiceover.mp3` (`193.881s`, 18 lines, 429 words, `~2.21 wps`), aligned to exact silence gaps in `voice/timings.json`.
-- **Safe Non-Guitar 4-Act Music Arc (ZERO guitar!):**
-  - Act 1 (`0.00–57.84s`): `creator_explainer_03` (safe warm slice-of-life storytelling bed)
-  - Act 2 (`57.84–97.28s`): `lofi_hip_hop_03` (crisp percussive lo-fi grind beat)
-  - Act 3 (`97.28–166.80s`): `solo_piano_03` (warm emotional piano for boom & Sir Noel's story)
-  - Act 4 (`166.80–193.88s`): `creator_explainer_03` (warm full-circle daylight callback)
+- **Safe Non-Guitar 4-Act Music Arc (ZERO guitar, 3 silence drops, smooth 1.5s ending fade-out!):**
+  - Act 1 (`0.00–57.84s`): `contemplation` (moody sparse reflective bed for struggling shop & 7:00 AM critic)
+  - Act 2 (`57.84–97.28s`): `lofi_hip_hop_03` (crisp percussive midnight grind beat)
+  - Act 3A (`97.28–109.06s`): `creator_explainer_03` (bright uplifting morning boom!)
+  - Act 3B (`109.06–166.80s`): `solo_piano_03` (intimate emotional piano for Friday smile, ₱500 bill & son's story)
+  - Act 4 (`166.80–193.88s`): `solo_piano_01` (warm hopeful full-circle daylight piano reprise + 1.5s raised-cosine fade-out)
+- **Hero PBR Kit & Dynamic Sky (`hero_cafe_street_kit.js` + `createDynamicSkyRig`):** Full floor-to-header glass storefront door (with real metallic `bell_01.ogg` bell), brushed-steel espresso machine + draped towel, lathe milk pitcher w/ `65°C` thermometer, matte-black `18.0g` scale, kraft `"BENGUET ARABICA"` bean pouch + 3D beans, `"ESPRESSO 101"` laptop, `"CUBAO · ORTIGAS"` jeepney, sepia `son_flashback` cafe w/ swinging `CLOSED` sign, `hero_tapsilogan_stall`, `tapsilog_plate` via `guard.placeOnTop()`, and 180° `tapsi_reverse` street showing thriving `"KAPE SA KANTO"`.
 - **Safe Classic CC0 SFX:** `shop_bell`, `cup_saucer_clink`, `wall_clock_tick`, `page_flip`, `footstep_tile`, `cloth_rustle`, `slam`, `laptop_slide`, `bag_crinkle`, `kitchen_tap`, `coin_jingle`, `paper_rustle`, `ceramic_plate_set`, `spoon_clink`, `ceramic_plate_clink`, `sigh`, `transfer_whoosh`.
 - **QA Gate:** `qa_audio_audit.py --strict-palette` (`-14 LUFS`, `TP <= -1.2 dBTP`, linear `loudnorm`, `0` failures).
 

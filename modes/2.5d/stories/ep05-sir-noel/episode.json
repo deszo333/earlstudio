@@ -10,19 +10,23 @@
   "subtitle_style": "earl_bold_gold_pop",
   "enforceCastContinuity": true,
   "audio": {
-    "music_gap_gain": 0.42,
-    "music_vo_gain": 0.21,
+    "music_gap_gain": 0.4,
+    "music_vo_gain": 0.2,
     "ambience_gap_gain": 0.32,
     "ambience_vo_gain": 0.16,
     "sfx_bus_gain": 0.48,
     "silenceDrops": [
       {
-        "startSec": 80.5,
-        "endSec": 82.25
+        "startSec": 79.8,
+        "endSec": 81.4
       },
       {
-        "startSec": 114.1,
-        "endSec": 115.1
+        "startSec": 130.0,
+        "endSec": 131.6
+      },
+      {
+        "startSec": 187.4,
+        "endSec": 188.6
       }
     ]
   },
@@ -125,19 +129,14 @@
       "gain": 0.44
     },
     {
-      "type": "tape_stop",
-      "time": 6.88,
-      "gain": 0.32
-    },
-    {
       "type": "wall_clock_tick",
       "time": 10.2,
       "gain": 0.34
     },
     {
-      "type": "sigh",
-      "time": 13.55,
-      "gain": 0.4
+      "type": "paper_rustle",
+      "time": 13.75,
+      "gain": 0.48
     },
     {
       "type": "clock_tick",
@@ -146,18 +145,13 @@
     },
     {
       "type": "shop_bell",
-      "time": 22.72,
-      "gain": 0.58
+      "time": 22.75,
+      "gain": 0.56
     },
     {
       "type": "footstep_tile",
       "time": 23.6,
       "gain": 0.4
-    },
-    {
-      "type": "footstep_tile",
-      "time": 24.4,
-      "gain": 0.38
     },
     {
       "type": "cup_saucer_clink",
@@ -166,8 +160,8 @@
     },
     {
       "type": "shop_bell",
-      "time": 36.8,
-      "gain": 0.48
+      "time": 36.6,
+      "gain": 0.46
     },
     {
       "type": "page_flip",
@@ -176,28 +170,23 @@
     },
     {
       "type": "cup_saucer_clink",
-      "time": 40.4,
-      "gain": 0.42
+      "time": 39.9,
+      "gain": 0.44
     },
     {
       "type": "page_flip",
-      "time": 42.3,
+      "time": 42.28,
       "gain": 0.46
     },
     {
       "type": "transfer_whoosh",
-      "time": 46.6,
+      "time": 46.55,
       "gain": 0.36
     },
     {
-      "type": "door_creak",
-      "time": 51.25,
-      "gain": 0.32
-    },
-    {
-      "type": "transfer_whoosh",
-      "time": 54.3,
-      "gain": 0.36
+      "type": "jeepney_engine",
+      "time": 54.4,
+      "gain": 0.52
     },
     {
       "type": "cloth_rustle",
@@ -207,12 +196,7 @@
     {
       "type": "slam",
       "time": 59.25,
-      "gain": 0.54
-    },
-    {
-      "type": "sub_boom",
-      "time": 61.1,
-      "gain": 0.44
+      "gain": 0.5
     },
     {
       "type": "laptop_slide",
@@ -225,9 +209,14 @@
       "gain": 0.48
     },
     {
-      "type": "kitchen_tap",
-      "time": 70.15,
-      "gain": 0.4
+      "type": "scale_beep",
+      "time": 69.4,
+      "gain": 0.46
+    },
+    {
+      "type": "steam_hiss",
+      "time": 71.1,
+      "gain": 0.48
     },
     {
       "type": "heartbeat",
@@ -237,37 +226,42 @@
     {
       "type": "shop_bell",
       "time": 76.72,
-      "gain": 0.5
+      "gain": 0.48
     },
     {
       "type": "cup_saucer_clink",
       "time": 80.1,
-      "gain": 0.42
+      "gain": 0.44
     },
     {
-      "type": "transfer_whoosh",
-      "time": 90.85,
-      "gain": 0.38
+      "type": "steam_hiss",
+      "time": 91.2,
+      "gain": 0.44
     },
     {
       "type": "cup_saucer_clink",
-      "time": 94.2,
-      "gain": 0.4
+      "time": 94.4,
+      "gain": 0.42
+    },
+    {
+      "type": "cafe_chatter",
+      "time": 97.6,
+      "gain": 0.46
     },
     {
       "type": "coin_jingle",
-      "time": 100.4,
+      "time": 102.2,
       "gain": 0.48
     },
     {
       "type": "shop_bell",
       "time": 109.25,
-      "gain": 0.52
+      "gain": 0.48
     },
     {
       "type": "paper_rustle",
       "time": 120.75,
-      "gain": 0.5
+      "gain": 0.52
     },
     {
       "type": "footstep_tile",
@@ -276,8 +270,13 @@
     },
     {
       "type": "shop_bell",
-      "time": 161.4,
-      "gain": 0.54
+      "time": 162.7,
+      "gain": 0.48
+    },
+    {
+      "type": "steam_hiss",
+      "time": 167.4,
+      "gain": 0.42
     },
     {
       "type": "cloth_rustle",
@@ -287,12 +286,12 @@
     {
       "type": "ceramic_plate_set",
       "time": 177.2,
-      "gain": 0.46
+      "gain": 0.48
     },
     {
       "type": "spoon_clink",
       "time": 179.4,
-      "gain": 0.48
+      "gain": 0.5
     },
     {
       "type": "ceramic_plate_clink",
@@ -310,40 +309,41 @@
       "set": "coffee_shop",
       "lightingPreset": "overcast_morning",
       "act": 1,
-      "music_mood": "creator_explainer_03",
+      "noelPolo": "mon",
+      "music_mood": "contemplation",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.06,
-          1.72,
-          2.85
-        ],
-        "look": [
-          -0.18,
-          1.62,
-          0.35
-        ],
-        "fov": 45
-      },
-      "cam_to": {
-        "pos": [
-          -0.04,
-          1.7,
-          2.38
+          0.04,
+          1.88,
+          2.75
         ],
         "look": [
           -0.24,
-          1.66,
+          1.76,
           0.35
         ],
-        "fov": 41
+        "fov": 44
+      },
+      "cam_to": {
+        "pos": [
+          -0.06,
+          1.86,
+          2.35
+        ],
+        "look": [
+          -0.26,
+          1.78,
+          0.35
+        ],
+        "fov": 40
       },
       "actors": {
         "sir_noel": {
+          "slot": "customer_counter_left",
           "pose": "hold_prop",
           "expr": "neutral",
-          "actingCut": "S01a",
-          "slot": "customer_counter_left"
+          "actingCut": "S01a"
         }
       },
       "latteVariant": "burnt",
@@ -360,51 +360,46 @@
       "set": "coffee_shop",
       "lightingPreset": "overcast_morning",
       "act": 1,
-      "music_mood": "creator_explainer_03",
+      "noelPolo": "mon",
+      "music_mood": "contemplation",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.12,
-          1.74,
-          3.15
+          0.22,
+          1.84,
+          3.1
         ],
         "look": [
-          0.1,
-          1.62,
-          -0.45
+          0.46,
+          1.66,
+          -1.25
         ],
         "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.22,
-          1.74,
-          2.55
+          0.34,
+          1.82,
+          2.35
         ],
         "look": [
-          0.42,
-          1.66,
+          0.46,
+          1.68,
           -1.25
         ],
-        "fov": 43
+        "fov": 42
       },
       "actors": {
-        "sir_noel": {
-          "pose": "hold_prop",
-          "expr": "disgust",
-          "actingCut": "S01b",
-          "slot": "peek_window_left"
-        },
         "narrator": {
+          "slot": "barista_right",
           "pose": "idle",
           "expr": "worried",
-          "actingCut": "S01b",
-          "slot": "barista_right"
+          "actingCut": "S01b"
         }
       },
-      "latteVariant": "burnt",
       "allowOcclusion": {
-        "barista_counter": 0.62
+        "barista_counter": 0.62,
+        "hero_espresso_machine": 0.25
       },
       "allowCastChange": true
     },
@@ -417,17 +412,17 @@
       "set": "coffee_shop",
       "lightingPreset": "overcast_morning",
       "act": 1,
-      "music_mood": "creator_explainer_03",
+      "music_mood": "contemplation",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
           -0.65,
-          1.76,
+          1.82,
           4.35
         ],
         "look": [
-          -0.1,
-          1.48,
+          0.05,
+          1.52,
           -1.2
         ],
         "fov": 52
@@ -435,22 +430,22 @@
       "cam_to": {
         "pos": [
           0.25,
-          1.74,
-          4.15
+          1.8,
+          4.05
         ],
         "look": [
-          0.05,
-          1.5,
+          0.1,
+          1.52,
           -1.2
         ],
         "fov": 50
       },
       "actors": {
         "narrator": {
+          "slot": "barista_center",
           "pose": "lean",
           "expr": "sad",
-          "actingCut": "S02a",
-          "slot": "barista_center"
+          "actingCut": "S02a"
         }
       },
       "allowOcclusion": {
@@ -467,46 +462,40 @@
       "set": "coffee_shop",
       "lightingPreset": "overcast_morning",
       "act": 1,
-      "music_mood": "creator_explainer_03",
+      "music_mood": "contemplation",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          0.25,
-          1.76,
-          3.65
+          -2.35,
+          1.52,
+          -1.15
         ],
         "look": [
-          -0.15,
-          1.6,
-          -1.2
+          -2.35,
+          1.48,
+          -2.81
         ],
-        "fov": 48
+        "fov": 42
       },
       "cam_to": {
         "pos": [
-          -0.22,
-          1.82,
-          2.75
+          -2.35,
+          1.5,
+          -1.48
         ],
         "look": [
-          -0.35,
-          1.74,
-          -1.2
+          -2.35,
+          1.48,
+          -2.81
         ],
-        "fov": 44
+        "fov": 38
       },
-      "actors": {
-        "narrator": {
-          "pose": "lean",
-          "expr": "sad",
-          "actingCut": "S02b",
-          "slot": "barista_center"
-        }
-      },
-      "showRentaNote": true,
-      "allowOcclusion": {
-        "barista_counter": 0.62
-      }
+      "actors": {},
+      "insertOnly": true,
+      "heroProps": [
+        "renta_notice"
+      ],
+      "allowCastChange": true
     },
     {
       "id": "S03a",
@@ -517,38 +506,37 @@
       "set": "coffee_shop",
       "lightingPreset": "overcast_morning",
       "act": 1,
-      "music_mood": "creator_explainer_03",
+      "music_mood": "contemplation",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          -1.55,
-          2.48,
-          0.95
+          -1.75,
+          2.3,
+          0.75
         ],
         "look": [
-          -1.55,
-          2.48,
-          -2.85
+          -1.75,
+          2.28,
+          -2.82
         ],
-        "fov": 36
+        "fov": 44
       },
       "cam_to": {
         "pos": [
-          -1.55,
-          2.46,
-          0.62
+          -1.35,
+          2.4,
+          0.25
         ],
         "look": [
-          -1.55,
-          2.48,
-          -2.85
+          -1.25,
+          2.42,
+          -2.8
         ],
-        "fov": 34
+        "fov": 38
       },
       "actors": {},
       "insertOnly": true,
-      "clockSnap7": true,
-      "allowCastChange": true
+      "clockSnap7": true
     },
     {
       "id": "S03b",
@@ -559,41 +547,42 @@
       "set": "coffee_shop",
       "lightingPreset": "overcast_morning",
       "act": 1,
-      "music_mood": "creator_explainer_03",
+      "noelPolo": "mon",
+      "music_mood": "contemplation",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          0.18,
-          1.74,
+          0.15,
+          1.8,
           3.85
         ],
         "look": [
-          0.15,
-          1.56,
-          -0.8
+          0.25,
+          1.6,
+          -1.2
         ],
         "fov": 50
       },
       "cam_to": {
         "pos": [
-          -0.05,
-          1.72,
-          3.25
+          -0.08,
+          1.78,
+          3.15
         ],
         "look": [
-          -0.15,
-          1.56,
-          -0.15
+          -0.12,
+          1.6,
+          -0.1
         ],
         "fov": 47
       },
       "actors": {
         "sir_noel": {
+          "slot": "customer_door_threshold",
+          "toSlot": "customer_counter_left",
           "pose": "walk",
           "expr": "neutral",
-          "actingCut": "S03b",
-          "slot": "customer_door_start",
-          "toSlot": "customer_counter_left"
+          "actingCut": "S03b"
         }
       },
       "glassDoorOpen": [
@@ -614,40 +603,41 @@
       "set": "coffee_shop",
       "lightingPreset": "overcast_morning",
       "act": 1,
-      "music_mood": "creator_explainer_03",
+      "noelPolo": "mon",
+      "music_mood": "contemplation",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.3,
-          1.72,
+          0.24,
+          1.86,
           2.75
         ],
         "look": [
-          -0.24,
-          1.62,
+          -0.26,
+          1.74,
           0.35
         ],
-        "fov": 46
+        "fov": 45
       },
       "cam_to": {
         "pos": [
-          0.12,
-          1.7,
-          2.42
+          0.06,
+          1.84,
+          2.38
         ],
         "look": [
-          -0.26,
-          1.64,
+          -0.28,
+          1.76,
           0.35
         ],
-        "fov": 43
+        "fov": 41
       },
       "actors": {
         "sir_noel": {
+          "slot": "customer_counter_left",
           "pose": "hold_prop",
           "expr": "neutral",
-          "actingCut": "S04a",
-          "slot": "customer_counter_left"
+          "actingCut": "S04a"
         }
       },
       "dayStamp": "LUNES",
@@ -662,45 +652,46 @@
       "set": "coffee_shop",
       "lightingPreset": "overcast_morning",
       "act": 1,
-      "music_mood": "creator_explainer_03",
+      "noelPolo": "mon",
+      "music_mood": "contemplation",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.05,
-          1.72,
-          2.32
+          -0.25,
+          1.8,
+          3.45
         ],
         "look": [
-          -0.26,
-          1.66,
-          0.35
+          0.25,
+          1.64,
+          0.42
         ],
-        "fov": 42
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.2,
-          1.72,
-          2.55
+          0.15,
+          1.8,
+          3.65
         ],
         "look": [
-          0.05,
-          1.62,
-          0.35
+          0.55,
+          1.64,
+          0.42
         ],
-        "fov": 44
+        "fov": 50
       },
       "actors": {
         "sir_noel": {
-          "pose": "hold_prop",
+          "slot": "customer_counter_left",
+          "toSlot": "customer_exit_right",
+          "pose": "walk",
           "expr": "angry",
-          "actingCut": "S04b",
-          "slot": "customer_counter_left"
+          "actingCut": "S04b"
         }
       },
       "dayStamp": "LUNES",
-      "latteVariant": "burnt",
-      "showSteamPuff": true
+      "latteVariant": "burnt"
     },
     {
       "id": "S05a",
@@ -711,40 +702,41 @@
       "set": "coffee_shop",
       "lightingPreset": "overcast_morning",
       "act": 1,
-      "music_mood": "creator_explainer_03",
+      "noelPolo": "tue",
+      "music_mood": "contemplation",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
           0.16,
-          1.72,
+          1.86,
           2.55
         ],
         "look": [
-          -0.24,
-          1.64,
+          -0.26,
+          1.74,
           0.42
         ],
         "fov": 45
       },
       "cam_to": {
         "pos": [
-          0.1,
-          1.7,
-          2.32
+          0.06,
+          1.84,
+          2.28
         ],
         "look": [
-          -0.24,
-          1.64,
+          -0.26,
+          1.76,
           0.42
         ],
         "fov": 42
       },
       "actors": {
         "sir_noel": {
+          "slot": "customer_counter_left",
           "pose": "hold_prop",
           "expr": "disgust",
-          "actingCut": "S05a",
-          "slot": "customer_counter_left"
+          "actingCut": "S05a"
         }
       },
       "dayStamp": "MARTES",
@@ -755,21 +747,67 @@
       "start_line": "L05",
       "end_line": "L05",
       "start": 42.18,
+      "end": 44.35,
+      "set": "coffee_shop",
+      "lightingPreset": "overcast_morning",
+      "act": 1,
+      "noelPolo": "wed",
+      "music_mood": "contemplation",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          0.0,
+          1.24,
+          0.42
+        ],
+        "look": [
+          0.0,
+          1.04,
+          -0.45
+        ],
+        "fov": 38
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          1.18,
+          0.25
+        ],
+        "look": [
+          0.0,
+          1.04,
+          -0.45
+        ],
+        "fov": 35
+      },
+      "actors": {},
+      "insertOnly": true,
+      "dayStamp": "MIYERKULES",
+      "latteVariant": "separated",
+      "showHeroLatteInsert": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S05c",
+      "start_line": "L05",
+      "end_line": "L05",
+      "start": 44.35,
       "end": 46.45,
       "set": "coffee_shop",
       "lightingPreset": "overcast_morning",
       "act": 1,
-      "music_mood": "creator_explainer_03",
+      "noelPolo": "wed",
+      "music_mood": "contemplation",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
           0.18,
-          1.72,
+          1.84,
           2.52
         ],
         "look": [
-          -0.24,
-          1.64,
+          -0.26,
+          1.74,
           0.42
         ],
         "fov": 44
@@ -777,26 +815,27 @@
       "cam_to": {
         "pos": [
           0.08,
-          1.7,
+          1.82,
           2.25
         ],
         "look": [
-          -0.24,
-          1.64,
+          -0.26,
+          1.74,
           0.42
         ],
         "fov": 41
       },
       "actors": {
         "sir_noel": {
+          "slot": "customer_counter_left",
           "pose": "point",
           "expr": "angry",
-          "actingCut": "S05b",
-          "slot": "customer_counter_left"
+          "actingCut": "S05b"
         }
       },
       "dayStamp": "MIYERKULES",
-      "latteVariant": "separated"
+      "latteVariant": "separated",
+      "allowCastChange": true
     },
     {
       "id": "S06a",
@@ -804,46 +843,49 @@
       "end_line": "L06",
       "start": 46.45,
       "end": 51.2,
-      "set": "coffee_shop",
-      "lightingPreset": "overcast_morning",
+      "set": "rival_cafe",
+      "lightingPreset": "dusk_amber_indigo",
       "act": 1,
-      "music_mood": "creator_explainer_03",
+      "noelPolo": "wed",
+      "music_mood": "contemplation",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          -0.3,
-          1.76,
-          2.55
+          0.0,
+          1.86,
+          4.15
         ],
         "look": [
-          -0.15,
-          1.66,
-          -1.8
+          0.0,
+          1.76,
+          -0.4
         ],
-        "fov": 48
+        "fov": 50
       },
       "cam_to": {
         "pos": [
-          -0.22,
-          1.76,
-          2.22
+          0.0,
+          1.84,
+          3.65
         ],
         "look": [
-          -0.1,
-          1.66,
-          -1.8
+          0.0,
+          1.78,
+          -0.4
         ],
-        "fov": 45
+        "fov": 46
       },
       "actors": {
-        "narrator": {
-          "pose": "peek",
-          "expr": "worried",
-          "actingCut": "S06a",
-          "slot": "peek_window_left"
+        "sir_noel": {
+          "slot": "rival_center",
+          "pose": "idle",
+          "expr": "angry",
+          "actingCut": "S06a"
         }
       },
-      "showBlinds": true,
+      "signage": [
+        "rival_sign"
+      ],
       "allowCastChange": true
     },
     {
@@ -852,43 +894,43 @@
       "end_line": "L06",
       "start": 51.2,
       "end": 54.25,
-      "set": "rival_cafe",
-      "lightingPreset": "dusk_amber_indigo",
+      "set": "coffee_shop",
+      "lightingPreset": "overcast_morning",
       "act": 1,
-      "music_mood": "creator_explainer_03",
+      "music_mood": "contemplation",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          0.0,
-          1.74,
-          3.15
+          -0.3,
+          1.8,
+          2.55
         ],
         "look": [
-          0.0,
-          1.64,
-          0.0
+          -0.15,
+          1.68,
+          -1.8
         ],
-        "fov": 46
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.0,
-          1.72,
-          2.65
+          -0.22,
+          1.78,
+          2.22
         ],
         "look": [
-          0.0,
-          1.66,
-          0.0
+          -0.1,
+          1.68,
+          -1.8
         ],
-        "fov": 42
+        "fov": 45
       },
       "actors": {
-        "sir_noel": {
-          "pose": "idle",
-          "expr": "angry",
-          "actingCut": "S06b",
-          "slot": "rival_center"
+        "narrator": {
+          "slot": "peek_window_left",
+          "pose": "peek",
+          "expr": "worried",
+          "actingCut": "S06b"
         }
       },
       "allowCastChange": true
@@ -902,44 +944,49 @@
       "set": "coffee_shop",
       "lightingPreset": "overcast_morning",
       "act": 1,
-      "music_mood": "creator_explainer_03",
+      "noelPolo": "wed",
+      "music_mood": "contemplation",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          -0.2,
-          1.76,
-          2.45
+          0.15,
+          1.78,
+          1.55
         ],
         "look": [
-          -0.05,
-          1.55,
-          -3.5
+          0.45,
+          1.38,
+          -4.15
         ],
         "fov": 50
       },
       "cam_to": {
         "pos": [
-          -0.1,
-          1.74,
-          2.15
+          0.05,
+          1.76,
+          1.25
         ],
         "look": [
-          -0.25,
-          1.55,
-          -3.5
+          0.05,
+          1.38,
+          -4.15
         ],
         "fov": 47
       },
       "actors": {
-        "narrator": {
-          "pose": "peek",
+        "sir_noel": {
+          "slot": "jeepney_sidewalk",
+          "pose": "walk",
           "expr": "neutral",
-          "actingCut": "S06c",
-          "slot": "peek_window_left"
+          "actingCut": "S06c"
         }
       },
-      "showBlinds": true,
       "showJeepney": true,
+      "allowOcclusion": {
+        "hero_jeepney": 0.45,
+        "hero_glass_storefront_door": 0.45,
+        "barista_counter": 0.62
+      },
       "allowCastChange": true
     },
     {
@@ -956,12 +1003,12 @@
       "cam_from": {
         "pos": [
           0.0,
-          1.78,
+          1.8,
           2.45
         ],
         "look": [
           0.0,
-          1.64,
+          1.66,
           -1.25
         ],
         "fov": 46
@@ -969,25 +1016,24 @@
       "cam_to": {
         "pos": [
           0.0,
-          1.76,
-          1.38
+          1.78,
+          1.48
         ],
         "look": [
           0.0,
-          1.7,
+          1.72,
           -1.25
         ],
         "fov": 38
       },
       "actors": {
         "narrator": {
+          "slot": "barista_center",
           "pose": "lean",
           "expr": "angry",
-          "actingCut": "S07",
-          "slot": "barista_center"
+          "actingCut": "S07"
         }
       },
-      "showTowel": true,
       "allowOcclusion": {
         "barista_counter": 0.62
       },
@@ -1006,42 +1052,42 @@
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          -0.22,
-          1.76,
-          1.95
+          -0.85,
+          1.78,
+          1.75
         ],
         "look": [
           0.0,
-          1.62,
-          -1.25
+          1.56,
+          -1.05
         ],
-        "fov": 44
+        "fov": 46
       },
       "cam_to": {
         "pos": [
-          0.08,
-          1.74,
-          1.55
+          -0.55,
+          1.76,
+          1.38
         ],
         "look": [
           0.0,
-          1.64,
-          -1.25
+          1.58,
+          -1.05
         ],
-        "fov": 40
+        "fov": 42
       },
       "actors": {
         "narrator": {
+          "slot": "barista_center",
           "pose": "lean",
           "expr": "worried",
-          "actingCut": "S08a",
-          "slot": "barista_center"
+          "actingCut": "S08a"
         }
       },
       "showLaptop": true,
       "allowOcclusion": {
         "barista_counter": 0.62,
-        "laptop_prop": 0.45
+        "hero_laptop": 0.45
       }
     },
     {
@@ -1058,12 +1104,12 @@
       "cam_from": {
         "pos": [
           0.0,
-          1.82,
-          0.45
+          1.62,
+          0.42
         ],
         "look": [
           0.0,
-          0.92,
+          0.98,
           -0.52
         ],
         "fov": 42
@@ -1071,19 +1117,19 @@
       "cam_to": {
         "pos": [
           0.0,
-          1.62,
-          0.3
+          1.46,
+          0.28
         ],
         "look": [
           0.0,
-          0.92,
+          0.98,
           -0.52
         ],
         "fov": 38
       },
       "actors": {},
       "insertOnly": true,
-      "showBeanSwap": true,
+      "showBeanPouch": true,
       "allowCastChange": true
     },
     {
@@ -1091,6 +1137,47 @@
       "start_line": "L08",
       "end_line": "L08",
       "start": 68.74,
+      "end": 70.8,
+      "set": "coffee_shop",
+      "lightingPreset": "midnight_amber_indigo",
+      "act": 2,
+      "music_mood": "lofi_hip_hop_03",
+      "ambience": "quiet_office",
+      "cam_from": {
+        "pos": [
+          0.0,
+          1.42,
+          0.32
+        ],
+        "look": [
+          0.0,
+          0.92,
+          -0.52
+        ],
+        "fov": 40
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          1.32,
+          0.18
+        ],
+        "look": [
+          0.0,
+          0.92,
+          -0.52
+        ],
+        "fov": 36
+      },
+      "actors": {},
+      "insertOnly": true,
+      "showBaristaScale": true
+    },
+    {
+      "id": "S08d",
+      "start_line": "L08",
+      "end_line": "L08",
+      "start": 70.8,
       "end": 72.82,
       "set": "coffee_shop",
       "lightingPreset": "midnight_amber_indigo",
@@ -1099,36 +1186,36 @@
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.02,
-          1.62,
-          1.05
+          0.18,
+          1.38,
+          0.32
         ],
         "look": [
-          0.04,
-          0.94,
-          -0.52
-        ],
-        "fov": 44
-      },
-      "cam_to": {
-        "pos": [
-          0.06,
-          1.52,
-          0.85
-        ],
-        "look": [
-          0.04,
-          0.94,
+          0.0,
+          0.98,
           -0.52
         ],
         "fov": 40
       },
+      "cam_to": {
+        "pos": [
+          -0.08,
+          1.3,
+          0.22
+        ],
+        "look": [
+          0.0,
+          0.98,
+          -0.52
+        ],
+        "fov": 36
+      },
       "actors": {},
       "insertOnly": true,
-      "showScaleAndTemp": true
+      "showMilkPitcher": true
     },
     {
-      "id": "S08d",
+      "id": "S08e",
       "start_line": "L08",
       "end_line": "L08",
       "start": 72.82,
@@ -1141,40 +1228,42 @@
       "cam_from": {
         "pos": [
           0.0,
-          1.76,
+          1.78,
           2.75
-        ],
-        "look": [
-          0.0,
-          1.56,
-          -1.25
-        ],
-        "fov": 48
-      },
-      "cam_to": {
-        "pos": [
-          0.08,
-          1.74,
-          2.35
         ],
         "look": [
           0.0,
           1.58,
           -1.25
         ],
+        "fov": 48
+      },
+      "cam_to": {
+        "pos": [
+          0.1,
+          1.76,
+          2.35
+        ],
+        "look": [
+          0.0,
+          1.6,
+          -1.25
+        ],
         "fov": 44
       },
       "actors": {
         "narrator": {
-          "pose": "tremble_fear",
+          "slot": "barista_center",
+          "pose": "hold_prop",
           "expr": "shocked",
-          "actingCut": "S08d",
-          "slot": "barista_center"
+          "actingCut": "S08e"
         }
       },
       "showTestCups": true,
       "allowOcclusion": {
-        "barista_counter": 0.62
+        "barista_counter": 0.62,
+        "hero_iced_latte": 0.25,
+        "hero_espresso_machine": 0.25
       },
       "allowCastChange": true
     },
@@ -1187,17 +1276,18 @@
       "set": "coffee_shop",
       "lightingPreset": "morning_warm_shift",
       "act": 2,
+      "noelPolo": "thu",
       "music_mood": "lofi_hip_hop_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
           0.04,
-          1.78,
+          1.82,
           3.65
         ],
         "look": [
           0.02,
-          1.64,
+          1.68,
           -0.35
         ],
         "fov": 50
@@ -1205,33 +1295,35 @@
       "cam_to": {
         "pos": [
           0.02,
-          1.76,
+          1.8,
           3.15
         ],
         "look": [
           0.02,
-          1.64,
+          1.68,
           -0.35
         ],
         "fov": 47
       },
       "actors": {
         "sir_noel": {
+          "slot": "customer_counter_left",
           "pose": "hold_prop",
           "expr": "neutral",
-          "actingCut": "S09a",
-          "slot": "peek_window_left"
+          "actingCut": "S09a"
         },
         "narrator": {
+          "slot": "barista_right",
           "pose": "lean",
           "expr": "worried",
-          "actingCut": "S09a",
-          "slot": "barista_right"
+          "actingCut": "S09a"
         }
       },
       "latteVariant": "good",
       "allowOcclusion": {
-        "barista_counter": 0.62
+        "barista_counter": 0.62,
+        "hero_espresso_machine": 0.25,
+        "hero_iced_latte": 0.25
       },
       "allowCastChange": true
     },
@@ -1244,17 +1336,18 @@
       "set": "coffee_shop",
       "lightingPreset": "morning_warm_shift",
       "act": 2,
+      "noelPolo": "thu",
       "music_mood": "lofi_hip_hop_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
           0.04,
-          1.76,
-          2.85
+          1.86,
+          2.75
         ],
         "look": [
-          -0.36,
-          1.66,
+          -0.3,
+          1.76,
           0.42
         ],
         "fov": 44
@@ -1262,22 +1355,22 @@
       "cam_to": {
         "pos": [
           -0.04,
-          1.74,
+          1.84,
           2.38
         ],
         "look": [
-          -0.38,
-          1.66,
+          -0.3,
+          1.76,
           0.42
         ],
         "fov": 40
       },
       "actors": {
         "sir_noel": {
+          "slot": "customer_counter_left",
           "pose": "hold_prop",
           "expr": "worried",
-          "actingCut": "S09b",
-          "slot": "peek_window_left"
+          "actingCut": "S09b"
         }
       },
       "latteVariant": "good",
@@ -1288,21 +1381,22 @@
       "start_line": "L10",
       "end_line": "L10",
       "start": 87.3,
-      "end": 92.2,
+      "end": 90.6,
       "set": "coffee_shop",
       "lightingPreset": "morning_warm_shift",
       "act": 2,
+      "noelPolo": "thu",
       "music_mood": "lofi_hip_hop_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
           0.0,
-          1.78,
+          1.82,
           3.55
         ],
         "look": [
           0.0,
-          1.62,
+          1.66,
           -0.45
         ],
         "fov": 50
@@ -1310,28 +1404,28 @@
       "cam_to": {
         "pos": [
           -0.08,
-          1.76,
+          1.8,
           3.2
         ],
         "look": [
           0.0,
-          1.62,
+          1.66,
           -0.45
         ],
         "fov": 47
       },
       "actors": {
         "sir_noel": {
+          "slot": "customer_counter_wide_left",
           "pose": "point",
           "expr": "worried",
-          "actingCut": "S10a",
-          "slot": "customer_counter_wide_left"
+          "actingCut": "S10a"
         },
         "narrator": {
+          "slot": "barista_right",
           "pose": "hold_prop",
           "expr": "angry",
-          "actingCut": "S10a",
-          "slot": "barista_right"
+          "actingCut": "S10a"
         }
       },
       "latteVariant": "good",
@@ -1344,7 +1438,49 @@
       "id": "S10b",
       "start_line": "L10",
       "end_line": "L10",
-      "start": 92.2,
+      "start": 90.6,
+      "end": 93.8,
+      "set": "coffee_shop",
+      "lightingPreset": "morning_warm_shift",
+      "act": 2,
+      "music_mood": "lofi_hip_hop_03",
+      "ambience": "cafe_room",
+      "cam_from": {
+        "pos": [
+          -0.15,
+          1.38,
+          0.35
+        ],
+        "look": [
+          0.0,
+          0.96,
+          -0.52
+        ],
+        "fov": 40
+      },
+      "cam_to": {
+        "pos": [
+          0.15,
+          1.34,
+          0.22
+        ],
+        "look": [
+          0.0,
+          0.96,
+          -0.52
+        ],
+        "fov": 36
+      },
+      "actors": {},
+      "insertOnly": true,
+      "showMilkPitcher": true,
+      "allowCastChange": true
+    },
+    {
+      "id": "S10c",
+      "start_line": "L10",
+      "end_line": "L10",
+      "start": 93.8,
       "end": 97.28,
       "set": "coffee_shop",
       "lightingPreset": "golden_morning_boom",
@@ -1354,12 +1490,12 @@
       "cam_from": {
         "pos": [
           0.22,
-          1.76,
+          1.8,
           2.35
         ],
         "look": [
           0.42,
-          1.64,
+          1.66,
           -1.25
         ],
         "fov": 45
@@ -1367,22 +1503,22 @@
       "cam_to": {
         "pos": [
           0.32,
-          1.74,
+          1.78,
           1.85
         ],
         "look": [
           0.46,
-          1.66,
+          1.68,
           -1.25
         ],
         "fov": 41
       },
       "actors": {
         "narrator": {
+          "slot": "barista_right",
           "pose": "hold_prop",
           "expr": "happy",
-          "actingCut": "S10b",
-          "slot": "barista_right"
+          "actingCut": "S10c"
         }
       },
       "latteVariant": "perfect",
@@ -1396,47 +1532,46 @@
       "start_line": "L11",
       "end_line": "L11",
       "start": 97.28,
-      "end": 102.6,
+      "end": 101.4,
       "set": "coffee_shop",
       "lightingPreset": "golden_morning_boom",
       "act": 3,
-      "music_mood": "solo_piano_03",
+      "music_mood": "creator_explainer_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
-          0.35,
+          0.0,
           1.78,
-          3.15
+          2.35
         ],
         "look": [
           0.0,
-          1.62,
-          -1.05
+          1.68,
+          -1.25
         ],
-        "fov": 46
+        "fov": 44
       },
       "cam_to": {
         "pos": [
-          0.05,
+          0.18,
           1.78,
-          3.65
+          2.05
         ],
         "look": [
           0.0,
-          1.6,
-          -1.05
+          1.68,
+          -1.25
         ],
-        "fov": 50
+        "fov": 41
       },
       "actors": {
         "narrator": {
+          "slot": "barista_center",
           "pose": "wave",
           "expr": "happy",
-          "actingCut": "S11a",
-          "slot": "barista_center"
+          "actingCut": "S11a"
         }
       },
-      "showBusyLine": true,
       "showFairyLights": true,
       "allowOcclusion": {
         "barista_counter": 0.62
@@ -1447,45 +1582,45 @@
       "id": "S11b",
       "start_line": "L11",
       "end_line": "L11",
-      "start": 102.6,
-      "end": 105.8,
+      "start": 101.4,
+      "end": 105.2,
       "set": "coffee_shop",
       "lightingPreset": "golden_morning_boom",
       "act": 3,
-      "music_mood": "solo_piano_03",
+      "music_mood": "creator_explainer_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
-          0.05,
-          1.78,
-          3.65
-        ],
-        "look": [
-          0.0,
-          1.6,
-          -1.05
-        ],
-        "fov": 50
-      },
-      "cam_to": {
-        "pos": [
           -0.35,
-          1.8,
-          4.25
+          1.84,
+          4.45
         ],
         "look": [
           0.0,
           1.56,
-          -1.05
+          -0.55
         ],
-        "fov": 53
+        "fov": 54
+      },
+      "cam_to": {
+        "pos": [
+          0.35,
+          1.84,
+          4.45
+        ],
+        "look": [
+          0.0,
+          1.56,
+          -0.55
+        ],
+        "fov": 54
       },
       "actors": {
         "narrator": {
+          "slot": "barista_center",
           "pose": "wave",
           "expr": "happy",
-          "actingCut": "S11b",
-          "slot": "barista_center"
+          "actingCut": "S11b"
         }
       },
       "showBusyLine": true,
@@ -1498,52 +1633,45 @@
       "id": "S11c",
       "start_line": "L11",
       "end_line": "L11",
-      "start": 105.8,
+      "start": 105.2,
       "end": 109.06,
       "set": "coffee_shop",
       "lightingPreset": "golden_morning_boom",
       "act": 3,
-      "music_mood": "solo_piano_03",
+      "music_mood": "creator_explainer_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
-          -0.35,
-          1.8,
-          4.25
+          0.0,
+          1.24,
+          0.45
         ],
         "look": [
           0.0,
-          1.56,
-          -1.05
+          1.04,
+          -0.45
         ],
-        "fov": 53
+        "fov": 38
       },
       "cam_to": {
         "pos": [
-          -0.55,
-          1.82,
-          4.55
+          0.0,
+          1.18,
+          0.26
         ],
         "look": [
           0.0,
-          1.54,
-          -1.05
+          1.04,
+          -0.45
         ],
-        "fov": 55
+        "fov": 35
       },
-      "actors": {
-        "narrator": {
-          "pose": "wave",
-          "expr": "happy",
-          "actingCut": "S11c",
-          "slot": "barista_center"
-        }
-      },
-      "showBusyLine": true,
+      "actors": {},
+      "insertOnly": true,
+      "latteVariant": "perfect",
+      "showHeroLatteInsert": true,
       "showFairyLights": true,
-      "allowOcclusion": {
-        "barista_counter": 0.62
-      }
+      "allowCastChange": true
     },
     {
       "id": "S12a",
@@ -1554,42 +1682,44 @@
       "set": "coffee_shop",
       "lightingPreset": "golden_morning_boom",
       "act": 3,
+      "noelPolo": "fri",
       "music_mood": "solo_piano_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
-          0.16,
-          1.76,
-          2.75
+          0.18,
+          1.86,
+          2.85
         ],
         "look": [
-          -0.28,
-          1.64,
+          -0.3,
+          1.74,
           0.42
         ],
         "fov": 45
       },
       "cam_to": {
         "pos": [
-          0.08,
-          1.74,
-          2.42
+          0.06,
+          1.84,
+          2.48
         ],
         "look": [
-          -0.28,
-          1.66,
+          -0.3,
+          1.76,
           0.42
         ],
         "fov": 42
       },
       "actors": {
         "sir_noel": {
+          "slot": "customer_counter_left",
           "pose": "hold_prop",
           "expr": "neutral",
-          "actingCut": "S12a",
-          "slot": "customer_counter_left"
+          "actingCut": "S12a"
         }
       },
+      "dayStamp": "BIYERNES",
       "latteVariant": "perfect",
       "showFairyLights": true,
       "allowCastChange": true
@@ -1603,40 +1733,41 @@
       "set": "coffee_shop",
       "lightingPreset": "golden_morning_boom",
       "act": 3,
+      "noelPolo": "fri",
       "music_mood": "solo_piano_03",
       "ambience": "cafe_room",
       "cam_from": {
         "pos": [
-          0.08,
-          1.74,
-          2.42
+          -0.65,
+          1.84,
+          2.25
         ],
         "look": [
-          -0.28,
-          1.66,
+          -0.3,
+          1.78,
           0.42
         ],
-        "fov": 42
+        "fov": 40
       },
       "cam_to": {
         "pos": [
-          0.02,
-          1.74,
-          2.08
+          -0.45,
+          1.82,
+          1.98
         ],
         "look": [
-          -0.28,
-          1.68,
+          -0.3,
+          1.78,
           0.42
         ],
-        "fov": 39
+        "fov": 38
       },
       "actors": {
         "sir_noel": {
+          "slot": "customer_counter_left",
           "pose": "hold_prop",
           "expr": "happy",
-          "actingCut": "S12b",
-          "slot": "customer_counter_left"
+          "actingCut": "S12b"
         }
       },
       "latteVariant": "perfect",
@@ -1655,29 +1786,29 @@
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          -0.04,
-          1.72,
-          0.35
+          0.0,
+          1.62,
+          0.25
         ],
         "look": [
-          -0.04,
+          0.0,
           0.85,
-          -0.52
+          -0.5
         ],
         "fov": 38
       },
       "cam_to": {
         "pos": [
-          -0.04,
-          1.46,
-          0.22
+          0.0,
+          1.38,
+          0.14
         ],
         "look": [
-          -0.04,
+          0.0,
           0.85,
-          -0.52
+          -0.5
         ],
-        "fov": 35
+        "fov": 34
       },
       "actors": {},
       "insertOnly": true,
@@ -1694,17 +1825,18 @@
       "set": "coffee_shop",
       "lightingPreset": "golden_morning_boom",
       "act": 3,
+      "noelPolo": "fri",
       "music_mood": "solo_piano_03",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
           -0.15,
-          1.78,
+          1.8,
           3.15
         ],
         "look": [
           0.15,
-          1.64,
+          1.66,
           -0.4
         ],
         "fov": 48
@@ -1712,29 +1844,29 @@
       "cam_to": {
         "pos": [
           0.02,
-          1.76,
+          1.78,
           2.85
         ],
         "look": [
           0.22,
-          1.64,
+          1.66,
           -0.4
         ],
         "fov": 45
       },
       "actors": {
         "sir_noel": {
+          "slot": "customer_counter_right",
           "flipX": true,
           "pose": "idle",
           "expr": "happy",
-          "actingCut": "S13a",
-          "slot": "customer_counter_right"
+          "actingCut": "S13a"
         },
         "narrator": {
+          "slot": "barista_left",
           "pose": "idle",
           "expr": "worried",
-          "actingCut": "S13a",
-          "slot": "barista_left"
+          "actingCut": "S13a"
         }
       },
       "showPhp500": true,
@@ -1758,42 +1890,42 @@
       "cam_from": {
         "pos": [
           -0.3,
-          1.76,
+          1.8,
           2.15
         ],
         "look": [
-          -0.35,
-          1.64,
+          -0.45,
+          1.68,
           -1.25
         ],
         "fov": 45
       },
       "cam_to": {
         "pos": [
-          -0.35,
-          1.74,
+          -0.38,
+          1.78,
           1.72
         ],
         "look": [
-          -0.35,
-          1.66,
+          -0.45,
+          1.7,
           -1.25
         ],
         "fov": 41
       },
       "actors": {
         "narrator": {
+          "slot": "barista_left",
           "pose": "lean",
           "expr": "shocked",
-          "actingCut": "S13b",
-          "slot": "barista_left"
+          "actingCut": "S13b"
         }
       },
       "showPhp500": true,
       "showFairyLights": true,
       "allowOcclusion": {
         "barista_counter": 0.62,
-        "php_500_bill": 0.15
+        "php_500_bill": 0.2
       },
       "allowCastChange": true
     },
@@ -1806,17 +1938,18 @@
       "set": "coffee_shop",
       "lightingPreset": "golden_morning_boom",
       "act": 3,
+      "noelPolo": "fri",
       "music_mood": "solo_piano_03",
       "ambience": "quiet_office",
       "cam_from": {
         "pos": [
           -0.1,
-          1.78,
+          1.8,
           3.25
         ],
         "look": [
           0.0,
-          1.64,
+          1.66,
           -0.45
         ],
         "fov": 48
@@ -1824,29 +1957,29 @@
       "cam_to": {
         "pos": [
           0.02,
-          1.76,
+          1.78,
           2.85
         ],
         "look": [
           0.0,
-          1.64,
+          1.66,
           -0.45
         ],
         "fov": 45
       },
       "actors": {
         "narrator": {
+          "slot": "barista_left",
           "pose": "lean",
           "expr": "worried",
-          "actingCut": "S13c",
-          "slot": "barista_left"
+          "actingCut": "S13c"
         },
         "sir_noel": {
+          "slot": "customer_counter_right",
           "flipX": true,
           "pose": "idle",
           "expr": "neutral",
-          "actingCut": "S13c",
-          "slot": "customer_counter_right"
+          "actingCut": "S13c"
         }
       },
       "showPhp500": true,
@@ -1865,40 +1998,41 @@
       "set": "coffee_shop",
       "lightingPreset": "golden_morning_boom",
       "act": 3,
+      "noelPolo": "fri",
       "music_mood": "solo_piano_03",
       "ambience": "morning_birds",
       "cam_from": {
         "pos": [
-          0.18,
-          1.82,
-          2.95
+          0.2,
+          1.86,
+          2.85
         ],
         "look": [
-          0.18,
-          1.7,
-          0.15
+          0.2,
+          1.74,
+          0.22
         ],
-        "fov": 47
+        "fov": 46
       },
       "cam_to": {
         "pos": [
-          0.18,
-          1.8,
-          2.65
+          0.2,
+          1.84,
+          2.55
         ],
         "look": [
-          0.18,
-          1.7,
-          0.15
+          0.2,
+          1.74,
+          0.22
         ],
-        "fov": 45
+        "fov": 43
       },
       "actors": {
         "sir_noel": {
+          "slot": "customer_center_door",
           "pose": "idle",
           "expr": "happy",
-          "actingCut": "S14a",
-          "slot": "customer_center_door"
+          "actingCut": "S14a"
         }
       },
       "showFairyLights": true,
@@ -1910,47 +2044,56 @@
       "end_line": "L14",
       "start": 144.8,
       "end": 149.8,
-      "set": "coffee_shop",
-      "lightingPreset": "golden_morning_boom",
+      "set": "son_flashback",
+      "lightingPreset": "warm_interior",
       "act": 3,
       "music_mood": "solo_piano_03",
-      "ambience": "morning_birds",
+      "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.18,
+          0.0,
           1.8,
-          2.65
+          3.25
         ],
         "look": [
-          0.22,
-          1.72,
-          0.1
+          0.0,
+          1.66,
+          -0.35
         ],
-        "fov": 45
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.2,
-          1.8,
-          2.45
+          0.12,
+          1.78,
+          2.85
         ],
         "look": [
-          0.24,
-          1.74,
-          0.1
+          0.05,
+          1.66,
+          -0.35
         ],
-        "fov": 43
+        "fov": 45
       },
       "actors": {
-        "sir_noel": {
-          "pose": "idle",
-          "expr": "sad",
-          "actingCut": "S14b",
-          "slot": "customer_center_door"
+        "son_barista": {
+          "slot": "son_barista_center",
+          "pose": "hand_off",
+          "expr": "happy",
+          "actingCut": "S14b"
+        },
+        "cust_2": {
+          "slot": "son_friend_right",
+          "flipX": true,
+          "pose": "hold_prop",
+          "expr": "disgust",
+          "actingCut": "S14b"
         }
       },
-      "showClosedVignette": true,
-      "showFairyLights": true
+      "allowOcclusion": {
+        "son_counter": 0.62
+      },
+      "allowCastChange": true
     },
     {
       "id": "S14c",
@@ -1958,47 +2101,41 @@
       "end_line": "L14",
       "start": 149.8,
       "end": 154.0,
-      "set": "coffee_shop",
-      "lightingPreset": "golden_morning_boom",
+      "set": "son_flashback",
+      "lightingPreset": "warm_interior",
       "act": 3,
       "music_mood": "solo_piano_03",
-      "ambience": "morning_birds",
+      "ambience": "quiet_office",
       "cam_from": {
         "pos": [
-          0.2,
-          1.8,
-          2.45
+          0.0,
+          1.82,
+          1.55
         ],
         "look": [
-          0.24,
-          1.74,
-          0.1
+          0.0,
+          1.8,
+          -1.2
         ],
-        "fov": 43
+        "fov": 44
       },
       "cam_to": {
         "pos": [
-          0.18,
-          1.78,
-          2.22
+          0.0,
+          1.82,
+          1.1
         ],
         "look": [
-          0.2,
-          1.74,
-          0.15
+          0.0,
+          1.8,
+          -1.2
         ],
-        "fov": 41
+        "fov": 40
       },
-      "actors": {
-        "sir_noel": {
-          "pose": "idle",
-          "expr": "sad",
-          "actingCut": "S14c",
-          "slot": "customer_center_door"
-        }
-      },
-      "showClosedVignette": true,
-      "showFairyLights": true
+      "actors": {},
+      "insertOnly": true,
+      "showClosedSign": true,
+      "allowCastChange": true
     },
     {
       "id": "S14d",
@@ -2009,43 +2146,45 @@
       "set": "coffee_shop",
       "lightingPreset": "golden_morning_boom",
       "act": 3,
+      "noelPolo": "fri",
       "music_mood": "solo_piano_03",
       "ambience": "morning_birds",
       "cam_from": {
         "pos": [
-          0.18,
-          1.78,
-          2.22
+          0.2,
+          1.84,
+          2.38
         ],
         "look": [
-          0.18,
-          1.74,
-          0.15
+          0.2,
+          1.76,
+          0.22
         ],
-        "fov": 41
+        "fov": 42
       },
       "cam_to": {
         "pos": [
-          0.18,
-          1.78,
-          2.08
+          0.2,
+          1.84,
+          2.12
         ],
         "look": [
-          0.18,
-          1.74,
-          0.15
+          0.2,
+          1.76,
+          0.22
         ],
         "fov": 40
       },
       "actors": {
         "sir_noel": {
+          "slot": "customer_center_door",
           "pose": "idle",
-          "expr": "happy",
-          "actingCut": "S14d",
-          "slot": "customer_center_door"
+          "expr": "sad",
+          "actingCut": "S14d"
         }
       },
-      "showFairyLights": true
+      "showFairyLights": true,
+      "allowCastChange": true
     },
     {
       "id": "S15a",
@@ -2056,52 +2195,53 @@
       "set": "coffee_shop",
       "lightingPreset": "golden_morning_boom",
       "act": 3,
+      "noelPolo": "fri",
       "music_mood": "solo_piano_03",
       "ambience": "morning_birds",
       "cam_from": {
         "pos": [
-          0.12,
-          1.76,
-          2.75
+          0.18,
+          1.84,
+          2.85
         ],
         "look": [
-          0.18,
-          1.66,
+          0.22,
+          1.72,
           -0.1
         ],
         "fov": 46
       },
       "cam_to": {
         "pos": [
-          0.06,
-          1.78,
-          3.05
+          0.1,
+          1.84,
+          2.55
         ],
         "look": [
-          0.18,
-          1.66,
+          0.22,
+          1.74,
           -0.1
         ],
-        "fov": 48
+        "fov": 44
       },
       "actors": {
         "sir_noel": {
-          "pose": "wave",
+          "slot": "customer_center_door",
+          "pose": "toast_raise",
           "expr": "happy",
-          "actingCut": "S15a",
-          "slot": "customer_center_door"
+          "actingCut": "S15a"
         },
         "narrator": {
+          "slot": "barista_left",
           "pose": "idle",
           "expr": "happy",
-          "actingCut": "S15a",
-          "slot": "barista_left"
+          "actingCut": "S15a"
         }
       },
       "latteVariant": "perfect",
       "glassDoorOpen": [
-        0.2,
-        0.65
+        0.35,
+        0.8
       ],
       "showFairyLights": true,
       "allowOcclusion": {
@@ -2118,59 +2258,57 @@
       "set": "coffee_shop",
       "lightingPreset": "golden_morning_boom",
       "act": 3,
+      "noelPolo": "fri",
       "music_mood": "solo_piano_03",
       "ambience": "morning_birds",
       "cam_from": {
         "pos": [
-          0.06,
-          1.78,
-          3.05
+          1.35,
+          1.82,
+          2.75
         ],
         "look": [
-          0.18,
+          1.45,
           1.66,
-          -0.25
+          -1.65
         ],
-        "fov": 48
+        "fov": 49
       },
       "cam_to": {
         "pos": [
-          -0.04,
-          1.8,
-          3.45
+          1.45,
+          1.82,
+          3.05
         ],
         "look": [
-          0.22,
+          1.55,
           1.66,
-          -0.35
+          -2.05
         ],
-        "fov": 50
+        "fov": 51
       },
       "actors": {
         "sir_noel": {
+          "slot": "customer_door_threshold",
+          "toSlot": "customer_door_outside",
           "pose": "walk",
           "expr": "happy",
-          "actingCut": "S15b",
-          "slot": "customer_center_door",
-          "toSlot": "customer_door_exit"
-        },
-        "narrator": {
-          "pose": "idle",
-          "expr": "happy",
-          "actingCut": "S15b",
-          "slot": "barista_left"
+          "actingCut": "S15b"
         }
       },
       "latteVariant": "perfect",
       "glassDoorOpen": [
-        0.65,
-        0.9
+        0.8,
+        0.92
       ],
       "sunFlareWipe": true,
       "showFairyLights": true,
       "allowOcclusion": {
-        "barista_counter": 0.62
-      }
+        "barista_counter": 0.62,
+        "hero_espresso_machine": 0.5,
+        "hero_glass_storefront_door": 0.45
+      },
+      "allowCastChange": true
     },
     {
       "id": "S16a",
@@ -2181,44 +2319,49 @@
       "set": "tapsilogan",
       "lightingPreset": "bright_morning_daylight",
       "act": 4,
-      "music_mood": "creator_explainer_03",
+      "music_mood": "solo_piano_01",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          -1.25,
-          1.78,
-          4.45
-        ],
-        "look": [
-          -0.45,
-          1.56,
-          -1.2
-        ],
-        "fov": 52
-      },
-      "cam_to": {
-        "pos": [
-          -0.15,
-          1.76,
-          4.15
+          -0.65,
+          1.86,
+          5.15
         ],
         "look": [
           0.0,
-          1.56,
-          -1.2
+          1.68,
+          -1.0
         ],
-        "fov": 49
+        "fov": 54
+      },
+      "cam_to": {
+        "pos": [
+          0.0,
+          1.84,
+          4.85
+        ],
+        "look": [
+          0.0,
+          1.68,
+          -1.0
+        ],
+        "fov": 52
       },
       "actors": {
         "tapsi_owner": {
+          "slot": "tapsi_cook_center",
           "pose": "hold_prop",
           "expr": "worried",
-          "actingCut": "S16a",
-          "slot": "tapsi_cook_center"
+          "actingCut": "S16a"
         }
       },
+      "signage": [
+        "tapsilog_banner"
+      ],
       "allowOcclusion": {
-        "tapsi_counter": 0.62
+        "hero_tapsilogan_stall": 0.78,
+        "tapsilog_plate": 0.25,
+        "monoblock_table": 0.45
       },
       "allowCastChange": true
     },
@@ -2231,44 +2374,45 @@
       "set": "tapsilogan",
       "lightingPreset": "bright_morning_daylight",
       "act": 4,
-      "music_mood": "creator_explainer_03",
+      "music_mood": "solo_piano_01",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          -0.15,
-          1.76,
-          3.65
+          0.42,
+          1.8,
+          2.75
         ],
         "look": [
           0.0,
-          1.62,
+          1.68,
           -1.35
         ],
-        "fov": 48
+        "fov": 45
       },
       "cam_to": {
         "pos": [
-          0.06,
-          1.74,
-          2.85
+          0.18,
+          1.78,
+          2.25
         ],
         "look": [
           0.0,
-          1.64,
+          1.7,
           -1.35
         ],
-        "fov": 44
+        "fov": 42
       },
       "actors": {
         "tapsi_owner": {
+          "slot": "tapsi_cook_center",
           "pose": "hold_prop",
           "expr": "worried",
-          "actingCut": "S16b",
-          "slot": "tapsi_cook_center"
+          "actingCut": "S16b"
         }
       },
       "allowOcclusion": {
-        "tapsi_counter": 0.62
+        "hero_tapsilogan_stall": 0.78,
+        "tapsilog_plate": 0.25
       }
     },
     {
@@ -2280,7 +2424,7 @@
       "set": "tapsilogan",
       "lightingPreset": "bright_morning_daylight",
       "act": 4,
-      "music_mood": "creator_explainer_03",
+      "music_mood": "solo_piano_01",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
@@ -2291,9 +2435,9 @@
         "look": [
           0.0,
           0.8,
-          0.62
+          0.63
         ],
-        "fov": 38
+        "fov": 40
       },
       "cam_to": {
         "pos": [
@@ -2304,13 +2448,16 @@
         "look": [
           0.0,
           0.8,
-          0.62
+          0.63
         ],
-        "fov": 35
+        "fov": 36
       },
       "actors": {},
       "insertOnly": true,
       "showTapsilogFork": true,
+      "heroProps": [
+        "tapsilog_plate"
+      ],
       "allowCastChange": true
     },
     {
@@ -2319,47 +2466,51 @@
       "end_line": "L17",
       "start": 180.7,
       "end": 184.57,
-      "set": "tapsilogan",
+      "set": "tapsi_reverse",
       "lightingPreset": "bright_morning_daylight",
       "act": 4,
-      "music_mood": "creator_explainer_03",
+      "music_mood": "solo_piano_01",
       "ambience": "city_street",
       "cam_from": {
         "pos": [
-          0.1,
-          1.72,
+          0.22,
+          1.78,
           2.75
         ],
         "look": [
           0.0,
           1.56,
-          0.35
+          -0.15
         ],
-        "fov": 46
+        "fov": 48
       },
       "cam_to": {
         "pos": [
-          0.04,
-          1.7,
-          2.38
+          0.08,
+          1.76,
+          2.42
         ],
         "look": [
           0.0,
           1.58,
-          0.35
+          -0.15
         ],
-        "fov": 42
+        "fov": 45
       },
       "actors": {
         "narrator": {
+          "slot": "tapsi_diner_reverse",
           "pose": "hold_prop",
           "expr": "disgust",
-          "actingCut": "S17b",
-          "slot": "tapsi_diner_center"
+          "actingCut": "S17b"
         }
       },
+      "heroProps": [
+        "tapsilog_plate"
+      ],
       "allowOcclusion": {
-        "monoblock_table": 0.62
+        "monoblock_table": 0.62,
+        "tapsilog_plate": 0.25
       },
       "allowCastChange": true
     },
@@ -2369,47 +2520,48 @@
       "end_line": "L18",
       "start": 184.57,
       "end": 189.4,
-      "set": "tapsilogan",
+      "set": "tapsi_reverse",
       "lightingPreset": "bright_morning_daylight",
       "act": 4,
-      "music_mood": "creator_explainer_03",
+      "music_mood": "solo_piano_01",
       "ambience": "morning_birds",
       "cam_from": {
         "pos": [
-          0.04,
-          1.72,
-          2.45
-        ],
-        "look": [
-          0.0,
-          1.6,
-          0.35
-        ],
-        "fov": 44
-      },
-      "cam_to": {
-        "pos": [
-          0.0,
-          1.7,
+          -0.55,
+          1.78,
           2.02
         ],
         "look": [
-          0.0,
-          1.62,
-          0.35
+          0.05,
+          1.66,
+          -0.15
         ],
-        "fov": 39
+        "fov": 42
+      },
+      "cam_to": {
+        "pos": [
+          -0.28,
+          1.78,
+          1.72
+        ],
+        "look": [
+          0.05,
+          1.68,
+          -0.15
+        ],
+        "fov": 38
       },
       "actors": {
         "narrator": {
+          "slot": "tapsi_diner_reverse",
           "pose": "idle",
           "expr": "happy",
-          "actingCut": "S18a",
-          "slot": "tapsi_diner_center"
+          "actingCut": "S18a"
         }
       },
       "allowOcclusion": {
-        "monoblock_table": 0.62
+        "monoblock_table": 0.62,
+        "tapsilog_plate": 0.25
       }
     },
     {
@@ -2421,17 +2573,17 @@
       "set": "tapsilogan",
       "lightingPreset": "bright_morning_daylight",
       "act": 4,
-      "music_mood": "creator_explainer_03",
+      "music_mood": "solo_piano_01",
       "ambience": "morning_birds",
       "cam_from": {
         "pos": [
           0.0,
-          1.78,
-          1.45
+          1.8,
+          1.55
         ],
         "look": [
           0.0,
-          1.68,
+          1.7,
           -1.35
         ],
         "fov": 44
@@ -2439,27 +2591,28 @@
       "cam_to": {
         "pos": [
           0.0,
-          1.76,
-          1.05
+          1.78,
+          1.15
         ],
         "look": [
           0.0,
-          1.7,
+          1.72,
           -1.35
         ],
         "fov": 40
       },
       "actors": {
         "tapsi_owner": {
+          "slot": "tapsi_cook_center",
           "pose": "idle",
           "expr": "shocked",
-          "actingCut": "S18b",
-          "slot": "tapsi_cook_center"
+          "actingCut": "S18b"
         }
       },
-      "cutToBlackAtU": 0.94,
+      "cutToBlackAtU": 0.95,
       "allowOcclusion": {
-        "tapsi_counter": 0.62
+        "hero_tapsilogan_stall": 0.78,
+        "tapsilog_plate": 0.25
       },
       "allowCastChange": true
     }
